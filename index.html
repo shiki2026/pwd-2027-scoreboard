@@ -2021,7 +2021,8 @@
   window.importRoster = function(mode) {
     const raw = (document.getElementById("rosterCsvInput").value || "").trim();
     if (!raw) return;
-    const lines = raw.split(/?
+    const lines = raw.split(/
+?
 /);
     const added = [];
     lines.forEach((line, idx) => {
@@ -2315,7 +2316,8 @@
   window.openRulebookModal = function() {
     const body = document.getElementById("rulebookModalBody");
     if (state.customRulebook && state.customRulebook.trim()) {
-      const lines = state.customRulebook.split(/?
+      const lines = state.customRulebook.split(/
+?
 /).map(line => `<p>${escapeHtml(line)}</p>`).join("");
       body.innerHTML = lines;
     } else {
