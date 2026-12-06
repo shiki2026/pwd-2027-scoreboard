@@ -1,0 +1,4167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027奈良パインウッドダービー｜動くルール＆速報ボード解説動画</title>
+  <meta property="og:title" content="2027奈良パインウッドダービー｜60秒でわかる動くルール解説" />
+  <meta property="og:description" content="レース形式・刺客マシン・デザイン賞・チーム平均点・指導者レースを明るいアニメーションでわかりやすく解説！" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,700;1,700&family=M+PLUS+Rounded+1c:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink-main: #1e1b4b;
+      --ink-sub: #334155;
+      --ink-muted: #64748b;
+      --pink: #db2777;
+      --rose: #e11d48;
+      --purple: #7c3aed;
+      --blue: #2563eb;
+      --cyan: #0284c7;
+      --gold: #d97706;
+      --emerald: #059669;
+      --font-main: "M PLUS Rounded 1c", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
+      --font-racing: "Chakra Petch", "M PLUS Rounded 1c", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(254, 240, 138, 0.58) 0%, transparent 45%),
+        radial-gradient(circle at 88% 16%, rgba(186, 230, 253, 0.58) 0%, transparent 46%),
+        radial-gradient(circle at 84% 86%, rgba(167, 243, 208, 0.55) 0%, transparent 48%),
+        radial-gradient(circle at 14% 86%, rgba(254, 205, 211, 0.55) 0%, transparent 46%),
+        #ffffff;
+      color: var(--ink-main);
+      font-family: var(--font-main);
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 日本語の文字割れ・途中改行を防ぐ共通ルール（PC・スマホ全ブラウザ対応） */
+    .jp, .s-title, .s1-hero-title, .s1-sub,
+    .s1-pillar-h, .s1-pillar-p, .s2-step-h, .s2-step-p, .s2-oil-badge,
+    .s3-sh-point, .s4-b-item, .s5-cat-desc, .s5-rule-box,
+    .s6-b-card, .s6-f-top, .s6-f-bot, .s6-f-ans, .s6-f-note,
+    .s7-info-pill, .s7-mode, .s8-t-h, .s8-t-p, .s9-feat-h, .s9-feat-p,
+    .tentative-note {
+      word-break: keep-all;
+      word-break: auto-phrase;
+      overflow-wrap: break-word;
+      line-break: strict;
+    }
+    .jp-strict {
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      line-break: strict;
+    }
+    .k {
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    /* 外枠シェル */
+    .deck-shell {
+      width: 100%;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 14px;
+      gap: 10px;
+    }
+    body.rec-mode .deck-shell {
+      padding: 0;
+      gap: 0;
+    }
+
+    /* 16:9 フィットラッパー（PC・横画面は内部1280×720を等倍スケーリング） */
+    .stage-outer {
+      position: relative;
+      width: min(100%, calc((100dvh - 78px) * 16 / 9), 1280px);
+      aspect-ratio: 16 / 9;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 22px 58px rgba(30, 41, 59, 0.16), 0 0 0 2.5px rgba(255, 255, 255, 0.95);
+      background: #f8fafc;
+      isolation: isolate;
+    }
+    body.rec-mode .stage-outer {
+      width: min(100vw, calc(100dvh * 16 / 9));
+      height: min(100dvh, calc(100vw * 9 / 16));
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .stage-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1280px;
+      height: 720px;
+      transform-origin: top left;
+      overflow: hidden;
+      background: #f8fafc;
+    }
+
+    /* 常時動く明るいパステル・アンビエント背景 */
+    .ambient-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .ambient-stripes {
+      position: absolute;
+      inset: -60%;
+      background: repeating-linear-gradient(
+        -28deg,
+        rgba(99, 102, 241, 0.025) 0px,
+        rgba(99, 102, 241, 0.025) 18px,
+        transparent 18px,
+        transparent 46px
+      );
+      animation: stripesDrift 14s linear infinite;
+    }
+    @keyframes stripesDrift {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(84px, 46px, 0); }
+    }
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.45;
+      animation: orbFloat 9s ease-in-out infinite alternate;
+    }
+    .ambient-orb.o1 { width: 420px; height: 420px; top: -110px; right: -70px; background: #fef08a; }
+    .ambient-orb.o2 { width: 440px; height: 440px; bottom: -130px; left: -80px; background: #bae6fd; animation-delay: -3.2s; }
+    .ambient-orb.o3 { width: 340px; height: 340px; top: 180px; left: 520px; background: #bbf7d0; opacity: 0.34; animation-delay: -5.8s; }
+    .ambient-orb.o4 { width: 320px; height: 320px; bottom: -80px; right: 120px; background: #fecdd3; opacity: 0.38; animation-delay: -2.1s; }
+    @keyframes orbFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(32px, -22px) scale(1.1); }
+    }
+
+    /* 上部プログレスバー */
+    .top-progress-track {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: rgba(148, 163, 184, 0.24);
+      z-index: 40;
+    }
+    .top-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #fb7185 0%, #f59e0b 35%, #10b981 68%, #38bdf8 100%);
+      transition: width 0.08s linear;
+    }
+
+    /* スライドコンテナ */
+    .slides-viewport {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 22px 34px 26px;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(18px);
+      transition: opacity 0.28s ease-out, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.32s;
+      overflow: hidden;
+      z-index: 1;
+    }
+    /* 切替時の白いフラッシュ防止：退出スライドを不透明のまま下敷きにし、次スライドを上に重ねる */
+    .slide.exiting {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-10px);
+      transition: transform 0.30s ease-out;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0);
+      transition: opacity 0.28s ease-out, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
+      z-index: 6;
+    }
+
+    /* 段階アニメーション（再生速度 --spd に連動・切替時の白飛びを防ぐ控えめな導入） */
+    .stage-canvas { --spd: 1; }
+    .slide .pop {
+      opacity: 0.4;
+      transform: translateY(10px) scale(0.985);
+      transition: opacity calc(0.28s / var(--spd, 1)) ease-out, transform calc(0.32s / var(--spd, 1)) cubic-bezier(0.16, 1, 0.3, 1);
+      transition-delay: calc(var(--d, 0s) * 0.5 / var(--spd, 1));
+    }
+    .slide.active .pop { opacity: 1; transform: translateY(0) scale(1); }
+
+    .slide .pop-left {
+      opacity: 0.4;
+      transform: translateX(-14px);
+      transition: opacity calc(0.28s / var(--spd, 1)) ease-out, transform calc(0.32s / var(--spd, 1)) cubic-bezier(0.16, 1, 0.3, 1);
+      transition-delay: calc(var(--d, 0s) * 0.5 / var(--spd, 1));
+    }
+    .slide.active .pop-left { opacity: 1; transform: translateX(0); }
+
+    .slide .pop-right {
+      opacity: 0.4;
+      transform: translateX(14px);
+      transition: opacity calc(0.28s / var(--spd, 1)) ease-out, transform calc(0.32s / var(--spd, 1)) cubic-bezier(0.16, 1, 0.3, 1);
+      transition-delay: calc(var(--d, 0s) * 0.5 / var(--spd, 1));
+    }
+    .slide.active .pop-right { opacity: 1; transform: translateX(0); }
+
+    /* 視線誘導リレーエフェクト（カードが順番にポップ＆発光＆光線スイープ） */
+    .fx-spot {
+      position: relative;
+      overflow: hidden;
+      will-change: transform, box-shadow;
+    }
+    .fx-spot.fx-sheen::before {
+      content: "";
+      position: absolute;
+      top: -32%;
+      left: -82%;
+      width: 46%;
+      height: 175%;
+      background: linear-gradient(
+        112deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.10) 28%,
+        rgba(255, 255, 255, 0.80) 50%,
+        rgba(254, 240, 138, 0.44) 68%,
+        transparent 100%
+      );
+      transform: skewX(-22deg);
+      pointer-events: none;
+      z-index: 9;
+      opacity: 0;
+    }
+    .slide.active .fx-spot {
+      animation: fxSpotCard calc(var(--fx-t, 0.76s) / var(--spd, 1)) cubic-bezier(0.22, 1, 0.36, 1) calc(var(--fx-d, 0.6s) / var(--spd, 1)) 1 none;
+    }
+    .slide.active .fx-spot.fx-compact {
+      animation-name: fxSpotCompact;
+    }
+    .slide.active .fx-spot.fx-sheen::before {
+      animation: fxSpotSheen calc(var(--fx-t, 0.76s) / var(--spd, 1)) ease-in-out calc(var(--fx-d, 0.6s) / var(--spd, 1)) 1 none;
+    }
+    .stage-canvas.is-paused .slide.active .fx-spot,
+    .stage-canvas.is-paused .slide.active .fx-spot.fx-sheen::before {
+      animation-play-state: paused;
+    }
+    @keyframes fxSpotCard {
+      0% {
+        transform: translateY(0) scale(1);
+      }
+      28% {
+        transform: translateY(-4px) scale(1.026);
+        border-color: var(--fx-c, #f59e0b);
+        box-shadow: 0 0 0 3px var(--fx-c, #f59e0b), 0 12px 26px var(--fx-glow, rgba(245, 158, 11, 0.30));
+        z-index: 8;
+      }
+      56% {
+        transform: translateY(-3px) scale(1.018);
+        border-color: var(--fx-c, #f59e0b);
+        box-shadow: 0 0 0 2.5px var(--fx-c, #f59e0b), 0 8px 20px var(--fx-glow, rgba(245, 158, 11, 0.24));
+        z-index: 8;
+      }
+      100% {
+        transform: translateY(0) scale(1);
+      }
+    }
+    @keyframes fxSpotCompact {
+      0% {
+        transform: translateY(0) scale(1);
+      }
+      30% {
+        transform: translateY(-2px) scale(1.028);
+        border-color: var(--fx-c, #0284c7);
+        box-shadow: 0 0 0 2.5px var(--fx-c, #0284c7), 0 6px 16px var(--fx-glow, rgba(2, 132, 199, 0.26));
+        z-index: 8;
+      }
+      60% {
+        transform: translateY(-1px) scale(1.018);
+        border-color: var(--fx-c, #0284c7);
+        box-shadow: 0 0 0 2px var(--fx-c, #0284c7), 0 5px 12px var(--fx-glow, rgba(2, 132, 199, 0.20));
+        z-index: 8;
+      }
+      100% {
+        transform: translateY(0) scale(1);
+      }
+    }
+    @keyframes fxSpotSheen {
+      0% { left: -82%; opacity: 0; }
+      18% { opacity: 0.56; }
+      82% { left: 140%; opacity: 0.56; }
+      100% { left: 140%; opacity: 0; }
+    }
+
+    /* スライド共通ヘッダー */
+    .s-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 14px;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 2;
+    }
+    .s-head-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+    .s-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      color: #ffffff;
+      background: linear-gradient(135deg, #f43f5e 0%, #8b5cf6 100%);
+      box-shadow: 0 5px 14px rgba(244, 63, 94, 0.28);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .s-badge.cyan { background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%); box-shadow: 0 5px 14px rgba(2, 132, 199, 0.28); }
+    .s-badge.gold { background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%); box-shadow: 0 5px 14px rgba(245, 158, 11, 0.30); }
+    .s-badge.emerald { background: linear-gradient(135deg, #10b981 0%, #059669 100%); box-shadow: 0 5px 14px rgba(16, 185, 129, 0.28); }
+    .s-badge.pink { background: linear-gradient(135deg, #ec4899 0%, #db2777 100%); box-shadow: 0 5px 14px rgba(236, 72, 153, 0.30); }
+
+    .s-title {
+      margin: 0;
+      font-size: 37px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.16;
+      color: #1e1b4b;
+      text-wrap: balance;
+    }
+    .s-title em {
+      font-style: normal;
+      color: #e11d48;
+      background: linear-gradient(transparent 62%, #fef08a 62%);
+      padding: 0 4px;
+      border-radius: 4px;
+    }
+    .s-counter {
+      font-size: 18px;
+      font-weight: 900;
+      color: #4338ca;
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid #c7d2fe;
+      padding: 5px 15px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+      box-shadow: 0 4px 10px rgba(67, 56, 202, 0.08);
+    }
+
+    /* 明るいホワイトガラス調カード共通 */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 2px solid rgba(203, 213, 225, 0.72);
+      border-radius: 22px;
+      box-shadow: 0 12px 28px rgba(30, 41, 59, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* 共通：検討事項・注記ボックス */
+    .tentative-note {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 2px dashed #f59e0b;
+      border-radius: 13px;
+      padding: 8px 13px;
+      font-size: 16px;
+      font-weight: 900;
+      line-height: 1.38;
+      color: #92400e;
+      box-shadow: 0 4px 10px rgba(245, 158, 11, 0.1);
+    }
+    .tentative-note em {
+      font-style: normal;
+      color: #b45309;
+      text-decoration: underline;
+      text-decoration-color: rgba(217, 119, 6, 0.55);
+      text-underline-offset: 2px;
+    }
+
+    /* =====================================================================
+       SLIDE 1: オープニング
+       ===================================================================== */
+    .slide-1 {
+      background:
+        radial-gradient(circle at 12% 18%, rgba(254, 240, 138, 0.62) 0%, transparent 44%),
+        radial-gradient(circle at 88% 18%, rgba(186, 230, 253, 0.62) 0%, transparent 45%),
+        radial-gradient(circle at 82% 84%, rgba(167, 243, 208, 0.55) 0%, transparent 46%),
+        radial-gradient(circle at 16% 84%, rgba(254, 205, 211, 0.58) 0%, transparent 45%),
+        linear-gradient(135deg, #ffffff 0%, #fefce8 36%, #f0fdf4 68%, #eff6ff 100%);
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    .s1-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 24px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid #f59e0b;
+      color: #92400e;
+      font-size: 21px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.16);
+    }
+    .s1-hero-title {
+      position: relative;
+      margin: 0;
+      font-size: 72px;
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: #1e1b4b;
+      padding: 2px 12px;
+      text-shadow: 0 4px 18px rgba(255, 255, 255, 0.9);
+    }
+    .s1-hero-title .year {
+      display: inline-block;
+      font-style: italic;
+      background: linear-gradient(135deg, #f43f5e 0%, #f59e0b 52%, #2563eb 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-right: 10px;
+    }
+    .s1-sub {
+      margin: 10px 0 20px;
+      font-size: 28px;
+      font-weight: 900;
+      color: #334155;
+      letter-spacing: 0.01em;
+    }
+    .s1-pillars {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      width: 100%;
+      max-width: 1180px;
+      margin-bottom: 18px;
+    }
+    .s1-pillar {
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid var(--p-bd, #e2e8f0);
+      border-top: 6px solid var(--p-col, #f59e0b);
+      border-radius: 20px;
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 10px 24px rgba(30, 41, 59, 0.08);
+    }
+    .s1-pillar-ico { font-size: 40px; line-height: 1; }
+    .s1-pillar-h { font-size: 25px; font-weight: 900; color: var(--p-col, #1e1b4b); }
+    .s1-pillar-p { font-size: 18px; font-weight: 800; color: #334155; line-height: 1.38; }
+
+    .s1-track {
+      width: 100%;
+      max-width: 1180px;
+      height: 90px;
+      border-radius: 18px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.92) 0%, rgba(239, 246, 255, 0.92) 72%, rgba(254, 249, 195, 0.95) 100%);
+      border: 2.5px solid #cbd5e1;
+      box-shadow: 0 8px 20px rgba(30, 41, 59, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+    .s1-track::after {
+      content: "";
+      position: absolute;
+      right: 26px;
+      top: 0;
+      bottom: 0;
+      width: 16px;
+      background: repeating-conic-gradient(#1e293b 0% 25%, #ffffff 0% 50%) 50% / 16px 16px;
+      opacity: 0.82;
+    }
+    .s1-lane-sep {
+      position: absolute;
+      left: 0;
+      right: 0;
+      border-top: 1.5px dashed rgba(100, 116, 139, 0.28);
+    }
+    .s1-racer {
+      position: absolute;
+      left: -130px;
+      width: 112px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+    }
+    .s1-trail {
+      width: 48px;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent 0%, var(--t-col, #f59e0b) 100%);
+      margin-right: -4px;
+    }
+    .slide.active .s1-racer.r1 { top: 2px; animation: s1Dash 3.1s cubic-bezier(0.35, 0.05, 0.2, 1) infinite; }
+    .slide.active .s1-racer.r2 { top: 24px; animation: s1Dash 3.3s cubic-bezier(0.35, 0.05, 0.2, 1) 0.22s infinite; }
+    .slide.active .s1-racer.r3 { top: 46px; animation: s1Dash 3.2s cubic-bezier(0.35, 0.05, 0.2, 1) 0.42s infinite; }
+    .slide.active .s1-racer.r4 { top: 68px; animation: s1Dash 3.45s cubic-bezier(0.35, 0.05, 0.2, 1) 0.12s infinite; }
+    @keyframes s1Dash {
+      0% { transform: translateX(0); opacity: 0; }
+      7% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateX(1320px); opacity: 0; }
+    }
+
+    /* =====================================================================
+       SLIDE 2: 車検ゲージ＆4ステップ出走
+       ===================================================================== */
+    .slide-2 {
+      background: linear-gradient(145deg, #ffffff 0%, #e0f2fe 48%, #ecfdf5 100%);
+    }
+    .s2-grid {
+      display: grid;
+      grid-template-rows: 236px 1fr;
+      gap: 14px;
+      flex: 1 1 auto;
+    }
+    .s2-top-panel {
+      padding: 16px 22px;
+      display: grid;
+      grid-template-columns: 1.56fr 1fr;
+      gap: 20px;
+      align-items: center;
+      border-color: #bae6fd;
+      border-left: 7px solid #0284c7;
+    }
+    .s2-gauge-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .s2-gauge-card {
+      background: #f0f9ff;
+      border: 2px solid #bae6fd;
+      border-radius: 16px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .s2-gauge-card.free { background: #ecfdf5; border-color: #a7f3d0; }
+    .s2-gauge-card.wt { background: #fffbeb; border-color: #fde68a; }
+    .s2-g-lbl { font-size: 16px; font-weight: 900; color: #475569; white-space: nowrap; }
+    .s2-g-val { font-size: 34px; font-weight: 900; color: #0369a1; line-height: 1.15; margin: 4px 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .s2-gauge-card.free .s2-g-val { color: #047857; font-size: 28px; padding: 3px 0; }
+    .s2-gauge-card.wt .s2-g-val { color: #b45309; }
+    .s2-g-unit { font-size: 15px; font-weight: 900; opacity: 0.88; margin-left: 1px; }
+    .s2-bar-track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.22);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .s2-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8 0%, #2563eb 100%);
+      transition: width calc(0.55s / var(--spd, 1)) cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: calc(var(--bd, 0.2s) / var(--spd, 1));
+    }
+    .s2-gauge-card.free .s2-bar-fill { background: linear-gradient(90deg, #34d399 0%, #059669 100%); }
+    .s2-gauge-card.wt .s2-bar-fill { background: linear-gradient(90deg, #fbbf24 0%, #d97706 100%); }
+    .slide.active .s2-bar-fill { width: var(--bw, 88%); }
+
+    .s2-right-rules {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+    }
+    .s2-oil-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 15px;
+      border-radius: 15px;
+      font-size: 20.5px;
+      font-weight: 900;
+      line-height: 1.3;
+    }
+    .s2-oil-badge.ng {
+      background: #fff1f2;
+      border: 2px solid #fda4af;
+      color: #be123c;
+    }
+    .s2-oil-badge.ok {
+      background: #ecfdf5;
+      border: 2px solid #6ee7b7;
+      color: #065f46;
+    }
+    .s2-pass-stamp {
+      position: absolute;
+      top: -16px;
+      right: -4px;
+      padding: 5px 14px;
+      border: 3px solid #e11d48;
+      border-radius: 10px;
+      color: #e11d48;
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      background: rgba(255, 255, 255, 0.95);
+      transform: rotate(8deg) scale(2.1);
+      opacity: 0;
+      box-shadow: 0 4px 14px rgba(225, 29, 72, 0.22);
+    }
+    .slide.active .s2-pass-stamp {
+      animation: stampSlam calc(0.42s / var(--spd, 1)) cubic-bezier(0.16, 1, 0.3, 1) calc(0.85s / var(--spd, 1)) forwards;
+    }
+    @keyframes stampSlam {
+      0% { transform: rotate(16deg) scale(2.3); opacity: 0; }
+      70% { transform: rotate(6deg) scale(0.92); opacity: 1; }
+      100% { transform: rotate(8deg) scale(1); opacity: 1; }
+    }
+
+    .s2-steps-panel {
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-color: #a7f3d0;
+      border-left: 7px solid #10b981;
+    }
+    .s2-steps-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      flex: 1 1 auto;
+      margin-top: 10px;
+    }
+    .s2-step {
+      background: linear-gradient(160deg, #ffffff 0%, #f8fafc 100%);
+      border: 2px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Slide 2 ステップ視線誘導は .fx-spot リレーに統合 */
+    .s2-step-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .s2-step-num {
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #0284c7 0%, #10b981 100%);
+      color: #ffffff;
+      font-size: 23px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+    }
+    .s2-step-ico { font-size: 36px; line-height: 1; }
+    .s2-step-h { font-size: 24px; font-weight: 900; color: #1e1b4b; margin-bottom: 4px; line-height: 1.25; }
+    .s2-step-p { font-size: 18.5px; font-weight: 800; color: #475569; line-height: 1.4; }
+
+    /* =====================================================================
+       SLIDE 3: 第1レース分岐（1スライド全面表示）＋ 独立スライド：刺客マシン
+       ===================================================================== */
+    .slide-3 {
+      background: linear-gradient(145deg, #fff1f2 0%, #ffffff 48%, #eff6ff 100%);
+    }
+    .s3-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      flex: 1 1 auto;
+    }
+    .s3-track-card {
+      padding: 18px 24px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      border-color: #fecdd3;
+      border-top: 6px solid #e11d48;
+    }
+    .s3-svg-box {
+      flex: 1 1 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 0;
+    }
+    .s3-svg-box svg {
+      width: 100%;
+      max-width: 1080px;
+      height: 416px;
+      display: block;
+    }
+    .s3-pt-sub {
+      display: block;
+      font-family: var(--font-main);
+      font-size: 13.5px;
+      font-weight: 800;
+      margin-top: 2px;
+      opacity: 0.92;
+    }
+
+    /* 独立スライド（スライド5）：刺客マシン参戦ルール */
+    .slide-shikaku {
+      background: linear-gradient(145deg, #fffbeb 0%, #ffffff 48%, #fef3c7 100%);
+    }
+    .slide.active .s3-car-1 { animation: s3Go1 calc(1.15s / var(--spd, 1)) cubic-bezier(0.22, 1, 0.36, 1) calc(0.12s / var(--spd, 1)) both; }
+    .slide.active .s3-car-2 { animation: s3Go2 calc(1.15s / var(--spd, 1)) cubic-bezier(0.22, 1, 0.36, 1) calc(0.17s / var(--spd, 1)) both; }
+    .slide.active .s3-car-3 { animation: s3Go3 calc(1.15s / var(--spd, 1)) cubic-bezier(0.22, 1, 0.36, 1) calc(0.22s / var(--spd, 1)) both; }
+    .slide.active .s3-car-4 { animation: s3Go4 calc(1.15s / var(--spd, 1)) cubic-bezier(0.22, 1, 0.36, 1) calc(0.27s / var(--spd, 1)) both; }
+    @keyframes s3Go1 { from { transform: translateX(-310px); } to { transform: translateX(0px); } }
+    @keyframes s3Go2 { from { transform: translateX(-310px); } to { transform: translateX(-28px); } }
+    @keyframes s3Go3 { from { transform: translateX(-310px); } to { transform: translateX(-62px); } }
+    @keyframes s3Go4 { from { transform: translateX(-310px); } to { transform: translateX(-96px); } }
+
+    .s3-flow-path {
+      stroke-dasharray: 220;
+      stroke-dashoffset: 220;
+    }
+    .slide.active .s3-flow-path {
+      animation: drawLine calc(0.55s / var(--spd, 1)) ease-out calc(0.85s / var(--spd, 1)) forwards;
+    }
+    @keyframes drawLine { to { stroke-dashoffset: 0; } }
+
+    .s3-pts-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 4px;
+    }
+    .s3-pt-chip {
+      padding: 10px 10px;
+      border-radius: 15px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: 900;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+    .s3-pt-chip.c1 { background: #ffe4e6; border: 2px solid #fb7185; color: #9f1239; }
+    .s3-pt-chip.c2 { background: #fff1f2; border: 2px solid #fda4af; color: #be123c; }
+    .s3-pt-chip.c3 { background: #dbeafe; border: 2px solid #60a5fa; color: #1e40af; }
+    .s3-pt-chip.c4 { background: #eff6ff; border: 2px solid #93c5fd; color: #1d4ed8; }
+
+    .s3-shikaku-card {
+      padding: 15px 18px;
+      background: linear-gradient(155deg, #fefce8 0%, #ffffff 55%, #fffbeb 100%);
+      border: 2.5px solid #f59e0b;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 9px;
+    }
+    .s3-joker-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      border: 2px solid #f59e0b;
+      border-radius: 16px;
+      padding: 10px 14px;
+    }
+    .s3-joker-ico {
+      font-size: 42px;
+      line-height: 1;
+      display: inline-block;
+    }
+    .slide.active .s3-joker-ico {
+      animation: jokerFlip 2.8s ease-in-out 0.6s infinite;
+    }
+    @keyframes jokerFlip {
+      0%, 100% { transform: rotateY(0deg) scale(1); }
+      45% { transform: rotateY(180deg) scale(1.1); }
+      55% { transform: rotateY(180deg) scale(1.1); }
+    }
+    .s3-sh-point {
+      background: #ffffff;
+      border: 1.5px solid #fde68a;
+      border-left: 5px solid #f59e0b;
+      border-radius: 14px;
+      padding: 9px 13px;
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.38;
+      color: #334155;
+      box-shadow: 0 3px 10px rgba(245, 158, 11, 0.08);
+    }
+    .s3-sh-point strong { color: #b45309; }
+
+    /* =====================================================================
+       SLIDE 4: 本戦＆総合チャンピオン戦
+       ===================================================================== */
+    .slide-4 {
+      background: linear-gradient(145deg, #fff5f7 0%, #ffffff 48%, #fefce8 100%);
+    }
+    .s4-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.04fr;
+      gap: 16px;
+      flex: 1 1 auto;
+    }
+    .s4-col {
+      padding: 18px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .s4-col.champ {
+      border: 2.5px solid #fb7185;
+      background: linear-gradient(165deg, #fff1f2 0%, #ffffff 68%);
+    }
+    .s4-col.chal {
+      border: 2.5px solid #60a5fa;
+      background: linear-gradient(165deg, #eff6ff 0%, #ffffff 68%);
+    }
+    .s4-col.grand {
+      border: 3px solid #f59e0b;
+      background: linear-gradient(165deg, #fefce8 0%, #ffffff 55%, #fffbeb 100%);
+      box-shadow: 0 12px 30px rgba(245, 158, 11, 0.16);
+    }
+    .s4-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .s4-col-title { font-size: 27px; font-weight: 900; white-space: nowrap; }
+    .champ .s4-col-title { color: #be123c; }
+    .chal .s4-col-title { color: #1d4ed8; }
+    .grand .s4-col-title { color: #b45309; }
+    .s4-pt-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 16.5px;
+      font-weight: 900;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .champ .s4-pt-pill { background: #e11d48; }
+    .chal .s4-pt-pill { background: #2563eb; }
+    .grand .s4-pt-pill { background: #d97706; }
+
+    .s4-bullets {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .s4-b-item {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: 19.5px;
+      font-weight: 800;
+      color: #1e293b;
+      line-height: 1.35;
+    }
+    .champ .s4-b-item { border-color: #fecdd3; }
+    .chal .s4-b-item { border-color: #bfdbfe; }
+    .s4-b-item strong { color: #be123c; }
+    .chal .s4-b-item strong { color: #1d4ed8; }
+
+    .s4-bracket-svg {
+      width: 100%;
+      height: 174px;
+      display: block;
+      background: #ffffff;
+      border-radius: 16px;
+      border: 1.5px solid #e2e8f0;
+    }
+    .bracket-line {
+      stroke-dasharray: 240;
+      stroke-dashoffset: 240;
+    }
+    .slide.active .bracket-line {
+      animation: drawLine calc(0.65s / var(--spd, 1)) ease-out calc(var(--bd, 0.3s) / var(--spd, 1)) forwards;
+    }
+    .slide.active .crown-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: crownBob 2s ease-in-out infinite;
+    }
+    @keyframes crownBob {
+      0%, 100% { transform: scale(1) translateY(0); }
+      50% { transform: scale(1.1) translateY(-4px); }
+    }
+
+    .s4-div-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .s4-div-pill {
+      background: #ffffff;
+      border: 2px solid #fcd34d;
+      border-radius: 14px;
+      padding: 11px 8px;
+      text-align: center;
+      font-size: 19.5px;
+      font-weight: 900;
+      color: #92400e;
+      white-space: nowrap;
+      box-shadow: 0 3px 8px rgba(245, 158, 11, 0.1);
+    }
+    .s4-grand-trophy {
+      text-align: center;
+      background: linear-gradient(135deg, #fef9c3 0%, #fde68a 100%);
+      border: 2px solid #f59e0b;
+      border-radius: 16px;
+      padding: 13px 12px;
+    }
+
+    /* =====================================================================
+       SLIDE 5: デザイン賞
+       ===================================================================== */
+    .slide-5 {
+      background: linear-gradient(135deg, #e0f2fe 0%, #ffffff 48%, #ffe4e6 100%);
+    }
+    .s5-grid {
+      display: grid;
+      grid-template-columns: 1.04fr 1fr;
+      gap: 20px;
+      flex: 1 1 auto;
+    }
+    .s5-left-stack {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 16px;
+    }
+    .s5-neon-card {
+      border-radius: 22px;
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+    .s5-neon-card.cool {
+      background: linear-gradient(130deg, #e0f2fe 0%, #ffffff 68%, #eff6ff 100%);
+      border: 2.5px solid #38bdf8;
+      box-shadow: 0 12px 26px rgba(2, 132, 199, 0.14);
+    }
+    .s5-neon-card.cute {
+      background: linear-gradient(130deg, #fce7f3 0%, #ffffff 68%, #fff1f2 100%);
+      border: 2.5px solid #f472b6;
+      box-shadow: 0 12px 26px rgba(219, 39, 119, 0.14);
+    }
+    /* Slide 5 COOL/CUTEカード発光は .fx-spot リレーで順番制御 */
+    .s5-cat-title { font-size: 44px; font-weight: 900; line-height: 1.1; }
+    .cool .s5-cat-title { color: #0284c7; }
+    .cute .s5-cat-title { color: #db2777; }
+    .s5-cat-desc { font-size: 21px; font-weight: 800; color: #334155; margin-top: 8px; line-height: 1.42; }
+
+    .s5-gold-seal {
+      width: 128px;
+      height: 128px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, #fef9c3 0%, #facc15 48%, #d97706 100%);
+      border: 4px solid #ffffff;
+      color: #451a03;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(217, 119, 6, 0.35);
+      opacity: 0;
+      transform: scale(2.2) rotate(-18deg);
+    }
+    .slide.active .s5-gold-seal {
+      animation: sealDrop calc(0.44s / var(--spd, 1)) cubic-bezier(0.16, 1, 0.3, 1) calc(var(--sd, 0.45s) / var(--spd, 1)) forwards;
+    }
+    @keyframes sealDrop {
+      0% { opacity: 0; transform: scale(2.3) rotate(-24deg); }
+      72% { opacity: 1; transform: scale(0.92) rotate(5deg); }
+      100% { opacity: 1; transform: scale(1) rotate(-4deg); }
+    }
+
+    .s5-right-panel {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-color: #fde68a;
+      border-top: 5px solid #f59e0b;
+    }
+    .s5-ballot-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: linear-gradient(135deg, #fffbeb 0%, #f0f9ff 100%);
+      border: 2px solid #fde68a;
+      border-radius: 16px;
+      padding: 12px 16px;
+    }
+    .s5-ballot-svg { width: 96px; height: 90px; flex-shrink: 0; }
+    .slide.active .ballot-ticket {
+      animation: ticketDrop 2.4s ease-in-out infinite;
+    }
+    @keyframes ticketDrop {
+      0% { transform: translateY(-22px) rotate(-6deg); opacity: 0; }
+      25% { opacity: 1; }
+      75% { transform: translateY(18px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(24px); opacity: 0; }
+    }
+    .s5-rule-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .s5-rule-box {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-left: 6px solid #ec4899;
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.42;
+      color: #334155;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+    }
+    .s5-rule-box strong { color: #be185d; }
+
+    /* =====================================================================
+       SLIDE 6: チーム対抗戦
+       ===================================================================== */
+    .slide-6 {
+      background: linear-gradient(145deg, #fefce8 0%, #ffffff 50%, #ecfdf5 100%);
+    }
+    .s6-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 18px;
+      flex: 1 1 auto;
+    }
+    .s6-left {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-color: #bae6fd;
+      border-top: 5px solid #0284c7;
+    }
+    .s6-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 5px;
+      font-size: 19px;
+    }
+    .s6-table th {
+      color: #475569;
+      font-size: 16px;
+      font-weight: 900;
+      padding: 2px 6px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .s6-table th:first-child { text-align: left; padding-left: 12px; }
+    .s6-table td {
+      padding: 6.5px 6px;
+      text-align: center;
+      font-weight: 900;
+      background: #f8fafc;
+      color: #1e293b;
+      border-top: 1.5px solid #e2e8f0;
+      border-bottom: 1.5px solid #e2e8f0;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+    .s6-table td:first-child {
+      text-align: left;
+      padding-left: 11px;
+      border-left: 6px solid var(--rc, #64748b);
+      border-radius: 11px 0 0 11px;
+    }
+    .s6-table td:last-child {
+      border-right: 1.5px solid #e2e8f0;
+      border-radius: 0 11px 11px 0;
+    }
+    .s6-table tr.r-chal td { background: #eff6ff; border-color: #bfdbfe; }
+    .s6-table tr.r-chal td:first-child { --rc: #2563eb; color: #1d4ed8; }
+    .s6-table tr.r-chal-fin td { background: #dbeafe; border-color: #93c5fd; }
+    .s6-table tr.r-chal-fin td:first-child { --rc: #1d4ed8; color: #1e3a8a; }
+    .s6-table tr.r-champ td { background: #fff1f2; border-color: #fecdd3; }
+    .s6-table tr.r-champ td:first-child { --rc: #e11d48; color: #be123c; }
+    .s6-table tr.r-champ-fin td { background: #ffe4e6; border-color: #fda4af; }
+    .s6-table tr.r-champ-fin td:first-child { --rc: #be123c; color: #881337; }
+    .s6-table tr.r-grand td { background: #fffbeb; border-color: #fde68a; }
+    .s6-table tr.r-grand td:first-child { --rc: #d97706; color: #b45309; }
+    .s6-pt-num { color: #db2777; font-size: 22.5px; }
+    .s6-rtag {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 900;
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      margin-left: 5px;
+      vertical-align: middle;
+      line-height: 1.25;
+    }
+    .s6-rtag.chal-1 { background: #ffffff; color: #1d4ed8; border: 1.5px solid #93c5fd; }
+    .s6-rtag.chal-f { background: #2563eb; color: #ffffff; }
+    .s6-rtag.champ-1 { background: #ffffff; color: #be123c; border: 1.5px solid #fda4af; }
+    .s6-rtag.champ-f { background: #e11d48; color: #ffffff; }
+    .s6-round-note {
+      background: linear-gradient(135deg, #eff6ff 0%, #fff1f2 100%);
+      border: 1.5px solid #93c5fd;
+      border-left: 5px solid #2563eb;
+      border-radius: 11px;
+      padding: 6px 10px;
+      font-size: 14.5px;
+      font-weight: 900;
+      color: #1e1b4b;
+      line-height: 1.35;
+      margin-top: 2px;
+    }
+    .s6-round-note em {
+      font-style: normal;
+      color: #be123c;
+    }
+
+    .s6-bonus-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .s6-b-card {
+      border-radius: 14px;
+      padding: 8px 11px;
+      font-size: 17px;
+      font-weight: 900;
+      line-height: 1.32;
+    }
+    .s6-b-card.gold { background: #fffbeb; border: 2px solid #f59e0b; color: #92400e; }
+    .s6-b-card.pink { background: #fdf2f8; border: 2px solid #ec4899; color: #9d174d; }
+
+    .s6-right {
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-color: #a7f3d0;
+      border-top: 5px solid #10b981;
+    }
+    .s6-formula-box {
+      background: linear-gradient(145deg, #fffbeb 0%, #ffffff 55%, #ecfdf5 100%);
+      border: 2.5px solid #f59e0b;
+      border-radius: 18px;
+      padding: 12px 14px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.12);
+    }
+    .s6-f-note {
+      margin-top: 7px;
+      padding-top: 6px;
+      border-top: 1.5px dashed #f59e0b;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #b45309;
+      line-height: 1.35;
+    }
+    .s6-f-top { font-size: 21px; font-weight: 900; color: #b45309; }
+    .s6-f-bar { height: 3px; background: #1e1b4b; margin: 8px 14px; border-radius: 999px; }
+    .s6-f-bot { font-size: 24px; font-weight: 900; color: #1e1b4b; }
+    .s6-f-ans { font-size: 26px; font-weight: 900; color: #059669; margin-top: 6px; }
+
+    .s6-demo-box {
+      background: #f8fafc;
+      border: 2px solid #a7f3d0;
+      border-radius: 18px;
+      padding: 12px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .s6-demo-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 14px;
+      border-radius: 13px;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+    }
+    .s6-demo-row.winner {
+      background: linear-gradient(120deg, #ecfdf5 0%, #ffffff 78%);
+      border: 2.5px solid #10b981;
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.16);
+    }
+    .s6-demo-val {
+      font-size: 33px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: #059669;
+      white-space: nowrap;
+    }
+    .s6-demo-row:not(.winner) .s6-demo-val { color: #64748b; font-size: 29px; }
+
+    /* =====================================================================
+       SLIDE 7: 指導者レース＆推し指導者ボーナス
+       ===================================================================== */
+    .slide-7 {
+      background: linear-gradient(145deg, #ecfdf5 0%, #ffffff 50%, #fefce8 100%);
+    }
+    .s7-grid {
+      display: grid;
+      grid-template-columns: 0.98fr 1.2fr;
+      gap: 18px;
+      flex: 1 1 auto;
+    }
+    .s7-left {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-color: #a7f3d0;
+      border-top: 5px solid #10b981;
+    }
+    .s7-rps-banner {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      background: linear-gradient(135deg, #d1fae5 0%, #ecfdf5 100%);
+      border: 2px solid #10b981;
+      border-radius: 16px;
+      padding: 12px 15px;
+    }
+    .s7-rps-ico {
+      font-size: 40px;
+      white-space: nowrap;
+    }
+    .slide.active .s7-rps-ico {
+      animation: rpsBounce 1.6s ease-in-out infinite;
+    }
+    @keyframes rpsBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-6px) scale(1.08); }
+    }
+    .s7-info-pill {
+      background: #ffffff;
+      border: 1.5px solid #a7f3d0;
+      border-left: 6px solid #059669;
+      border-radius: 14px;
+      padding: 12px 15px;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.44;
+      color: #334155;
+      box-shadow: 0 3px 10px rgba(5, 150, 105, 0.06);
+    }
+    .s7-info-pill strong { color: #047857; }
+
+    .s7-right {
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-color: #fde68a;
+      border-top: 5px solid #f59e0b;
+    }
+    .s7-modes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .s7-mode {
+      border-radius: 15px;
+      padding: 11px 13px;
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+    .s7-mode.m2 { background: #eff6ff; border: 2px solid #93c5fd; color: #1e3a8a; }
+    .s7-mode.m3 { background: #faf5ff; border: 2px solid #c084fc; color: #581c87; }
+
+    .s7-staircase {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1.15fr;
+      gap: 10px;
+      align-items: end;
+      height: 170px;
+      padding: 10px 10px 4px;
+      background: #f8fafc;
+      border-radius: 18px;
+      border: 1.5px solid #e2e8f0;
+    }
+    .s7-bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      gap: 4px;
+    }
+    .s7-bar-val { font-size: 23px; font-weight: 900; color: #7c3aed; white-space: nowrap; }
+    .s7-bar-col.max .s7-bar-val { color: #d97706; }
+    .s7-bar-pillar {
+      width: 100%;
+      border-radius: 14px 14px 6px 6px;
+      background: linear-gradient(180deg, #8b5cf6 0%, #4f46e5 100%);
+      border: 2px solid #c4b5fd;
+      height: 0%;
+      transition: height calc(0.55s / var(--spd, 1)) cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: calc(var(--hd, 0.4s) / var(--spd, 1));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 5px;
+      text-align: center;
+      font-size: 15.5px;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+    .s7-bar-col.max .s7-bar-pillar {
+      background: linear-gradient(180deg, #fef08a 0%, #f59e0b 58%, #ea580c 100%);
+      border-color: #f59e0b;
+      color: #451a03;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.32);
+    }
+    .slide.active .s7-bar-pillar { height: var(--hh, 50%); }
+    .s7-bar-lbl { font-size: 16px; font-weight: 900; color: #475569; white-space: nowrap; }
+
+    /* =====================================================================
+       SLIDE 8: 当日タイムライン＆運営体制
+       ===================================================================== */
+    .slide-8 {
+      background: linear-gradient(145deg, #eff6ff 0%, #ffffff 50%, #ecfdf5 100%);
+    }
+    .s8-grid {
+      display: grid;
+      grid-template-columns: 1.48fr 0.84fr;
+      gap: 18px;
+      flex: 1 1 auto;
+    }
+    .s8-tl-list {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+      padding-left: 22px;
+    }
+    .s8-tl-rail {
+      position: absolute;
+      left: 6px;
+      top: 16px;
+      bottom: 16px;
+      width: 5px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      overflow: hidden;
+    }
+    .s8-tl-beam {
+      width: 100%;
+      height: 115px;
+      background: linear-gradient(180deg, transparent 0%, #0284c7 50%, #10b981 100%);
+      border-radius: 999px;
+    }
+    .slide.active .s8-tl-beam {
+      animation: railPulse 4.2s linear infinite;
+    }
+    @keyframes railPulse {
+      0% { transform: translateY(-115px); }
+      100% { transform: translateY(520px); }
+    }
+    .s8-t-card {
+      padding: 12px 16px;
+      display: grid;
+      grid-template-columns: 162px 1fr;
+      gap: 14px;
+      align-items: center;
+      border-left: 6px solid var(--tc, #0284c7);
+    }
+    .s8-clock {
+      background: var(--tc, #0284c7);
+      color: #ffffff;
+      font-size: 20.5px;
+      font-weight: 900;
+      padding: 8px 8px;
+      border-radius: 12px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
+    }
+    .s8-t-h { font-size: 21.5px; font-weight: 900; color: #1e1b4b; line-height: 1.28; }
+    .s8-t-p { font-size: 17px; font-weight: 800; color: #475569; margin-top: 3px; line-height: 1.38; }
+
+    .s8-roles {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-color: #c4b5fd;
+      border-top: 5px solid #7c3aed;
+    }
+    .s8-role-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 11px 13px;
+      border-radius: 13px;
+      background: #faf5ff;
+      border: 1.5px solid #e9d5ff;
+      font-size: 20px;
+      font-weight: 900;
+      color: #1e1b4b;
+      white-space: nowrap;
+    }
+    .s8-role-pill {
+      background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%);
+      color: #ffffff;
+      padding: 4px 13px;
+      border-radius: 999px;
+      font-size: 17px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    /* =====================================================================
+       SLIDE 9: フィナーレ
+       ===================================================================== */
+    .slide-9 {
+      background:
+        radial-gradient(circle at 86% 18%, rgba(254, 240, 138, 0.62) 0%, transparent 45%),
+        radial-gradient(circle at 14% 82%, rgba(254, 205, 211, 0.56) 0%, transparent 46%),
+        radial-gradient(circle at 18% 20%, rgba(186, 230, 253, 0.55) 0%, transparent 44%),
+        radial-gradient(circle at 84% 84%, rgba(167, 243, 208, 0.52) 0%, transparent 46%),
+        linear-gradient(135deg, #ffffff 0%, #fefce8 35%, #f0fdf4 68%, #eff6ff 100%);
+    }
+    .s9-confetti {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .s9-cf-piece {
+      position: absolute;
+      top: -20px;
+      width: 12px;
+      height: 20px;
+      border-radius: 3px;
+      opacity: 0;
+    }
+    .slide.active .s9-cf-piece {
+      animation: cfFall var(--dur, 4s) linear var(--del, 0s) infinite;
+    }
+    @keyframes cfFall {
+      0% { transform: translate3d(0, -10px, 0) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.9; }
+      90% { opacity: 0.85; }
+      100% { transform: translate3d(var(--dx, 40px), 740px, 0) rotate(540deg); opacity: 0; }
+    }
+    .s9-grid {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: 1.28fr 0.72fr;
+      gap: 24px;
+      flex: 1 1 auto;
+      align-items: center;
+    }
+    .s9-feat-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+    .s9-feat {
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      border-left: 6px solid var(--fc, #f59e0b);
+    }
+    .s9-feat-ico { font-size: 40px; line-height: 1; flex-shrink: 0; }
+    .s9-feat-h { font-size: 24px; font-weight: 900; color: #1e1b4b; line-height: 1.25; }
+    .s9-feat-p { font-size: 18.5px; font-weight: 800; color: #475569; margin-top: 3px; line-height: 1.38; }
+
+    .s9-cta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 4px;
+    }
+    .s9-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 26px;
+      border-radius: 999px;
+      font-size: 22px;
+      font-weight: 900;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .s9-btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
+    .s9-btn.gold {
+      background: linear-gradient(135deg, #f43f5e 0%, #f59e0b 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(244, 63, 94, 0.34);
+    }
+    .s9-btn.glass {
+      background: #ffffff;
+      color: #1e1b4b;
+      border: 2.5px solid #6366f1;
+      box-shadow: 0 6px 16px rgba(99, 102, 241, 0.16);
+    }
+
+    .s9-phone-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .s9-phone {
+      width: 316px;
+      background: #1e293b;
+      border: 5px solid #ffffff;
+      border-radius: 36px;
+      padding: 12px;
+      box-shadow: 0 24px 48px rgba(30, 41, 59, 0.24), 0 0 0 2px #cbd5e1;
+    }
+    .slide.active .s9-phone {
+      animation: phoneFloat 3.6s ease-in-out infinite;
+    }
+    @keyframes phoneFloat {
+      0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+      50% { transform: translateY(-10px) rotate(1.5deg); }
+    }
+    .s9-screen {
+      background: #fdf4ff;
+      border-radius: 24px;
+      overflow: hidden;
+      color: #1e1b4b;
+    }
+    .s9-sc-head {
+      background: linear-gradient(125deg, #9d174d 0%, #6d28d9 52%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 14px 12px;
+      text-align: center;
+    }
+    .s9-sc-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .s9-sc-test {
+      background: linear-gradient(135deg, #f59e0b 0%, #db2777 100%);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 900;
+      text-align: center;
+      padding: 7px 8px;
+      border-radius: 10px;
+    }
+    .s9-sc-cheer {
+      background: #fffbeb;
+      border: 2px solid #f59e0b;
+      border-radius: 11px;
+      padding: 7px 10px;
+      font-size: 14px;
+      font-weight: 900;
+      color: #92400e;
+    }
+    .s9-sc-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 11px;
+      border-radius: 11px;
+      background: #ffffff;
+      border: 1.5px solid #e9d5ff;
+      font-size: 15px;
+      font-weight: 900;
+    }
+    .s9-sc-row.r1 { border-left: 5px solid #f59e0b; background: #fffdf5; }
+    .s9-sc-row.r2 { border-left: 5px solid #3b82f6; }
+    .s9-sc-row.r3 { border-left: 5px solid #10b981; }
+    .s9-sc-pts { color: #db2777; font-size: 17px; }
+
+    /* =====================================================================
+       下部コントロールバー
+       ===================================================================== */
+    .control-bar {
+      width: min(100%, 1280px);
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid #cbd5e1;
+      backdrop-filter: blur(12px);
+      border-radius: 16px;
+      padding: 7px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 10px 26px rgba(30, 41, 59, 0.1);
+      z-index: 45;
+      transition: opacity 0.25s ease;
+    }
+    body.rec-mode .control-bar {
+      position: fixed;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(96vw, 1020px);
+      opacity: 0;
+      pointer-events: none;
+    }
+    body.rec-mode .control-bar.peek,
+    body.rec-mode .control-bar:hover {
+      opacity: 0.98;
+      pointer-events: auto;
+    }
+    .ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .ctrl-btn {
+      background: #f8fafc;
+      color: #1e293b;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 0.86rem;
+      font-weight: 900;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      transition: all 0.13s ease;
+      white-space: nowrap;
+    }
+    .ctrl-btn:hover { background: #eff6ff; border-color: #60a5fa; color: #1d4ed8; }
+    .ctrl-btn.is-play {
+      background: linear-gradient(135deg, #f43f5e 0%, #8b5cf6 100%);
+      border-color: #db2777;
+      color: #ffffff;
+    }
+    .ctrl-btn.is-play:hover { color: #ffffff; filter: brightness(1.06); }
+    .ctrl-btn.is-on {
+      background: #ecfdf5;
+      border-color: #10b981;
+      color: #065f46;
+    }
+    .ctrl-btn.is-back {
+      background: linear-gradient(135deg, #fef08a 0%, #f59e0b 100%);
+      border-color: #d97706;
+      color: #451a03;
+    }
+    .ctrl-select {
+      background: #ffffff;
+      color: #1e293b;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 5px 8px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      font-family: inherit;
+    }
+    .ctrl-timer {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 5px 10px;
+      font-size: 0.84rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .dots-nav {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .dot-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #64748b;
+      font-size: 0.78rem;
+      font-weight: 900;
+      cursor: pointer;
+      padding: 0;
+      font-family: inherit;
+      transition: all 0.14s ease;
+    }
+    .dot-btn.active {
+      background: linear-gradient(135deg, #f43f5e 0%, #f59e0b 100%);
+      border-color: #e11d48;
+      color: #ffffff;
+      transform: scale(1.14);
+    }
+    .rec-exit-fab {
+      display: none;
+      position: fixed;
+      top: 10px;
+      right: 12px;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.9);
+      color: #1e1b4b;
+      border: 1.5px solid #94a3b8;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      cursor: pointer;
+      opacity: 0.35;
+      transition: opacity 0.2s ease;
+    }
+    .rec-exit-fab:hover { opacity: 1; }
+    body.rec-mode .rec-exit-fab { display: inline-flex; }
+
+
+    /* まとめエフェクト用の論理グループコンテナ */
+    .fx-group {
+      border-radius: 16px;
+      border: 2px solid transparent;
+      padding: 4px;
+      margin: -4px;
+    }
+
+    /* =====================================================================
+       メリハリ強化：ダーク＆はっきりカラーカード（背景パステルとの高コントラスト）
+       ===================================================================== */
+    /* Slide 1: 柱カードのカラー強調＆ダークアスファルト・トラック */
+    .s1-pillar {
+      background: linear-gradient(175deg, #ffffff 0%, var(--p-tint, #f8fafc) 100%);
+      border-width: 2.5px;
+      border-top-width: 7px;
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.10);
+    }
+    .s1-track {
+      background:
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0px, rgba(255, 255, 255, 0.03) 40px, transparent 40px, transparent 80px),
+        linear-gradient(90deg, #0f172a 0%, #1e293b 76%, #312e81 100%);
+      border: 2.5px solid #475569;
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.24);
+    }
+    .s1-lane-sep {
+      border-top: 1.5px dashed rgba(226, 232, 240, 0.26);
+    }
+    .s1-track::after {
+      opacity: 0.95;
+    }
+
+    /* Slide 2: 上段車検パネルをダーク計器盤（ディープネイビー）へ */
+    .s2-top-panel {
+      background:
+        radial-gradient(circle at 86% 15%, rgba(56, 189, 248, 0.18) 0%, transparent 45%),
+        linear-gradient(135deg, #0f172a 0%, #1e293b 62%, #172554 100%);
+      border: 2px solid #38bdf8;
+      border-left: 7px solid #38bdf8;
+      color: #f8fafc;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.24);
+    }
+    .s2-top-panel .s2-panel-head { color: #7dd3fc !important; }
+    .s2-top-panel .s2-gauge-card {
+      background: rgba(15, 23, 42, 0.68);
+      border: 1.5px solid rgba(56, 189, 248, 0.42);
+    }
+    .s2-top-panel .s2-gauge-card.free {
+      background: rgba(6, 78, 59, 0.56);
+      border-color: rgba(52, 211, 153, 0.52);
+    }
+    .s2-top-panel .s2-gauge-card.wt {
+      background: rgba(120, 53, 15, 0.50);
+      border-color: rgba(251, 191, 36, 0.55);
+    }
+    .s2-top-panel .s2-g-lbl { color: #cbd5e1; }
+    .s2-top-panel .s2-g-val { color: #38bdf8; }
+    .s2-top-panel .s2-gauge-card.free .s2-g-val { color: #34d399; }
+    .s2-top-panel .s2-gauge-card.wt .s2-g-val { color: #fde047; }
+    .s2-top-panel .s2-bar-track { background: rgba(255, 255, 255, 0.14); }
+    .s2-top-panel .s2-oil-badge.ng {
+      background: rgba(159, 18, 57, 0.42);
+      border-color: #fb7185;
+      color: #ffe4e6;
+    }
+    .s2-top-panel .s2-oil-badge.ok {
+      background: rgba(6, 95, 70, 0.52);
+      border-color: #34d399;
+      color: #d1fae5;
+    }
+    .s2-top-panel .s2-pass-stamp {
+      background: #fef08a;
+      color: #9f1239;
+      border-color: #e11d48;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Slide 5（独立スライド）: 「刺客マシン参戦ルール」をダークチャコール×ゴールド全面パネルへ */
+    .s3-shikaku-card {
+      flex: 1 1 auto;
+      padding: 22px 26px;
+      background:
+        radial-gradient(circle at 90% 10%, rgba(250, 204, 21, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 10% 90%, rgba(245, 158, 11, 0.14) 0%, transparent 45%),
+        linear-gradient(155deg, #18181b 0%, #27272a 58%, #1c1917 100%);
+      border: 2.5px solid #f59e0b;
+      color: #f8fafc;
+      box-shadow: 0 16px 34px rgba(15, 23, 42, 0.28);
+      gap: 18px;
+    }
+    .s3-shikaku-card .s3-joker-banner {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      border-color: #fef08a;
+      padding: 16px 22px;
+      gap: 16px;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.34);
+    }
+    .s3-shikaku-card .s3-joker-ico { font-size: 52px; }
+    .s3-shikaku-card .s3-joker-title { color: #1c1917 !important; font-size: 30px !important; }
+    .s3-shikaku-card .s3-joker-sub { color: #451a03 !important; font-size: 20px !important; margin-top: 2px; }
+    .s3-sh-group {
+      flex: 1 1 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+    .s3-shikaku-card .s3-sh-point {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(251, 191, 36, 0.36);
+      border-top: 6px solid #fbbf24;
+      border-left: 1.5px solid rgba(251, 191, 36, 0.36);
+      border-radius: 18px;
+      padding: 22px 20px;
+      font-size: 21px;
+      line-height: 1.52;
+      color: #f1f5f9;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+    .s3-shikaku-card .s3-sh-point strong {
+      color: #fde047;
+      font-size: 23.5px;
+      line-height: 1.3;
+      display: block;
+    }
+    .s3-shikaku-card .s3-sh-point-body {
+      display: block;
+    }
+    .s3-shikaku-card .tentative-note {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: #fbbf24;
+      color: #fef3c7;
+      font-size: 19px;
+      padding: 13px 18px;
+    }
+    .s3-shikaku-card .tentative-note em { color: #fde047; text-decoration-color: rgba(253, 224, 71, 0.6); }
+
+    /* Slide 4: オシャレなプレミアム・モータースポーツステージ全面刷新 */
+    .slide-4 {
+      background:
+        radial-gradient(circle at 12% 18%, rgba(254, 205, 211, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(191, 219, 254, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 88% 18%, rgba(254, 240, 138, 0.60) 0%, transparent 46%),
+        linear-gradient(145deg, #f8fafc 0%, #ffffff 48%, #fefce8 100%);
+    }
+    .s4-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.08fr;
+      gap: 18px;
+      flex: 1 1 auto;
+      position: relative;
+      z-index: 2;
+    }
+    .s4-col {
+      padding: 18px 19px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      color: #f8fafc;
+    }
+    .s4-col::after {
+      content: attr(data-stage-wm);
+      position: absolute;
+      right: 12px;
+      top: 52px;
+      font-size: 46px;
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: -0.04em;
+      opacity: 0.07;
+      color: #ffffff;
+      pointer-events: none;
+      line-height: 1;
+      z-index: 0;
+    }
+    .s4-col > * { position: relative; z-index: 2; }
+    .s4-col.champ {
+      background:
+        radial-gradient(circle at 92% 10%, rgba(251, 113, 133, 0.30) 0%, transparent 48%),
+        repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.025) 0px, rgba(255, 255, 255, 0.025) 9px, transparent 9px, transparent 20px),
+        linear-gradient(160deg, #3b0a1e 0%, #1f1135 58%, #0f172a 100%);
+      border: 2.5px solid #fb7185;
+      box-shadow: 0 16px 34px rgba(159, 18, 57, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+    .s4-col.chal {
+      background:
+        radial-gradient(circle at 92% 10%, rgba(56, 189, 248, 0.28) 0%, transparent 48%),
+        repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.025) 0px, rgba(255, 255, 255, 0.025) 9px, transparent 9px, transparent 20px),
+        linear-gradient(160deg, #0b2046 0%, #172554 55%, #0f172a 100%);
+      border: 2.5px solid #38bdf8;
+      box-shadow: 0 16px 34px rgba(29, 78, 216, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+    .s4-col.grand {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(253, 224, 71, 0.30) 0%, transparent 52%),
+        radial-gradient(circle at 90% 90%, rgba(245, 158, 11, 0.26) 0%, transparent 48%),
+        repeating-linear-gradient(-45deg, rgba(254, 240, 138, 0.03) 0px, rgba(254, 240, 138, 0.03) 9px, transparent 9px, transparent 20px),
+        linear-gradient(160deg, #2d1b06 0%, #1c1917 48%, #0f172a 100%);
+      border: 3px solid #facc15;
+      box-shadow: 0 18px 38px rgba(180, 83, 9, 0.34), 0 0 0 1px rgba(254, 240, 138, 0.35) inset;
+    }
+    .s4-stage-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 900;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      padding: 3px 11px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+    .champ .s4-stage-tag { background: rgba(244, 63, 94, 0.26); border: 1px solid #fda4af; color: #fecdd3; }
+    .chal .s4-stage-tag { background: rgba(56, 189, 248, 0.24); border: 1px solid #7dd3fc; color: #bae6fd; }
+    .grand .s4-stage-tag { background: linear-gradient(135deg, #fef08a 0%, #f59e0b 100%); color: #451a03; border: 1px solid #fef9c3; }
+    .s4-col-title { font-size: 27px; font-weight: 900; white-space: nowrap; color: #ffffff !important; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35); }
+    .champ .s4-pt-pill { background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%); border: 1px solid #fecdd3; box-shadow: 0 4px 12px rgba(225, 29, 72, 0.4); }
+    .chal .s4-pt-pill { background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%); border: 1px solid #bae6fd; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4); }
+    .grand .s4-pt-pill { background: linear-gradient(135deg, #facc15 0%, #d97706 100%); color: #451a03; border: 1px solid #fef9c3; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.42); }
+    .s4-b-item {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      border-radius: 13px;
+      padding: 9px 13px;
+      font-size: 19px;
+      font-weight: 800;
+      color: #f1f5f9;
+      line-height: 1.34;
+    }
+    .champ .s4-b-item { border-left: 4px solid #fb7185; border-color: rgba(251, 113, 133, 0.36); }
+    .chal .s4-b-item { border-left: 4px solid #38bdf8; border-color: rgba(56, 189, 248, 0.36); }
+    .champ .s4-b-item strong { color: #fda4af; }
+    .chal .s4-b-item strong { color: #7dd3fc; }
+    .s4-bracket-svg {
+      background: rgba(2, 6, 23, 0.56);
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      height: 170px;
+    }
+    .s4-grand-lead {
+      font-size: 19.5px;
+      font-weight: 800;
+      color: #fef3c7;
+      line-height: 1.42;
+      background: rgba(254, 240, 138, 0.08);
+      border: 1px solid rgba(253, 224, 71, 0.28);
+      border-radius: 13px;
+      padding: 9px 12px;
+    }
+    .s4-grand-lead strong { color: #fde047; }
+    .s4-div-pill {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.12) 0%, rgba(250, 204, 21, 0.12) 100%);
+      border: 1.5px solid rgba(253, 224, 71, 0.56);
+      border-radius: 13px;
+      padding: 10px 8px;
+      color: #fef9c3;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    }
+    .s4-grand-converge {
+      display: block;
+      width: 100%;
+      height: 28px;
+      margin: -4px 0;
+    }
+    .s4-grand-trophy {
+      background: linear-gradient(135deg, #fef08a 0%, #f59e0b 52%, #d97706 100%);
+      border: 2.5px solid #fef9c3;
+      border-radius: 16px;
+      padding: 12px 12px;
+      box-shadow: 0 10px 26px rgba(245, 158, 11, 0.42);
+    }
+    .s4-grand-trophy-txt {
+      font-size: 24px;
+      font-weight: 900;
+      color: #451a03;
+      margin-top: 2px;
+      letter-spacing: 0.02em;
+    }
+
+    /* Slide 5: COOL賞＝ダークネイビー×シアン / CUTE賞＝ビビッドローズ×ピンク */
+    .s5-neon-card.cool {
+      background:
+        radial-gradient(circle at 90% 12%, rgba(56, 189, 248, 0.24) 0%, transparent 48%),
+        linear-gradient(135deg, #0b1224 0%, #16213e 56%, #0f172a 100%);
+      border: 2.5px solid #38bdf8;
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.28);
+    }
+    .s5-neon-card.cool .s5-cat-title { color: #38bdf8; text-shadow: 0 2px 12px rgba(56, 189, 248, 0.35); }
+    .s5-neon-card.cool .s5-cat-desc { color: #e2e8f0; }
+
+    .s5-neon-card.cute {
+      background:
+        radial-gradient(circle at 90% 12%, rgba(254, 240, 138, 0.24) 0%, transparent 46%),
+        linear-gradient(135deg, #831843 0%, #be185d 56%, #db2777 100%);
+      border: 2.5px solid #f9a8d4;
+      box-shadow: 0 14px 30px rgba(190, 24, 93, 0.28);
+    }
+    .s5-neon-card.cute .s5-cat-title { color: #fef08a; text-shadow: 0 2px 12px rgba(131, 24, 67, 0.45); }
+    .s5-neon-card.cute .s5-cat-desc { color: #fdf2f8; }
+
+    /* Slide 6: 右上公式ボックス＝ディープネイビー / 優勝デモ行＝ディープエメラルド */
+    .s6-formula-box {
+      background:
+        radial-gradient(circle at 86% 14%, rgba(250, 204, 21, 0.20) 0%, transparent 46%),
+        linear-gradient(145deg, #0f172a 0%, #1e1b4b 62%, #172554 100%);
+      border: 2.5px solid #f59e0b;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.24);
+    }
+    .s6-formula-box .s6-f-top { color: #fde047; }
+    .s6-formula-box .s6-f-bar { background: rgba(255, 255, 255, 0.72); }
+    .s6-formula-box .s6-f-bot { color: #ffffff; }
+    .s6-formula-box .s6-f-ans { color: #34d399; }
+    .s6-formula-box .s6-f-note { border-top-color: rgba(251, 191, 36, 0.48); color: #fde68a; }
+    .s6-demo-row.winner {
+      background: linear-gradient(125deg, #064e3b 0%, #047857 62%, #059669 100%);
+      border: 2.5px solid #34d399;
+      box-shadow: 0 10px 22px rgba(6, 78, 59, 0.26);
+    }
+    .s6-demo-row.winner .s6-win-title { color: #ffffff !important; }
+    .s6-demo-row.winner .s6-win-sub { color: #a7f3d0 !important; }
+    .s6-demo-row.winner .s6-demo-val { color: #fef08a; }
+
+    /* Slide 7: 右側パネル＝ディープスレート×ネオンチャート */
+    .s7-right {
+      background:
+        radial-gradient(circle at 88% 12%, rgba(250, 204, 21, 0.16) 0%, transparent 44%),
+        linear-gradient(155deg, #0f172a 0%, #1e1b4b 62%, #1e293b 100%);
+      border: 2.5px solid #a78bfa;
+      border-top: 6px solid #f59e0b;
+      color: #f8fafc;
+      box-shadow: 0 16px 34px rgba(15, 23, 42, 0.28);
+    }
+    .s7-right .s7-mode.m2 { background: rgba(37, 99, 235, 0.28); border-color: #60a5fa; color: #dbeafe; }
+    .s7-right .s7-mode.m2 strong { color: #7dd3fc !important; }
+    .s7-right .s7-mode.m3 { background: rgba(124, 58, 237, 0.30); border-color: #c084fc; color: #f3e8ff; }
+    .s7-right .s7-mode.m3 strong { color: #e9d5ff !important; }
+    .s7-right .s7-staircase {
+      position: relative;
+      background: rgba(2, 6, 23, 0.56);
+      border: 1.5px solid rgba(148, 163, 184, 0.28);
+      overflow: hidden;
+    }
+    .s7-right .s7-bar-col { position: relative; z-index: 2; }
+    .s7-right .s7-bar-val { color: #c4b5fd; }
+    .s7-right .s7-bar-col.max .s7-bar-val { color: #fde047; }
+    .s7-right .s7-bar-lbl { color: #e2e8f0; }
+    .s7-right .s7-bar-col.max .s7-bar-lbl { color: #fde047 !important; }
+    .s7-right .tentative-note {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: #fbbf24;
+      color: #fef3c7;
+    }
+    .s7-right .tentative-note em { color: #fde047; text-decoration-color: rgba(253, 224, 71, 0.6); }
+
+    /* Slide 8: 右側「当日の役割分担」をディープインディゴカードへ */
+    .s8-roles {
+      background:
+        radial-gradient(circle at 86% 12%, rgba(167, 139, 250, 0.24) 0%, transparent 45%),
+        linear-gradient(160deg, #1e1b4b 0%, #312e81 60%, #1e293b 100%);
+      border: 2.5px solid #818cf8;
+      border-top: 6px solid #facc15;
+      color: #ffffff;
+      box-shadow: 0 16px 34px rgba(30, 27, 75, 0.28);
+    }
+    .s8-roles .s8-roles-head { color: #fef08a !important; }
+    .s8-roles .s8-role-row {
+      background: rgba(255, 255, 255, 0.10);
+      border: 1.5px solid rgba(199, 210, 254, 0.28);
+      color: #f8fafc;
+    }
+    .s8-roles .s8-role-pill {
+      background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
+      color: #451a03;
+    }
+    .s8-roles .s8-roles-foot { color: #bae6fd !important; }
+    .s8-tl-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Slide 9: 3枚目の体験カードを鮮やかなディープブルーにしてコントラスト強化 */
+    .s9-feat.is-dark-cta {
+      background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 58%, #1d4ed8 100%);
+      border: 2px solid #38bdf8;
+      border-left: 7px solid #fde047;
+      box-shadow: 0 12px 26px rgba(3, 105, 161, 0.26);
+    }
+    .s9-feat.is-dark-cta .s9-feat-h { color: #fef08a; }
+    .s9-feat.is-dark-cta .s9-feat-p { color: #e0f2fe; }
+
+
+
+
+    /* =====================================================================
+       2フォント統一タイポグラフィ設計（M PLUS Rounded 1c ＋ Chakra Petch）
+       - 日本語見出し＆本文: M PLUS Rounded 1c（親しみ・勢い・高可読性）
+       - 英数字・計器・スコア・COOL: Chakra Petch（レーシング疾走感）
+       ===================================================================== */
+
+    /* 共通：スライド大見出し */
+    .s-title {
+      font-family: var(--font-main);
+      font-weight: 900;
+      font-size: 35px;
+      letter-spacing: -0.015em;
+      line-height: 1.18;
+    }
+    .s-title em {
+      font-family: var(--font-main);
+      font-weight: 900;
+      padding: 0 5px;
+    }
+
+    /* 共通：ステップバッジ＆スライド番号（レーシング英数字） */
+    .s-badge {
+      font-family: var(--font-racing);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      font-size: 17.5px;
+    }
+    .s-counter {
+      font-family: var(--font-racing);
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: 0.06em;
+    }
+
+    /* Slide 1: オープニング */
+    .s1-kicker {
+      font-family: var(--font-racing);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      font-size: 20px;
+    }
+    .s1-hero-title {
+      font-family: var(--font-main);
+      font-weight: 900;
+      font-size: 68px;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+    }
+    .s1-hero-title .year {
+      font-family: var(--font-racing);
+      font-weight: 700;
+      font-style: italic;
+      font-size: 76px;
+      letter-spacing: -0.02em;
+      margin-right: 10px;
+    }
+    .s1-sub {
+      font-family: var(--font-main);
+      font-weight: 900;
+      font-size: 26.5px;
+      letter-spacing: 0.01em;
+    }
+    .s1-pillar-h {
+      font-family: var(--font-main);
+      font-weight: 900;
+      font-size: 24.5px;
+    }
+
+    /* Slide 2: 車検計器（レーシング数値）× 4ステップ */
+    .s2-g-val {
+      font-family: var(--font-racing);
+      font-weight: 700;
+      font-style: italic;
+      font-size: 36px;
+      letter-spacing: 0.01em;
+    }
+    .s2-gauge-card.free .s2-g-val {
+      font-family: var(--font-main);
+      font-style: normal;
+      font-weight: 900;
+      font-size: 26px;
+    }
+    .s2-g-unit {
+      font-family: var(--font-main);
+      font-style: normal;
+      font-weight: 800;
+      font-size: 14.5px;
+      margin-left: 2px;
+    }
+    .s2-pass-stamp {
+      font-family: var(--font-main);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+    }
+    .s2-step-num {
+      font-family: var(--font-racing);
+      font-weight: 700;
+      font-size: 22px;
+    }
+    .s2-step-h {
+      font-family: var(--font-main);
+      font-weight: 900;
+      font-size: 23px;
+    }
+
+    /* Slide 3: 第1レースpt × 刺客マシン */
+    .s3-pt-chip {
+      font-family: var(--font-racing);
+      font-weight: 700;
+      font-size: 25px;
+      letter-spacing: 0.02em;
+    }
+    .s3-joker-title {
+      font-family: var(--font-main);
+      font-weight: 900 !important;
+      letter-spacing: 0.01em;
+    }
+    .s3-joker-sub {
+      font-family: var(--font-main);
+      font-weight: 800 !important;
+    }
+
+    /* Slide 4: 勝ち上がり本戦＆頂上決戦 */
+    .s4-col::after {
+      font-family: var(--font-racing);
+      font-weight: 700;
+      font-style: italic;
+    }
+    .s4-stage-tag {
+      font-family: var(--font-racing);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .s4-col-title {
+      font-family: var(--font-main);
+      font-weight: 900;
+      font-size: 26px;
+      letter-spacing: -0.01em;
+    }
+    .s4-pt-pill {
+      font-family: var(--font-racing);
+      font-weight: 700;
+      font-style: italic;
+      font-size: 16.5px;
+      letter-spacing: 0.02em;
+    }
+    .s4-grand-lead {
+      font-family: var(--font-main);
+      font-weight: 800;
+      font-size: 19px;
+    }
+    .s4-div-pill {
+      font-family: var(--font-main);
+      font-weight: 900;
+      font-size: 18.5px;
+    }
+    .s4-grand-trophy-txt {
+      font-family: var(--font-main);
+      font-weight: 900;
+      font-size: 25px;
+      letter-spacing: 0.04em;
+    }
+
+    /* Slide 5: COOL賞（シャープなレーシング斜体）vs CUTE賞（丸みポップ） */
+    .s5-neon-card.cool .s5-cat-title {
+      font-family: var(--font-racing);
+      font-weight: 700;
+      font-style: italic;
+      font-size: 42px;
+      letter-spacing: 0.03em;
+    }
+    .s5-neon-card.cute .s5-cat-title {
+      font-family: var(--font-main);
+      font-weight: 900;
+      font-size: 42px;
+      letter-spacing: 0.02em;
+    }
+    .s5-gold-seal {
+      font-family: var(--font-racing);
+    }
+    .s5-ballot-title {
+      font-family: var(--font-main);
+      font-weight: 900;
+    }
+
+    /* Slide 6: チーム対抗戦 */
+    .s6-table .s6-pt-num {
+      font-family: var(--font-racing);
+      font-weight: 700;
+      font-style: italic;
+      font-size: 24px;
+    }
+    .s6-table td:not(:first-child) {
+      font-family: var(--font-racing);
+      font-weight: 700;
+    }
+    .s6-f-top, .s6-f-bot {
+      font-family: var(--font-main);
+      font-weight: 900;
+    }
+    .s6-f-ans {
+      font-family: var(--font-main);
+      font-weight: 900;
+      font-size: 25px;
+      letter-spacing: 0.02em;
+    }
+    .s6-demo-val {
+      font-family: var(--font-racing);
+      font-weight: 700;
+      font-style: italic;
+      font-size: 33px;
+      letter-spacing: 0.01em;
+    }
+    .s6-demo-row:not(.winner) .s6-demo-val {
+      font-size: 28px;
+    }
+
+    /* Slide 7: 指導者レース */
+    .s7-rps-title {
+      font-family: var(--font-main);
+      font-weight: 900;
+    }
+    .s7-bar-val {
+      font-family: var(--font-racing);
+      font-weight: 700;
+      font-style: italic;
+      font-size: 24px;
+    }
+    .s7-bar-col.max .s7-bar-val {
+      font-family: var(--font-racing);
+      font-style: italic;
+      font-weight: 700;
+      font-size: 26px !important;
+      letter-spacing: 0.01em;
+    }
+    .s7-bar-lbl {
+      font-family: var(--font-main);
+      font-weight: 900;
+    }
+
+    /* Slide 8: 当日タイムライン */
+    .s8-clock {
+      font-family: var(--font-racing);
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: 0.02em;
+    }
+    .s8-t-h {
+      font-family: var(--font-main);
+      font-weight: 900;
+      font-size: 20.5px;
+    }
+    .s8-roles-head {
+      font-family: var(--font-main);
+      font-weight: 900;
+      letter-spacing: 0.02em;
+    }
+    .s8-role-pill {
+      font-family: var(--font-racing);
+      font-weight: 700;
+    }
+
+    /* Slide 9: フィナーレ */
+    .s9-feat-h {
+      font-family: var(--font-main);
+      font-weight: 900;
+      font-size: 23px;
+    }
+    .s9-btn.gold {
+      font-family: var(--font-main);
+      font-weight: 900;
+      font-size: 22px;
+      letter-spacing: 0.02em;
+    }
+    .s9-btn.glass {
+      font-family: var(--font-main);
+      font-weight: 900;
+      font-size: 21px;
+    }
+    .s9-sc-pts {
+      font-family: var(--font-racing);
+      font-weight: 700;
+      font-style: italic;
+    }
+
+    /* 下部コントロールバーのタイマー・ドット数字 */
+    .ctrl-timer, .dot-btn {
+      font-family: var(--font-racing);
+      font-weight: 700;
+    }
+    .ctrl-btn.is-play {
+      font-family: var(--font-main);
+      font-weight: 900;
+    }
+
+    /* スマホ縦向き（720px以下）：余白ゼロの全画面（100dvh）フル活用＆切替フラッシュ防止 */
+    @media (max-width: 720px) {
+      html, body {
+        overflow-x: hidden;
+        overflow-y: auto;
+        min-height: 100dvh;
+      }
+      .deck-shell {
+        height: auto;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 5px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+        gap: 6px;
+      }
+      .stage-outer {
+        width: 100%;
+        flex: 1 1 auto;
+        display: flex;
+        flex-direction: column;
+        aspect-ratio: auto;
+        min-height: 0;
+        border-radius: 16px;
+        box-shadow: 0 8px 22px rgba(30, 41, 59, 0.12), 0 0 0 1.5px rgba(255, 255, 255, 0.95);
+      }
+      .stage-canvas {
+        position: relative;
+        width: 100% !important;
+        height: auto !important;
+        flex: 1 1 auto;
+        display: flex;
+        flex-direction: column;
+        transform: none !important;
+      }
+      .slides-viewport {
+        flex: 1 1 auto;
+        display: flex;
+        flex-direction: column;
+        height: auto;
+      }
+      .top-progress-track { height: 4px; }
+
+      /* スマホ切替時のピカッと白飛び防止 */
+      .slide {
+        position: relative;
+        display: none;
+        flex: 1 1 auto;
+        padding: 12px 10px 12px;
+        min-height: 0;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .slide.exiting {
+        display: none !important;
+      }
+      .slide.active {
+        display: flex;
+        flex-direction: column;
+      }
+      .slide .pop,
+      .slide .pop-left,
+      .slide .pop-right {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .fx-spot.fx-sheen::before {
+        display: none !important;
+      }
+      .glass-card {
+        border-radius: 14px;
+        border-width: 1.5px;
+        box-shadow: 0 5px 14px rgba(30, 41, 59, 0.08);
+      }
+      .fx-group {
+        padding: 2px;
+        margin: -2px;
+        border-radius: 13px;
+      }
+
+      /* 共通ヘッダー */
+      .s-head {
+        flex-wrap: nowrap;
+        align-items: flex-start;
+        gap: 6px;
+        margin-bottom: 8px;
+      }
+      .s-head-left {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3px;
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+      .s-badge {
+        font-size: 0.66rem;
+        padding: 2.5px 9px;
+        line-height: 1.2;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
+      }
+      .s-title {
+        font-size: clamp(0.98rem, 4.1vw, 1.14rem);
+        line-height: 1.24;
+        letter-spacing: -0.01em;
+      }
+      .s-counter {
+        font-size: 0.68rem;
+        padding: 2.5px 8px;
+        border-width: 1.5px;
+        align-self: flex-start;
+      }
+
+      /* ===== SLIDE 1: 4枚の柱カードが画面の縦スペース一杯に伸びる ===== */
+      .slide-1 {
+        padding: 14px 10px 12px;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .s1-kicker {
+        font-size: clamp(0.68rem, 2.9vw, 0.78rem);
+        padding: 5px 12px;
+        margin-bottom: 0;
+        gap: 5px;
+      }
+      .s1-hero-title {
+        font-size: clamp(1.52rem, 6.4vw, 1.88rem);
+        padding: 0;
+        line-height: 1.16;
+      }
+      .s1-hero-title .year {
+        font-size: clamp(1.68rem, 7vw, 2.06rem);
+        margin-right: 6px;
+      }
+      .s1-sub {
+        font-size: clamp(0.82rem, 3.4vw, 0.96rem);
+        margin: 0;
+        line-height: 1.35;
+      }
+      .s1-pillars {
+        flex: 1 1 auto;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(2, 1fr);
+        gap: 9px;
+        margin: 2px 0;
+        align-items: stretch;
+      }
+      .s1-pillar {
+        padding: 12px 8px;
+        gap: 5px;
+        justify-content: center;
+        border-radius: 15px;
+        border-top-width: 5px;
+        border-width: 1.5px;
+      }
+      .s1-pillar-ico { font-size: clamp(1.7rem, 7vw, 2.15rem); }
+      .s1-pillar-h { font-size: clamp(0.94rem, 3.9vw, 1.08rem); }
+      .s1-pillar-p { font-size: clamp(0.74rem, 3.1vw, 0.84rem); line-height: 1.32; }
+      .s1-track {
+        height: 68px;
+        flex-shrink: 0;
+        border-radius: 14px;
+      }
+
+      /* ===== SLIDE 2: 上段車検＋下段2×2ステップが縦一杯に展開 ===== */
+      .s2-grid {
+        flex: 1 1 auto;
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+        gap: 9px;
+      }
+      .s2-top-panel {
+        grid-template-columns: 1fr;
+        padding: 10px 10px;
+        gap: 8px;
+        border-left-width: 5px;
+      }
+      .s2-top-panel .s2-panel-head,
+      .s2-steps-panel > .jp-strict {
+        font-size: 0.80rem !important;
+        line-height: 1.25;
+      }
+      .s2-gauge-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 5px;
+        margin-top: 6px;
+      }
+      .s2-gauge-card { padding: 7px 3px; border-radius: 10px; }
+      .s2-g-lbl { font-size: 0.60rem; }
+      .s2-g-val { font-size: 1.06rem; margin: 2px 0; line-height: 1.1; }
+      .s2-gauge-card.free .s2-g-val { font-size: 0.82rem; padding: 4px 0; }
+      .s2-g-unit { font-size: 0.56rem; display: block; margin-left: 0; line-height: 1.1; }
+      .s2-bar-track { height: 5px; margin-top: 4px; }
+      .s2-right-rules {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+      }
+      .s2-oil-badge {
+        font-size: 0.68rem;
+        padding: 6px 7px;
+        gap: 5px;
+        border-radius: 10px;
+        line-height: 1.25;
+      }
+      .s2-pass-stamp { display: none; }
+
+      .s2-steps-panel {
+        padding: 10px 10px;
+        border-left-width: 5px;
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+      }
+      .s2-steps-row {
+        flex: 1 1 auto;
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(2, 1fr);
+        gap: 8px;
+        margin-top: 8px;
+      }
+      .s2-step {
+        padding: 10px 9px;
+        border-radius: 13px;
+        border-width: 1.5px;
+        justify-content: center;
+        gap: 5px;
+      }
+      .s2-step-top { margin-bottom: 2px; }
+      .s2-step-num { width: 26px; height: 26px; font-size: 0.82rem; }
+      .s2-step-ico { font-size: 1.32rem; }
+      .s2-step-h { font-size: 0.86rem; margin-bottom: 2px; line-height: 1.22; }
+      .s2-step-p { font-size: 0.70rem; line-height: 1.34; }
+
+      /* ===== SLIDE 3: 第1レース2ルート分岐のみを1画面一杯に大きく表示 ===== */
+      .s3-grid {
+        flex: 1 1 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .s3-track-card {
+        flex: 1 1 auto;
+        padding: 12px 11px;
+        gap: 10px;
+        border-top-width: 5px;
+        justify-content: space-between;
+      }
+      .s3-track-card > .jp-strict { font-size: 0.84rem !important; line-height: 1.3; }
+      .s3-svg-box {
+        flex: 1 1 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .s3-svg-box svg {
+        width: 100%;
+        height: auto;
+        max-height: 44dvh;
+        min-height: 185px;
+      }
+      .s3-pts-strip {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        margin-top: 2px;
+      }
+      .s3-pt-chip {
+        font-size: 0.96rem;
+        padding: 9px 6px;
+        border-radius: 12px;
+        border-width: 2px;
+      }
+      .s3-pt-sub {
+        font-size: 0.66rem;
+        margin-top: 2px;
+      }
+
+      /* ===== SLIDE 5（独立スライド）: 刺客マシン参戦ルールを1画面一杯に表示 ===== */
+      .slide-shikaku .s3-shikaku-card {
+        flex: 1 1 auto;
+        padding: 12px 11px;
+        gap: 10px;
+        border-width: 2px;
+        justify-content: space-between;
+      }
+      .slide-shikaku .s3-joker-banner {
+        padding: 9px 12px;
+        gap: 10px;
+        border-radius: 13px;
+        border-width: 1.5px;
+      }
+      .slide-shikaku .s3-joker-ico { font-size: 2.0rem; }
+      .slide-shikaku .s3-joker-title { font-size: 1.04rem !important; line-height: 1.22; }
+      .slide-shikaku .s3-joker-sub { font-size: 0.76rem !important; line-height: 1.24; }
+      .slide-shikaku .s3-sh-group {
+        flex: 1 1 auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 9px;
+      }
+      .slide-shikaku .s3-sh-point {
+        flex: 1 1 auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 4px;
+        padding: 10px 12px;
+        font-size: 0.78rem;
+        line-height: 1.38;
+        border-radius: 12px;
+        border-top-width: 1.5px;
+        border-left: 4.5px solid #fbbf24;
+      }
+      .slide-shikaku .s3-sh-point strong {
+        font-size: 0.88rem;
+        line-height: 1.26;
+      }
+      .slide-shikaku .tentative-note {
+        font-size: 0.73rem;
+        padding: 8px 10px;
+        line-height: 1.35;
+      }
+
+      /* ===== SLIDE 4: 上段2列＋下段GRAND FINALが縦一杯に展開 ===== */
+      .s4-grid {
+        flex: 1 1 auto;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1.15fr 1fr;
+        gap: 8px;
+      }
+      .s4-col {
+        padding: 10px 9px;
+        gap: 6px;
+        border-radius: 16px;
+        border-width: 2px;
+        justify-content: space-between;
+      }
+      .s4-col::after { font-size: 28px; top: 32px; right: 6px; }
+      .s4-col.grand {
+        grid-column: 1 / -1;
+        padding: 10px 12px;
+        gap: 6px;
+      }
+      .s4-stage-tag { font-size: 0.56rem; padding: 2px 7px; letter-spacing: 0.04em; }
+      .s4-col.champ .s4-top-row,
+      .s4-col.chal .s4-top-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3px;
+      }
+      .s4-col-title { font-size: 0.88rem !important; }
+      .s4-col.grand .s4-col-title { font-size: 1.00rem !important; }
+      .s4-pt-pill { font-size: 0.66rem; padding: 2px 8px; }
+      .s4-bullets {
+        flex: 1 1 auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-evenly;
+        gap: 4px;
+      }
+      .s4-b-item {
+        padding: 6px 7px;
+        font-size: 0.68rem;
+        line-height: 1.28;
+        border-radius: 9px;
+        border-left-width: 3px !important;
+      }
+      .s4-bracket-svg { height: 86px; border-radius: 11px; }
+      .s4-grand-lead { font-size: 0.74rem; padding: 7px 9px; line-height: 1.32; border-radius: 10px; }
+      .s4-div-grid { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+      .s4-div-pill { font-size: 0.74rem; padding: 6px 4px; border-radius: 9px; border-width: 1.5px; }
+      .s4-grand-converge { height: 16px; margin: -2px 0; }
+      .s4-grand-trophy {
+        padding: 8px 12px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+      .s4-grand-trophy .crown-pulse { font-size: 1.6rem !important; }
+      .s4-grand-trophy-txt { font-size: 1.02rem !important; margin-top: 0 !important; }
+
+      /* ===== SLIDE 5: COOL/CUTE 2列＋下段投票ルールが縦一杯に展開 ===== */
+      .s5-grid {
+        flex: 1 1 auto;
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+        gap: 9px;
+      }
+      .s5-left-stack { grid-template-columns: 1fr 1fr; grid-template-rows: auto; gap: 8px; }
+      .s5-neon-card {
+        padding: 10px 9px;
+        gap: 7px;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: space-between;
+        border-radius: 15px;
+        border-width: 2px;
+      }
+      .s5-neon-card.cool .s5-cat-title,
+      .s5-neon-card.cute .s5-cat-title { font-size: 1.06rem !important; }
+      .s5-cat-desc { font-size: 0.69rem; margin-top: 4px; line-height: 1.32; }
+      .s5-gold-seal {
+        width: 100%;
+        height: auto;
+        border-radius: 999px;
+        flex-direction: row;
+        gap: 5px;
+        padding: 4px 7px;
+        border-width: 2px;
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+      }
+      .s5-gold-seal span { font-size: 0.64rem !important; line-height: 1.1 !important; }
+      .s5-gold-seal span:nth-child(2) { font-size: 0.90rem !important; }
+
+      .s5-right-panel {
+        flex: 1 1 auto;
+        padding: 10px 10px;
+        gap: 8px;
+        border-top-width: 4px;
+        justify-content: space-between;
+      }
+      .s5-ballot-row { padding: 8px 10px; gap: 10px; border-radius: 12px; border-width: 1.5px; }
+      .s5-ballot-svg { width: 48px; height: 46px; }
+      .s5-ballot-title { font-size: 0.86rem !important; line-height: 1.22; }
+      .s5-ballot-row .jp-strict > div:last-child {
+        font-size: 0.70rem !important;
+        margin-top: 2px !important;
+        line-height: 1.3 !important;
+      }
+      .s5-rule-list {
+        flex: 1 1 auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 7px;
+      }
+      .s5-rule-box {
+        flex: 1 1 auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 8px 10px;
+        font-size: 0.74rem;
+        line-height: 1.34;
+        border-left-width: 4.5px;
+        border-radius: 11px;
+      }
+
+      /* ===== SLIDE 6: 得点表＋公式・逆転デモが縦一杯に展開 ===== */
+      .s6-grid {
+        flex: 1 1 auto;
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+        gap: 8px;
+      }
+      .s6-left { padding: 8px 10px; gap: 5px; border-top-width: 4px; }
+      .s6-left > .jp-strict { font-size: 0.78rem !important; line-height: 1.2; }
+      .s6-table { font-size: 0.70rem; border-spacing: 0 3px; }
+      .s6-table th { font-size: 0.62rem; padding: 1px 2px; }
+      .s6-table td { padding: 4.5px 3px; }
+      .s6-table td:first-child { white-space: nowrap; padding-left: 7px; border-left-width: 4px; }
+      .s6-pt-num, .s6-table .s6-pt-num { font-size: 0.86rem; }
+      .s6-rtag { font-size: 0.56rem; padding: 1px 4px; margin-left: 3px; }
+      .s6-round-note { font-size: 0.65rem; padding: 5px 8px; line-height: 1.28; border-radius: 9px; border-left-width: 3.5px; }
+      .s6-round-note span[style] { font-size: 0.60rem !important; }
+      .s6-bonus-pair { gap: 6px; margin-top: 5px; }
+      .s6-b-card { font-size: 0.66rem; padding: 6px 7px; line-height: 1.26; border-radius: 10px; border-width: 1.5px; }
+      .s6-b-card span[style] { font-size: 0.58rem !important; }
+
+      .s6-right {
+        flex: 1 1 auto;
+        padding: 9px 10px;
+        gap: 8px;
+        border-top-width: 4px;
+        justify-content: space-between;
+      }
+      .s6-formula-box { padding: 9px 10px; border-radius: 13px; border-width: 2px; }
+      .s6-f-top { font-size: 0.72rem; line-height: 1.28; }
+      .s6-f-bar { height: 2px; margin: 5px 10px; }
+      .s6-f-bot { font-size: 0.78rem; }
+      .s6-f-ans { font-size: 0.90rem !important; margin-top: 4px; }
+      .s6-f-note { font-size: 0.62rem; margin-top: 5px; padding-top: 5px; line-height: 1.26; }
+      .s6-demo-box {
+        flex: 1 1 auto;
+        padding: 8px 9px;
+        gap: 6px;
+        justify-content: space-evenly;
+        border-radius: 13px;
+        border-width: 1.5px;
+      }
+      .s6-demo-box > .jp-strict { font-size: 0.74rem !important; }
+      .s6-demo-row { padding: 7px 9px; border-radius: 10px; }
+      .s6-demo-row .s6-win-title,
+      .s6-demo-row .jp-strict > div:first-child { font-size: 0.78rem !important; line-height: 1.22; }
+      .s6-demo-row .s6-win-sub,
+      .s6-demo-row .jp-strict > div:last-child { font-size: 0.64rem !important; line-height: 1.22; }
+      .s6-demo-val { font-size: 1.10rem !important; }
+      .s6-demo-row:not(.winner) .s6-demo-val { font-size: 0.94rem !important; }
+
+      /* ===== SLIDE 7: 作戦会議＋階段グラフが縦一杯に伸びる ===== */
+      .s7-grid {
+        flex: 1 1 auto;
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+        gap: 9px;
+      }
+      .s7-left {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        padding: 9px 10px;
+        gap: 7px;
+        border-top-width: 4px;
+      }
+      .s7-rps-banner {
+        grid-column: 1 / -1;
+        padding: 7px 10px;
+        gap: 9px;
+        border-radius: 11px;
+        border-width: 1.5px;
+      }
+      .s7-rps-ico { font-size: 1.55rem; }
+      .s7-rps-title { font-size: 0.92rem !important; line-height: 1.2; }
+      .s7-rps-banner .jp-strict > div:last-child { font-size: 0.70rem !important; line-height: 1.22; }
+      .s7-info-pill {
+        padding: 8px 8px;
+        font-size: 0.69rem;
+        line-height: 1.34;
+        border-left-width: 4px;
+        border-radius: 10px;
+      }
+
+      .s7-right {
+        flex: 1 1 auto;
+        padding: 10px 10px;
+        gap: 8px;
+        border-top-width: 4px;
+        justify-content: space-between;
+      }
+      .s7-modes { grid-template-columns: 1fr 1fr; gap: 6px; }
+      .s7-mode { padding: 7px 8px; font-size: 0.68rem; line-height: 1.3; border-radius: 11px; border-width: 1.5px; }
+      .s7-staircase {
+        flex: 1 1 auto;
+        min-height: 132px;
+        height: auto;
+        padding: 10px 7px 5px;
+        gap: 6px;
+        border-radius: 13px;
+      }
+      .s7-bar-val { font-size: 0.82rem !important; }
+      .s7-bar-col.max .s7-bar-val { font-size: 0.88rem !important; }
+      .s7-bar-pillar { font-size: 0.62rem; padding: 4px 2px; border-radius: 9px 9px 4px 4px; line-height: 1.18; }
+      .s7-bar-lbl { font-size: 0.66rem; }
+
+      /* 共通検討事項注記（Slide 3 / Slide 7） */
+      .tentative-note {
+        font-size: 0.68rem;
+        padding: 6px 9px;
+        line-height: 1.32;
+        border-radius: 10px;
+        border-width: 1.5px;
+      }
+
+      /* ===== SLIDE 8: タイムライン4枠＋役割分担が縦一杯に展開 ===== */
+      .s8-grid {
+        flex: 1 1 auto;
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr auto;
+        gap: 8px;
+      }
+      .s8-tl-list {
+        flex: 1 1 auto;
+        padding-left: 12px;
+        gap: 6px;
+        justify-content: space-between;
+      }
+      .s8-tl-rail { left: 3px; width: 3px; top: 10px; bottom: 10px; }
+      .s8-tl-group {
+        flex: 1 1 auto;
+        justify-content: space-between;
+        gap: 6px;
+      }
+      .s8-t-card {
+        flex: 1 1 auto;
+        grid-template-columns: 1fr;
+        align-content: center;
+        gap: 3px;
+        padding: 7px 9px;
+        border-left-width: 4.5px;
+        border-radius: 12px;
+      }
+      .s8-clock {
+        font-size: 0.70rem;
+        padding: 2px 8px;
+        border-radius: 7px;
+        width: fit-content;
+      }
+      .s8-t-h { font-size: 0.79rem; line-height: 1.25; }
+      .s8-t-p { font-size: 0.67rem; line-height: 1.28; margin-top: 1px; }
+
+      .s8-roles {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+        padding: 9px 10px;
+        border-top-width: 4px;
+      }
+      .s8-roles-head { grid-column: 1 / -1; font-size: 0.86rem !important; line-height: 1.2; }
+      .s8-role-row {
+        padding: 5px 7px;
+        font-size: 0.68rem;
+        border-radius: 9px;
+        gap: 4px;
+      }
+      .s8-role-pill { font-size: 0.64rem; padding: 2px 7px; }
+      .s8-roles-foot { grid-column: 1 / -1; font-size: 0.70rem !important; line-height: 1.25; }
+
+      /* ===== SLIDE 9: 特徴カード3枚＋CTAボタンが縦一杯に展開 ===== */
+      .s9-grid {
+        flex: 1 1 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .s9-grid > .s9-feat-stack {
+        flex: 1 1 auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .s9-grid > .s9-feat-stack > .s9-feat-stack {
+        flex: 1 1 auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 9px;
+      }
+      .s9-feat {
+        flex: 1 1 auto;
+        padding: 12px 12px;
+        gap: 11px;
+        border-left-width: 5px;
+        border-radius: 14px;
+      }
+      .s9-feat-ico { font-size: 1.85rem; }
+      .s9-feat-h { font-size: 0.96rem; line-height: 1.26; }
+      .s9-feat-p { font-size: 0.76rem; line-height: 1.36; margin-top: 3px; }
+      .s9-phone-wrap { display: none; }
+      .s9-cta-bar {
+        flex-shrink: 0;
+        gap: 8px;
+        margin-top: 0;
+      }
+      .s9-btn { font-size: 0.94rem !important; padding: 11px 16px; width: 100%; justify-content: center; }
+
+      /* 下部コントロールバー：下部固定感のコンパクト2段 */
+      .control-bar {
+        flex-shrink: 0;
+        padding: 6px 8px;
+        gap: 5px;
+        border-radius: 13px;
+        justify-content: center;
+      }
+      .ctrl-group { gap: 4px; justify-content: center; }
+      .ctrl-btn { font-size: 0.72rem; padding: 5px 8px; border-radius: 8px; }
+      .ctrl-timer { font-size: 0.72rem; padding: 4px 7px; border-radius: 8px; }
+      .ctrl-select { font-size: 0.72rem; padding: 4px 6px; border-radius: 8px; }
+      #recModeBtn { display: none; }
+      .dots-nav { width: 100%; justify-content: center; gap: 4px; }
+      .dot-btn { width: 22px; height: 22px; font-size: 0.68rem; }
+    }
+  </style>
+</head>
+<body>
+  <button type="button" class="rec-exit-fab" onclick="toggleRecMode()">✕ 録画モード終了 (ESC)</button>
+
+  <div class="deck-shell">
+    <div class="stage-outer" id="stageOuter">
+      <div class="stage-canvas" id="stageCanvas">
+        <!-- 常時動く明るいパステル・アンビエント背景 -->
+        <div class="ambient-bg" aria-hidden="true">
+          <div class="ambient-stripes"></div>
+          <div class="ambient-orb o1"></div>
+          <div class="ambient-orb o2"></div>
+          <div class="ambient-orb o3"></div>
+          <div class="ambient-orb o4"></div>
+        </div>
+
+        <div class="top-progress-track"><div class="top-progress-fill" id="topProgressFill"></div></div>
+
+        <div class="slides-viewport" id="slidesViewport">
+          <!-- ==================== SLIDE 1: オープニング (6s) ==================== -->
+          <section class="slide slide-1" data-duration="6">
+
+            <div class="s1-kicker pop jp-strict" style="--d:0.04s;">🏁 <span class="k">2027.3.7（日）</span><wbr><span class="k">三宅町体育館</span> ｜ <span class="k">指導者向け</span><wbr><span class="k">ルール＆速報ボード案内</span></div>
+            <h1 class="s1-hero-title pop jp-strict" style="--d:0.12s;"><span class="year">2027</span><span class="k">奈良パインウッド</span><wbr><span class="k">ダービー</span></h1>
+            <p class="s1-sub pop jp-strict" style="--d:0.20s;"><span class="k">60秒で</span><wbr><span class="k">丸わかり！</span><wbr><span class="k">レース形式</span>・<wbr><span class="k">得点ルール</span>・<wbr><span class="k">リアルタイム速報ボード</span></p>
+
+            <div class="s1-pillars pop" style="--d:0.28s;">
+              <div class="s1-pillar fx-spot" style="--p-col:#e11d48; --p-bd:#fda4af; --p-tint:#fff1f2; --fx-c:#e11d48; --fx-glow:rgba(225,29,72,0.34); --fx-d:0.75s; --fx-t:1.00s;">
+                <div class="s1-pillar-ico">🏎️</div>
+                <div class="s1-pillar-h"><span class="k">2段階レース</span></div>
+                <div class="s1-pillar-p jp-strict"><span class="k">全員に</span><wbr><span class="k">複数回走る</span><br><span class="k">勝ち上がり</span><wbr><span class="k">チャンス</span></div>
+              </div>
+              <div class="s1-pillar fx-spot" style="--p-col:#0284c7; --p-bd:#7dd3fc; --p-tint:#f0f9ff; --fx-c:#0284c7; --fx-glow:rgba(2,132,199,0.34); --fx-d:1.70s; --fx-t:1.00s;">
+                <div class="s1-pillar-ico">🎨</div>
+                <div class="s1-pillar-h"><span class="k">デザイン賞</span></div>
+                <div class="s1-pillar-p jp-strict"><span class="k">COOL &amp; CUTE</span><br><span class="k">4部門・</span><wbr><span class="k">計8台表彰</span></div>
+              </div>
+              <div class="s1-pillar fx-spot" style="--p-col:#d97706; --p-bd:#fcd34d; --p-tint:#fffbeb; --fx-c:#d97706; --fx-glow:rgba(217,119,6,0.36); --fx-d:2.65s; --fx-t:1.00s;">
+                <div class="s1-pillar-ico">🚩</div>
+                <div class="s1-pillar-h"><span class="k">チーム平均点</span></div>
+                <div class="s1-pillar-p jp-strict"><span class="k">少人数チーム</span><wbr><span class="k">でも</span><br><span class="k">公平に</span><wbr><span class="k">優勝が狙える</span></div>
+              </div>
+              <div class="s1-pillar fx-spot" style="--p-col:#059669; --p-bd:#6ee7b7; --p-tint:#ecfdf5; --fx-c:#059669; --fx-glow:rgba(5,150,105,0.34); --fx-d:3.60s; --fx-t:1.00s;">
+                <div class="s1-pillar-ico">🧢</div>
+                <div class="s1-pillar-h"><span class="k">指導者レース</span></div>
+                <div class="s1-pillar-p jp-strict"><span class="k">推し指導者</span><wbr><span class="k">指名で</span><br><span class="k">最後まで</span><wbr><span class="k">大逆転演出</span></div>
+              </div>
+            </div>
+
+            <div class="s1-track pop" style="--d:0.38s;" aria-hidden="true">
+              <div class="s1-lane-sep" style="top:22px;"></div>
+              <div class="s1-lane-sep" style="top:45px;"></div>
+              <div class="s1-lane-sep" style="top:68px;"></div>
+              <div class="s1-racer r1" style="--t-col:#fb7185;"><div class="s1-trail"></div><svg width="64" height="22" viewBox="0 0 64 22"><rect x="4" y="8" width="52" height="8" rx="4" fill="#f43f5e"/><polygon points="22,8 38,2 50,8" fill="#fecdd3"/><circle cx="16" cy="17" r="4" fill="#0f172a" stroke="#fff" stroke-width="1.5"/><circle cx="46" cy="17" r="4" fill="#0f172a" stroke="#fff" stroke-width="1.5"/></svg></div>
+              <div class="s1-racer r2" style="--t-col:#38bdf8;"><div class="s1-trail"></div><svg width="64" height="22" viewBox="0 0 64 22"><rect x="4" y="8" width="52" height="8" rx="4" fill="#0ea5e9"/><polygon points="20,8 36,3 48,8" fill="#bae6fd"/><circle cx="16" cy="17" r="4" fill="#0f172a" stroke="#fff" stroke-width="1.5"/><circle cx="46" cy="17" r="4" fill="#0f172a" stroke="#fff" stroke-width="1.5"/></svg></div>
+              <div class="s1-racer r3" style="--t-col:#fbbf24;"><div class="s1-trail"></div><svg width="64" height="22" viewBox="0 0 64 22"><rect x="4" y="8" width="52" height="8" rx="4" fill="#f59e0b"/><polygon points="24,8 40,2 52,8" fill="#fef08a"/><circle cx="16" cy="17" r="4" fill="#0f172a" stroke="#fff" stroke-width="1.5"/><circle cx="46" cy="17" r="4" fill="#0f172a" stroke="#fff" stroke-width="1.5"/></svg></div>
+              <div class="s1-racer r4" style="--t-col:#34d399;"><div class="s1-trail"></div><svg width="64" height="22" viewBox="0 0 64 22"><rect x="4" y="8" width="52" height="8" rx="4" fill="#10b981"/><polygon points="21,8 37,3 49,8" fill="#a7f3d0"/><circle cx="16" cy="17" r="4" fill="#0f172a" stroke="#fff" stroke-width="1.5"/><circle cx="46" cy="17" r="4" fill="#0f172a" stroke="#fff" stroke-width="1.5"/></svg></div>
+            </div>
+          </section>
+
+          <!-- ==================== SLIDE 2: 車検規定＆4ステップ出走 (7s) ==================== -->
+          <section class="slide slide-2" data-duration="7">
+            <div class="s-head">
+              <div class="s-head-left">
+                <span class="s-badge cyan">STEP 1 ｜ 車検＆出走手順</span>
+                <h2 class="s-title jp-strict"><span class="k">マシン規定と</span><wbr><em><span class="k">4ステップ</span></em>の<wbr><span class="k">出走フロー</span></h2>
+              </div>
+              <span class="s-counter">02 / 10</span>
+            </div>
+
+            <div class="s2-grid">
+              <!-- 上段4ゲージ＋ルールはまとめて1回エフェクト -->
+              <div class="glass-card s2-top-panel pop fx-spot fx-sheen" style="--d:0.05s; --fx-c:#38bdf8; --fx-glow:rgba(56,189,248,0.36); --fx-d:0.75s; --fx-t:1.05s;">
+                <div>
+                  <div class="jp-strict s2-panel-head" style="font-size:22px; font-weight:900; color:#7dd3fc;">📏 <span class="k">車検サイズ＆重量の</span><wbr><span class="k">上限</span><wbr>（<span class="k">到着順に</span><wbr><span class="k">車検・枠抽選</span>）</div>
+                  <div class="s2-gauge-grid">
+                    <div class="s2-gauge-card">
+                      <div class="s2-g-lbl">タテ（全長）</div>
+                      <div class="s2-g-val">178<span class="s2-g-unit">mm以下</span></div>
+                      <div class="s2-bar-track"><div class="s2-bar-fill" style="--bw:92%; --bd:0.16s;"></div></div>
+                    </div>
+                    <div class="s2-gauge-card">
+                      <div class="s2-g-lbl">ヨコ（全幅）</div>
+                      <div class="s2-g-val">70<span class="s2-g-unit">mm以下</span></div>
+                      <div class="s2-bar-track"><div class="s2-bar-fill" style="--bw:72%; --bd:0.24s;"></div></div>
+                    </div>
+                    <div class="s2-gauge-card free">
+                      <div class="s2-g-lbl">高さ（全高）</div>
+                      <div class="s2-g-val">規定なし</div>
+                      <div class="s2-bar-track"><div class="s2-bar-fill" style="--bw:100%; --bd:0.32s;"></div></div>
+                    </div>
+                    <div class="s2-gauge-card wt">
+                      <div class="s2-g-lbl">重さ（重量）</div>
+                      <div class="s2-g-val">142<span class="s2-g-unit">g以下</span></div>
+                      <div class="s2-bar-track"><div class="s2-bar-fill" style="--bw:86%; --bd:0.40s;"></div></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="s2-right-rules">
+                  <div class="s2-pass-stamp">車検合格 ✓</div>
+                  <div class="s2-oil-badge ng jp-strict">🚫 <span><span class="k">潤滑油・</span><wbr><span class="k">シリコン等の</span><wbr><span class="k">塗布は禁止</span></span></div>
+                  <div class="s2-oil-badge ok jp-strict">✅ <span><span class="k">黒鉛</span><wbr><span class="k">（グラファイト）</span><wbr><span class="k">塗布はOK！</span></span></div>
+                </div>
+              </div>
+
+              <!-- 下段4ステップは順番のフローなので1→2→3→4でテンポよくリレー -->
+              <div class="glass-card s2-steps-panel pop" style="--d:0.16s;">
+                <div class="jp-strict" style="font-size:22px; font-weight:900; color:#047857;">🏎️ <span class="k">4台一斉走行！</span><wbr><span class="k">4ステップで進む</span><wbr><span class="k">出走手順</span></div>
+                <div class="s2-steps-row">
+                  <div class="s2-step pop fx-spot" style="--d:0.20s; --fx-c:#0284c7; --fx-glow:rgba(2,132,199,0.34); --fx-d:1.95s; --fx-t:0.95s;">
+                    <div class="s2-step-top"><span class="s2-step-num">1</span><span class="s2-step-ico">⚖️</span></div>
+                    <div class="s2-step-h jp-strict"><span class="k">計量置き台で</span><wbr><span class="k">待機</span></div>
+                    <div class="s2-step-p jp-strict"><span class="k">出走順に</span><wbr><span class="k">並び、</span><wbr><span class="k">次のレース開始を</span><wbr><span class="k">スタンバイ</span><wbr><span class="k">します。</span></div>
+                  </div>
+                  <div class="s2-step pop fx-spot" style="--d:0.26s; --fx-c:#0ea5e9; --fx-glow:rgba(14,165,233,0.34); --fx-d:2.85s; --fx-t:0.95s;">
+                    <div class="s2-step-top"><span class="s2-step-num">2</span><span class="s2-step-ico">🎤</span></div>
+                    <div class="s2-step-h jp-strict"><span class="k">30秒アピール</span></div>
+                    <div class="s2-step-p jp-strict"><span class="k">観客席前で</span><wbr><span class="k">4人横並びに</span><wbr><span class="k">なり、</span><wbr><span class="k">マシンの</span><wbr><span class="k">こだわりを</span><wbr><span class="k">紹介！</span></div>
+                  </div>
+                  <div class="s2-step pop fx-spot" style="--d:0.32s; --fx-c:#10b981; --fx-glow:rgba(16,185,129,0.34); --fx-d:3.75s; --fx-t:0.95s;">
+                    <div class="s2-step-top"><span class="s2-step-num">3</span><span class="s2-step-ico">🚦</span></div>
+                    <div class="s2-step-h jp-strict"><span class="k">セルフセット</span><wbr><span class="k">発走</span></div>
+                    <div class="s2-step-p jp-strict"><span class="k">各自レーンに</span><wbr><span class="k">セットし</span><wbr><span class="k">一歩下がり、</span><wbr><span class="k">合図で</span><wbr><span class="k">一斉発走！</span></div>
+                  </div>
+                  <div class="s2-step pop fx-spot" style="--d:0.38s; --fx-c:#059669; --fx-glow:rgba(5,150,105,0.36); --fx-d:4.65s; --fx-t:0.95s;">
+                    <div class="s2-step-top"><span class="s2-step-num">4</span><span class="s2-step-ico">📱</span></div>
+                    <div class="s2-step-h jp-strict"><span class="k">動画判定</span><wbr><span class="k">＆シール</span></div>
+                    <div class="s2-step-p jp-strict"><span class="k">スマホ動画で</span><wbr><span class="k">着順を判定し、</span><wbr><span class="k">ゴール後に</span><wbr><span class="k">順位シール</span><wbr><span class="k">受取。</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== SLIDE 3: 第1レース分岐 (5s・全面表示) ==================== -->
+          <section class="slide slide-3" data-duration="5">
+            <div class="s-head">
+              <div class="s-head-left">
+                <span class="s-badge">STEP 2 ｜ 第1レース分岐</span>
+                <h2 class="s-title jp-strict"><span class="k">第1レースの</span><wbr><em><span class="k">2ルート分岐</span></em><wbr><span class="k">ルール</span></h2>
+              </div>
+              <span class="s-counter">03 / 10</span>
+            </div>
+
+            <div class="s3-grid">
+              <div class="glass-card s3-track-card pop-left" style="--d:0.07s;">
+                <div class="jp-strict" style="font-size:24px; font-weight:900; color:#be123c; text-align:center;">🎯 <span class="k">部門別</span><wbr>（<span class="k">ビーバー</span>／<wbr><span class="k">うさぎ</span>／<wbr><span class="k">しか</span>／<wbr><span class="k">くま</span>）<wbr><span class="k">抽選で</span><wbr><span class="k">4台一斉走行！</span></div>
+                <div class="s3-svg-box">
+                  <svg viewBox="0 0 690 340" aria-label="4レーン分岐アニメーション">
+                    <defs>
+                      <linearGradient id="laneRed" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#fff1f2"/><stop offset="100%" stop-color="#fecdd3"/></linearGradient>
+                      <linearGradient id="laneBlue" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#eff6ff"/><stop offset="100%" stop-color="#bfdbfe"/></linearGradient>
+                    </defs>
+                    <rect x="8" y="10" width="435" height="320" rx="20" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.5"/>
+                    <rect x="20" y="24" width="410" height="62" rx="12" fill="url(#laneRed)" stroke="#fda4af" stroke-width="1.5"/>
+                    <rect x="20" y="96" width="410" height="62" rx="12" fill="url(#laneRed)" stroke="#fda4af" stroke-width="1.5"/>
+                    <rect x="20" y="180" width="410" height="62" rx="12" fill="url(#laneBlue)" stroke="#93c5fd" stroke-width="1.5"/>
+                    <rect x="20" y="252" width="410" height="62" rx="12" fill="url(#laneBlue)" stroke="#93c5fd" stroke-width="1.5"/>
+
+                    <rect x="408" y="20" width="16" height="298" fill="#1e293b"/>
+                    <rect x="408" y="20" width="8" height="20" fill="#fff"/><rect x="416" y="40" width="8" height="20" fill="#fff"/>
+                    <rect x="408" y="60" width="8" height="20" fill="#fff"/><rect x="416" y="80" width="8" height="20" fill="#fff"/>
+                    <rect x="408" y="100" width="8" height="20" fill="#fff"/><rect x="416" y="120" width="8" height="20" fill="#fff"/>
+                    <rect x="408" y="140" width="8" height="20" fill="#fff"/><rect x="416" y="160" width="8" height="20" fill="#fff"/>
+                    <rect x="408" y="180" width="8" height="20" fill="#fff"/><rect x="416" y="200" width="8" height="20" fill="#fff"/>
+                    <rect x="408" y="220" width="8" height="20" fill="#fff"/><rect x="416" y="240" width="8" height="20" fill="#fff"/>
+                    <rect x="408" y="260" width="8" height="20" fill="#fff"/><rect x="416" y="280" width="8" height="20" fill="#fff"/>
+                    <rect x="408" y="300" width="8" height="18" fill="#fff"/>
+
+                    <g class="s3-car-1">
+                      <rect x="292" y="34" width="108" height="42" rx="14" fill="#e11d48" stroke="#ffffff" stroke-width="2.5"/>
+                      <text x="346" y="63" text-anchor="middle" fill="#fff" font-size="22" font-weight="900">🥇 1位</text>
+                    </g>
+                    <g class="s3-car-2">
+                      <rect x="292" y="106" width="108" height="42" rx="14" fill="#fb7185" stroke="#fff" stroke-width="2"/>
+                      <text x="346" y="135" text-anchor="middle" fill="#fff" font-size="22" font-weight="900">🥈 2位</text>
+                    </g>
+                    <g class="s3-car-3">
+                      <rect x="292" y="190" width="108" height="42" rx="14" fill="#2563eb" stroke="#fff" stroke-width="2"/>
+                      <text x="346" y="219" text-anchor="middle" fill="#fff" font-size="22" font-weight="900">🥉 3位</text>
+                    </g>
+                    <g class="s3-car-4">
+                      <rect x="292" y="262" width="108" height="42" rx="14" fill="#38bdf8" stroke="#fff" stroke-width="2"/>
+                      <text x="346" y="291" text-anchor="middle" fill="#082f49" font-size="22" font-weight="900">4位</text>
+                    </g>
+
+                    <path class="s3-flow-path" d="M 446 90 L 490 90" stroke="#e11d48" stroke-width="8" stroke-linecap="round" fill="none"/>
+                    <polygon points="484,76 506,90 484,104" fill="#e11d48"/>
+                    <path class="s3-flow-path" d="M 446 248 L 490 248" stroke="#2563eb" stroke-width="8" stroke-linecap="round" fill="none"/>
+                    <polygon points="484,234 506,248 484,262" fill="#2563eb"/>
+
+                    <rect x="510" y="34" width="174" height="114" rx="18" fill="#be123c" stroke="#fda4af" stroke-width="2.5"/>
+                    <text x="597" y="79" text-anchor="middle" fill="#fef08a" font-size="21" font-weight="900" font-family="M PLUS Rounded 1c, sans-serif">👑 チャンピオン戦</text>
+                    <text x="597" y="116" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="800">1位・2位が進出！</text>
+
+                    <rect x="510" y="190" width="174" height="114" rx="18" fill="#1d4ed8" stroke="#93c5fd" stroke-width="2.5"/>
+                    <text x="597" y="235" text-anchor="middle" fill="#fef08a" font-size="21" font-weight="900" font-family="M PLUS Rounded 1c, sans-serif">🛡️ チャレンジ戦</text>
+                    <text x="597" y="272" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="800">3位・4位が進出！</text>
+                  </svg>
+                </div>
+                <!-- 1〜4位pt帯は4つまとめて1回エフェクト -->
+                <div class="s3-pts-strip fx-group fx-spot fx-compact" style="--fx-c:#e11d48; --fx-glow:rgba(225,29,72,0.32); --fx-d:1.65s; --fx-t:1.15s;">
+                  <div class="s3-pt-chip c1">🥇 1位 4pt<span class="s3-pt-sub">👑 チャンピオン戦へ</span></div>
+                  <div class="s3-pt-chip c2">🥈 2位 3pt<span class="s3-pt-sub">👑 チャンピオン戦へ</span></div>
+                  <div class="s3-pt-chip c3">🥉 3位 2pt<span class="s3-pt-sub">🛡️ チャレンジ戦へ</span></div>
+                  <div class="s3-pt-chip c4">4位 1pt<span class="s3-pt-sub">🛡️ チャレンジ戦へ</span></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== SLIDE 4: 本戦＆総合チャンピオン戦 (7s・オシャレ全面刷新) ==================== -->
+          <section class="slide slide-4" data-duration="7">
+            <div class="s-head">
+              <div class="s-head-left">
+                <span class="s-badge">STEP 3 ｜ 勝ち上がり本戦</span>
+                <h2 class="s-title jp-strict"><em><span class="k">1位勝ち抜き</span></em><wbr><span class="k">本戦 ＆</span><wbr><span class="k">総合チャンピオン決定戦</span></h2>
+              </div>
+              <span class="s-counter">04 / 10</span>
+            </div>
+
+            <div class="s4-grid">
+              <!-- STAGE A: チャンピオン戦 -->
+              <div class="glass-card s4-col champ pop fx-spot" data-stage-wm="TOP" style="--d:0.06s; --fx-c:#fb7185; --fx-glow:rgba(251,113,133,0.40); --fx-d:0.85s; --fx-t:1.45s;">
+                <span class="s4-stage-tag">STAGE A ｜ 上位トーナメント</span>
+                <div class="s4-top-row">
+                  <div class="s4-col-title">👑 チャンピオン戦</div>
+                  <span class="s4-pt-pill">6/5/4/3 pt</span>
+                </div>
+                <div class="s4-bullets">
+                  <div class="s4-b-item jp-strict"><span class="k">第1レースの</span><wbr><strong><span class="k">1位・2位</span></strong>が<wbr><span class="k">参戦</span></div>
+                  <div class="s4-b-item jp-strict"><span class="k">4台一斉走行</span> → <wbr><strong><span class="k">1位のみ</span></strong><wbr><span class="k">決勝へ</span></div>
+                  <div class="s4-b-item jp-strict"><span class="k">各部門の</span><wbr><strong><span class="k">最速優勝者</span></strong>を<wbr><span class="k">決定！</span></div>
+                </div>
+                <svg class="s4-bracket-svg" viewBox="0 0 340 165" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="s4RedGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f43f5e"/><stop offset="100%" stop-color="#9f1239"/></linearGradient>
+                  </defs>
+                  <rect x="10" y="16" width="118" height="34" rx="9" fill="rgba(244,63,94,0.22)" stroke="#fb7185" stroke-width="1.8"/><text x="69" y="39" text-anchor="middle" fill="#ffe4e6" font-size="15.5" font-weight="900">1回戦 各組4台</text>
+                  <rect x="10" y="65" width="118" height="34" rx="9" fill="rgba(244,63,94,0.22)" stroke="#fb7185" stroke-width="1.8"/><text x="69" y="88" text-anchor="middle" fill="#ffe4e6" font-size="15.5" font-weight="900">1回戦 各組4台</text>
+                  <rect x="10" y="114" width="118" height="34" rx="9" fill="rgba(244,63,94,0.22)" stroke="#fb7185" stroke-width="1.8"/><text x="69" y="137" text-anchor="middle" fill="#ffe4e6" font-size="15.5" font-weight="900">1回戦 各組4台</text>
+                  <path class="bracket-line" style="--bd:0.35s;" d="M128 33 L166 33 L166 82 L202 82" stroke="#fb7185" stroke-width="3.5" fill="none"/>
+                  <path class="bracket-line" style="--bd:0.42s;" d="M128 82 L202 82" stroke="#fb7185" stroke-width="3.5" fill="none"/>
+                  <path class="bracket-line" style="--bd:0.49s;" d="M128 131 L166 131 L166 82" stroke="#fb7185" stroke-width="3.5" fill="none"/>
+                  <circle cx="166" cy="82" r="5" fill="#fef08a"/>
+                  <rect x="204" y="44" width="126" height="76" rx="15" fill="url(#s4RedGrad)" stroke="#fecdd3" stroke-width="2"/>
+                  <text x="267" y="77" text-anchor="middle" fill="#fef08a" font-size="18" font-weight="900" font-family="M PLUS Rounded 1c, sans-serif">🏆 部門決勝</text>
+                  <text x="267" y="103" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800">各組1位が集結</text>
+                </svg>
+              </div>
+
+              <!-- STAGE B: チャレンジ戦 -->
+              <div class="glass-card s4-col chal pop fx-spot" data-stage-wm="TRY" style="--d:0.16s; --fx-c:#38bdf8; --fx-glow:rgba(56,189,248,0.40); --fx-d:2.40s; --fx-t:1.45s;">
+                <span class="s4-stage-tag">STAGE B ｜ 逆転トーナメント</span>
+                <div class="s4-top-row">
+                  <div class="s4-col-title">🛡️ チャレンジ戦</div>
+                  <span class="s4-pt-pill">4/3/2/1 pt</span>
+                </div>
+                <div class="s4-bullets">
+                  <div class="s4-b-item jp-strict"><span class="k">第1レースの</span><wbr><strong><span class="k">3位・4位</span></strong>が<wbr><span class="k">参戦</span></div>
+                  <div class="s4-b-item jp-strict"><span class="k">4台一斉走行</span> → <wbr><strong><span class="k">1位のみ</span></strong><wbr><span class="k">決勝へ</span></div>
+                  <div class="s4-b-item jp-strict"><span class="k">逆転の</span><wbr><strong><span class="k">得点加算</span></strong>を<wbr><span class="k">狙える舞台！</span></div>
+                </div>
+                <svg class="s4-bracket-svg" viewBox="0 0 340 165" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="s4BlueGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0ea5e9"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient>
+                  </defs>
+                  <rect x="10" y="16" width="118" height="34" rx="9" fill="rgba(56,189,248,0.20)" stroke="#38bdf8" stroke-width="1.8"/><text x="69" y="39" text-anchor="middle" fill="#e0f2fe" font-size="15.5" font-weight="900">1回戦 各組4台</text>
+                  <rect x="10" y="65" width="118" height="34" rx="9" fill="rgba(56,189,248,0.20)" stroke="#38bdf8" stroke-width="1.8"/><text x="69" y="88" text-anchor="middle" fill="#e0f2fe" font-size="15.5" font-weight="900">1回戦 各組4台</text>
+                  <rect x="10" y="114" width="118" height="34" rx="9" fill="rgba(56,189,248,0.20)" stroke="#38bdf8" stroke-width="1.8"/><text x="69" y="137" text-anchor="middle" fill="#e0f2fe" font-size="15.5" font-weight="900">1回戦 各組4台</text>
+                  <path class="bracket-line" style="--bd:0.55s;" d="M128 33 L166 33 L166 82 L202 82" stroke="#38bdf8" stroke-width="3.5" fill="none"/>
+                  <path class="bracket-line" style="--bd:0.62s;" d="M128 82 L202 82" stroke="#38bdf8" stroke-width="3.5" fill="none"/>
+                  <path class="bracket-line" style="--bd:0.69s;" d="M128 131 L166 131 L166 82" stroke="#38bdf8" stroke-width="3.5" fill="none"/>
+                  <circle cx="166" cy="82" r="5" fill="#fef08a"/>
+                  <rect x="204" y="44" width="126" height="76" rx="15" fill="url(#s4BlueGrad)" stroke="#bae6fd" stroke-width="2"/>
+                  <text x="267" y="77" text-anchor="middle" fill="#fef08a" font-size="18" font-weight="900" font-family="M PLUS Rounded 1c, sans-serif">🏅 挑戦決勝</text>
+                  <text x="267" y="103" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800">リーグ王者を決定</text>
+                </svg>
+              </div>
+
+              <!-- GRAND FINAL: 総合チャンピオン戦 -->
+              <div class="glass-card s4-col grand pop fx-spot fx-sheen" data-stage-wm="FINAL" style="--d:0.26s; --fx-c:#facc15; --fx-glow:rgba(250,204,21,0.48); --fx-d:3.95s; --fx-t:1.70s;">
+                <span class="s4-stage-tag">★ GRAND FINAL ｜ 頂上決戦</span>
+                <div class="s4-top-row">
+                  <div class="s4-col-title">🏆 総合チャンピオン</div>
+                  <span class="s4-pt-pill">6/5/4/3 pt</span>
+                </div>
+                <div class="s4-grand-lead jp-strict">
+                  <span class="k">各部門の優勝者</span><wbr><strong><span class="k">4名が</span><wbr><span class="k">一発勝負！</span></strong><br><span class="k">大会最速王を</span><wbr><span class="k">決定します！</span>
+                </div>
+                <div class="s4-div-grid">
+                  <div class="s4-div-pill">🦫 ビーバー優勝</div>
+                  <div class="s4-div-pill">🐰 うさぎ優勝</div>
+                  <div class="s4-div-pill">🦌 しか優勝</div>
+                  <div class="s4-div-pill">🐻 くま優勝</div>
+                </div>
+                <svg class="s4-grand-converge" viewBox="0 0 320 28" aria-hidden="true">
+                  <path class="bracket-line" style="--bd:0.85s;" d="M80 2 L80 14 L160 14 L160 25" stroke="#facc15" stroke-width="3" fill="none"/>
+                  <path class="bracket-line" style="--bd:0.85s;" d="M240 2 L240 14 L160 14" stroke="#facc15" stroke-width="3" fill="none"/>
+                  <polygon points="151,19 160,28 169,19" fill="#fef08a"/>
+                </svg>
+                <div class="s4-grand-trophy">
+                  <div style="font-size:44px; line-height:1;" class="crown-pulse">👑</div>
+                  <div class="s4-grand-trophy-txt"><span class="k">大会最速王</span> <span class="k">誕生！</span></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== SLIDE 5（新規追加）: 刺客マシン参戦ルール (5s) ==================== -->
+          <section class="slide slide-shikaku" data-duration="5">
+            <div class="s-head">
+              <div class="s-head-left">
+                <span class="s-badge gold">STEP 4 ｜ 刺客マシン</span>
+                <h2 class="s-title jp-strict">🃏 <span class="k">端数レースを</span><wbr><span class="k">公平化する</span><wbr><em><span class="k">「刺客マシン」</span></em></h2>
+              </div>
+              <span class="s-counter">05 / 10</span>
+            </div>
+
+            <div class="glass-card s3-shikaku-card pop" style="--d:0.06s;">
+              <div class="s3-joker-banner">
+                <span class="s3-joker-ico">🃏</span>
+                <div class="jp-strict">
+                  <div class="s3-joker-title" style="font-size:28px; font-weight:900;"><span class="k">刺客マシン</span><wbr><span class="k">参戦ルール</span></div>
+                  <div class="s3-joker-sub" style="font-size:19px; font-weight:800;"><span class="k">2〜3台の</span><wbr><span class="k">端数レースを</span><wbr><span class="k">公平化！</span></div>
+                </div>
+              </div>
+
+              <div class="s3-sh-group fx-group fx-spot fx-sheen pop" style="--d:0.18s; --fx-c:#fbbf24; --fx-glow:rgba(251,191,36,0.36); --fx-d:0.85s; --fx-t:1.30s;">
+                <div class="s3-sh-point jp-strict">
+                  <strong><span class="k">① 抽選で</span><wbr><span class="k">指導者マシンが参戦</span></strong>
+                  <span class="s3-sh-point-body"><span class="k">端数が出たら、</span><wbr><span class="k">指導者戦に</span><wbr><span class="k">出ない車の</span><wbr><span class="k">クジを引き</span><wbr><span class="k">空きレーンを</span><wbr><span class="k">埋めます。</span></span>
+                </div>
+                <div class="s3-sh-point jp-strict">
+                  <strong><span class="k">② 刺客も</span><wbr><span class="k">着順カウント（現行案）</span></strong>
+                  <span class="s3-sh-point-body"><span class="k">実際の着順で</span><wbr><span class="k">シール＆</span><wbr><span class="k">勝ち上がりを</span><wbr><span class="k">適用し、</span><wbr><span class="k">有利・不利を</span><wbr><span class="k">なくします。</span></span>
+                </div>
+                <div class="s3-sh-point jp-strict">
+                  <strong><span class="k">③ 刺客自身は</span><wbr><span class="k">勝ち上がりなし</span></strong>
+                  <span class="s3-sh-point-body"><span class="k">第1レースの</span><wbr><span class="k">対戦相手として</span><wbr><span class="k">走行します</span><wbr>（<span class="k">個人ptなし</span>）。</span>
+                </div>
+              </div>
+
+              <div class="tentative-note jp-strict pop fx-spot" style="--d:0.32s; --fx-c:#facc15; --fx-glow:rgba(250,204,21,0.42); --fx-d:2.50s; --fx-t:1.30s;">
+                ⚠️ <strong><span class="k">検討事項：</span></strong><wbr><span class="k">刺客マシンが</span><wbr><span class="k">上位着順の時の</span><wbr><em><span class="k">スカウト順位の扱い</span></em>は、<wbr><span class="k">変更の</span><wbr><span class="k">可能性が</span><wbr><span class="k">あります。</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== SLIDE 5: デザイン賞 (6s・右下3つはまとめてエフェクト) ==================== -->
+          <section class="slide slide-5" data-duration="6">
+            <div class="s-head">
+              <div class="s-head-left">
+                <span class="s-badge pink">STEP 5 ｜ デザイン賞</span>
+                <h2 class="s-title jp-strict">🎨 <em><span class="k">COOL賞</span> ＆ <span class="k">CUTE賞</span></em><wbr><span class="k">（投票・加点ルール）</span></h2>
+              </div>
+              <span class="s-counter">06 / 10</span>
+            </div>
+
+            <div class="s5-grid">
+              <div class="s5-left-stack">
+                <div class="s5-neon-card cool pop-left fx-spot fx-sheen" style="--d:0.06s; --fx-c:#38bdf8; --fx-glow:rgba(56,189,248,0.42); --fx-d:0.75s; --fx-t:1.15s;">
+                  <div>
+                    <div class="s5-cat-title">⚡ COOL賞</div>
+                    <div class="s5-cat-desc jp-strict"><span class="k">かっこいい</span>・<wbr><span class="k">速そう</span>・<wbr><span class="k">工夫が光る</span><wbr><span class="k">マシン！</span><br><span class="k">4部門 各1台</span><wbr><span class="k">（計4台を表彰）</span></div>
+                  </div>
+                  <div class="s5-gold-seal" style="--sd:0.42s;">
+                    <span style="font-size:15px; font-weight:900;">金色シール</span>
+                    <span style="font-size:34px; font-weight:900; line-height:1.05;">+5pt</span>
+                    <span style="font-size:13px; font-weight:900;">個人＆チーム</span>
+                  </div>
+                </div>
+
+                <div class="s5-neon-card cute pop-left fx-spot fx-sheen" style="--d:0.18s; --fx-c:#f9a8d4; --fx-glow:rgba(244,114,182,0.44); --fx-d:2.00s; --fx-t:1.15s;">
+                  <div>
+                    <div class="s5-cat-title">🎀 CUTE賞</div>
+                    <div class="s5-cat-desc jp-strict"><span class="k">かわいい</span>・<wbr><span class="k">ユニーク</span>・<wbr><span class="k">笑顔になる</span><wbr><span class="k">マシン！</span><br><span class="k">4部門 各1台</span><wbr><span class="k">（計4台を表彰）</span></div>
+                  </div>
+                  <div class="s5-gold-seal" style="--sd:0.62s;">
+                    <span style="font-size:15px; font-weight:900;">金色シール</span>
+                    <span style="font-size:34px; font-weight:900; line-height:1.05;">+5pt</span>
+                    <span style="font-size:13px; font-weight:900;">個人＆チーム</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="glass-card s5-right-panel pop-right" style="--d:0.14s;">
+                <div class="s5-ballot-row">
+                  <svg class="s5-ballot-svg" viewBox="0 0 100 94" aria-hidden="true">
+                    <g class="ballot-ticket">
+                      <rect x="30" y="6" width="40" height="28" rx="4" fill="#fef08a" stroke="#f59e0b" stroke-width="2"/>
+                      <text x="50" y="25" text-anchor="middle" fill="#451a03" font-size="13" font-weight="900">No.01</text>
+                    </g>
+                    <rect x="14" y="42" width="72" height="44" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="2.5"/>
+                    <rect x="30" y="48" width="40" height="6" rx="3" fill="#0369a1"/>
+                    <text x="50" y="75" text-anchor="middle" fill="#0369a1" font-size="14" font-weight="900">投票箱</text>
+                  </svg>
+                  <div class="jp-strict">
+                    <div class="s5-ballot-title" style="font-size:23px; font-weight:900; color:#b45309;">🗳️ <span class="k">昼休み中に</span><wbr><span class="k">A5用紙で投票</span></div>
+                    <div style="font-size:18.5px; font-weight:800; color:#334155; margin-top:4px; line-height:1.38;"><span class="k">12:50に</span><wbr><span class="k">投票箱を回収し、</span><wbr><span class="k">午後のレース中に</span><wbr><span class="k">集計します！</span></div>
+                  </div>
+                </div>
+
+                <!-- 右下の3つのルールボックスはまとめて1回エフェクト -->
+                <div class="s5-rule-list fx-group fx-spot pop" style="--d:0.28s; --fx-c:#db2777; --fx-glow:rgba(219,39,119,0.32); --fx-d:3.35s; --fx-t:1.35s;">
+                  <div class="s5-rule-box jp-strict">
+                    <strong><span class="k">①「エントリー番号」を</span><wbr><span class="k">記入して投票</span></strong><br>
+                    <span class="k">車名ではなく、</span><wbr><span class="k">各マシンの</span><wbr><span class="k">番号を記入します。</span>
+                  </div>
+                  <div class="s5-rule-box jp-strict">
+                    <strong><span class="k">② W受賞なし・</span><wbr><span class="k">同票時はジャンケン</span></strong><br>
+                    <span class="k">両賞1位なら</span><wbr><span class="k">得票が多い賞を</span><wbr><span class="k">受賞し、</span><wbr><span class="k">もう一方は</span><wbr><span class="k">2位を繰り上げ！</span>
+                  </div>
+                  <div class="s5-rule-box jp-strict">
+                    <strong><span class="k">③ 会場の</span><wbr><span class="k">「チームボード」へ</span><wbr><span class="k">貼付！</span></strong><br>
+                    <span class="k">体育館の壁に貼る</span><wbr><span class="k">チームボードへ、</span><wbr><span class="k">金色ビッグシール</span><wbr><span class="k">（＋5点）を</span><wbr><span class="k">貼ります！</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== SLIDE 6: チーム対抗戦＆得点ルール (8s) ==================== -->
+          <section class="slide slide-6" data-duration="7">
+            <div class="s-head">
+              <div class="s-head-left">
+                <span class="s-badge gold">STEP 6 ｜ チーム対抗戦</span>
+                <h2 class="s-title jp-strict"><span class="k">獲得シールと</span><wbr><em><span class="k">「1人平均点」</span></em>の<wbr><span class="k">公平ルール</span></h2>
+              </div>
+              <span class="s-counter">07 / 10</span>
+            </div>
+
+            <div class="s6-grid">
+              <div class="glass-card s6-left pop-left" style="--d:0.07s;">
+                <div class="jp-strict" style="font-size:21px; font-weight:900; color:#0369a1;">🏅 <span class="k">レース順位ごとの</span><wbr><span class="k">獲得シール</span><wbr><span class="k">（1枚＝1pt）</span></div>
+                <table class="s6-table">
+                  <thead>
+                    <tr><th>レース区分（ラウンド別）</th><th>1位</th><th>2位</th><th>3位</th><th>4位</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr class="r-r1 pop" style="--d:0.13s;"><td><span class="k">第1レース</span></td><td class="s6-pt-num">4</td><td>3</td><td>2</td><td>1</td></tr>
+                    <tr class="r-chal pop" style="--d:0.2s;"><td><span class="k">チャレンジ戦</span><span class="s6-rtag chal-1">第1R</span></td><td class="s6-pt-num">4</td><td>3</td><td>2</td><td>1</td></tr>
+                    <tr class="r-chal-fin pop" style="--d:0.27s;"><td><span class="k">チャレンジ戦</span><span class="s6-rtag chal-f">決勝R・1位進出</span></td><td class="s6-pt-num">4</td><td>3</td><td>2</td><td>1</td></tr>
+                    <tr class="r-champ pop" style="--d:0.34s;"><td><span class="k">チャンピオン戦</span><span class="s6-rtag champ-1">第1R</span></td><td class="s6-pt-num">6</td><td>5</td><td>4</td><td>3</td></tr>
+                    <tr class="r-champ-fin pop" style="--d:0.41s;"><td><span class="k">チャンピオン戦</span><span class="s6-rtag champ-f">決勝R・1位進出</span></td><td class="s6-pt-num">6</td><td>5</td><td>4</td><td>3</td></tr>
+                    <tr class="r-grand pop" style="--d:0.48s;"><td><span class="k">総合チャンピオン戦</span></td><td class="s6-pt-num">6</td><td>5</td><td>4</td><td>3</td></tr>
+                  </tbody>
+                </table>
+                <!-- 注記＋ボーナス2枚はまとめて1回エフェクト -->
+                <div class="fx-group fx-spot pop" style="--d:0.42s; --fx-c:#2563eb; --fx-glow:rgba(37,99,235,0.30); --fx-d:1.00s; --fx-t:1.35s;">
+                  <div class="s6-round-note jp-strict">
+                    ★ <em><span class="k">第1Rと決勝Rの</span><wbr><span class="k">両方</span></em>で<wbr><span class="k">それぞれ順位ptを</span><wbr><span class="k">獲得！</span><wbr><span style="font-size:13px; color:#475569;"><span class="k">（※少人数部門は</span><wbr><span class="k">決勝Rなしの</span><wbr><span class="k">場合あり）</span></span>
+                  </div>
+                  <div class="s6-bonus-pair">
+                    <div class="s6-b-card gold jp-strict">🌟 <span class="k">デザイン賞ボーナス</span><br><span class="k">最優秀1台につき</span> <strong><span class="k">＋5点</span></strong></div>
+                    <div class="s6-b-card pink jp-strict">🧢 <span class="k">推し指導者ボーナス</span><br><span class="k">獲得pt加算</span> <span style="font-size:14.5px; color:#b45309;"><span class="k">（※補正換算</span><wbr><span class="k">検討中）</span></span></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="glass-card s6-right pop-right" style="--d:0.2s;">
+                <div class="s6-formula-box fx-spot" style="position:relative; z-index:2; --fx-c:#f59e0b; --fx-glow:rgba(245,158,11,0.38); --fx-d:2.75s; --fx-t:1.45s;">
+                  <div class="s6-f-top jp-strict"><span class="k">レースpt</span> ＋ <span class="k">デザイン賞pt</span> ＋ <wbr><span class="k">推し指導者ボーナス</span></div>
+                  <div class="s6-f-bar"></div>
+                  <div class="s6-f-bot jp-strict"><span class="k">当日出走人数</span><wbr><span class="k">（チーム人数）</span></div>
+                  <div class="s6-f-ans jp-strict">＝ <span class="k">チーム平均スコア</span><span class="k">（pt）</span></div>
+                  <div class="s6-f-note jp-strict"><span class="k">※指導者レース</span><wbr><span class="k">獲得スコアの</span><wbr><span class="k">換算・補正方法</span><wbr><span class="k">（例：÷5 等）は</span><wbr><span class="k">現在検討中です</span></div>
+                </div>
+
+                <div class="s6-demo-box pop" style="position:relative; z-index:2; --d:0.34s;">
+                  <div class="jp-strict" style="font-size:19px; font-weight:900; color:#047857;">💡 <span class="k">例：少人数チームでも</span><wbr><span class="k">公平に勝てる！</span></div>
+                  <div class="s6-demo-row winner fx-spot fx-sheen" style="--fx-c:#34d399; --fx-glow:rgba(16,185,129,0.44); --fx-d:4.55s; --fx-t:1.65s;">
+                    <div class="jp-strict">
+                      <div class="s6-win-title" style="font-size:21px; font-weight:900; color:#ffffff;">🥇 <span class="k">少人数チーム</span><span class="k">（5名）</span></div>
+                      <div class="s6-win-sub" style="font-size:16px; font-weight:800; color:#a7f3d0;"><span class="k">総得点 75pt ÷ 5人 ＝</span></div>
+                    </div>
+                    <div class="s6-demo-val" id="demoAvgSmall">0.00 pt</div>
+                  </div>
+                  <div class="s6-demo-row">
+                    <div class="jp-strict">
+                      <div style="font-size:20px; font-weight:900; color:#334155;">🥈 <span class="k">大人数チーム</span><span class="k">（10名）</span></div>
+                      <div style="font-size:16px; font-weight:800; color:#64748b;"><span class="k">総得点 120pt ÷ 10人 ＝</span></div>
+                    </div>
+                    <div class="s6-demo-val" id="demoAvgLarge">0.00 pt</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== SLIDE 7: 指導者レース＆推し指導者ボーナス (7s) ==================== -->
+          <section class="slide slide-7" data-duration="6">
+            <div class="s-head">
+              <div class="s-head-left">
+                <span class="s-badge emerald">STEP 7 ｜ 大逆転ボーナス</span>
+                <h2 class="s-title jp-strict">🧢 <span class="k">指導者レース＆</span><wbr><em><span class="k">推し指導者</span></em><wbr><span class="k">連動ボーナス</span></h2>
+              </div>
+              <span class="s-counter">08 / 10</span>
+            </div>
+
+            <div class="s7-grid">
+              <!-- 左の作戦会議・ジャンケンカード群はまとめて1回エフェクト -->
+              <div class="glass-card s7-left pop-left fx-spot" style="--d:0.07s; --fx-c:#059669; --fx-glow:rgba(5,150,105,0.34); --fx-d:0.85s; --fx-t:1.40s;">
+                <div class="s7-rps-banner">
+                  <span class="s7-rps-ico">✊✌️✋</span>
+                  <div class="jp-strict">
+                    <div class="s7-rps-title" style="font-size:23px; font-weight:900; color:#065f46;"><span class="k">重複上限</span> <span class="k">2チームまで！</span></div>
+                    <div style="font-size:17px; font-weight:800; color:#047857;"><span class="k">3チーム以上</span><wbr><span class="k">被ったら</span><wbr><span class="k">代表者ジャンケン！</span></div>
+                  </div>
+                </div>
+                <div class="s7-info-pill jp-strict pop" style="--d:0.18s;">
+                  <strong><span class="k">① 昼休みの作戦会議</span><wbr><span class="k">（12:50締切）</span></strong><br>
+                  <span class="k">展示スペースの</span><wbr><span class="k">指導者マシンを</span><wbr><span class="k">観察し、</span><wbr><span class="k">1位になりそうな</span><wbr><span class="k">1台を指名します。</span>
+                </div>
+                <div class="s7-info-pill jp-strict pop" style="--d:0.28s;">
+                  <strong><span class="k">② 敗退後も</span><wbr><span class="k">全員で全力応援！</span></strong><br>
+                  <span class="k">個人戦で</span><wbr><span class="k">早めに負けても、</span><wbr><span class="k">推し指導者の快走で</span><wbr><span class="k">チーム大逆転を</span><wbr><span class="k">狙えます！</span>
+                </div>
+              </div>
+
+              <!-- 右側ダークパネル：階段グラフ＆モード比較 -->
+              <div class="glass-card s7-right pop-right" style="--d:0.18s;">
+                <div class="s7-modes">
+                  <div class="s7-mode m2 jp-strict">
+                    <strong style="color:#7dd3fc;"><span class="k">16台以下（2R制）</span></strong><br>
+                    <span class="k">予選→決勝</span> ＝ <strong><span class="k">最大＋10pt</span></strong>
+                  </div>
+                  <div class="s7-mode m3 jp-strict">
+                    <strong style="color:#e9d5ff;"><span class="k">17台以上（3R制）</span></strong><br>
+                    <span class="k">第1R→準決勝→決勝</span> ＝ <strong><span class="k">最大＋15pt</span></strong>
+                  </div>
+                </div>
+
+                <div class="s7-staircase">
+                  <div class="s7-bar-col">
+                    <div class="s7-bar-val">+5pt</div>
+                    <div class="s7-bar-pillar" style="--hh:34%; --hd:0.32s;">1位突破<br>ボーナス</div>
+                    <div class="s7-bar-lbl">① 第1R</div>
+                  </div>
+                  <div class="s7-bar-col">
+                    <div class="s7-bar-val">+5〜1</div>
+                    <div class="s7-bar-pillar" style="--hh:56%; --hd:0.49s;">順位加点<br>5/3/2/1</div>
+                    <div class="s7-bar-lbl">② 準決勝</div>
+                  </div>
+                  <div class="s7-bar-col">
+                    <div class="s7-bar-val">+5〜1</div>
+                    <div class="s7-bar-pillar" style="--hh:76%; --hd:0.67s;">決勝順位<br>5/3/2/1</div>
+                    <div class="s7-bar-lbl">③ 決勝戦</div>
+                  </div>
+                  <div class="s7-bar-col max">
+                    <div class="s7-bar-val" style="font-size:26px;">最大+15</div>
+                    <div class="s7-bar-pillar fx-spot fx-sheen" style="--hh:96%; --hd:0.78s; --fx-c:#facc15; --fx-glow:rgba(250,204,21,0.48); --fx-d:2.65s; --fx-t:1.35s;">👑 全勝優勝<br>大逆転！</div>
+                    <div class="s7-bar-lbl" style="color:#fde047;">指導者獲得pt</div>
+                  </div>
+                </div>
+
+                <div class="tentative-note jp-strict pop fx-spot" style="--d:0.45s; --fx-c:#facc15; --fx-glow:rgba(250,204,21,0.42); --fx-d:4.10s; --fx-t:1.25s;">
+                  ⚠️ <strong><span class="k">チームスコア換算は</span><wbr><span class="k">検討中：</span></strong><wbr><span class="k">加点時に</span><wbr><em><span class="k">補正をかける案</span><wbr><span class="k">（獲得スコア÷5 が</span><wbr><span class="k">第一候補）</span></em>を<wbr><span class="k">含め、</span><wbr><span class="k">換算方法を</span><wbr><span class="k">現在検討中です。</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== SLIDE 8: 当日の流れ＆運営体制 (6s・午前/午後まとめてエフェクト) ==================== -->
+          <section class="slide slide-8" data-duration="6">
+            <div class="s-head">
+              <div class="s-head-left">
+                <span class="s-badge cyan">STEP 8 ｜ 当日タイムライン</span>
+                <h2 class="s-title jp-strict">⏰ <span class="k">大会当日の流れと</span><wbr><em><span class="k">運営スタッフ役割</span></em></h2>
+              </div>
+              <span class="s-counter">09 / 10</span>
+            </div>
+
+            <div class="s8-grid">
+              <div class="s8-tl-list">
+                <div class="s8-tl-rail" aria-hidden="true"><div class="s8-tl-beam"></div></div>
+
+                <!-- 午前の部（2枚まとめてエフェクト） -->
+                <div class="s8-tl-group fx-group fx-spot pop-left" style="--d:0.08s; --fx-c:#0284c7; --fx-glow:rgba(2,132,199,0.32); --fx-d:0.75s; --fx-t:1.15s;">
+                  <div class="glass-card s8-t-card" style="--tc:#0284c7;">
+                    <div class="s8-clock">09:00〜10:00</div>
+                    <div class="jp-strict">
+                      <div class="s8-t-h"><span class="k">設営</span> → <span class="k">09:30 車検・抽選</span> → <span class="k">10:00 開会式</span></div>
+                      <div class="s8-t-p"><span class="k">車検コーナーと</span><wbr><span class="k">展示テーブルを</span><wbr><span class="k">最優先設営。</span><wbr><span class="k">到着順に</span><wbr><span class="k">車検・枠抽選し</span><wbr><span class="k">展示配置。</span></div>
+                    </div>
+                  </div>
+                  <div class="glass-card s8-t-card" style="--tc:#e11d48;">
+                    <div class="s8-clock">10:15〜12:00</div>
+                    <div class="jp-strict">
+                      <div class="s8-t-h"><span class="k">10:15 第1レース</span> → <span class="k">11:15 第2レース（本戦）</span></div>
+                      <div class="s8-t-p"><span class="k">4台一斉走行と</span><wbr><span class="k">動画判定を</span><wbr><span class="k">並行進行。</span><wbr><span class="k">11:05休憩後、</span><wbr><span class="k">チャレンジ戦→</span><wbr><span class="k">チャンピオン戦→決勝。</span></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 昼〜午後の部（2枚まとめてエフェクト） -->
+                <div class="s8-tl-group fx-group fx-spot pop-left" style="--d:0.24s; --fx-c:#059669; --fx-glow:rgba(5,150,105,0.32); --fx-d:2.05s; --fx-t:1.15s;">
+                  <div class="glass-card s8-t-card" style="--tc:#d97706;">
+                    <div class="s8-clock">12:00〜12:50</div>
+                    <div class="jp-strict">
+                      <div class="s8-t-h"><span class="k">昼休憩</span>・<wbr><span class="k">デザイン投票</span>・<wbr><span class="k">推し指導者決定</span><wbr><span class="k">（12:50締切）</span></div>
+                      <div class="s8-t-p"><span class="k">展示車を見ながら</span><wbr><span class="k">COOL/CUTE賞投票＆</span><wbr><span class="k">チームで</span><wbr><span class="k">推し指導者1名を</span><wbr><span class="k">指名。</span></div>
+                    </div>
+                  </div>
+                  <div class="glass-card s8-t-card" style="--tc:#059669;">
+                    <div class="s8-clock">12:50〜14:30</div>
+                    <div class="jp-strict">
+                      <div class="s8-t-h"><span class="k">指導者戦</span> → <span class="k">13:05 最速王戦</span> → <span class="k">13:35 表彰式</span> → <span class="k">14:30解散</span></div>
+                      <div class="s8-t-p"><span class="k">14:30より</span><wbr><span class="k">指導者全員で</span><wbr><span class="k">撤収・清掃を</span><wbr><span class="k">行います。</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 右側ダークインディゴカード：役割分担 -->
+              <div class="glass-card s8-roles pop-right fx-spot fx-sheen" style="--d:0.18s; --fx-c:#facc15; --fx-glow:rgba(250,204,21,0.40); --fx-d:3.45s; --fx-t:1.35s;">
+                <div class="s8-roles-head" style="font-size:24px; font-weight:900;">🧭 当日の役割分担</div>
+                <div class="s8-role-row"><span>🎙️ MC・アナウンス</span><span class="s8-role-pill">1名</span></div>
+                <div class="s8-role-row"><span>📋 進行・待機誘導</span><span class="s8-role-pill">2名</span></div>
+                <div class="s8-role-row"><span>📱 ゴール動画判定</span><span class="s8-role-pill">2名</span></div>
+                <div class="s8-role-row"><span>⭐ 順位シール配布</span><span class="s8-role-pill">1名</span></div>
+                <div class="s8-role-row"><span>🔍 車検＆投票管理</span><span class="s8-role-pill">複数名</span></div>
+                <div class="jp-strict s8-roles-foot" style="font-size:17px; font-weight:900; text-align:center;">＋ <span class="k">速報ボード入力担当が</span><wbr><span class="k">リアルタイム更新！</span></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== SLIDE 9: 速報ボード＆テスト体験 (5s) ==================== -->
+          <section class="slide slide-9" data-duration="5">
+            <div class="s9-confetti" id="s9Confetti" aria-hidden="true"></div>
+            <div class="s-head" style="position:relative; z-index:3;">
+              <div class="s-head-left">
+                <span class="s-badge gold">LIVE BOARD ｜ テスト公開中</span>
+                <h2 class="s-title jp-strict">📱 <em><span class="k">大会速報ボード</span></em>を<wbr><span class="k">今すぐ体験しよう！</span></h2>
+              </div>
+              <span class="s-counter">10 / 10</span>
+            </div>
+
+            <div class="s9-grid">
+              <div class="s9-feat-stack">
+                <!-- 左の特徴カード3枚をまとめて1回エフェクト -->
+                <div class="s9-feat-stack fx-group fx-spot pop-left" style="--d:0.08s; --fx-c:#0284c7; --fx-glow:rgba(2,132,199,0.34); --fx-d:0.75s; --fx-t:1.30s;">
+                  <div class="glass-card s9-feat" style="--fc:#f59e0b;">
+                    <div class="s9-feat-ico">🏆</div>
+                    <div class="jp-strict">
+                      <div class="s9-feat-h"><span class="k">得点・平均点・ボーナスを</span><wbr><span class="k">全自動計算</span></div>
+                      <div class="s9-feat-p"><span class="k">レース着順を</span><wbr><span class="k">入力するだけで、</span><wbr><span class="k">個人順位・</span><wbr><span class="k">チーム平均点・</span><wbr><span class="k">デザイン賞が</span><wbr><span class="k">即時同期！</span></div>
+                    </div>
+                  </div>
+                  <div class="glass-card s9-feat" style="--fc:#ec4899;">
+                    <div class="s9-feat-ico">💌</div>
+                    <div class="jp-strict">
+                      <div class="s9-feat-h"><span class="k">応援メッセージ＆</span><wbr><span class="k">会場プロジェクター投影</span></div>
+                      <div class="s9-feat-p"><span class="k">会場外の</span><wbr><span class="k">ご家族からの応援が</span><wbr><span class="k">届き、</span><wbr><span class="k">投影モードで</span><wbr><span class="k">次走案内や1位発表を</span><wbr><span class="k">演出！</span></div>
+                    </div>
+                  </div>
+                  <div class="glass-card s9-feat is-dark-cta">
+                    <div class="s9-feat-ico">🧪</div>
+                    <div class="jp-strict">
+                      <div class="s9-feat-h"><span class="k">赤い「TEST公開中」から</span><wbr><span class="k">自由に体験OK！</span></div>
+                      <div class="s9-feat-p"><span class="k">88台シミュレーション</span>や<wbr><span class="k">スマホ写真一覧からの</span><wbr><span class="k">登録→即反映</span><wbr><span class="k">（CODE: 2027）</span>を<wbr><span class="k">何度でも</span><wbr><span class="k">試せます。</span></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="s9-cta-bar pop" style="--d:0.28s;">
+                  <a class="s9-btn gold fx-spot fx-sheen" style="--fx-c:#f59e0b; --fx-glow:rgba(244,63,94,0.46); --fx-d:2.35s; --fx-t:1.45s;" href="./">🚀 大会速報ボードを開く ›</a>
+                  <a class="s9-btn glass" href="https://tarsier-rrzzn0.my.canva.site/shiki-1-pc-2027pwd" target="_blank" rel="noopener noreferrer">🌐 大会公式HPを見る ›</a>
+                </div>
+              </div>
+
+              <div class="s9-phone-wrap pop-right" style="--d:0.22s;" aria-hidden="true">
+                <div class="s9-phone">
+                  <div class="s9-screen">
+                    <div class="s9-sc-head">
+                      <div style="font-size:16px; font-weight:900;">2027奈良パインウッドダービー🏆</div>
+                      <div style="font-size:12px; font-weight:800; color:#fef08a; margin-top:2px;">● LIVE リアルタイム同期中</div>
+                    </div>
+                    <div class="s9-sc-body">
+                      <div class="s9-sc-test">🧪 TEST公開中｜まずはワンタップ体験！</div>
+                      <div class="s9-sc-cheer">💌「最後まで全力でがんばれー！」家族より</div>
+                      <div class="s9-sc-row r1"><span>🥇 1位 奈良の鹿ソニック</span><span class="s9-sc-pts">21 pt</span></div>
+                      <div class="s9-sc-row r2"><span>🥈 2位 やまと号</span><span class="s9-sc-pts">19 pt</span></div>
+                      <div class="s9-sc-row r3"><span>🥉 3位 いこまスター</span><span class="s9-sc-pts">18 pt</span></div>
+                      <div style="text-align:center; font-size:13px; font-weight:900; color:#6d28d9; padding-top:2px;">🚩 チーム平均・🎨デザイン賞・🧢指導者戦</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- 下部コントロールバー -->
+    <div class="control-bar" id="controlBar">
+      <div class="ctrl-group">
+        <a class="ctrl-btn is-back" href="./" title="大会速報ボードへ戻る">🏁 速報ボードへ</a>
+        <button type="button" class="ctrl-btn is-play" id="playPauseBtn" onclick="togglePlay()">▶ 自動再生（60秒）</button>
+        <button type="button" class="ctrl-btn" onclick="prevSlide()">◀</button>
+        <button type="button" class="ctrl-btn" onclick="nextSlide()">▶</button>
+        <button type="button" class="ctrl-btn" onclick="restartDeck()">↺ 最初へ</button>
+      </div>
+
+      <div class="dots-nav" id="dotsNav" aria-label="スライド選択"></div>
+
+      <div class="ctrl-group">
+        <span class="ctrl-timer" id="deckTimerDisplay" aria-live="off">⏱ 00:00 / 01:00</span>
+        <select id="speedSelect" class="ctrl-select" onchange="changeSpeed()" title="再生速度">
+          <option value="0.8">0.8x ゆっくり</option>
+          <option value="1" selected>1.0x 標準（60秒）</option>
+          <option value="1.3">1.3x テンポ良く</option>
+        </select>
+        <button type="button" class="ctrl-btn" id="recModeBtn" onclick="toggleRecMode()">🎬 録画モード</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const totalSlides = slides.length;
+    const baseDurationsSec = slides.map(s => Number(s.getAttribute("data-duration") || 5));
+    const totalBaseSec = baseDurationsSec.reduce((a, b) => a + b, 0);
+
+    let currentIdx = 0;
+    let isPlaying = false;
+    let speedRate = 1.0;
+    let recMode = false;
+
+    let slideElapsedMs = 0;
+    let lastFrameTime = 0;
+    let rafId = null;
+
+    const stageOuter = document.getElementById("stageOuter");
+    const stageCanvas = document.getElementById("stageCanvas");
+    const progressFill = document.getElementById("topProgressFill");
+    const playPauseBtn = document.getElementById("playPauseBtn");
+    const dotsNav = document.getElementById("dotsNav");
+    const recModeBtn = document.getElementById("recModeBtn");
+    const controlBar = document.getElementById("controlBar");
+    const deckTimerDisplay = document.getElementById("deckTimerDisplay");
+
+    function fitStageScale() {
+      if (window.innerWidth <= 720) {
+        stageCanvas.style.transform = "none";
+        return;
+      }
+      const rect = stageOuter.getBoundingClientRect();
+      if (!rect.width) return;
+      const scale = rect.width / 1280;
+      stageCanvas.style.transform = `scale(${scale})`;
+    }
+    window.addEventListener("resize", fitStageScale);
+    if (typeof ResizeObserver !== "undefined") {
+      new ResizeObserver(fitStageScale).observe(stageOuter);
+    }
+
+    function initConfetti() {
+      const box = document.getElementById("s9Confetti");
+      if (!box) return;
+      const colors = ["#f43f5e", "#f59e0b", "#10b981", "#0ea5e9", "#a855f7", "#fb923c"];
+      let html = "";
+      for (let i = 0; i < 34; i++) {
+        const left = (i * 3.1 + (i % 5) * 1.7) % 100;
+        const col = colors[i % colors.length];
+        const dur = (3.0 + (i % 5) * 0.55).toFixed(2);
+        const del = ((i % 9) * 0.38).toFixed(2);
+        const dx = ((i % 2 === 0 ? 1 : -1) * (25 + (i % 4) * 20)) + "px";
+        html += `<div class="s9-cf-piece" style="left:${left}%; background:${col}; --dur:${dur}s; --del:${del}s; --dx:${dx};"></div>`;
+      }
+      box.innerHTML = html;
+    }
+
+    let countAnimTimer = null;
+    let countDelayTimer = null;
+    function runSlide6CountUp() {
+      const elSmall = document.getElementById("demoAvgSmall");
+      const elLarge = document.getElementById("demoAvgLarge");
+      if (!elSmall || !elLarge) return;
+      if (countAnimTimer) cancelAnimationFrame(countAnimTimer);
+      if (countDelayTimer) clearTimeout(countDelayTimer);
+      elSmall.textContent = "0.00 pt";
+      elLarge.textContent = "0.00 pt";
+      countDelayTimer = setTimeout(() => {
+        const start = performance.now();
+        const dur = Math.round(720 / speedRate);
+        function step(now) {
+          const t = Math.min(1, (now - start) / dur);
+          const ease = 1 - Math.pow(1 - t, 3);
+          elSmall.textContent = (15.0 * ease).toFixed(2) + " pt";
+          elLarge.textContent = (12.0 * ease).toFixed(2) + " pt";
+          if (t < 1) countAnimTimer = requestAnimationFrame(step);
+        }
+        countAnimTimer = requestAnimationFrame(step);
+      }, Math.round(360 / speedRate));
+    }
+
+    function buildDots() {
+      dotsNav.innerHTML = slides.map((_, i) =>
+        `<button type="button" class="dot-btn ${i === 0 ? "active" : ""}" onclick="goToSlide(${i}, true)" aria-label="スライド ${i + 1}">${i + 1}</button>`
+      ).join("");
+    }
+
+    function getSlideDurationMs(idx) {
+      return (baseDurationsSec[idx] * 1000) / speedRate;
+    }
+
+    function formatSecMMSS(sec) {
+      const clamped = Math.max(0, Math.round(sec));
+      const m = Math.floor(clamped / 60);
+      const s = clamped % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function getTotalElapsedSec() {
+      let beforeBase = 0;
+      for (let i = 0; i < currentIdx; i++) beforeBase += baseDurationsSec[i];
+      const elapsedSec = (beforeBase / speedRate) + (slideElapsedMs / 1000);
+      return Math.min(totalBaseSec / speedRate, elapsedSec);
+    }
+
+    function updateProgressBar() {
+      const totalSec = totalBaseSec / speedRate;
+      const elapsedSec = getTotalElapsedSec();
+      const totalPct = Math.min(100, (elapsedSec / Math.max(0.001, totalSec)) * 100);
+      progressFill.style.width = `${totalPct.toFixed(2)}%`;
+      if (deckTimerDisplay) {
+        deckTimerDisplay.textContent = `⏱ ${formatSecMMSS(elapsedSec)} / ${formatSecMMSS(totalSec)}`;
+      }
+    }
+
+    let exitCleanupTimer = null;
+    function goToSlide(nextIdx, forceReplay = false) {
+      const clamped = (nextIdx + totalSlides) % totalSlides;
+      const prevIdx = currentIdx;
+      const targetSlide = slides[clamped];
+      if (exitCleanupTimer) {
+        clearTimeout(exitCleanupTimer);
+        exitCleanupTimer = null;
+      }
+      if (forceReplay && clamped === prevIdx && targetSlide) {
+        targetSlide.classList.remove("active", "exiting");
+        void targetSlide.offsetWidth;
+      }
+      slides.forEach((s, i) => {
+        s.classList.remove("exiting");
+        if (i === prevIdx && i !== clamped) {
+          s.classList.remove("active");
+          s.classList.add("exiting");
+        } else {
+          s.classList.toggle("active", i === clamped);
+        }
+      });
+      if (prevIdx !== clamped) {
+        exitCleanupTimer = setTimeout(() => {
+          slides.forEach((s) => s.classList.remove("exiting"));
+        }, 340);
+      }
+      currentIdx = clamped;
+      slideElapsedMs = 0;
+      lastFrameTime = performance.now();
+
+      Array.from(dotsNav.children).forEach((btn, i) => {
+        btn.classList.toggle("active", i === currentIdx);
+      });
+
+      if (window.innerWidth <= 720 && window.scrollY > 4) {
+        window.scrollTo(0, 0);
+      }
+
+      updateProgressBar();
+      if (slides[currentIdx] && slides[currentIdx].classList.contains("slide-6")) runSlide6CountUp();
+    }
+
+    function tick(now) {
+      if (!isPlaying) return;
+      if (!lastFrameTime) lastFrameTime = now;
+      const dt = now - lastFrameTime;
+      lastFrameTime = now;
+      slideElapsedMs += dt;
+      updateProgressBar();
+
+      if (slideElapsedMs >= getSlideDurationMs(currentIdx)) {
+        if (currentIdx < totalSlides - 1) {
+          goToSlide(currentIdx + 1);
+        } else {
+          slideElapsedMs = getSlideDurationMs(currentIdx);
+          pauseDeck();
+          updateProgressBar();
+          progressFill.style.width = "100%";
+          return;
+        }
+      }
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function startDeck() {
+      if (currentIdx === totalSlides - 1 && slideElapsedMs >= getSlideDurationMs(currentIdx)) {
+        goToSlide(0, true);
+      }
+      isPlaying = true;
+      stageCanvas.classList.remove("is-paused");
+      lastFrameTime = performance.now();
+      playPauseBtn.textContent = "⏸ 一時停止";
+      playPauseBtn.classList.add("is-on");
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function pauseDeck() {
+      isPlaying = false;
+      stageCanvas.classList.add("is-paused");
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = null;
+      playPauseBtn.textContent = "▶ 自動再生（60秒）";
+      playPauseBtn.classList.remove("is-on");
+    }
+
+    function togglePlay() {
+      if (isPlaying) pauseDeck();
+      else startDeck();
+    }
+    function nextSlide() { goToSlide(currentIdx + 1, true); }
+    function prevSlide() { goToSlide(currentIdx - 1, true); }
+    function restartDeck() {
+      goToSlide(0, true);
+      startDeck();
+    }
+    function changeSpeed() {
+      const prevDur = getSlideDurationMs(currentIdx);
+      const frac = prevDur > 0 ? Math.min(1, slideElapsedMs / prevDur) : 0;
+      speedRate = Number(document.getElementById("speedSelect").value || 1);
+      stageCanvas.style.setProperty("--spd", String(speedRate));
+      slideElapsedMs = frac * getSlideDurationMs(currentIdx);
+      updateProgressBar();
+    }
+    function toggleRecMode() {
+      recMode = !recMode;
+      document.body.classList.toggle("rec-mode", recMode);
+      recModeBtn.classList.toggle("is-on", recMode);
+      setTimeout(fitStageScale, 60);
+      if (recMode && document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else if (!recMode && document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") nextSlide();
+      else if (e.key === "ArrowLeft") prevSlide();
+      else if (e.key === " ") { e.preventDefault(); togglePlay(); }
+      else if (e.key === "Escape" && recMode) toggleRecMode();
+    });
+
+    let touchStartX = 0, touchStartY = 0;
+    const viewport = document.getElementById("slidesViewport");
+    viewport.addEventListener("touchstart", (e) => {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+    viewport.addEventListener("touchend", (e) => {
+      if (!e.changedTouches || e.changedTouches.length !== 1) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0) nextSlide();
+        else prevSlide();
+      }
+    }, { passive: true });
+
+    let peekTimer = null;
+    document.addEventListener("mousemove", (e) => {
+      if (!recMode) return;
+      if (window.innerHeight - e.clientY < 90) {
+        controlBar.classList.add("peek");
+        clearTimeout(peekTimer);
+        peekTimer = setTimeout(() => controlBar.classList.remove("peek"), 2200);
+      }
+    });
+
+    document.addEventListener("fullscreenchange", () => {
+      if (!document.fullscreenElement && recMode) {
+        recMode = false;
+        document.body.classList.remove("rec-mode");
+        recModeBtn.classList.remove("is-on");
+      }
+      setTimeout(fitStageScale, 60);
+    });
+
+    initConfetti();
+    buildDots();
+    fitStageScale();
+    stageCanvas.style.setProperty("--spd", String(speedRate));
+    // ページを開くと同時に1枚目の演出＆60秒自動再生をスタート
+    requestAnimationFrame(() => {
+      goToSlide(0, true);
+      startDeck();
+    });
+  </script>
+</body>
+</html>
