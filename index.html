@@ -46,9 +46,10 @@
 
     * { box-sizing: border-box; }
 
-    html, body {
-      overscroll-behavior-x: none;
-    }
+html, body {
+  overscroll-behavior-x: none;
+  touch-action: pan-y;
+}
 
     body {
       margin: 0;
@@ -8356,6 +8357,50 @@
         }
       } catch (_) {}
     };
+    /* 全画面共通：右スワイプ・戻る操作によるサイト／アプリ離脱を常時防止 */
+(function initGlobalSwipeExitGuard() {
+  function keepBaseGuardState() {
+    try {
+      if (!window.history || typeof window.history.pushState !== "function") return;
+      if (!window.history.state || !window.history.state.pwdGlobalGuard) {
+        window.history.pushState({ pwdGlobalGuard: true }, "", window.location.href);
+      }
+    } catch (_) {}
+  }
+
+  // 初期ロード時および最初のユーザー操作時に履歴ガードをセット
+  keepBaseGuardState();
+  ["pointerdown", "touchstart", "click"].forEach(function (evt) {
+    window.addEventListener(evt, keepBaseGuardState, { passive: true, once: true });
+  });
+
+  // iOS Safari の左端エッジスワイプによる「戻る」遷移を抑止
+  document.addEventListener("touchstart", function (e) {
+    if (!e.touches || e.touches.length !== 1) return;
+    var x = e.touches[0].clientX;
+    if (x <= 28) {
+      e.preventDefault();
+    }
+  }, { passive: false });
+
+  // Android / ブラウザ戻る（popstate）時に離脱させず最前面モーダルを閉じるか現画面に留める
+  window.addEventListener("popstate", function () {
+    var openModals = Array.prototype.slice.call(document.querySelectorAll(".modal-backdrop.open"));
+    if (openModals.length > 0) {
+      var topModal = openModals[openModals.length - 1];
+      topModal.classList.remove("open");
+      keepBaseGuardState();
+      return;
+    }
+    if (document.body && document.body.classList.contains("projector-mode") && typeof window.toggleProjectorMode === "function") {
+      window.toggleProjectorMode();
+      keepBaseGuardState();
+      return;
+    }
+    // 通常画面時は離脱せず履歴を押し戻して留まる
+    keepBaseGuardState();
+  });
+})();
 
     window.openRuleModal = function (e) {
       if (e && e.preventDefault) e.preventDefault();
