@@ -23,28 +23,10 @@
     }
   ]
 }
-```[cite: 12]
-
----
-
-### 2. `index.html` の `<head>` 内に追記するタグ
-
-添付いただいたHTMLの `<meta name="twitter:image" ... />` のすぐ下（`</head>` の直前）に、以下の記述を追加してください[cite: 12]。
-
-```html
-  <!-- PWA・ホーム画面アイコン＆全画面起動設定（firstview-share-2027.png） -->
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/png" href="./firstview-share-2027.png" />
-  <link rel="apple-touch-icon" href="./firstview-share-2027.png" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="2027PWD速報" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#6d28d9" />
-```[cite: 12]
-
-### 確認のポイント
-* **画像ファイルの配置**：GitHubリポジトリ（`shiki2026/pwd-2027-scoreboard`）のルート（`index.html` と同じ場所）に `firstview-share-2027.png` と `manifest.json` の両方が置かれていることを確認してください[cite: 12]。
-* **表示の見え方**：`firstview-share-2027.png` はOGP用に横長（1200×630想定）で作られているため、スマホの正方形アイコン枠に入れると左右が少しトリミングされます[cite: 12]。もし気になる場合は、正方形（512×512px）の白背景に収めた専用アイコン画像を用意して `manifest.json` と `<link rel="apple-touch-icon">` の `href` を差し替えるだけで調整できます。
-
-反映後にスマホで再読み込みし、「ホーム画面に追加（またはアプリをインストール）」をお試しください。
+*Verification:* GitHubの編集画面で赤い構文エラー表示が出ず、`{` と `}` の対応が取れていることを確認します。
+  </Step>
+  <Step subtitle="1〜2分後にChromeで確認" title="Commitして反映を確認する">
+    **「Commit changes...」** で保存し、1〜2分待ってからAndroidのChromeで `[https://shiki2026.github.io/pwd-2027-scoreboard/](https://shiki2026.github.io/pwd-2027-scoreboard/)` を再読み込みして「ホーム画面に追加」を開きます[cite: 19, 26]。
+    *Verification:* `[https://shiki2026.github.io/pwd-2027-scoreboard/manifest.json](https://shiki2026.github.io/pwd-2027-scoreboard/manifest.json)` をブラウザで直接開いたとき、JSON文字列だけが表示されることを確認します。
+  </Step>
+</Steps>
