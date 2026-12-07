@@ -1,32 +1,25 @@
 {
-  "name": "2027奈良パインウッドダービー大会速報ボード",
-  "short_name": "2027PWD速報",
-  "description": "みんなで応援📣パインウッドダービー！リアルタイム速報・個人＆チーム順位・デザイン賞・指導者レースを配信中。",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#fdf4ff",
-  "theme_color": "#6d28d9",
-  "icons": [
-    {
-      "src": "./firstview-share-2027.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./firstview-share-2027.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    }
-  ]
+"name": "2027奈良パインウッドダービー大会速報ボード",
+"short_name": "2027PWD速報",
+"description": "みんなで応援📣パインウッドダービー！リアルタイム速報・個人＆チーム順位・デザイン賞・指導者レースを配信中。",
+"start_url": "./",
+"scope": "./",
+"display": "standalone",
+"orientation": "portrait",
+"background_color": "#fdf4ff",
+"theme_color": "#6d28d9",
+"icons": [
+{
+"src": "./firstview-share-2027.png",
+"sizes": "192x192",
+"type": "image/png",
+"purpose": "any"
+},
+{
+"src": "./firstview-share-2027.png",
+"sizes": "512x512",
+"type": "image/png",
+"purpose": "any"
 }
-*Verification:* GitHubの編集画面で赤い構文エラー表示が出ず、`{` と `}` の対応が取れていることを確認します。
-  </Step>
-  <Step subtitle="1〜2分後にChromeで確認" title="Commitして反映を確認する">
-    **「Commit changes...」** で保存し、1〜2分待ってからAndroidのChromeで `[https://shiki2026.github.io/pwd-2027-scoreboard/](https://shiki2026.github.io/pwd-2027-scoreboard/)` を再読み込みして「ホーム画面に追加」を開きます[cite: 19, 26]。
-    *Verification:* `[https://shiki2026.github.io/pwd-2027-scoreboard/manifest.json](https://shiki2026.github.io/pwd-2027-scoreboard/manifest.json)` をブラウザで直接開いたとき、JSON文字列だけが表示されることを確認します。
-  </Step>
-</Steps>
+]
+}
