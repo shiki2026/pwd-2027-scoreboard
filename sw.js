@@ -1,4 +1,4 @@
-const CACHE_NAME = "pwd-2027-scoreboard-v4";
+const CACHE_NAME = "pwd-2027-scoreboard-v5";
 const ASSETS = [
   "./",
   "./index.html",
