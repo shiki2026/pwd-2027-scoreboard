@@ -21,5 +21,10 @@
       "type": "image/png",
       "purpose": "any"
     },
-    ]
-}
+    {
+      "src": "./firstview-share-2027.png",
+      "sizes": "334x336",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
