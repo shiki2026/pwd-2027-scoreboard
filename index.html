@@ -8326,6 +8326,274 @@ html, body {
       }
     }
 
+  /* =====================================================================
+   Firstview 明るい背景トーン ＋ 横スライド 改修案
+   ===================================================================== */
+:root {
+  --bg-page: #f8fafc;
+  --bg-grad: linear-gradient(160deg, #ffffff 0%, #f8fafc 55%, #f3e8ff 100%);
+  --bg-card: #ffffff;
+  --text-main: #1e1b4b;
+  --text-muted: #64748b;
+  --border-light: #e2e8f0;
+}
+
+body {
+  background: var(--bg-grad);
+  color: var(--text-main);
+}
+
+/* 明るいトーンのヒーローヘッダー */
+.hero-header.hero-bright-tone {
+  background:
+    radial-gradient(circle at 88% 14%, rgba(254, 240, 138, 0.45) 0%, transparent 42%),
+    radial-gradient(circle at 12% 85%, rgba(186, 230, 253, 0.42) 0%, transparent 48%),
+    linear-gradient(155deg, #ffffff 0%, #faf5ff 55%, #eff6ff 100%);
+  color: #1e1b4b;
+  padding: 14px 18px 18px;
+  border-bottom: 1.5px solid #e2e8f0;
+  box-shadow: 0 8px 24px rgba(30, 27, 75, 0.06);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* 濃い背景用の光のスイープや暗いオーバーレイを無効化 */
+.hero-header.hero-bright-tone::before,
+.hero-header.hero-bright-tone::after {
+  display: none;
+  animation: none;
+}
+
+.hero-header.hero-bright-tone .hero-logo-watermark {
+  opacity: 0.08;
+  filter: none;
+}
+
+.hero-header.hero-bright-tone .hero-badge {
+  background: #f3e8ff;
+  border: 1px solid #d8b4fe;
+  color: #6b21a8;
+  backdrop-filter: none;
+}
+
+.hero-header.hero-bright-tone .live-pill {
+  background: #ecfdf5;
+  border: 1px solid #6ee7b7;
+  color: #065f46;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.hero-header.hero-bright-tone .hero-title-group {
+  border-left: 4px solid #7c3aed;
+  margin-bottom: 10px;
+}
+
+.hero-header.hero-bright-tone .hero-title {
+  color: #1e1b4b;
+  text-shadow: none;
+}
+
+.hero-header.hero-bright-tone .hero-title-year {
+  background: linear-gradient(135deg, #db2777 0%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: none;
+}
+
+.hero-header.hero-bright-tone .hero-subtitle-line {
+  color: #475569;
+}
+
+.hero-header.hero-bright-tone .hero-subtitle-chip {
+  background: #e0e7ff;
+  border: 1px solid #c7d2fe;
+  color: #3730a3;
+}
+
+/* 横スライド（カルーセル）コンテナ */
+.fv-hslider-wrap {
+  margin-top: 10px;
+  position: relative;
+}
+
+.fv-hslider-track {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+
+.fv-hslider-track::-webkit-scrollbar {
+  display: none;
+}
+
+.fv-hslide-card {
+  flex: 0 0 86%;
+  max-width: 420px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  text-decoration: none;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  background: #ffffff;
+  color: #1e1b4b;
+  border: 1.5px solid #e2e8f0;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.fv-hslide-card:hover {
+  transform: translateY(-1px);
+  border-color: #c084fc;
+}
+
+.fv-hslide-card.is-video {
+  background: linear-gradient(135deg, #fffbeb 0%, #ffffff 65%, #fdf2f8 100%);
+  border-color: #fde68a;
+}
+
+.fv-hslide-card.is-rule {
+  background: linear-gradient(135deg, #f5f3ff 0%, #ffffff 70%);
+  border-color: #ddd6fe;
+}
+
+.fv-hslide-card.is-test {
+  background: linear-gradient(135deg, #ecfeff 0%, #ffffff 70%);
+  border-color: #bae6fd;
+}
+
+.fv-hslide-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fv-hslide-tag {
+  font-size: 0.68rem;
+  font-weight: 900;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.fv-hslide-card.is-video .fv-hslide-tag {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.fv-hslide-card.is-rule .fv-hslide-tag {
+  background: #ede9fe;
+  color: #5b21b6;
+}
+
+.fv-hslide-card.is-test .fv-hslide-tag {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.fv-hslide-action {
+  font-size: 0.76rem;
+  font-weight: 900;
+  color: #7c3aed;
+  white-space: nowrap;
+}
+
+.fv-hslide-title {
+  font-size: 0.98rem;
+  font-weight: 900;
+  color: #1e1b4b;
+  line-height: 1.3;
+}
+
+.fv-hslide-desc {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #475569;
+  line-height: 1.4;
+}
+
+.fv-hslider-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.fv-hslider-dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: #cbd5e1;
+  cursor: pointer;
+  transition: width 0.2s ease, background 0.2s ease;
+}
+
+.fv-hslider-dot.is-active {
+  width: 18px;
+  background: #7c3aed;
+}
+
+/* 明るい背景に合わせたポディウム枠と応援バナーの境界調整 */
+.hero-header.hero-bright-tone .cheer-spotlight-banner {
+  background: #ffffff;
+  border: 1.5px solid #e9d5ff;
+  box-shadow: 0 4px 14px rgba(109, 40, 217, 0.06);
+}
+
+.hero-header.hero-bright-tone .podium-banner {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1.5px solid #e2e8f0;
+  backdrop-filter: none;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+}
+
+.hero-header.hero-bright-tone .podium-heading {
+  color: #1e1b4b;
+}
+
+.hero-header.hero-bright-tone .podium-heading-sub {
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #475569;
+}
+
+/* 投影モード時は横スライドを非表示 */
+body.projector-mode .fv-hslider-wrap {
+  display: none !important;
+}
+
+@media (max-width: 640px) {
+  .hero-header.hero-bright-tone {
+    padding: 11px 12px 14px;
+  }
+  .fv-hslide-card {
+    flex: 0 0 88%;
+    padding: 10px 12px;
+  }
+  .fv-hslide-title {
+    font-size: 0.9rem;
+  }
+  .fv-hslide-desc {
+    font-size: 0.7rem;
+  }
+}
   </style>
   <script>
     window.__earlySwitchTab = function (tabName) {
@@ -8640,95 +8908,101 @@ html, body {
 </head>
 <body>
   <div id="modalSwipeBackHint" class="modal-swipe-back-hint" aria-hidden="true">→ 右スワイプで閉じる</div>
-  <header class="hero-header">
-    <img class="hero-logo-watermark" src="logo.png" alt="" aria-hidden="true" />
-    <div class="hero-inner">
-      <div class="hero-top">
-        <div class="hero-main-block">
-          <div class="hero-badge-row">
-            <div class="hero-status-left">
-              <span class="hero-badge">🏁 NARA PINEWOOD DERBY 2027</span>
-            </div>
-            <span class="live-pill" id="liveSyncPill">
-              <span class="live-dot local" id="liveSyncDot"></span>
-              <span id="liveSyncText">リアルタイム同期準備中</span>
-            </span>
+<header class="hero-header hero-bright-tone">
+  <img class="hero-logo-watermark" src="logo.png" alt="" aria-hidden="true" />
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div class="hero-main-block">
+        <div class="hero-badge-row">
+          <div class="hero-status-left">
+            <span class="hero-badge">🏁 NARA PINEWOOD DERBY 2027</span>
           </div>
+          <span class="live-pill" id="liveSyncPill">
+            <span class="live-dot local" id="liveSyncDot"></span>
+            <span id="liveSyncText">リアルタイム同期準備中</span>
+          </span>
+        </div>
 
-          <div class="hero-title-group">
-            <h1 class="hero-title"><span class="hero-title-year">2027</span>奈良パインウッドダービー 🏆</h1>
-            <div class="hero-subtitle-line">
-              <span class="hero-subtitle-chip">LIVE BOARD</span>
-              <span>みんなで応援📣 リアルタイム大会速報ボード</span>
-            </div>
+        <div class="hero-title-group">
+          <h1 class="hero-title"><span class="hero-title-year">2027</span>奈良パインウッドダービー 🏆</h1>
+          <div class="hero-subtitle-line">
+            <span class="hero-subtitle-chip">LIVE BOARD</span>
+            <span>みんなで応援📣 リアルタイム大会速報ボード</span>
           </div>
+        </div>
 
-          <div class="hero-actions-bar">
-            <button type="button" class="cheer-trigger-btn" onclick="openCheerModal(event)">💌 <span class="cheer-label-full">応援メッセージを送る</span><span class="cheer-label-short">応援を送る</span></button>
-            <button type="button" class="projector-btn" id="projectorModeBtn" onclick="toggleProjectorMode()">📽️ 投影モード</button>
-            <span class="proj-swipe-back-hint" id="projSwipeBackHint">👉 右スワイプで通常モードへ</span>
-          </div>
+        <div class="hero-actions-bar">
+          <button type="button" class="cheer-trigger-btn" onclick="openCheerModal(event)">💌 <span class="cheer-label-full">応援メッセージを送る</span><span class="cheer-label-short">応援を送る</span></button>
+          <button type="button" class="projector-btn" id="projectorModeBtn" onclick="toggleProjectorMode()">📽️ 投影モード</button>
+          <span class="proj-swipe-back-hint" id="projSwipeBackHint">👉 右スワイプで通常モードへ</span>
+        </div>
 
-          <div class="hero-rule-showcase-row" aria-label="ルール解説動画・ルールブック案内">
-            <a class="hero-video-showcase-tab" href="guide.html">
-              <div class="hv-left-wrap">
-                <span class="hv-play-badge" aria-hidden="true"><span class="hv-play-ring"></span>▶</span>
-                <div class="hv-text-col">
-                  <div class="hv-kicker-row">
-                    <span class="hv-pill">🎬 60秒アニメ解説</span>
-                    <span class="hv-pill-sub">初めての方におすすめ</span>
-                  </div>
-                  <div class="hv-title">動くルール＆<em>速報ボード解説動画</em></div>
-                  <div class="hv-desc">レース分岐・刺客・デザイン賞・チーム平均点をわかりやすく紹介！</div>
-                </div>
+        <!-- 横スライド案内（左右スワイプ＆ドットタップ対応） -->
+        <div class="fv-hslider-wrap" aria-label="大会ガイド・テスト案内スライド">
+          <div class="fv-hslider-track" id="fvHeroSliderTrack" onscroll="syncFvSliderDots()">
+            <a class="fv-hslide-card is-video" href="guide.html">
+              <div class="fv-hslide-top">
+                <span class="fv-hslide-tag">🎬 60秒アニメ解説</span>
+                <span class="fv-hslide-action">再生する ›</span>
               </div>
-              <span class="hv-cta-pill">▶ 再生する ›</span>
+              <div class="fv-hslide-title">動くルール＆速報ボード解説動画</div>
+              <div class="fv-hslide-desc">レース分岐・刺客・デザイン賞・チーム平均点をわかりやすく紹介</div>
             </a>
 
-            <a class="hero-static-rule-tab" href="#rulebook-modal" onclick="openRuleModal(event)" title="文字と図解で読むルールブックを開く">
-              <span class="hsr-ico" aria-hidden="true">📖</span>
-              <span class="hsr-title">ルールブック</span>
-              <span class="hsr-sub">（静止・文字版）</span>
-            </a>
+            <button type="button" class="fv-hslide-card is-rule" onclick="openRuleModal(event)">
+              <div class="fv-hslide-top">
+                <span class="fv-hslide-tag">📖 ルールブック</span>
+                <span class="fv-hslide-action">開く ›</span>
+              </div>
+              <div class="fv-hslide-title">かんたんルール・レース形式・当日進行</div>
+              <div class="fv-hslide-desc">文字と図解で落ち着いて確認したい方はこちら</div>
+            </button>
+
+            <button type="button" class="fv-hslide-card is-test" id="prelaunchTestGuideBtn" data-prelaunch-only="true" onclick="openTestGuideModal(event)">
+              <div class="fv-hslide-top">
+                <span class="fv-hslide-tag">🧪 TEST公開中</span>
+                <span class="fv-hslide-action">体験する ›</span>
+              </div>
+              <div class="fv-hslide-title">仮想シミュレーション＆写真登録テスト</div>
+              <div class="fv-hslide-desc">88台サンプル試走やスマホ写真登録の即時反映をお試しいただけます</div>
+            </button>
+          </div>
+
+          <div class="fv-hslider-dots" id="fvHeroSliderDots" aria-hidden="true">
+            <button type="button" class="fv-hslider-dot is-active" onclick="scrollFvSliderTo(0)"></button>
+            <button type="button" class="fv-hslider-dot" onclick="scrollFvSliderTo(1)"></button>
+            <button type="button" class="fv-hslider-dot" onclick="scrollFvSliderTo(2)"></button>
           </div>
         </div>
-      </div>
-
-      <!-- PRELAUNCH_TEST_GUIDE_BTN_START（本番当日はこのブロックごと削除、またはJSの ENABLE_PRELAUNCH_TEST_GUIDE = false で安全に非表示にできます） -->
-      <div class="prelaunch-guide-bar-wrap" id="prelaunchTestGuideBar" data-prelaunch-only="true">
-        <button type="button" class="prelaunch-blink-btn" id="prelaunchTestGuideBtn" onclick="openTestGuideModal(event)">
-          <span class="prelaunch-blink-pill">TEST公開中</span>
-          <span class="prelaunch-blink-text">🧪 テスト公開中の使い方はこちら（仮想シミュレーション＆📸スマホ写真登録→即反映を体験！）</span>
-          <span class="prelaunch-blink-arrow" aria-hidden="true">›</span>
-        </button>
-      </div>
-      <!-- PRELAUNCH_TEST_GUIDE_BTN_END -->
-
-      <div class="cheer-spotlight-banner" id="cheerSpotlightBanner" aria-live="polite">
-        <div class="cheer-spot-top">
-          <span class="cheer-spot-badge">💌 みんなの応援メッセージ</span>
-          <div class="cheer-spot-meta-right">
-            <span class="cheer-queue-pill" id="cheerQueueBadge">待機: 0件</span>
-          </div>
-        </div>
-        <div class="cheer-spot-body">
-          <div class="cheer-spot-msg" id="cheerSpotMessage">会場外のご家族・サポーターからの応援メッセージを募集中！上の「💌 応援メッセージを送る」から送信できます。</div>
-          <div class="cheer-spot-author" id="cheerSpotAuthor">2027PWD実行委員長 KAZZY</div>
-        </div>
-        <div class="cheer-progress-track">
-          <div class="cheer-progress-fill" id="cheerProgressFill"></div>
-        </div>
-      </div>
-
-      <div class="podium-banner banner-mode-ranking" id="heroShowcaseBanner">
-        <div class="podium-heading" id="heroShowcaseHeading">
-          <span>🏆 ただいまの上位優秀者（総合スコアTOP3）</span>
-          <span class="podium-heading-sub">レースpt＋デザイン賞反映（全4部門・<span class="js-team-count-num">11</span>チーム）</span>
-        </div>
-        <div class="podium-grid" id="topThreeShowcase"></div>
       </div>
     </div>
-  </header>
+
+    <!-- 既存の応援バナー・TOP3ショーケースはそのまま維持 -->
+    <div class="cheer-spotlight-banner" id="cheerSpotlightBanner" aria-live="polite">
+      <div class="cheer-spot-top">
+        <span class="cheer-spot-badge">💌 みんなの応援メッセージ</span>
+        <div class="cheer-spot-meta-right">
+          <span class="cheer-queue-pill" id="cheerQueueBadge">待機: 0件</span>
+        </div>
+      </div>
+      <div class="cheer-spot-body">
+        <div class="cheer-spot-msg" id="cheerSpotMessage">会場外のご家族・サポーターからの応援メッセージを募集中！上の「💌 応援メッセージを送る」から送信できます。</div>
+        <div class="cheer-spot-author" id="cheerSpotAuthor">2027PWD実行委員長 KAZZY</div>
+      </div>
+      <div class="cheer-progress-track">
+        <div class="cheer-progress-fill" id="cheerProgressFill"></div>
+      </div>
+    </div>
+
+    <div class="podium-banner banner-mode-ranking" id="heroShowcaseBanner">
+      <div class="podium-heading" id="heroShowcaseHeading">
+        <span>🏆 ただいまの上位優秀者（総合スコアTOP3）</span>
+        <span class="podium-heading-sub">レースpt＋デザイン賞反映（全4部門・<span class="js-team-count-num">11</span>チーム）</span>
+      </div>
+      <div class="podium-grid" id="topThreeShowcase"></div>
+    </div>
+  </div>
+</header>
 
   <main class="container">
     <section id="projectorDashboard" aria-label="プロジェクター投影用スタジアム演出ボード">
@@ -11432,7 +11706,34 @@ const DEFAULT_TEST_LEADER_MATCHES = {"指導者 第1レース 第1試合": {"mat
       });
       updateRacePreview();
     }
+    
+function scrollFvSliderTo(index) {
+  const track = document.getElementById("fvHeroSliderTrack");
+  if (!track) return;
+  const cards = track.querySelectorAll(".fv-hslide-card");
+  if (!cards[index]) return;
+  track.scrollTo({ left: cards[index].offsetLeft - track.offsetLeft, behavior: "smooth" });
+}
 
+function syncFvSliderDots() {
+  const track = document.getElementById("fvHeroSliderTrack");
+  const dots = document.querySelectorAll("#fvHeroSliderDots .fv-hslider-dot");
+  if (!track || !dots.length) return;
+  const cards = Array.from(track.querySelectorAll(".fv-hslide-card"));
+  if (!cards.length) return;
+  const currentLeft = track.scrollLeft;
+  let nearestIdx = 0;
+  let minDiff = Infinity;
+  cards.forEach((card, idx) => {
+    const diff = Math.abs((card.offsetLeft - track.offsetLeft) - currentLeft);
+    if (diff < minDiff) {
+      minDiff = diff;
+      nearestIdx = idx;
+    }
+  });
+  dots.forEach((dot, idx) => dot.classList.toggle("is-active", idx === nearestIdx));
+}
+    
     function detectDivisionFromRaceKey(raceKey) {
       if (!raceKey) return "";
       if (raceKey.includes("ビーバー")) return "ビーバー";
