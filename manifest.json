@@ -8,22 +8,16 @@
 "orientation": "portrait",
 "background_color": "#fdf4ff",
 "theme_color": "#6d28d9",
-  "icons": [
+ "icons": [
     {
       "src": "./firstview-share-2027.png",
-      "sizes": "192x192",
+      "sizes": "453x453",
       "type": "image/png",
       "purpose": "any"
     },
     {
       "src": "./firstview-share-2027.png",
-      "sizes": "334x336",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./firstview-share-2027.png",
-      "sizes": "334x336",
+      "sizes": "453x453",
       "type": "image/png",
       "purpose": "maskable"
     }
