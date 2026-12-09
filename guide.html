@@ -3024,7 +3024,133 @@
       #recModeBtn { display: none; }
       .dots-nav { width: 100%; justify-content: center; gap: 4px; flex-wrap: wrap; }
       .dot-btn { width: 23px; height: 23px; font-size: 0.75rem; }
-    }
+    /* 全スライド共通：スマホ縦画面（100dvh）1画面収まり最適化 */
+      .slide { display: none !important; padding: 8px 8px 8px; gap: 6px; }
+      .slide.active { display: flex !important; flex-direction: column; justify-content: space-between; }
+      .s-head { margin-bottom: 5px; gap: 5px; }
+      .s-badge { font-size: 0.72rem; padding: 2px 8px; }
+      .s-title { font-size: clamp(0.98rem, 4.1vw, 1.14rem); line-height: 1.2; }
+      .s-counter { font-size: 0.72rem; padding: 2px 8px; }
+      .glass-card { border-radius: 12px; }
+      .tentative-note { font-size: 0.72rem; padding: 5px 8px; line-height: 1.28; }
+
+      /* スライド1〜5 */
+      .s1-hero-title { font-size: clamp(1.28rem, 5.5vw, 1.56rem); }
+      .s1-hero-title .year { font-size: clamp(1.38rem, 6vw, 1.7rem); }
+      .s1-goal-card { padding: 7px 9px; gap: 8px; }
+      .s1-goal-ico { font-size: 1.4rem; }
+      .s1-goal-h { font-size: 0.94rem; }
+      .s1-goal-p, .s1-pillar-p { font-size: 0.74rem; line-height: 1.25; }
+      .s1-pillar { padding: 6px 6px; gap: 2px; }
+      .s1-pillar-ico { font-size: 1.25rem; }
+      .s1-pillar-h { font-size: 0.86rem; }
+      .s2-full-panel { padding: 8px 8px; gap: 6px; }
+      .s2-panel-head { font-size: 0.82rem; }
+      .s2-gauge-card { padding: 5px 6px; }
+      .s2-g-lbl { font-size: 0.72rem; }
+      .s2-g-val { font-size: 1.18rem; }
+      .s2-gauge-card.free .s2-g-val { font-size: 0.96rem; padding: 1px 0; }
+      .s2-oil-badge { font-size: 0.78rem; padding: 6px 8px; }
+      .s3-svg-box svg { max-height: 24dvh; }
+      .s3-dest-card { padding: 7px 8px; gap: 3px; }
+      .s3-dest-h { font-size: 0.9rem; }
+      .s3-dest-p { font-size: 0.74rem; }
+      .s3-pt-chip { font-size: 0.76rem; padding: 4px 2px; }
+      .s4-col { padding: 7px 8px; gap: 4px; }
+      .s4-col-title { font-size: 0.94rem !important; }
+      .s4-pt-banner { padding: 4px 8px; font-size: 0.76rem; }
+      .s4-b-item { padding: 4px 7px; font-size: 0.73rem; line-height: 1.22; }
+      .s4-bracket-svg { min-height: 76px; max-height: 92px; }
+      .s5g-panel { padding: 8px 8px; gap: 6px; }
+      .s5g-lead { font-size: 0.76rem; padding: 6px 8px; line-height: 1.28; }
+      .s5g-car-svg { max-width: 84px; }
+      .s5g-div-name { font-size: 0.82rem; }
+      .s5g-converge { height: 14px; }
+      .s5g-trophy { padding: 6px 10px; }
+      .s5g-trophy-txt { font-size: 0.98rem; }
+
+      /* スライド6〜10（刺客・デザイン賞・チーム戦・推し指導者・4ステップ） */
+      .s3-shikaku-card { padding: 7px 8px; gap: 5px; }
+      .s6-shikaku-svg { max-height: 165px; }
+      .s6-leader-side-svg { height: 112px; }
+      .s3-sh-point { padding: 6px 8px; font-size: 0.73rem; line-height: 1.25; }
+      .s3-sh-point strong { font-size: 0.8rem; }
+      .s5-grid, .s6-grid, .s7-grid { gap: 5px; }
+      .s5-neon-card { padding: 6px 7px; gap: 3px; }
+      .s5-neon-card.cool .s5-cat-title, .s5-neon-card.cute .s5-cat-title { font-size: 0.94rem !important; }
+      .s5-neon-card.cool .s5-cat-desc, .s5-neon-card.cute .s5-cat-desc { font-size: 0.68rem; line-height: 1.22; }
+      .s5-gold-seal .seal-pts { font-size: 0.82rem !important; }
+      .s5-gold-seal .seal-sub { font-size: 0.64rem !important; }
+      .s5-right-panel, .s6-left, .s6-right, .s7-left, .s7-right { padding: 6px 7px; gap: 4px; }
+      .s5-ballot-row { padding: 4px 7px; gap: 6px; }
+      .s5-ballot-title { font-size: 0.78rem !important; }
+      .s5-ballot-sub, .s5-rule-box { font-size: 0.7rem !important; line-height: 1.24 !important; padding: 5px 8px; }
+      .s6-table { font-size: 0.68rem; border-spacing: 0 1px; }
+      .s6-table th, .s6-table td { padding: 2px 3px; }
+      .s6-table .s6-pt-num { font-size: 0.74rem; }
+      .s6-formula-box { padding: 6px 7px; }
+      .s6-f-top, .s6-f-bot { font-size: 0.72rem; }
+      .s6-f-ans { font-size: 0.82rem !important; margin-top: 2px; }
+      .s6-f-note, .s6-b-card, .s7-mode, .s7-info-pill { font-size: 0.68rem; line-height: 1.22; padding: 4px 6px; }
+      .s7-staircase { min-height: 76px; height: 80px; max-height: 88px; }
+      .s2-steps-panel { padding: 8px 8px; gap: 6px; }
+      .s2-step { padding: 7px 7px; gap: 2px; }
+      .s2-step-num { width: 24px; height: 24px; font-size: 0.8rem; }
+      .s2-step-ico { font-size: 1.2rem; }
+      .s2-step-h { font-size: 0.84rem; }
+      .s2-step-p { font-size: 0.72rem; line-height: 1.26; }
+
+      /* スライド11〜13（当日タイムライン・速報ボード案内） */
+      .s8-grid { gap: 5px; }
+      .s8-tl-list, .s8-tl-group { gap: 4px; }
+      .s8-t-card { padding: 5px 7px; gap: 2px; }
+      .s8-clock { font-size: 0.7rem; padding: 1px 7px; }
+      .s8-t-h { font-size: 0.76rem; line-height: 1.22; }
+      .s8-t-p { font-size: 0.68rem; line-height: 1.22; margin-top: 1px; }
+      .s8-roles { padding: 6px 7px; gap: 4px; }
+      .s8-roles-head, .s8-roles-foot { font-size: 0.76rem !important; }
+      .s8-role-row { padding: 4px 6px; font-size: 0.7rem; }
+      .s8-role-pill { font-size: 0.68rem; padding: 1px 6px; }
+      .s9-grid, .s9-grid > .s9-feat-stack, .s9-grid > .s9-feat-stack > .s9-feat-stack { gap: 5px; }
+      .s9-feat { padding: 7px 8px; gap: 7px; }
+      .s9-feat-ico { font-size: 1.25rem; }
+      .s9-feat-h { font-size: 0.84rem; line-height: 1.2; }
+      .s9-feat-p { font-size: 0.72rem; line-height: 1.26; margin-top: 1px; }
+      .s9-btn { font-size: 0.82rem !important; padding: 8px 10px; }
+
+      /* 下部コントロールバー：2ボタンのみ */
+      .control-bar { padding: 4px 6px; gap: 4px; }
+      .ctrl-btn { font-size: 0.74rem; padding: 4px 8px; }
+```[cite: 13]
+
+### 2. カウンター表記の統一（HTML内の該当箇所のみ）
+
+スライド2〜5の `<span class="s-counter">` を全13枚に合わせて `/ 13` に揃えます[cite: 13]。
+
+```html
+<span class="s-counter">02 / 13</span>
+<span class="s-counter">03 / 13</span>
+<span class="s-counter">04 / 13</span>
+<span class="s-counter">05 / 13</span>
+```[cite: 13]
+
+### 3. `<script>` 内の不要なDOM参照削除
+
+`guide (1).html` の `<script>` 冒頭付近にある、削除済みの要素を参照している行を消すか、そのままでも動くように以下のように書き換えます[cite: 13]。
+
+```javascript
+    const stageOuter = document.getElementById("stageOuter");
+    const stageCanvas = document.getElementById("stageCanvas");
+    const progressFill = document.getElementById("topProgressFill");
+    const controlBar = document.getElementById("controlBar");
+    const viewport = document.getElementById("slidesViewport");
+```[cite: 13]
+
+<ElicitationsGroup message="次の確認や対応をお選びください:">
+  <Elicitation label="CSSを当てたのに長い" query="上記のCSSを追加してもまだ縦にはみ出すスライドがある場合、どこを調整すればよいですか？"/>
+  <Elicitation label="PC表示も確認したい" query="スマホ向けのCSSを追加したことで、PCや横画面での表示に影響は出ますか？"/>
+</ElicitationsGroup>
+      }
   </style>
 </head>
 <body>
