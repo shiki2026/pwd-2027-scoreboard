@@ -3120,37 +3120,6 @@
 
       /* 下部コントロールバー：2ボタンのみ */
       .control-bar { padding: 4px 6px; gap: 4px; }
-      .ctrl-btn { font-size: 0.74rem; padding: 4px 8px; }
-```[cite: 13]
-
-### 2. カウンター表記の統一（HTML内の該当箇所のみ）
-
-スライド2〜5の `<span class="s-counter">` を全13枚に合わせて `/ 13` に揃えます[cite: 13]。
-
-```html
-<span class="s-counter">02 / 13</span>
-<span class="s-counter">03 / 13</span>
-<span class="s-counter">04 / 13</span>
-<span class="s-counter">05 / 13</span>
-```[cite: 13]
-
-### 3. `<script>` 内の不要なDOM参照削除
-
-`guide (1).html` の `<script>` 冒頭付近にある、削除済みの要素を参照している行を消すか、そのままでも動くように以下のように書き換えます[cite: 13]。
-
-```javascript
-    const stageOuter = document.getElementById("stageOuter");
-    const stageCanvas = document.getElementById("stageCanvas");
-    const progressFill = document.getElementById("topProgressFill");
-    const controlBar = document.getElementById("controlBar");
-    const viewport = document.getElementById("slidesViewport");
-```[cite: 13]
-
-<ElicitationsGroup message="次の確認や対応をお選びください:">
-  <Elicitation label="CSSを当てたのに長い" query="上記のCSSを追加してもまだ縦にはみ出すスライドがある場合、どこを調整すればよいですか？"/>
-  <Elicitation label="PC表示も確認したい" query="スマホ向けのCSSを追加したことで、PCや横画面での表示に影響は出ますか？"/>
-</ElicitationsGroup>
-      }
   </style>
 </head>
 <body>
