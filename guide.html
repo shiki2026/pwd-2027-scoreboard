@@ -3023,7 +3023,104 @@
       .ctrl-select { font-size: 0.78rem; padding: 4px 7px; border-radius: 8px; }
       #recModeBtn { display: none; }
       .dots-nav { width: 100%; justify-content: center; gap: 4px; flex-wrap: wrap; }
-      .dot-btn { width: 23px; height: 23px; font-size: 0.75rem; }
+      .dot-btn { width: 23px; height: 23px; font-size: 0.75rem; }      .deck-shell {
+        width: 100%;
+        height: auto;
+        min-height: 100dvh;
+        padding: 8px;
+        gap: 8px;
+        justify-content: flex-start;
+      }
+      .stage-outer {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        min-height: calc(100dvh - 68px);
+        aspect-ratio: auto !important;
+        border-radius: 16px;
+      }
+      .stage-canvas {
+        position: relative !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: calc(100dvh - 68px);
+        transform: none !important;
+        overflow: visible !important;
+      }
+      .slides-viewport {
+        position: relative !important;
+        width: 100% !important;
+        height: auto !important;
+      }
+      .slide {
+        position: relative !important;
+        inset: auto !important;
+        width: 100% !important;
+        height: auto !important;
+        display: none !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+        padding: 12px 10px !important;
+        gap: 8px !important;
+      }
+      .slide.active {
+        display: flex !important;
+        flex-direction: column !important;
+      }
+      .slide * {
+        max-width: 100%;
+      }
+      .s-head {
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 6px;
+      }
+      .s-title {
+        font-size: 1.15rem !important;
+        line-height: 1.25 !important;
+      }
+      .s1-hero-title {
+        font-size: 1.45rem !important;
+        white-space: normal !important;
+      }
+      .s1-hero-title .year {
+        font-size: 1.55rem !important;
+      }
+      .s1-goals-grid,
+      .s1-pillars,
+      .s2-gauge-grid,
+      .s2-bottom-rules,
+      .s3-v-layout,
+      .s4-two-grid,
+      .s5g-div-grid,
+      .s6-detail-stage,
+      .s3-sh-group,
+      .s5-grid,
+      .s5-left-stack,
+      .s6-grid,
+      .s6-bonus-pair,
+      .s7-grid,
+      .s7-modes,
+      .s2-steps-row,
+      .s8-grid,
+      .s9-grid {
+        grid-template-columns: 1fr !important;
+        display: grid !important;
+        gap: 8px !important;
+      }
+      .s3-svg-box svg,
+      .s6-shikaku-svg,
+      .s6-leader-side-svg,
+      .s4-bracket-svg {
+        width: 100% !important;
+        height: auto !important;
+        max-height: 220px;
+      }
+      .s9-phone-wrap {
+        display: none !important;
+      }
+
     /* 全スライド共通：スマホ縦画面（100dvh）1画面収まり最適化 */
       .slide { display: none !important; padding: 8px 8px 8px; gap: 6px; }
       .slide.active { display: flex !important; flex-direction: column; justify-content: space-between; }
