@@ -1,0 +1,30 @@
+:root {
+  --bg-page: #f8fafc;
+  --bg-grad: linear-gradient(160deg, #ffffff 0%, #f8fafc 55%, #f3e8ff 100%);
+  --bg-card: #ffffff;
+  --text-main: #1e1b4b;
+  --text-muted: #64748b;
+  --border-light: #e2e8f0;
+  --pink: #db2777;
+  --purple: #7c3aed;
+  --indigo: #4338ca;
+  --amber: #f59e0b;
+  --shadow: 0 10px 28px rgba(109, 40, 217, 0.08);
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  overscroll-behavior-x: none;
+  touch-action: pan-y;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+  background: var(--bg-grad);
+  color: var(--text-main);
+  line-height: 1.55;
+  min-height: 100vh;
+}
