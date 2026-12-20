@@ -1,0 +1,35 @@
+/* === Club Header Rotating Watermark (Scout / Leader / Team Modal) === */
+.scout-profile-hero {
+  position: relative;
+  overflow: hidden;
+}
+.scout-profile-hero > .scout-profile-hero-top {
+  position: relative;
+  z-index: 2;
+}
+@keyframes clubHeaderLogoSpinCw {
+  from { transform: translateY(-50%) rotate(0deg); }
+  to   { transform: translateY(-50%) rotate(360deg); }
+}
+.club-header-watermark {
+  position: absolute;
+  right: 54px;
+  top: 50%;
+  width: 112px;
+  height: 112px;
+  object-fit: contain;
+  opacity: 0.24;
+  pointer-events: none;
+  z-index: 1;
+  transform-origin: center center;
+  animation: clubHeaderLogoSpinCw 28s linear infinite;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.16));
+}
+@media (max-width: 640px) {
+  .club-header-watermark {
+    right: 44px;
+    width: 86px;
+    height: 86px;
+    opacity: 0.22;
+  }
+}
