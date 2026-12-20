@@ -1,0 +1,2551 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027奈良パインウッドダービー大会速報ボード | リアルタイム速報＆イベントボード</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="2027奈良パインウッドダービー大会速報ボード" />
+  <meta property="og:title" content="2027奈良パインウッドダービー大会速報ボード | リアルタイム速報＆イベントボード" />
+  <meta property="og:description" content="みんなで応援📣パインウッドダービー！リアルタイム速報・個人＆チーム順位・デザイン賞・指導者レースを配信中。" />
+  <meta property="og:url" content="https://shiki2026.github.io/pwd-2027-scoreboard/" />
+  <meta property="og:image" content="https://shiki2026.github.io/pwd-2027-scoreboard/firstview-share-2027.png" />
+  <meta property="og:image:secure_url" content="https://shiki2026.github.io/pwd-2027-scoreboard/firstview-share-2027.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="2027奈良パインウッドダービー大会速報ボード" />
+  <meta name="twitter:description" content="みんなで応援📣パインウッドダービー！リアルタイム速報・順位・応援メッセージを配信中。" />
+  <meta name="twitter:image" content="https://shiki2026.github.io/pwd-2027-scoreboard/firstview-share-2027.png" />
+  <!-- PWA・ホーム画面アイコン＆全画面起動設定（firstview-share-2027.png） -->
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./firstview-share-2027.png" />
+  <link rel="apple-touch-icon" href="./firstview-share-2027.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="2027PWD速報" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#6d28d9" />
+
+  <link rel="stylesheet" href="./assets/css/tokens.css" />
+  <link rel="stylesheet" href="./assets/css/board.css" />
+  <link rel="stylesheet" href="./assets/css/projector.css" />
+  <script>
+    window.__earlySwitchTab = function (tabName) {
+      document.querySelectorAll(".tab-btn").forEach(function (btn) {
+        btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
+      });
+      document.querySelectorAll(".fv-hslide-card[data-fvtab]").forEach(function (card) {
+        var isMatch = card.getAttribute("data-fvtab") === tabName;
+        card.classList.toggle("is-current-tab", isMatch);
+        var actEl = card.querySelector(".fv-hslide-action");
+        if (actEl) {
+          if (!actEl.getAttribute("data-default-label")) {
+            actEl.setAttribute("data-default-label", actEl.textContent);
+          }
+          actEl.textContent = isMatch ? "表示中" : actEl.getAttribute("data-default-label");
+        }
+      });
+      document.querySelectorAll(".tab-panel").forEach(function (panel) {
+        panel.classList.toggle("active", panel.id === "tab-" + tabName);
+      });
+    };
+    window.switchTab = function (tabName) {
+      window.__earlySwitchTab(tabName);
+    };
+    /* =====================================================================
+       全プロフィール・全モーダル・投影モード共通：左離脱防止 History API ガード
+       - モーダル／投影モード表示中、OS標準の左端エッジ戻る（popstate）が発動しても
+         サイト外へ離脱せず最前面モーダルを閉じるだけで速報ボードに留まる
+       - モーダル切替やボタン閉じでは history.back() を呼ばない設計のため、
+         連続開閉時の非同期 popstate 競合や誤離脱も防ぐ
+       ===================================================================== */
+    window.armOverlayHistoryGuard = function () {
+      try {
+        if (!window.history || typeof window.history.pushState !== "function") return;
+        if (!window.history.state) {
+          window.history.replaceState({ pwdBoardBase: true }, "", window.location.href);
+        }
+        if (!window.history.state || !window.history.state.pwdOverlayGuard) {
+          window.history.pushState({ pwdOverlayGuard: true }, "", window.location.href);
+        }
+      } catch (_) {}
+    };
+    /* 全画面共通：右スワイプ・戻る操作によるサイト／アプリ離脱を常時防止 */
+(function initGlobalSwipeExitGuard() {
+  function keepBaseGuardState() {
+    try {
+      if (!window.history || typeof window.history.pushState !== "function") return;
+      if (!window.history.state || !window.history.state.pwdGlobalGuard) {
+        window.history.pushState({ pwdGlobalGuard: true }, "", window.location.href);
+      }
+    } catch (_) {}
+  }
+
+  // 初期ロード時および最初のユーザー操作時に履歴ガードをセット
+  keepBaseGuardState();
+  ["pointerdown", "touchstart", "click"].forEach(function (evt) {
+    window.addEventListener(evt, keepBaseGuardState, { passive: true, once: true });
+  });
+
+  // iOS Safari の左端エッジスワイプによる「戻る」遷移を抑止
+  document.addEventListener("touchstart", function (e) {
+    if (!e.touches || e.touches.length !== 1) return;
+    var x = e.touches[0].clientX;
+    if (x <= 28) {
+      e.preventDefault();
+    }
+  }, { passive: false });
+
+  // Android / ブラウザ戻る（popstate）時に離脱させず最前面モーダルを閉じるか現画面に留める
+  window.addEventListener("popstate", function () {
+    var openModals = Array.prototype.slice.call(document.querySelectorAll(".modal-backdrop.open"));
+    if (openModals.length > 0) {
+      var topModal = openModals[openModals.length - 1];
+      topModal.classList.remove("open");
+      keepBaseGuardState();
+      return;
+    }
+    if (document.body && document.body.classList.contains("projector-mode") && typeof window.toggleProjectorMode === "function") {
+      window.toggleProjectorMode();
+      keepBaseGuardState();
+      return;
+    }
+    // 通常画面時は離脱せず履歴を押し戻して留まる
+    keepBaseGuardState();
+  });
+})();
+
+    window.openRuleModal = function (e) {
+      if (e && e.preventDefault) e.preventDefault();
+      window.armOverlayHistoryGuard();
+      var el = document.getElementById("ruleModal");
+      if (el) el.classList.add("open");
+    };
+    window.closeRuleModal = function () {
+      var el = document.getElementById("ruleModal");
+      if (el) el.classList.remove("open");
+    };
+
+    window.RULE_SUBMODAL_KEYS = ["race", "team", "leader", "flow"];
+    window.closeRuleSubModal = function () {
+      window.RULE_SUBMODAL_KEYS.forEach(function (k) {
+        var el = document.getElementById("ruleSubModal-" + k);
+        if (el) el.classList.remove("open");
+      });
+    };
+    window.openRuleSubModal = function (key) {
+      window.closeRuleSubModal();
+      window.armOverlayHistoryGuard();
+      var el = document.getElementById("ruleSubModal-" + key);
+      if (el) {
+        el.classList.add("open");
+        var body = el.querySelector(".rulebook-body");
+        if (body) body.scrollTop = 0;
+      }
+    };
+    window.backToRuleBookTop = function () {
+      window.closeRuleSubModal();
+      var rm = document.getElementById("ruleModal");
+      if (rm) rm.classList.add("open");
+    };
+    window.closeAllRuleModals = function () {
+      window.closeRuleSubModal();
+      var rm = document.getElementById("ruleModal");
+      if (rm) rm.classList.remove("open");
+    };
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        var anySubOpen = window.RULE_SUBMODAL_KEYS.some(function (k) {
+          var el = document.getElementById("ruleSubModal-" + k);
+          return el && el.classList.contains("open");
+        });
+        if (anySubOpen) {
+          window.closeRuleSubModal();
+        }
+      }
+    });
+
+    window.openCheerModal = function (e) {
+      if (e && e.preventDefault) e.preventDefault();
+      window.armOverlayHistoryGuard();
+      if (typeof window.updateCheerCharCount === "function") window.updateCheerCharCount();
+      var el = document.getElementById("cheerModal");
+      if (el) el.classList.add("open");
+    };
+    window.closeCheerModal = function () {
+      var el = document.getElementById("cheerModal");
+      if (el) el.classList.remove("open");
+    };
+
+    function syncProjectorTabLabels() {
+      // 新投影モード（次のレース案内／結果ドーン演出／応援ステージ）では固定ラベル不要
+    }
+    let __lastWasMobileRanking = window.innerWidth <= 768;
+    window.addEventListener("resize", () => {
+      syncProjectorTabLabels();
+      const nowMobileRanking = window.innerWidth <= 768;
+      if (nowMobileRanking !== __lastWasMobileRanking && typeof renderIndividualRanking === "function") {
+        __lastWasMobileRanking = nowMobileRanking;
+        renderIndividualRanking();
+      }
+      if (typeof fitScoutNameButtons === "function") fitScoutNameButtons();
+      if (typeof fitClubLabels === "function") fitClubLabels();
+    });
+
+    let currentProfileLeaderCarNo = "";
+    let pushedLeaderProfileHistoryState = false;
+
+    function closeOtherModalsForLeaderProfile() {
+      ["scoutProfileModal", "teamProfileModal"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.classList.contains("open")) el.classList.remove("open");
+      });
+    }
+
+    function openLeaderProfileModal(carNo) {
+      if (!carNo) return;
+      const leader = (Array.isArray(appState.leaders) ? appState.leaders : DEFAULT_LEADERS)
+        .find(x => x.carNo === carNo);
+      if (!leader) {
+        if (typeof openScoutProfileModal === "function") openScoutProfileModal(carNo);
+        return;
+      }
+
+      closeOtherModalsForLeaderProfile();
+
+      const modal = document.getElementById("leaderProfileModal");
+      const box = document.getElementById("leaderProfileModalBox");
+      if (!modal) return;
+
+      const wasAlreadyOpen = modal.classList.contains("open");
+      currentProfileLeaderCarNo = carNo;
+
+      if (box) {
+        box.style.transform = "";
+        box.style.opacity = "";
+        box.classList.remove(
+          "group-theme-shiki1",
+          "group-theme-kashihara1",
+          "group-theme-kashihara5",
+          "group-theme-ikoma2",
+          "group-theme-takada2",
+          "group-theme-nara4"
+        );
+        const key = typeof getLeaderClubKey === "function" ? getLeaderClubKey(leader.team) : "default";
+        if (key && key !== "default") box.classList.add(`group-theme-${key}`);
+      }
+
+      const roleBadge = document.getElementById("leaderProfileRoleBadge");
+      const carBadge = document.getElementById("leaderProfileCarBadge");
+      const nameHeading = document.getElementById("leaderProfileNameHeading");
+      const machineSub = document.getElementById("leaderProfileMachineSub");
+      const bioText = document.getElementById("leaderProfileBioText");
+
+      if (roleBadge) roleBadge.textContent = "🧢 指導者エキシビション";
+      if (carBadge) carBadge.textContent = `🔢 ${leader.carNo}`;
+      if (nameHeading) nameHeading.textContent = leader.name || "指導者";
+      if (machineSub) {
+        machineSub.textContent = `🏎️ ${leader.machine || "-"} ／ ${leader.team || ""}`;
+      }
+      if (bioText) {
+        bioText.textContent = (leader.intro && leader.intro.trim())
+          ? leader.intro.trim()
+          : `${leader.team}の指導者「${leader.name}」です。マシン「${leader.machine}」で全力走行します！`;
+        bioText.style.animation = "none";
+        void bioText.offsetWidth;
+        bioText.style.animation = "";
+      }
+
+      const photoStage = document.getElementById("leaderProfilePhotoStage");
+      if (photoStage && typeof renderMachinePhotoStageHtml === "function") {
+        photoStage.innerHTML = renderMachinePhotoStageHtml(leader, false);
+      }
+
+      const matches = [];
+      let bestRank = Infinity;
+      Object.values(appState.leaderMatches || {}).forEach(m => {
+        if (!m || !Array.isArray(m.placements)) return;
+        const hit = m.placements.find(pl => pl.carNo === carNo);
+        if (hit) {
+          if (typeof hit.rank === "number" && hit.rank < bestRank) bestRank = hit.rank;
+          matches.push({
+            matchName: m.matchName || "",
+            memo: m.memo || "",
+            time: m.time || "",
+            rank: hit.rank
+          });
+        }
+      });
+
+      const bestRankEl = document.getElementById("leaderProfileBestRank");
+      const matchCountNoteEl = document.getElementById("leaderProfileMatchCountNote");
+      if (bestRankEl) bestRankEl.textContent = bestRank < Infinity ? `${bestRank} 位` : "未出走";
+      if (matchCountNoteEl) matchCountNoteEl.textContent = `記録 ${matches.length}試合`;
+
+      const oshiMap = appState.teamLeaderOshi || {};
+      const bonusMap = appState.teamLeaderBonus || {};
+      const oshiTeams = Object.entries(oshiMap)
+        .filter(([, chosenCar]) => chosenCar === carNo)
+        .map(([teamName]) => `${teamName}（+${Number(bonusMap[teamName] || 0)}pt）`);
+
+      const oshiTeamsEl = document.getElementById("leaderProfileOshiTeams");
+      if (oshiTeamsEl) {
+        oshiTeamsEl.textContent = oshiTeams.length > 0 ? oshiTeams.join(" / ") : "指名なし";
+      }
+
+      const raceListEl = document.getElementById("leaderProfileRaceList");
+      const raceCountEl = document.getElementById("leaderProfileRaceCount");
+      if (raceCountEl) raceCountEl.textContent = `${matches.length}件`;
+      if (raceListEl) {
+        if (matches.length === 0) {
+          raceListEl.innerHTML = `<div class="col-sub-info">まだ指導者レースの着順記録はありません。</div>`;
+        } else {
+          raceListEl.innerHTML = matches.map(item => {
+            const medal = item.rank === 1 ? "🥇 " : item.rank === 2 ? "🥈 " : item.rank === 3 ? "🥉 " : "";
+            return `
+              <div class="scout-record-item">
+                <div class="scout-record-head">
+                  <span>${escapeHtml(item.matchName)}</span>
+                  <span class="pill-tag">${medal}${escapeHtml(String(item.rank))}位</span>
+                </div>
+                <div class="scout-record-body">${escapeHtml(item.memo || "")} ${item.time ? `（${escapeHtml(item.time)}）` : ""}</div>
+              </div>
+            `;
+          }).join("");
+        }
+      }
+
+      if (typeof window.armOverlayHistoryGuard === "function") {
+        window.armOverlayHistoryGuard();
+      }
+      pushedLeaderProfileHistoryState = false;
+
+      modal.classList.add("open");
+      if (box) box.scrollTop = 0;
+    }
+    window.openLeaderProfileModal = openLeaderProfileModal;
+
+    function closeLeaderProfileModal(fromPopState = false) {
+      const modal = document.getElementById("leaderProfileModal");
+      const box = document.getElementById("leaderProfileModalBox");
+      if (!modal) return;
+      modal.classList.remove("open");
+      if (box) {
+        box.style.transition = "";
+        box.style.transform = "";
+        box.style.opacity = "";
+      }
+      currentProfileLeaderCarNo = "";
+      pushedLeaderProfileHistoryState = false;
+    }
+    window.closeLeaderProfileModal = closeLeaderProfileModal;
+
+    function cheerForCurrentLeader() {
+      const carNo = currentProfileLeaderCarNo;
+      const leader = (Array.isArray(appState.leaders) ? appState.leaders : DEFAULT_LEADERS)
+        .find(x => x.carNo === carNo);
+      const label = leader ? `${leader.machine}（${leader.name}）` : carNo;
+      closeLeaderProfileModal();
+      openCheerModal();
+      const targetInp = document.getElementById("cheerTargetInput");
+      if (targetInp && label && !targetInp.value.trim()) {
+        targetInp.value = label;
+      }
+    }
+    window.cheerForCurrentLeader = cheerForCurrentLeader;
+
+    document.addEventListener("DOMContentLoaded", syncProjectorTabLabels);
+  </script>
+
+  <style id="club-header-watermark-style">
+/* === Club Header Rotating Watermark (Modal Header Right Side Only) === */
+.scout-profile-hero {
+  position: relative;
+  overflow: hidden;
+}
+.scout-profile-hero > .scout-profile-hero-top {
+  position: relative;
+  z-index: 2;
+}
+@keyframes clubHeaderLogoSpinCw {
+  from { transform: translateY(-50%) rotate(0deg); }
+  to   { transform: translateY(-50%) rotate(360deg); }
+}
+.club-header-watermark {
+  position: absolute;
+  right: 54px;
+  top: 50%;
+  width: 112px;
+  height: 112px;
+  object-fit: contain;
+  opacity: 0.24;
+  pointer-events: none;
+  z-index: 1;
+  transform-origin: center center;
+  animation: clubHeaderLogoSpinCw 28s linear infinite;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.16));
+}
+@media (max-width: 640px) {
+  .club-header-watermark {
+    right: 44px;
+    width: 86px;
+    height: 86px;
+    opacity: 0.22;
+  }
+}
+  </style>
+</head>
+<body>
+  <div id="modalSwipeBackHint" class="modal-swipe-back-hint" aria-hidden="true">→ 右スワイプで閉じる</div>
+<header class="hero-header hero-bright-tone">
+  <img class="hero-logo-watermark" src="logo.png" alt="" aria-hidden="true" />
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div class="hero-main-block">
+        <div class="hero-badge-row">
+          <div class="hero-status-left">
+            <span class="hero-badge">🏁 NARA PINEWOOD DERBY 2027</span>
+          </div>
+          <span class="live-pill" id="liveSyncPill">
+            <span class="live-dot local" id="liveSyncDot"></span>
+            <span id="liveSyncText">リアルタイム同期準備中</span>
+          </span>
+        </div>
+
+        <div class="hero-title-group">
+          <h1 class="hero-title"><span class="hero-title-year">2027</span>奈良パインウッドダービー 🏆</h1>
+          <div class="hero-subtitle-line">
+            <span class="hero-subtitle-chip">LIVE BOARD</span>
+            <span>みんなで応援📣 リアルタイム大会速報ボード</span>
+          </div>
+        </div>
+
+        <div class="hero-actions-bar">
+          <button type="button" class="cheer-trigger-btn" onclick="openCheerModal(event)">💌 <span class="cheer-label-full">応援メッセージを送る</span><span class="cheer-label-short">応援を送る</span></button>
+          <button type="button" class="projector-btn" id="projectorModeBtn" onclick="toggleProjectorMode()">📽️ 投影モード</button>
+          <span class="proj-swipe-back-hint" id="projSwipeBackHint">👉 右スワイプで通常モードへ</span>
+        </div>
+
+        <!-- 横スライド案内（左右スワイプ＆PC矢印ボタン＆ドットタップ対応・全11タブ） -->
+        <div class="fv-hslider-wrap" aria-label="大会ガイド・クイック移動スライド">
+          <div class="fv-hslider-outer">
+            <button type="button" class="fv-hslider-arrow prev" id="fvSliderPrevBtn" onclick="scrollFvSliderBy(-1)" aria-label="左へスクロール">◀</button>
+            <div class="fv-hslider-track" id="fvHeroSliderTrack" onscroll="syncFvSliderDots()">
+              <a class="fv-hslide-card is-video" href="guide.html">
+                <div class="fv-hslide-top">
+                  <span class="fv-hslide-tag">🎬 60秒アニメ解説</span>
+                  <span class="fv-hslide-action">再生 ›</span>
+                </div>
+                <div class="fv-hslide-title">動くルール＆速報ボード解説動画</div>
+                <div class="fv-hslide-desc">レース分岐・刺客・デザイン賞・平均点を紹介</div>
+              </a>
+
+              <button type="button" class="fv-hslide-card is-rule" onclick="openRuleModal(event)">
+                <div class="fv-hslide-top">
+                  <span class="fv-hslide-tag">📖 ルールブック</span>
+                  <span class="fv-hslide-action">開く ›</span>
+                </div>
+                <div class="fv-hslide-title">かんたんルール・レース形式・当日進行</div>
+                <div class="fv-hslide-desc">文字と図解で落ち着いて確認したい方へ</div>
+              </button>
+
+              <button type="button" class="fv-hslide-card is-test" id="prelaunchTestGuideBtn" data-prelaunch-only="true" onclick="openTestGuideModal(event)">
+                <div class="fv-hslide-top">
+                  <span class="fv-hslide-tag">🧪 TEST公開中</span>
+                  <span class="fv-hslide-action">体験 ›</span>
+                </div>
+                <div class="fv-hslide-title">仮想シミュレーション＆写真登録テスト</div>
+                <div class="fv-hslide-desc">88台サンプル試走や写真登録の即反映をお試し</div>
+              </button>
+
+              <button type="button" class="fv-hslide-card is-ranking is-current-tab" data-fvtab="ranking" onclick="jumpToMainTab('ranking')">
+                <div class="fv-hslide-top">
+                  <span class="fv-hslide-tag">🏆 個人スコア</span>
+                  <span class="fv-hslide-action">表示中</span>
+                </div>
+                <div class="fv-hslide-title">個人ランキング</div>
+                <div class="fv-hslide-desc">全4部門の総合スコア・順位一覧を表示</div>
+              </button>
+
+              <button type="button" class="fv-hslide-card is-team" data-fvtab="team" onclick="jumpToMainTab('team')">
+                <div class="fv-hslide-top">
+                  <span class="fv-hslide-tag">🚩 団体戦</span>
+                  <span class="fv-hslide-action">見る ›</span>
+                </div>
+                <div class="fv-hslide-title">チーム戦ランキング</div>
+                <div class="fv-hslide-desc">全11チームの平均スコア・内訳を比較</div>
+              </button>
+
+              <button type="button" class="fv-hslide-card is-design" data-fvtab="design" onclick="jumpToMainTab('design')">
+                <div class="fv-hslide-top">
+                  <span class="fv-hslide-tag">🎨 デザイン賞</span>
+                  <span class="fv-hslide-action">見る ›</span>
+                </div>
+                <div class="fv-hslide-title">デザイン賞（COOL・CUTE）</div>
+                <div class="fv-hslide-desc">ドット絵アニメで紹介！受賞発表は表彰式で</div>
+              </button>
+
+              <button type="button" class="fv-hslide-card is-history" data-fvtab="history" onclick="jumpToMainTab('history')">
+                <div class="fv-hslide-top">
+                  <span class="fv-hslide-tag">📜 レース履歴</span>
+                  <span class="fv-hslide-action">見る ›</span>
+                </div>
+                <div class="fv-hslide-title">レース履歴・最新結果ドーン！</div>
+                <div class="fv-hslide-desc">直前レース結果ドーン演出＆全試合履歴</div>
+              </button>
+
+              <button type="button" class="fv-hslide-card is-leader" data-fvtab="leader" onclick="jumpToMainTab('leader')">
+                <div class="fv-hslide-top">
+                  <span class="fv-hslide-tag">🧢 指導者レース</span>
+                  <span class="fv-hslide-action">見る ›</span>
+                </div>
+                <div class="fv-hslide-title">指導者レース＆推しボーナス</div>
+                <div class="fv-hslide-desc">個性派ピクセル指導者キャラ＆試合結果</div>
+              </button>
+
+              <button type="button" class="fv-hslide-card is-entries" data-fvtab="entries" onclick="jumpToMainTab('entries')">
+                <div class="fv-hslide-top">
+                  <span class="fv-hslide-tag">🏎️ 出走マシン</span>
+                  <span class="fv-hslide-action">見る ›</span>
+                </div>
+                <div class="fv-hslide-title">エントリーカー一覧</div>
+                <div class="fv-hslide-desc">スカウト＆指導者全88台のマシン・詳細</div>
+              </button>
+
+              <button type="button" class="fv-hslide-card is-announce" data-fvtab="announce" onclick="jumpToMainTab('announce')">
+                <div class="fv-hslide-top">
+                  <span class="fv-hslide-tag">🎙️ 大会アナウンス</span>
+                  <span class="fv-hslide-action">読む ›</span>
+                </div>
+                <div class="fv-hslide-title">大会長挨拶・保護者の皆さまへ</div>
+                <div class="fv-hslide-desc">開催にあたり＆スカウト活動のご案内</div>
+              </button>
+
+              <button type="button" class="fv-hslide-card is-trivia" onclick="openTriviaQuizModal('trivia')">
+                <div class="fv-hslide-top">
+                  <span class="fv-hslide-tag">🧭 豆知識・クイズ</span>
+                  <span class="fv-hslide-action">挑戦 ›</span>
+                </div>
+                <div class="fv-hslide-title">豆知識とクイズ</div>
+                <div class="fv-hslide-desc">PWDの歴史やB-Pからの挑戦状クイズ</div>
+              </button>
+            </div>
+            <button type="button" class="fv-hslider-arrow next" id="fvSliderNextBtn" onclick="scrollFvSliderBy(1)" aria-label="右へスクロール">▶</button>
+          </div>
+
+          <div class="fv-hslider-dots" id="fvHeroSliderDots" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 既存の応援バナー・TOP3ショーケースはそのまま維持 -->
+    <div class="cheer-spotlight-banner" id="cheerSpotlightBanner" aria-live="polite">
+      <div class="cheer-spot-top">
+        <span class="cheer-spot-badge">💌 みんなの応援メッセージ</span>
+        <div class="cheer-spot-meta-right">
+          <span class="cheer-queue-pill" id="cheerQueueBadge">待機: 0件</span>
+        </div>
+      </div>
+      <div class="cheer-spot-body">
+        <div class="cheer-spot-msg" id="cheerSpotMessage">会場外のご家族・サポーターからの応援メッセージを募集中！上の「💌 応援メッセージを送る」から送信できます。</div>
+        <div class="cheer-spot-author" id="cheerSpotAuthor">2027PWD実行委員長 KAZZY</div>
+      </div>
+      <div class="cheer-progress-track">
+        <div class="cheer-progress-fill" id="cheerProgressFill"></div>
+      </div>
+    </div>
+
+    <div class="podium-banner banner-mode-ranking" id="heroShowcaseBanner">
+      <div class="podium-heading" id="heroShowcaseHeading">
+        <span>🏆 ただいまの上位優秀者（総合スコアTOP3）</span>
+        <span class="podium-heading-sub">レースpt＋デザイン賞反映（全4部門・<span class="js-team-count-num">11</span>チーム）</span>
+      </div>
+      <div class="podium-grid" id="topThreeShowcase"></div>
+    </div>
+  </div>
+</header>
+
+  <main class="container">
+    <section id="projectorDashboard" aria-label="プロジェクター投影用スタジアム演出ボード">
+      <div class="proj-control-bar">
+        <div class="proj-stage-pills" id="projStagePills">
+          <button type="button" class="proj-stage-pill active" data-pview="next" onclick="setProjectorView('next', false)">🚦 次のレース案内</button>
+          <button type="button" class="proj-stage-pill is-result" data-pview="result" onclick="setProjectorView('result', true)">💥 最新結果ドーン！</button>
+          <button type="button" class="proj-stage-pill is-cheer" data-pview="cheer" onclick="setProjectorView('cheer', false)">💌 応援ステージ</button>
+        </div>
+        <div class="proj-controls-right">
+          <select id="projNextRaceSelect" class="proj-ctrl-select proj-race-picker" onchange="handleProjectorRacePickChange()" aria-label="次の出走レースを選択">
+            <option value="">🚦 自動（次の未実施レース）</option>
+          </select>
+          <button type="button" class="proj-ctrl-btn is-auto-on" id="projPlayPauseBtn" onclick="toggleProjectorAutoPlay()">🔄 自動演出 ON</button>
+          <span class="proj-countdown-badge" id="projCountdownLabel">自動 12秒</span>
+        </div>
+      </div>
+
+      <!-- メインステージ：普段＝次のレース案内 ／ 結果入力時＝ブワッとドーン！ ／ 合間＝応援メッセージ全体 -->
+      <div class="proj-main-stage" id="projMainStage">
+        <div class="proj-burst-fx" id="projBurstFx" aria-hidden="true"></div>
+        <div class="proj-confetti-layer" id="projConfettiLayer" aria-hidden="true"></div>
+
+        <!-- 画面A：次のレース出走案内 -->
+        <div class="proj-view-pane active" id="projView-next">
+          <div class="proj-next-stage" id="projNextRaceStage"></div>
+        </div>
+
+        <!-- 画面B：レース結果ドーン！演出（1位特大スポットライト） -->
+        <div class="proj-view-pane" id="projView-result">
+          <div class="proj-result-stage" id="projResultBlastStage"></div>
+        </div>
+
+        <!-- 画面C：応援メッセージ 全体スポットライト -->
+        <div class="proj-view-pane" id="projView-cheer">
+          <div class="proj-cheer-stage" id="projCheerFullStage"></div>
+        </div>
+      </div>
+
+      <!-- 下段ドック：個人TOP3 ⇄ チームTOP3 を交互にすっきり掲示 -->
+      <div class="proj-bottom-dock" id="projBottomDock">
+        <div class="proj-dock-header">
+          <div class="proj-dock-tabs">
+            <button type="button" class="proj-dock-pill active" id="projDockPillInd" onclick="setProjectorBottomMode('individual')">🏆 個人スコア TOP3</button>
+            <button type="button" class="proj-dock-pill" id="projDockPillTeam" onclick="setProjectorBottomMode('team')">🚩 チーム戦 TOP3</button>
+          </div>
+          <div class="proj-dock-meta">
+            <span class="proj-dock-indicator" id="projDockIndicator">7秒ごとに自動交互表示</span>
+          </div>
+        </div>
+        <div class="proj-dock-body" id="projBottomTop3Body"></div>
+      </div>
+    </section>
+
+    <!-- 中段6タブは上部横スライドタブへ統合済み -->
+
+
+    <section id="tab-ranking" class="tab-panel active">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🌟 個人スコアランキング</h2>
+          <span class="pill-tag" id="entryCountBadge">表示 60 台</span>
+        </div>
+
+        <div class="division-filter-bar" id="divisionFilterBar">
+          <span class="division-label">🚗 部門リストアップ:</span>
+          <button type="button" class="div-chip active" data-div="" onclick="selectDivision('')">すべて（4部門）</button>
+          <button type="button" class="div-chip" data-div="ビーバー" onclick="selectDivision('ビーバー')">ビーバー</button>
+          <button type="button" class="div-chip" data-div="うさぎ" onclick="selectDivision('うさぎ')">うさぎ</button>
+          <button type="button" class="div-chip" data-div="しか" onclick="selectDivision('しか')">しか</button>
+          <button type="button" class="div-chip" data-div="くま" onclick="selectDivision('くま')">くま</button>
+        </div>
+
+
+
+
+        
+
+        <div class="table-wrap" id="rankingTableWrap">
+          <table>
+            <thead>
+              <tr>
+                <th>参加者名（マシン・所属）</th>
+                <th>合計スコア</th>
+                <th>順位</th>
+                <th>マシン名</th>
+                <th>カーナンバー</th>
+                <th>所属チーム</th>
+              </tr>
+            </thead>
+            <tbody id="individualTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="ranking-pagination-bar" id="rankingPaginationBottom" aria-label="個人順位表ページ切り替え（下部）"></div>
+      </div>
+    </section>
+
+    <section id="tab-design" class="tab-panel">
+      <div class="card">
+        <div class="design-gallery-hero">
+          <div class="design-gallery-hero-inner">
+            <div class="design-gallery-top">
+              <div>
+                <span class="design-gallery-kicker">✨ DESIGN AWARD 2027 ・ 表彰式で発表！</span>
+                <h2 class="design-gallery-title">🎨 デザイン賞（COOL賞 ＆ CUTE賞）</h2>
+                <p class="design-gallery-sub">受賞マシンの発表は大会最終盤の表彰式までのお楽しみです！昼休みの投票にぜひご参加ください。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="design-gallery-body">
+          <div id="designAwardsBoard"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-team" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🚩 チーム戦ランキング（全<span class="js-team-count-num">11</span>チーム）</h2>
+          <span class="pill-tag">平均pt ＝ 総合pt ÷ 出走人数 ・ タップで詳細</span>
+        </div>
+        <div class="team-cards-grid" id="teamCardsGrid"></div>
+      </div>
+    </section>
+
+    <section id="tab-leader" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🧢 指導者エキシビションレース（全<span class="js-leader-count-num">28</span>台）</h2>
+          <span class="pill-tag js-leader-format-text">第1レース7試合 → 第2レース（準決勝）2試合 → 決勝戦</span>
+        </div>
+        <div class="hint" style="margin-top:0; margin-bottom:12px;">
+          各団から出走する計<span class="js-leader-count-num">28</span>台による特別レースです。各チームの「推し指導者」の成績に応じてチームボーナス（第1レース1位突破:+5pt ／ 第2レース順位:+5,+3,+2,+1pt ／ 決勝戦順位:+5,+3,+2,+1pt・最大+15pt）が加算されます。<br><span style="color:#b45309; font-weight:800;">※指導者レース獲得スコアをチームスコアへ加点する際の換算・補正方法（獲得スコア÷5 等）は現在検討中です。</span>
+        </div>
+
+        <h3 style="font-size:0.96rem; font-weight:900; color:#4c1d95; margin:0 0 8px;">🏁 指導者レース 試合結果（<span class="js-leader-format-text">第1レース7試合 → 第2レース（準決勝）2試合 → 決勝戦</span>）</h3>
+        <div class="leader-match-grid" id="leaderMatchesBoard" style="margin-bottom:16px;"></div>
+
+        <div style="margin-top:4px; padding:12px 14px; border-radius:14px; background:#faf5ff; border:1.5px solid #e9d5ff; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+          <div style="font-size:0.84rem; font-weight:800; color:#4c1d95;">
+            📋 指導者エントリー一覧（全<span class="js-leader-count-num">28</span>台）は「🏎️ エントリー一覧」タブに統合しました
+          </div>
+          <button type="button" class="btn-secondary" style="padding:7px 13px; font-size:0.82rem;" onclick="openEntriesForDivision('指導者')">🧢 指導者エントリー一覧を見る ›</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-history" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">📜 レース＆表彰・指導者レース履歴</h2>
+          <span class="pill-tag" id="historyCountBadge">4レース毎表示</span>
+        </div>
+        <div class="history-filter-bar" id="historyFilterBar">
+          <button type="button" class="div-chip active" data-hcat="ALL" onclick="selectHistoryFilter('ALL')">すべて表示</button>
+          <button type="button" class="div-chip" data-hcat="RACE1" onclick="selectHistoryFilter('RACE1')">⬜ 第1レース</button>
+          <button type="button" class="div-chip" data-hcat="CHAMP" onclick="selectHistoryFilter('CHAMP')">🟥 チャンピオン戦</button>
+          <button type="button" class="div-chip" data-hcat="CHAL" onclick="selectHistoryFilter('CHAL')">🟦 チャレンジ戦</button>
+          <button type="button" class="div-chip" data-hcat="GRAND" onclick="selectHistoryFilter('GRAND')">🟨 総合チャンピオン戦</button>
+          <button type="button" class="div-chip" data-hcat="DESIGN" onclick="selectHistoryFilter('DESIGN')">🟪 デザイン賞</button>
+          <button type="button" class="div-chip" data-hcat="LEADER" onclick="selectHistoryFilter('LEADER')">🧢 指導者レース</button>
+        </div>
+        <div class="ranking-pagination-bar" id="historyPaginationTop" aria-label="レース履歴ページ切り替え（上部）"></div>
+        <div id="raceHistoryList"></div>
+        <div class="ranking-pagination-bar" id="historyPaginationBottom" aria-label="レース履歴ページ切り替え（下部）"></div>
+      </div>
+    </section>
+
+    <section id="tab-entries" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🏎️ 全エントリー車一覧（スカウト＋指導者・全<span class="js-total-cars-num">88</span>台）</h2>
+          <span class="pill-tag" id="entriesCountBadge">表示 88 台</span>
+        </div>
+        <div class="hint" style="margin-top:0; margin-bottom:10px;">
+          名前タブをタップすると、各スカウト・指導者のマシン写真やプロフィール詳細を確認できます。
+        </div>
+
+        <div class="division-filter-bar" id="entriesDivisionFilterBar">
+          <span class="division-label">🚗 部門で絞り込み:</span>
+          <button type="button" class="div-chip active" data-ediv="" onclick="selectEntriesDivision('')">すべて</button>
+          <button type="button" class="div-chip" data-ediv="ビーバー" onclick="selectEntriesDivision('ビーバー')">🦫 ビーバー</button>
+          <button type="button" class="div-chip" data-ediv="うさぎ" onclick="selectEntriesDivision('うさぎ')">🐰 うさぎ</button>
+          <button type="button" class="div-chip" data-ediv="しか" onclick="selectEntriesDivision('しか')">🦌 しか</button>
+          <button type="button" class="div-chip" data-ediv="くま" onclick="selectEntriesDivision('くま')">🐻 くま</button>
+          <button type="button" class="div-chip" data-ediv="指導者" onclick="selectEntriesDivision('指導者')">🧢 指導者</button>
+        </div>
+
+        <div class="table-wrap leader-roster-wrap">
+          <table class="leader-roster-table">
+            <thead>
+              <tr>
+                <th>出走者（タップで詳細）</th>
+                <th>マシン名</th>
+                <th>カーナンバー・所属</th>
+              </tr>
+            </thead>
+            <tbody id="entriesRosterTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="ranking-pagination-bar" id="entriesPaginationBottom" aria-label="エントリー一覧ページ切り替え"></div>
+      </div>
+    </section>
+
+    
+    <section id="tab-announce" class="tab-panel">
+      <div class="card president-greeting-card">
+        <div class="card-header">
+          <h2 class="card-title">🎙️ 大会長から一言：開催にあたり</h2>
+          <span class="pill-tag" style="background:#fef3c7; color:#92400e;">2027奈良パインウッドダービー大会</span>
+        </div>
+        <div class="president-letter-box">
+          <p style="text-align:center; font-weight:900; color:#92400e; padding:18px 0;">準備中</p>
+        </div>
+      </div>
+
+      <div class="card parents-greeting-card">
+        <div class="card-header">
+          <h2 class="card-title">👨‍👩‍👧‍👦 スカウト保護者の皆さまへ</h2>
+          <span class="pill-tag" style="background:#fce7f3; color:#9d174d;">ボーイスカウト活動のご案内・仲間募集</span>
+        </div>
+        <div class="parents-letter-box">
+          <p><strong>スカウト保護者の皆さま、日頃より子どもたちの活動への温かいご理解とご協力をいただき、心よりありがとうございます。</strong></p>
+          <p>本日のパインウッドダービーでも、お子さまが木のブロックから工夫を重ね、試行錯誤しながらマシンを仕上げる姿をご覧いただけたことと思います。ボーイスカウト活動が大切にしているのは、結果の速さだけでなく、<strong>「自分で考え、やってみて、仲間と助け合いながらやり抜く力」</strong>です。自然の中での体験や小さな挑戦の積み重ねが、子どもたちの自信や思いやり、困難に向き合うしなやかさを少しずつ育てていきます。</p>
+          <div class="parents-highlight-box">
+            <div class="parents-highlight-title">🌱 保護者のみなさまが指導者として関わる魅力</div>
+            <p style="margin-bottom:8px;">「自分に特別なアウトドア技術や知識があるわけではないので……」と不安に思われる方も少なくありません。けれど、子どもたちのそばで一緒に笑い、安全を見守り、「すごいね！」「どうしたらうまくいくかな？」と声をかけるその存在こそが、スカウトたちにとって何より心強い支えになります。</p>
+            <p style="margin-bottom:0;">大人にとっても、普段の仕事や家事とはひと味違う自然の空気や、子どもたちのまっすぐな成長に触れる時間は、かけがえのないリフレッシュや学びになります。まずは見学やお手伝い、できる範囲からの一歩でも大歓迎です。ぜひ子どもたちと一緒に、ワクワクする冒険のフィールドへ加わってみませんか？</p>
+          </div>
+          <p>これからもご家族のみなさまと手を取り合いながら、子どもたちが健やかに大きく羽ばたける場をつくってまいります。気になることや関わり方のご相談があれば、いつでもお気軽にお声がけください。</p>
+          <div class="parents-sign">
+            2027奈良パインウッドダービー大会<br>
+            大会実行委員会
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-input" class="tab-panel">
+      <div class="admin-dock" id="adminCommandDock">
+        <div class="admin-dock-head">
+          <div>
+            <div class="admin-dock-title">🎛️ 運営者コントロールパネル</div>
+            <div class="admin-dock-sub">下の6カテゴリから作業を選択（テーマ別カラーで誤入力を防止）</div>
+          </div>
+          <button type="button" class="admin-all-toggle-btn" data-admintab="all" onclick="switchAdminSubTab('all')">📋 すべて表示</button>
+        </div>
+
+        <div class="admin-tab-grid" role="tablist" aria-label="運営者入力カテゴリ">
+          <button type="button" class="admin-tab-btn t-race active" data-admintab="race" onclick="switchAdminSubTab('race')">
+            <span class="admin-tab-ico">🏁</span>
+            <span class="admin-tab-name">レース結果</span>
+            <span class="admin-tab-desc">第1R・本戦</span>
+          </button>
+          <button type="button" class="admin-tab-btn t-photo" data-admintab="photo" onclick="switchAdminSubTab('photo')">
+            <span class="admin-tab-ico">📸</span>
+            <span class="admin-tab-name">マシン写真</span>
+            <span class="admin-tab-desc">写真選択→即反映</span>
+          </button>
+          <button type="button" class="admin-tab-btn t-design" data-admintab="design" onclick="switchAdminSubTab('design')">
+            <span class="admin-tab-ico">🎨</span>
+            <span class="admin-tab-name">デザイン賞</span>
+            <span class="admin-tab-desc">COOL/CUTE</span>
+          </button>
+          <button type="button" class="admin-tab-btn t-leader" data-admintab="leader" onclick="switchAdminSubTab('leader')">
+            <span class="admin-tab-ico">🧢</span>
+            <span class="admin-tab-name">指導者レース</span>
+            <span class="admin-tab-desc">トーナメント</span>
+          </button>
+          <button type="button" class="admin-tab-btn t-cheer" data-admintab="cheer" onclick="switchAdminSubTab('cheer')">
+            <span class="admin-tab-ico">💌</span>
+            <span class="admin-tab-name">応援管理</span>
+            <span class="admin-tab-desc">メッセージ</span>
+          </button>
+          <button type="button" class="admin-tab-btn t-setup" data-admintab="setup" onclick="switchAdminSubTab('setup')">
+            <span class="admin-tab-ico">⚙️</span>
+            <span class="admin-tab-name">準備・リセット</span>
+            <span class="admin-tab-desc">CSV・初期化</span>
+          </button>
+        </div>
+
+        <div class="admin-active-banner theme-race" id="adminActiveBanner" role="status" aria-live="polite">
+          <span class="admin-banner-pill" id="adminBannerPill">🏁 レース結果</span>
+          <span class="admin-banner-text" id="adminBannerText">部門別の第1レース・チャンピオン戦・チャレンジ戦・総合戦の結果を入力します</span>
+        </div>
+      </div>
+
+      <div class="admin-pane theme-race active" data-adminpane="race">
+      <div class="card admin-themed-card">
+        <div class="card-header">
+          <h2 class="card-title">🏁【運営者のみ】部門別レース展開・出走車＆刺客マシン入力ボード</h2>
+          <span class="pill-tag">台数連動・均等配分（2台回避）</span>
+        </div>
+
+        <div class="hint" style="margin-top:0; margin-bottom:10px; color:#312e81;">
+          部門のエントリー台数に応じて、<strong>第1レースの試合数・均等配分（例：10台→4/3/3台）・空きレーンの刺客マシン枠（指導者から抽選）</strong>および<strong>チャンピオン戦／チャレンジ戦の必要ラウンド（刺客なし）</strong>を自動展開します。
+        </div>
+
+        <div class="division-filter-bar" id="wizardDivisionBar">
+          <span class="division-label">🚗 部門を選択:</span>
+          <button type="button" class="div-chip active" data-wdiv="ビーバー" onclick="selectWizardDivision('ビーバー')">🦫 ビーバー</button>
+          <button type="button" class="div-chip" data-wdiv="うさぎ" onclick="selectWizardDivision('うさぎ')">🐰 うさぎ</button>
+          <button type="button" class="div-chip" data-wdiv="しか" onclick="selectWizardDivision('しか')">🦌 しか</button>
+          <button type="button" class="div-chip" data-wdiv="くま" onclick="selectWizardDivision('くま')">🐻 くま</button>
+          <button type="button" class="div-chip" data-wdiv="総合" onclick="selectWizardDivision('総合')">🏆 総合チャンピオン戦</button>
+        </div>
+
+        <div id="racePlanSummaryBox" class="race-plan-summary-box"></div>
+
+        <div id="wizardStageTabs" class="race-stage-tabs"></div>
+
+        <div id="wizardToolbar" class="race-wizard-toolbar"></div>
+
+        <div id="wizardHeatsContainer" class="race-heat-grid"></div>
+
+        <details class="manual-race-details">
+          <summary>⚙️ 詳細手動入力を開く（カスタムレース名や個別入力が必要な場合） ▼</summary>
+          <div style="margin-top:12px;">
+            <div class="division-filter-bar" id="inputDivisionFilterBar">
+          <span class="division-label">🎯 プルダウン絞り込み:</span>
+          <button type="button" class="div-chip active" data-div="" onclick="selectInputDivision('')">すべて</button>
+          <button type="button" class="div-chip" data-div="ビーバー" onclick="selectInputDivision('ビーバー')">ビーバー</button>
+          <button type="button" class="div-chip" data-div="うさぎ" onclick="selectInputDivision('うさぎ')">うさぎ</button>
+          <button type="button" class="div-chip" data-div="しか" onclick="selectInputDivision('しか')">しか</button>
+          <button type="button" class="div-chip" data-div="くま" onclick="selectInputDivision('くま')">くま</button>
+        </div>
+
+        <div class="form-grid-2">
+          <div>
+            <label for="raceSelect">レース区分・ラウンド</label>
+            <select id="raceSelect" onchange="handleRaceSelectChange()">
+              <optgroup label="① 第1レース（各部門・1位〜4位：4/3/2/1pt）">
+                <option value="ビーバー第1レース|4,3,2,1" selected>ビーバー 第1レース（4/3/2/1pt）</option>
+                <option value="うさぎ第1レース|4,3,2,1">うさぎ 第1レース（4/3/2/1pt）</option>
+                <option value="しか第1レース|4,3,2,1">しか 第1レース（4/3/2/1pt）</option>
+                <option value="くま第1レース|4,3,2,1">くま 第1レース（4/3/2/1pt）</option>
+              </optgroup>
+              <optgroup label="② チャンピオン戦（各部門1・2位→勝ち抜き第1〜第3R：6/5/4/3pt）">
+                <option value="ビーバーチャンピオン戦第1ラウンド|6,5,4,3">ビーバー チャンピオン戦 第1ラウンド（6/5/4/3pt）</option>
+                <option value="ビーバーチャンピオン戦第2ラウンド|6,5,4,3">ビーバー チャンピオン戦 第2ラウンド（6/5/4/3pt）</option>
+                <option value="ビーバーチャンピオン戦第3ラウンド|6,5,4,3">ビーバー チャンピオン戦 第3ラウンド（6/5/4/3pt）</option>
+                <option value="うさぎチャンピオン戦第1ラウンド|6,5,4,3">うさぎ チャンピオン戦 第1ラウンド（6/5/4/3pt）</option>
+                <option value="うさぎチャンピオン戦第2ラウンド|6,5,4,3">うさぎ チャンピオン戦 第2ラウンド（6/5/4/3pt）</option>
+                <option value="うさぎチャンピオン戦第3ラウンド|6,5,4,3">うさぎ チャンピオン戦 第3ラウンド（6/5/4/3pt）</option>
+                <option value="しかチャンピオン戦第1ラウンド|6,5,4,3">しか チャンピオン戦 第1ラウンド（6/5/4/3pt）</option>
+                <option value="しかチャンピオン戦第2ラウンド|6,5,4,3">しか チャンピオン戦 第2ラウンド（6/5/4/3pt）</option>
+                <option value="しかチャンピオン戦第3ラウンド|6,5,4,3">しか チャンピオン戦 第3ラウンド（6/5/4/3pt）</option>
+                <option value="くまチャンピオン戦第1ラウンド|6,5,4,3">くま チャンピオン戦 第1ラウンド（6/5/4/3pt）</option>
+                <option value="くまチャンピオン戦第2ラウンド|6,5,4,3">くま チャンピオン戦 第2ラウンド（6/5/4/3pt）</option>
+                <option value="くまチャンピオン戦第3ラウンド|6,5,4,3">くま チャンピオン戦 第3ラウンド（6/5/4/3pt）</option>
+              </optgroup>
+              <optgroup label="③ チャレンジ戦（各部門3・4位→勝ち抜き第1〜第3R：4/3/2/1pt）">
+                <option value="ビーバーチャレンジ戦第1ラウンド|4,3,2,1">ビーバー チャレンジ戦 第1ラウンド（4/3/2/1pt）</option>
+                <option value="ビーバーチャレンジ戦第2ラウンド|4,3,2,1">ビーバー チャレンジ戦 第2ラウンド（4/3/2/1pt）</option>
+                <option value="ビーバーチャレンジ戦第3ラウンド|4,3,2,1">ビーバー チャレンジ戦 第3ラウンド（4/3/2/1pt）</option>
+                <option value="うさぎチャレンジ戦第1ラウンド|4,3,2,1">うさぎ チャレンジ戦 第1ラウンド（4/3/2/1pt）</option>
+                <option value="うさぎチャレンジ戦第2ラウンド|4,3,2,1">うさぎ チャレンジ戦 第2ラウンド（4/3/2/1pt）</option>
+                <option value="うさぎチャレンジ戦第3ラウンド|4,3,2,1">うさぎ チャレンジ戦 第3ラウンド（4/3/2/1pt）</option>
+                <option value="しかチャレンジ戦第1ラウンド|4,3,2,1">しか チャレンジ戦 第1ラウンド（4/3/2/1pt）</option>
+                <option value="しかチャレンジ戦第2ラウンド|4,3,2,1">しか チャレンジ戦 第2ラウンド（4/3/2/1pt）</option>
+                <option value="しかチャレンジ戦第3ラウンド|4,3,2,1">しか チャレンジ戦 第3ラウンド（4/3/2/1pt）</option>
+                <option value="くまチャレンジ戦第1ラウンド|4,3,2,1">くま チャレンジ戦 第1ラウンド（4/3/2/1pt）</option>
+                <option value="くまチャレンジ戦第2ラウンド|4,3,2,1">くま チャレンジ戦 第2ラウンド（4/3/2/1pt）</option>
+                <option value="くまチャレンジ戦第3ラウンド|4,3,2,1">くま チャレンジ戦 第3ラウンド（4/3/2/1pt）</option>
+              </optgroup>
+              <optgroup label="④ 総合チャンピオン戦（各部門優勝4台・一発勝負：6/5/4/3pt）">
+                <option value="総合チャンピオン戦|6,5,4,3">総合チャンピオン戦（各部門優勝4台・一発勝負／6/5/4/3pt）</option>
+              </optgroup>
+              <option value="__CUSTOM__|4,3,2,1">その他・カスタムレース名...</option>
+            </select>
+          </div>
+          <div>
+            <label for="pointPresetSelect">配点ルール（1位〜4位）</label>
+            <select id="pointPresetSelect">
+              <option value="4,3,2,1" selected>第1レース・チャレンジ戦（1位:4pt / 2位:3pt / 3位:2pt / 4位:1pt）</option>
+              <option value="6,5,4,3">チャンピオン戦・総合チャンピオン戦（1位:6pt / 2位:5pt / 3位:4pt / 4位:3pt）</option>
+            </select>
+          </div>
+        </div>
+
+        <label>レース番号（００１〜００８）</label>
+        <div class="race-num-grid" id="raceNumGrid">
+          <button type="button" class="num-chip active" data-num="００１" onclick="selectRaceNumber('００１')">００１</button>
+          <button type="button" class="num-chip" data-num="００２" onclick="selectRaceNumber('００２')">００２</button>
+          <button type="button" class="num-chip" data-num="００３" onclick="selectRaceNumber('００３')">００３</button>
+          <button type="button" class="num-chip" data-num="００４" onclick="selectRaceNumber('００４')">００４</button>
+          <button type="button" class="num-chip" data-num="００５" onclick="selectRaceNumber('００５')">００５</button>
+          <button type="button" class="num-chip" data-num="００６" onclick="selectRaceNumber('００６')">００６</button>
+          <button type="button" class="num-chip" data-num="００７" onclick="selectRaceNumber('００７')">００７</button>
+          <button type="button" class="num-chip" data-num="００８" onclick="selectRaceNumber('００８')">００８</button>
+          <button type="button" class="num-chip" data-num="" onclick="selectRaceNumber('')">番号なし</button>
+        </div>
+
+        <div class="form-grid-2">
+          <div>
+            <label for="customRaceName">カスタム名・補足</label>
+            <input type="text" id="customRaceName" placeholder="例: 決勝ヒート" oninput="updateRacePreview()" />
+          </div>
+          <div>
+            <label>選択中のレース名</label>
+            <div style="padding:10px 12px; background:#faf5ff; border:1.5px solid #e9d5ff; border-radius:12px; font-weight:900; color:#6b21a8;" id="raceIdPreview">ビーバー第1レース００１</div>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div>
+            <label for="rank1Select">1位</label>
+            <select id="rank1Select"><option value="">-- 選択なし --</option></select>
+          </div>
+          <div>
+            <label for="rank2Select">2位</label>
+            <select id="rank2Select"><option value="">-- 選択なし --</option></select>
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div>
+            <label for="rank3Select">3位</label>
+            <select id="rank3Select"><option value="">-- 選択なし --</option></select>
+          </div>
+          <div>
+            <label for="rank4Select">4位</label>
+            <select id="rank4Select"><option value="">-- 選択なし --</option></select>
+          </div>
+        </div>
+        <button type="button" class="btn-rose" onclick="registerRaceResult()">🏁 レース結果を登録する</button>
+      
+          </div>
+        </details>
+      </div>
+      </div>
+
+      <div class="admin-pane theme-photo" data-adminpane="photo">
+      <div class="card admin-themed-card">
+        <div class="card-header">
+          <h2 class="card-title">📸【運営者のみ】スマホ写真一覧から選択・登録 → 即時反映</h2>
+          <span class="pill-tag">自動軽量化＆全画面リアルタイム反映</span>
+        </div>
+        <div class="photo-admin-note">
+          <strong>⚡ ぜひ試してみてください（テスト仮写真もOK！）：</strong><br>
+          ①対象マシンを選んで、②<strong>「🖼️ スマホの写真一覧から選んで登録」</strong>（iPhoneの写真ライブラリ・Googleフォト対応）を押すだけで、自動リサイズ＆軽量化され、<strong>すぐに個人順位表・TOP3・デザイン賞・詳細プロフィールへ一斉に反映</strong>されます。<br>
+          <span style="font-size:0.78rem; opacity:0.88;">（※その場でカメラ起動して撮って登録することも可能です。未設定のマシンにはイラストと「マシン写真準備中」を表示します。GitHub上の <code>photos/○○.jpg</code> パス指定も併用できます）</span>
+        </div>
+        <div class="division-filter-bar" id="photoDivisionFilterBar">
+          <span class="division-label">🎯 部門で絞り込み:</span>
+          <button type="button" class="div-chip active" data-div="" onclick="selectPhotoDivision('')">すべて（全<span class="js-total-cars-num">88</span>台）</button>
+          <button type="button" class="div-chip" data-div="ビーバー" onclick="selectPhotoDivision('ビーバー')">ビーバー</button>
+          <button type="button" class="div-chip" data-div="うさぎ" onclick="selectPhotoDivision('うさぎ')">うさぎ</button>
+          <button type="button" class="div-chip" data-div="しか" onclick="selectPhotoDivision('しか')">しか</button>
+          <button type="button" class="div-chip" data-div="くま" onclick="selectPhotoDivision('くま')">くま</button>
+          <button type="button" class="div-chip" data-div="指導者" onclick="selectPhotoDivision('指導者')">指導者</button>
+        </div>
+        <div class="form-grid-3" style="align-items:start;">
+          <div>
+            <label for="photoCarSelect">① 対象スカウト・指導者マシン</label>
+            <select id="photoCarSelect" onchange="handlePhotoCarSelectChange()"><option value="">-- 選択 --</option></select>
+            <div class="hint" style="margin-top:4px;">テスト時はどのマシンを選んでも大丈夫です。</div>
+          </div>
+          <div>
+            <label>② スマホ写真一覧から選択 / その場で撮影（自動圧縮・即反映）</label>
+            <input type="file" id="photoLibraryInput" accept="image/*" onchange="handleCameraPhotoFileChange(event)" style="display:none;" />
+            <input type="file" id="photoCameraInput" accept="image/*" capture="environment" onchange="handleCameraPhotoFileChange(event)" style="display:none;" />
+            <div class="photo-capture-btn-pair">
+              <button type="button" class="photo-capture-trigger is-camera" onclick="triggerMachinePhotoPicker('library')">🖼️ 写真一覧から選んで即反映（iPhone / Googleフォト）</button>
+              <button type="button" class="photo-capture-trigger is-library" onclick="triggerMachinePhotoPicker('camera')">📷 その場でカメラ撮影して即反映</button>
+            </div>
+            <div class="hint" id="photoInstantStatus" style="margin-top:5px; color:#0369a1; font-weight:800;">スマホの写真一覧（iPhoneの写真・Googleフォト等）から選んで登録すると、自動軽量化され順位表や詳細画面へすぐ反映＆同期されます。</div>
+          </div>
+          <div>
+            <label for="photoUrlInput">③ 手動パス / 画像URL（空欄＝写真なし）</label>
+            <input type="text" id="photoUrlInput" placeholder="例: photos/ビーバー001.jpg" />
+            <div class="btn-row" style="margin-top:8px;">
+              <button type="button" class="btn-primary" onclick="saveMachinePhoto()">📸 URL/パスを反映</button>
+              <button type="button" class="btn-secondary" onclick="clearMachinePhoto()">写真なしにする</button>
+            </div>
+          </div>
+        </div>
+        <div id="photoInstantPreviewWrap" style="display:none; margin-top:12px; padding:12px 14px; border-radius:14px; background:#f0f9ff; border:2px solid #38bdf8; align-items:center; gap:12px; flex-wrap:wrap;">
+          <img id="photoInstantPreviewImg" src="" alt="即時反映プレビュー" style="width:96px; height:66px; object-fit:cover; border-radius:10px; border:2px solid #0284c7; background:#ffffff; box-shadow:0 3px 10px rgba(2,132,199,0.18);" />
+          <div style="flex:1 1 220px; min-width:0;">
+            <div id="photoInstantPreviewCaption" style="font-size:0.88rem; font-weight:900; color:#0c4a6e;"></div>
+            <div id="photoInstantPreviewMeta" class="hint" style="margin-top:2px; color:#0369a1;"></div>
+            <div class="photo-verify-actions" id="photoVerifyActions" style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px;">
+              <button type="button" class="btn-primary" style="padding:6px 12px; font-size:0.78rem; background:linear-gradient(135deg,#0ea5e9 0%,#0369a1 100%);" onclick="previewSelectedPhotoCarProfile()">👤 詳細カードで今すぐ確認</button>
+              <button type="button" class="btn-secondary" style="padding:6px 12px; font-size:0.78rem; border-color:#38bdf8; color:#075985;" onclick="switchTab('ranking'); window.scrollTo({top:0, behavior:'smooth'});">🏆 順位表で反映を見る</button>
+            </div>
+          </div>
+        </div>
+        <div class="hint" id="photoRegisteredSummary" style="margin-top:8px;">現在、写真が登録されているマシン: 0台</div>
+      </div>
+      </div>
+      <div class="admin-pane theme-design" data-adminpane="design">
+      <div class="card admin-themed-card">
+        <div class="card-header">
+          <h2 class="card-title">🎨【運営者のみ】デザイン賞 1位〜5位 一括入力（得票数記載）</h2>
+          <span class="pill-tag">部門別マシン自動絞り込み・同率順位対応</span>
+        </div>
+        <div class="form-grid-3">
+          <div>
+            <label for="designTypeSelect">デザイン賞タイプ</label>
+            <select id="designTypeSelect" onchange="updateDesignAwardTitleDefault()">
+              <option value="COOL">⚡ COOL賞</option>
+              <option value="CUTE">🎀 CUTE賞</option>
+            </select>
+          </div>
+          <div>
+            <label for="designDivisionSelect">表彰部門（選択した部門の車のみ表示）</label>
+            <select id="designDivisionSelect" onchange="handleDesignDivisionChange()">
+              <option value="ビーバー">ビーバー部門</option>
+              <option value="うさぎ">うさぎ部門</option>
+              <option value="しか">しか部門</option>
+              <option value="くま">くま部門</option>
+            </select>
+          </div>
+          <div>
+            <label for="designBonusPt">1位（最優秀）ボーナスpt（デフォルト5点・変更可）</label>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <select id="designBonusPreset" style="width:auto; min-width:105px;" onchange="applyDesignBonusPreset()">
+                <option value="5" selected>5点（規定）</option>
+                <option value="3">3点</option>
+                <option value="4">4点</option>
+                <option value="6">6点</option>
+                <option value="8">8点</option>
+                <option value="10">10点</option>
+                <option value="0">0点（なし）</option>
+                <option value="custom">カスタム</option>
+              </select>
+              <input type="number" id="designBonusPt" value="5" min="0" max="100" oninput="syncDesignBonusPreset()" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div>
+            <label for="designAwardName">賞の表示名（任意・空欄時は「部門＋賞名」を自動使用）</label>
+            <input type="text" id="designAwardName" placeholder="例: ビーバー COOL賞" />
+          </div>
+          <div>
+            <label>入力ヒント（同率順位も可能）</label>
+            <div class="hint" style="margin-top:0; padding:8px 10px; background:#faf5ff; border-radius:10px;">
+              1位〜5位をまとめて選択・得票数を入力できます。同じ順位を選んだ場合は同率順位として表示されます。
+            </div>
+          </div>
+        </div>
+
+        <div id="designBulkRows" style="margin-bottom:12px;">
+          <div class="form-grid-3" style="align-items:end; margin-bottom:8px; padding:8px 10px; background:#fdf4ff; border:1px solid #f3e8ff; border-radius:12px;">
+            <div>
+              <label for="designBulkRank1">1位（最優秀・ボーナス対象）</label>
+              <select id="designBulkRank1"><option value="1" selected>1位</option><option value="2">2位</option><option value="3">3位</option><option value="4">4位</option><option value="5">5位</option></select>
+            </div>
+            <div>
+              <label for="designBulkCar1">対象マシン・参加者（1枠目）</label>
+              <select id="designBulkCar1"><option value="">-- 選択なし --</option></select>
+            </div>
+            <div>
+              <label for="designBulkVotes1">得票数（票）</label>
+              <input type="number" id="designBulkVotes1" min="0" max="9999" placeholder="例: 12" />
+            </div>
+          </div>
+          <div class="form-grid-3" style="align-items:end; margin-bottom:8px; padding:8px 10px; background:#fdf4ff; border:1px solid #f3e8ff; border-radius:12px;">
+            <div>
+              <label for="designBulkRank2">2位（変更可）</label>
+              <select id="designBulkRank2"><option value="1">1位</option><option value="2" selected>2位</option><option value="3">3位</option><option value="4">4位</option><option value="5">5位</option></select>
+            </div>
+            <div>
+              <label for="designBulkCar2">対象マシン・参加者（2枠目）</label>
+              <select id="designBulkCar2"><option value="">-- 選択なし --</option></select>
+            </div>
+            <div>
+              <label for="designBulkVotes2">得票数（票）</label>
+              <input type="number" id="designBulkVotes2" min="0" max="9999" placeholder="例: 9" />
+            </div>
+          </div>
+          <div class="form-grid-3" style="align-items:end; margin-bottom:8px; padding:8px 10px; background:#fdf4ff; border:1px solid #f3e8ff; border-radius:12px;">
+            <div>
+              <label for="designBulkRank3">3位（変更可）</label>
+              <select id="designBulkRank3"><option value="1">1位</option><option value="2">2位</option><option value="3" selected>3位</option><option value="4">4位</option><option value="5">5位</option></select>
+            </div>
+            <div>
+              <label for="designBulkCar3">対象マシン・参加者（3枠目）</label>
+              <select id="designBulkCar3"><option value="">-- 選択なし --</option></select>
+            </div>
+            <div>
+              <label for="designBulkVotes3">得票数（票）</label>
+              <input type="number" id="designBulkVotes3" min="0" max="9999" placeholder="例: 7" />
+            </div>
+          </div>
+          <div class="form-grid-3" style="align-items:end; margin-bottom:8px; padding:8px 10px; background:#fdf4ff; border:1px solid #f3e8ff; border-radius:12px;">
+            <div>
+              <label for="designBulkRank4">4位（変更可）</label>
+              <select id="designBulkRank4"><option value="1">1位</option><option value="2">2位</option><option value="3">3位</option><option value="4" selected>4位</option><option value="5">5位</option></select>
+            </div>
+            <div>
+              <label for="designBulkCar4">対象マシン・参加者（4枠目）</label>
+              <select id="designBulkCar4"><option value="">-- 選択なし --</option></select>
+            </div>
+            <div>
+              <label for="designBulkVotes4">得票数（票）</label>
+              <input type="number" id="designBulkVotes4" min="0" max="9999" placeholder="例: 5" />
+            </div>
+          </div>
+          <div class="form-grid-3" style="align-items:end; margin-bottom:0; padding:8px 10px; background:#fdf4ff; border:1px solid #f3e8ff; border-radius:12px;">
+            <div>
+              <label for="designBulkRank5">5位（変更可）</label>
+              <select id="designBulkRank5"><option value="1">1位</option><option value="2">2位</option><option value="3">3位</option><option value="4">4位</option><option value="5" selected>5位</option></select>
+            </div>
+            <div>
+              <label for="designBulkCar5">対象マシン・参加者（5枠目）</label>
+              <select id="designBulkCar5"><option value="">-- 選択なし --</option></select>
+            </div>
+            <div>
+              <label for="designBulkVotes5">得票数（票）</label>
+              <input type="number" id="designBulkVotes5" min="0" max="9999" placeholder="例: 3" />
+            </div>
+          </div>
+        </div>
+        <button type="button" class="btn-primary" style="width:100%;" onclick="registerDesignAwardBulk()">🎨 1位〜5位 デザイン賞・得票数を一括登録する</button>
+      </div>
+      </div>
+
+      <div class="admin-pane theme-leader" data-adminpane="leader">
+      <div class="card admin-themed-card">
+        <div class="card-header">
+          <h2 class="card-title">🧢【運営者のみ】指導者トーナメント自動展開・結果入力ボード</h2>
+          <span class="pill-tag">17台以上3ラウンド自動構成・ボーナス自動連動</span>
+        </div>
+
+        <div class="hint" style="margin-top:0; margin-bottom:10px; color:#312e81;">
+          CSVで読み込んだ指導者台数に応じて、<strong>第1レース（均等配分）→ 第2レース（準決勝・17台以上）→ 決勝戦</strong>の試合数と入力枠を自動展開します。<br>
+          結果登録と同時に、各チームの推し指導者ボーナス（<strong>第1R 1位突破:+5pt ／ 第2R 順位:+5,+3,+2,+1pt ／ 決勝戦 順位:+5,+3,+2,+1pt</strong>）が自動計算されます。
+        </div>
+
+        <div id="leaderPlanSummaryBox" class="race-plan-summary-box"></div>
+
+        <div id="leaderWizardStageTabs" class="race-stage-tabs"></div>
+
+        <div id="leaderWizardToolbar" class="race-wizard-toolbar"></div>
+
+        <div id="leaderWizardHeatsContainer" class="race-heat-grid"></div>
+
+        <details class="manual-race-details">
+          <summary>⚙️ 指導者レース 詳細手動入力を開く（試合区分を直接選んで入力する場合） ▼</summary>
+          <div style="margin-top:12px;">
+            <div class="form-grid-2">
+          <div>
+            <label for="leaderMatchSelect">指導者レース 試合区分</label>
+            <select id="leaderMatchSelect">
+              <option value="指導者 第1レース 第1試合">指導者 第1ラウンド 第1試合（4台）</option>
+              <option value="指導者 第1レース 第2試合">指導者 第1ラウンド 第2試合（4台）</option>
+              <option value="指導者 第1レース 第3試合">指導者 第1ラウンド 第3試合（4台）</option>
+              <option value="指導者 第1レース 第4試合">指導者 第1ラウンド 第4試合（4台）</option>
+              <option value="指導者 第1レース 第5試合">指導者 第1ラウンド 第5試合（4台）</option>
+              <option value="指導者 第1レース 第6試合">指導者 第1ラウンド 第6試合（4台）</option>
+              <option value="指導者 第1レース 第7試合">指導者 第1ラウンド 第7試合（4台）</option>
+              <option value="指導者 第2レース（準決勝） 第1試合">指導者 準決勝 第1試合（4台）</option>
+              <option value="指導者 第2レース（準決勝） 第2試合">指導者 準決勝 第2試合（3台）</option>
+              <option value="指導者 決勝戦（一発勝負）">🏆 指導者 決勝戦（一発勝負）</option>
+            </select>
+          </div>
+          <div>
+            <label for="leaderMatchMemo">試合メモ（任意）</label>
+            <input type="text" id="leaderMatchMemo" placeholder="例: 各組1位通過による最終決戦" />
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div>
+            <label for="leaderRank1Select">1位（指導者）</label>
+            <select id="leaderRank1Select"><option value="">-- 選択なし --</option></select>
+          </div>
+          <div>
+            <label for="leaderRank2Select">2位（指導者）</label>
+            <select id="leaderRank2Select"><option value="">-- 選択なし --</option></select>
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div>
+            <label for="leaderRank3Select">3位（指導者）</label>
+            <select id="leaderRank3Select"><option value="">-- 選択なし --</option></select>
+          </div>
+          <div>
+            <label for="leaderRank4Select">4位（指導者）</label>
+            <select id="leaderRank4Select"><option value="">-- 選択なし --</option></select>
+          </div>
+        </div>
+        <button type="button" class="btn-primary" style="width:100%;" onclick="registerLeaderRaceResult()">🧢 指導者レース結果を登録する</button>
+      
+          </div>
+        </details>
+      </div>
+      </div>
+
+      <div class="admin-pane theme-cheer" data-adminpane="cheer">
+      <div class="card admin-themed-card">
+        <div class="card-header">
+          <h2 class="card-title">💌【運営者のみ】応援メッセージ表示コントロール</h2>
+          <span class="pill-tag">表示時間・スキップ・クリア</span>
+        </div>
+        <div class="form-grid-2">
+          <div>
+            <label for="cheerDurationSelect">1件あたりの表示時間</label>
+            <select id="cheerDurationSelect" onchange="changeCheerDuration()">
+              <option value="4" selected>4秒（デフォルト）</option>
+              <option value="6">6秒</option>
+              <option value="8">8秒</option>
+              <option value="12">12秒</option>
+              <option value="15">15秒</option>
+              <option value="20">20秒</option>
+            </select>
+          </div>
+          <div>
+            <label>表示操作</label>
+            <div class="btn-row" style="margin-top:0;">
+              <button type="button" class="btn-primary" onclick="advanceCheerMessage()">⏭️ 次の応援へ送る</button>
+              <button type="button" class="btn-secondary" onclick="clearCheerMessages()">🗑️ 待機・表示をクリア</button>
+            </div>
+          </div>
+        </div>
+        <div class="hint" id="cheerAdminSummary">登録済み応援メッセージ: 0件</div>
+
+        <div style="margin-top:14px; padding-top:12px; border-top:1.5px dashed #e9d5ff;">
+          <div class="card-header" style="margin-bottom:8px;">
+            <h3 class="card-title" style="font-size:0.98rem;">📋 受信応援メッセージ一覧（別ボックス表示・経過時間で自動消去／個別消去可）</h3>
+            <span class="pill-tag" id="cheerListCountBadge">0件</span>
+          </div>
+          <div class="form-grid-3" style="margin-bottom:8px;">
+            <div>
+              <label for="cheerAutoExpireSelect">経過時間での自動消去</label>
+              <select id="cheerAutoExpireSelect" onchange="changeCheerAutoExpire()">
+                <option value="0" selected>自動消去しない（デフォルト・手動のみ）</option>
+                <option value="30">30秒経過で自動消去</option>
+                <option value="60">60秒（1分）経過で自動消去</option>
+                <option value="120">120秒（2分）経過で自動消去</option>
+                <option value="180">180秒（3分）経過で自動消去</option>
+                <option value="300">300秒（5分）経過で自動消去</option>
+              </select>
+            </div>
+            <div>
+              <label>経過・一括操作</label>
+              <div class="btn-row" style="margin-top:0;">
+                <button type="button" class="btn-secondary" onclick="pruneExpiredCheers(true)">⏱️ 期限切れを一括消去</button>
+              </div>
+            </div>
+            <div>
+              <label>リスト表示状態</label>
+              <div class="hint" id="cheerExpireStatusNote" style="margin-top:4px;">60秒経過したメッセージは自動で消去されます</div>
+            </div>
+          </div>
+          <div id="cheerAdminListBox" class="cheer-admin-list-box" aria-live="polite">
+            <div class="col-sub-info" style="padding:8px;">まだ応援メッセージはありません。</div>
+          </div>
+        </div>
+      </div>
+
+
+      </div>
+
+      <div class="admin-pane theme-setup" data-adminpane="setup">
+      <div class="card admin-themed-card">
+        <div class="card-header">
+          <h2 class="card-title">📂 STEP 1：エントリー車CSV読み込み（名簿・チーム・レース枠を自動展開）</h2>
+          <span class="pill-tag">UTF-8 / Shift-JIS 自動判別</span>
+        </div>
+        <div class="csv-quick-upload-box">
+          <div class="hint" style="margin-top:0; margin-bottom:8px; color:#312e81;">
+            <strong>本番・リハーサル共通の起点：</strong>エントリー一覧CSV（8列：<code>カーナンバー,部門,マシン名,所属チーム,参加者名,性別,自己紹介文,写真ファイル</code>）を選択すると、直前の台数増減に合わせて<strong>エントリー車一覧・レース登録プルダウン・チーム出走人数・各部門＆指導者のレース構成</strong>をすべて自動計算・展開します。
+          </div>
+          <div class="form-grid-2" style="align-items:center; margin-bottom:6px;">
+            <div>
+              <label for="adminRosterCsvFileInput">① CSVファイルを選択（Excel書き出しShift-JIS対応）</label>
+              <input type="file" id="adminRosterCsvFileInput" accept=".csv,text/csv,text/plain,application/vnd.ms-excel" onchange="handleRosterCsvFileUpload(event, true)" style="width:100%; padding:8px; border:1.5px solid #475569; border-radius:12px; background:#ffffff; font-size:0.84rem;" />
+            </div>
+            <div>
+              <label for="adminCsvResetScoresCheck" style="display:flex; align-items:center; gap:8px; cursor:pointer; margin-top:14px;">
+                <input type="checkbox" id="adminCsvResetScoresCheck" checked style="width:auto; transform:scale(1.2);" />
+                <span>読み込み時に成績・レース履歴を0pt（本番開始状態）へ初期化</span>
+              </label>
+            </div>
+          </div>
+          <div class="sample-csv-inline-bar">
+            <div class="sample-csv-inline-copy">
+              <strong>💡 CSVファイルをお持ちでない方（テスト確認用）：</strong>添付済みの内蔵サンプル（仮エントリー88台：スカウト60＋指導者28台）をそのまま取り込めます。
+            </div>
+            <div class="sample-csv-inline-actions">
+              <button type="button" class="btn-primary" style="padding:7px 13px; font-size:0.8rem;" onclick="loadEmbeddedSampleCsvRoster(true, false)">📥 内蔵サンプルCSV（88台）を取り込む</button>
+              <button type="button" class="btn-secondary" style="padding:7px 11px; font-size:0.78rem;" onclick="downloadEmbeddedSampleCsv()">💾 サンプルCSVを保存</button>
+            </div>
+          </div>
+          <div id="adminCsvUploadSummary" class="csv-upload-summary"></div>
+        </div>
+      </div>
+
+      <div class="card admin-themed-card admin-caution-card">
+        <div class="card-header">
+          <h2 class="card-title">🎲 STEP 2：現在の名簿で仮想レースシミュレーション ⇔ 本番リセット</h2>
+          <span class="pill-tag" id="dataModeStatusBadge">🧪 シミュレーション／進行中</span>
+        </div>
+        <div class="hint" style="margin-top:0; margin-bottom:12px; color:#312e81;">
+          <strong>名簿とシミュレーションの分離運用：</strong><br>
+          ・<strong>「🎲 現在の名簿で仮想レースをシミュレーション」</strong>を押すと、<strong>いま読み込まれているCSV名簿（参加台数・チーム構成・写真）をそのまま保持</strong>した状態で、台数に応じた矛盾のない仮想レース展開（第1R・刺客・チャンピオン戦・チャレンジ戦・総合戦・デザイン賞・指導者レース・推しボーナス）を自動生成します。押すたびに別パターンでも検証できます。<br>
+          ・確認が終わったら<strong>「🧹 本番用に全成績リセット（0pt・履歴空）」</strong>を押すだけで、<strong>CSV名簿と写真を残したまま本番開始状態（全0pt）</strong>へ戻せます。
+        </div>
+        <div class="btn-row" style="margin-top:0;">
+          <button type="button" class="btn-primary" onclick="simulateVirtualTournamentFromCurrentRoster()">🎲 現在の名簿で仮想レースをシミュレーション</button>
+          <button type="button" class="btn-rose" onclick="resetToCleanProductionState()">🧹 本番用に全成績リセット（0pt・履歴空）</button>
+        </div>
+        <div style="margin-top:10px; padding-top:10px; border-top:1px dashed #cbd5e1; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <span class="hint" style="margin:0;">※ CSV読み込み前の内蔵サンプル名簿（60＋28台）に戻したい場合のみ使用：</span>
+          <button type="button" class="btn-secondary" style="padding:6px 12px; font-size:0.78rem;" onclick="restoreBuiltInSampleRoster()">📦 内蔵サンプル名簿へ戻す</button>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- 大会長挨拶・保護者向け案内は「大会アナウンス」タブへ統合済み -->
+
+    <div style="margin-top: 22px; margin-bottom: 6px;">
+      <button type="button" class="btn-secondary" id="adminInputBtn" style="width:100%; padding:13px 16px; font-size:0.94rem; border-width:2px; border-color:#c084fc; background:#faf5ff;" onclick="openAdminInputTab()">
+        🔒【運営者のみ】レース順位・デザイン賞・指導者レースの入力画面を開く
+      </button>
+    </div>
+
+    <section class="utility-section">
+      <button type="button" class="utility-toggle-btn" onclick="toggleUtilityPanel()">
+        <span>🛠️ スタッフ作業・名簿取込・出走人数・接続設定を開く</span>
+        <span id="utilityArrow">▼</span>
+      </button>
+
+      <div class="utility-body" id="utilityBody">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">参加者名簿の取り込み（CSV / 8列コピペ）</h3>
+            <span class="pill-tag">カーナンバー,部門,マシン名,所属チーム,参加者名,性別,自己紹介文,写真ファイル</span>
+          </div>
+          <div style="margin-bottom:8px;">
+            <label for="utilityRosterCsvFileInput">CSVファイルから直接読み込み（UTF-8 / Shift-JIS自動判別）</label>
+            <input type="file" id="utilityRosterCsvFileInput" accept=".csv,text/csv,text/plain,application/vnd.ms-excel" onchange="handleRosterCsvFileUpload(event, true)" style="width:100%; padding:8px; border:1.5px solid #d8b4fe; border-radius:12px; background:#ffffff; font-size:0.84rem;" />
+          </div>
+          <textarea id="rosterInput" rows="5" placeholder="ビーバー001,ビーバー,奈良の鹿ソニック,磯城１団ビーバー隊,しきたろう,男,こんにちは！...,photos/beaver001.jpg&#10;指導者001,指導者,磯城ビーバー号A,磯城１団ビーバー隊,けんいち★,男,磯城１団ビーバー隊の指導者...,photos/leader001.jpg"></textarea>
+          <div class="btn-row">
+            <button type="button" class="btn-primary" onclick="importRoster(false)">追加・上書き取り込み</button>
+            <button type="button" class="btn-secondary" onclick="importRoster(true)">全件入替で取り込み</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">チーム別 当日出走人数＆推し指導者車（代表・指導者レース連動ボーナス）</h3>
+            <span class="pill-tag">第1R 1位:+5 / 第2R・決勝 +5,+3,+2,+1（最大+15pt）</span>
+          </div>
+          <div class="hint" style="margin-top:0; margin-bottom:12px;">
+            各チームの「推しの指導者車」を指定できます。指導者レースで該当車が<strong>第1レース1位突破:+5点</strong>、<strong>第2レース（準決勝）順位:+5/+3/+2/+1点</strong>、<strong>決勝戦順位:+5/+3/+2/+1点</strong>（全勝優勝で最大+15点）のチームボーナスとして自動加算されます。
+          </div>
+          <div id="teamInputRowsGrid"></div>
+          <div id="entrantsGrid" style="display:none;"></div>
+          <button type="button" class="btn-primary" style="width:100%; margin-top:10px;" onclick="saveEntrantsAndLeaderOshi()">出走人数＆推し指導者車を保存</button>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">端末共有・同期設定</h3>
+            <span class="pill-tag" id="roomBadge">pwd-2027-nara</span>
+          </div>
+          <div class="hint" id="syncStatusNote" style="margin-top:0;">接続状態: 待機中</div>
+          <div class="btn-row">
+            <button type="button" class="btn-secondary" onclick="openFirebaseModal()">接続先を変更</button>
+            <button type="button" class="btn-secondary" onclick="copyShareUrl()">共有リンクをコピー</button>
+            <button type="button" class="btn-secondary" style="border-color:#7c3aed; color:#4c1d95; background:#f5f3ff;" onclick="simulateVirtualTournamentFromCurrentRoster()">🎲 現在の名簿で仮想レースをシミュレーション</button>
+            <button type="button" class="btn-secondary" style="border-color:#fca5a5; color:#991b1b; background:#fff1f2;" onclick="resetToCleanProductionState()">🧹 全成績を初期化（名簿保持・本番0ptへ）</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PRELAUNCH_TEST_GUIDE_MODAL_START（本番当日はこのブロックごと削除しても安全に動作します） -->
+  <div class="modal-backdrop" id="testGuideModal" data-prelaunch-only="true" onclick="if(event.target===this) closeTestGuideModal()">
+    <div class="modal-box test-guide-modal-box" role="dialog" aria-modal="true" aria-labelledby="testGuideModalTitle">
+      <div class="test-guide-hero tg-hero-compact">
+        <div class="rulebook-hero-top">
+          <div>
+            <span class="test-guide-kicker">🧪 TEST公開中 ・ どなたでも自由に体験OK</span>
+            <h3 class="rulebook-title" id="testGuideModalTitle">まずは気軽にワンタップ体験！</h3>
+          </div>
+          <button type="button" class="rulebook-close-btn" onclick="closeTestGuideModal()" aria-label="閉じる">✕</button>
+        </div>
+      </div>
+
+      <div class="test-guide-body tg-body-fv">
+        <!-- Firstview 安心メッセージ帯（躊躇をなくす最優先表示） -->
+        <div class="tg-safe-strip" role="note">
+          <span class="tg-safe-icon" aria-hidden="true">🛡️</span>
+          <div class="tg-safe-text">
+            <strong>テスト専用なのでデータ破損の心配なし！</strong>
+            <span>誰かの試走データが入っていても遠慮なく上書きOK（本番当日に全リセットします）</span>
+          </div>
+        </div>
+
+        <!-- Firstview 2大「いちおし即体験」タブ -->
+        <div class="tg-fv-section-head">
+          <span class="tg-fv-label">⚡ いちおし即体験（押すだけですぐ試せます）</span>
+        </div>
+
+        <div class="tg-fv-cards">
+          <!-- ① スマホ写真を選択・登録 → 速報ボードへ即反映 -->
+          <button type="button" class="tg-fv-tab is-photo" onclick="openAdminFromTestGuide('photo')">
+            <div class="tg-fv-tab-top">
+              <span class="tg-fv-badge">✨ いちおし① ｜ iPhone・Googleフォト対応・仮写真OK</span>
+              <span class="tg-fv-cta">体験する ›</span>
+            </div>
+            <div class="tg-fv-tab-title">📸 スマホ写真を選択・登録 → ボードへ即反映</div>
+            <div class="tg-fv-tab-desc">
+              スマホで撮った写真一覧（iPhoneの写真・Googleフォト等）から選んで登録するだけ！自動軽量化され順位表・TOP3へすぐ反映されます（その場撮影も可）
+              <span class="tg-fv-pass-hint">※パスコード確認が出たら <b>2027</b></span>
+            </div>
+          </button>
+
+          <!-- ② 仮エントリー88台によるシミュレーション -->
+          <button type="button" class="tg-fv-tab is-sim" onclick="loadEmbeddedSampleCsvAndSimulate()">
+            <div class="tg-fv-tab-top">
+              <span class="tg-fv-badge">🎲 いちおし② ｜ CSV不要・何度でもOK</span>
+              <span class="tg-fv-cta">今すぐ試す ›</span>
+            </div>
+            <div class="tg-fv-tab-title">🎲 仮エントリー88台でレースシミュレーション</div>
+            <div class="tg-fv-tab-desc">
+              スカウト60台＋指導者28台の全レース・順位・デザイン賞を1タップで自動展開します
+            </div>
+          </button>
+        </div>
+
+        <div class="tg-scroll-hint">👇 0ptリセット・手動仮入力・サンプルCSV保存は下へスクロール</div>
+
+        <!-- セカンドビュー：詳細な安心ポイント＆その他のテスト操作 -->
+        <div class="tg-secondary-section">
+          <div class="tg-ok-banner tg-ok-compact">
+            <div class="tg-ok-title">✅ 安心して試せる3つのポイント</div>
+            <ul class="tg-ok-list">
+              <li><strong>壊れても元に戻せます</strong>：テスト期間中は何度でもシミュレーションやリセットが可能です。</li>
+              <li><strong>仮入力・仮写真も大歓迎</strong>：身近な物の写真や仮の着順入力で、当日の動きをそのまま確認できます。</li>
+              <li><strong>既存データの上書きOK</strong>：他の指導者がテストした直後でも、気にせず消去・再実行して差し支えありません。</li>
+            </ul>
+          </div>
+
+          <div class="tg-csv-callout">
+            <div class="tg-csv-callout-head">
+              <span>🛠️ その他のテスト操作（手動入力・やり直し・CSV保存）</span>
+              <span class="tg-csv-pill">88台サンプル内蔵</span>
+            </div>
+            <div class="tg-step-actions">
+              <button type="button" class="tg-action-card act-csv" onclick="loadEmbeddedSampleCsvRoster(true, true)">
+                <span class="tg-act-badge">手動仮入力を試す</span>
+                <span class="tg-act-title">📥 仮エントリー88台の名簿だけ取り込む（全0pt状態）</span>
+                <span class="tg-act-desc">88台の名簿とレース枠を展開し、0ptから手動での結果入力や写真登録を試せます</span>
+              </button>
+
+              <button type="button" class="tg-action-card act-reset" onclick="resetScoresFromTestGuide()">
+                <span class="tg-act-badge">やり直しOK</span>
+                <span class="tg-act-title">🧹 入っている成績を消去して0ptからやり直す</span>
+                <span class="tg-act-desc">名簿を保ったまま成績・履歴を空にして、最初から再テストできます</span>
+              </button>
+            </div>
+            <div class="btn-row" style="margin-top:8px;">
+              <button type="button" class="btn-primary" onclick="openAdminFromTestGuide('setup')">🎛️ 運営者画面を開く（CODE:2027）</button>
+              <button type="button" class="btn-secondary" onclick="downloadEmbeddedSampleCsv()">💾 内蔵サンプルCSVを保存</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rulebook-footer">
+        <div class="btn-row">
+          <button type="button" class="btn-secondary" style="grid-column: 1 / -1;" onclick="closeTestGuideModal()">閉じる</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- PRELAUNCH_TEST_GUIDE_MODAL_END -->
+
+  <div class="modal-backdrop" id="cheerModal" onclick="if(event.target===this) closeCheerModal()">
+    <div class="modal-box">
+      <h3 style="margin-top:0;">💌 応援メッセージを送る</h3>
+      <div class="hint" style="margin-top:0; margin-bottom:12px;">
+        会場外のご家族・お友だち・サポーターからの熱いエールを速報ボードへ届けます！メッセージは順番に1件ずつ光って表示されます。
+      </div>
+      <div style="margin-bottom:10px;">
+        <label for="cheerSenderInput">お名前（例: 〇〇のママ・おじいちゃん・家族より）</label>
+        <input type="text" id="cheerSenderInput" maxlength="24" placeholder="例: 蒼のママ" />
+      </div>
+      <div style="margin-bottom:10px;">
+        <label for="cheerTargetInput">応援したいスカウト・マシン（任意）</label>
+        <input type="text" id="cheerTargetInput" maxlength="24" placeholder="例: 奈良の鹿ソニック / ビーバー隊" />
+      </div>
+      <div style="margin-bottom:14px;">
+        <label for="cheerMessageInput">応援メッセージ（最大60文字）</label>
+        <textarea id="cheerMessageInput" rows="3" maxlength="60" placeholder="例: 最後まであきらめずゴールまで駆け抜けよう！" oninput="updateCheerCharCount()" onkeyup="updateCheerCharCount()" onchange="updateCheerCharCount()"></textarea>
+        <div class="hint" id="cheerCharCount">0 / 60文字</div>
+      </div>
+      <div id="cheerModalFeedback" class="hint" style="margin-top:-6px; margin-bottom:10px; font-weight:800; color:#be123c; min-height:18px;"></div>
+      <div class="btn-row">
+        <button type="button" class="btn-rose" id="submitCheerBtn" onclick="submitCheerMessage()">🚀 応援メッセージを送信する</button>
+        <button type="button" class="btn-secondary" onclick="closeCheerModal()">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- スカウト詳細プロフィール（左→右スワイプ＆ブラウザ戻る対応） -->
+  <div class="modal-backdrop" id="scoutProfileModal" onclick="if(event.target===this) closeScoutProfileModal()">
+    <div class="modal-box scout-profile-modal-box" id="scoutProfileModalBox" role="dialog" aria-modal="true" aria-labelledby="scoutProfileNameHeading">
+      <div class="scout-profile-hero">
+        <div class="scout-profile-hero-top">
+          <div>
+            <div class="scout-profile-badges">
+              <span class="scout-div-pill" id="scoutProfileDivisionBadge">🚗 部門</span>
+              <span class="scout-car-pill" id="scoutProfileCarBadge">🔢 カーナンバー</span>
+            </div>
+            <h3 class="scout-profile-name" id="scoutProfileNameHeading">スカウト名</h3>
+            <div class="scout-profile-sub" id="scoutProfileMachineSub">🏎️ マシン名</div>
+            <div class="scout-swipe-hint">👉 右スワイプで閉じる</div>
+          </div>
+          <button type="button" class="scout-profile-close-x" onclick="closeScoutProfileModal()" aria-label="閉じる">✕</button>
+        </div>
+      </div>
+
+      <div class="scout-profile-body">
+        <div class="machine-photo-card" id="scoutProfilePhotoCard">
+          <div class="machine-photo-stage" id="scoutProfilePhotoStage"></div>
+        </div>
+
+        <div class="scout-section-box" style="margin-top:10px; margin-bottom:10px;">
+          <div class="scout-bio-quote" id="scoutProfileBioText"></div>
+        </div>
+
+        <div class="scout-stats-grid">
+          <div class="scout-stat-card">
+            <div class="scout-stat-label">🏆 合計スコア</div>
+            <div class="scout-stat-val" id="scoutProfileTotalPt">0 pt</div>
+            <div class="scout-stat-note" id="scoutProfilePtBreakdown">レース 0pt ＋ デザイン 0pt</div>
+          </div>
+          <div class="scout-stat-card">
+            <div class="scout-stat-label">📊 現在の順位</div>
+            <div class="scout-stat-val indigo" id="scoutProfileRankText">- 位</div>
+            <div class="scout-stat-note" id="scoutProfileDivRankText">部門内順位: -</div>
+          </div>
+        </div>
+
+        <div class="scout-section-box" id="scoutProfileAwardsSection">
+          <div class="scout-section-title">
+            <span>🎨 デザイン賞・表彰歴</span>
+            <span class="pill-tag" id="scoutProfileAwardsCount">0件</span>
+          </div>
+          <div id="scoutProfileAwardsList"></div>
+        </div>
+
+        <div class="scout-section-box" style="margin-bottom:14px;">
+          <div class="scout-section-title">
+            <span>🏁 レース成績・出場履歴</span>
+            <span class="pill-tag" id="scoutProfileRaceCount">0件</span>
+          </div>
+          <div id="scoutProfileRaceList"></div>
+        </div>
+
+        <div class="btn-row" style="margin-top:0;">
+          <button type="button" class="btn-rose" onclick="cheerForCurrentScout()">💌 このスカウトに応援を送る</button>
+          <button type="button" class="btn-secondary" onclick="closeScoutProfileModal()">閉じる</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- チーム詳細プロフィール（左→右スワイプ＆ブラウザ戻る対応） -->
+  <div class="modal-backdrop" id="teamProfileModal" onclick="if(event.target===this) closeTeamProfileModal()">
+    <div class="modal-box scout-profile-modal-box" id="teamProfileModalBox" role="dialog" aria-modal="true" aria-labelledby="teamProfileNameHeading">
+      <div class="scout-profile-hero">
+        <div class="scout-profile-hero-top">
+          <div>
+            <div class="scout-profile-badges">
+              <span class="scout-div-pill" id="teamProfileRankBadge">🚩 チーム順位</span>
+              <span class="scout-car-pill" id="teamProfileEntrantsBadge">👥 出走人数</span>
+            </div>
+            <h3 class="scout-profile-name" id="teamProfileNameHeading">チーム名</h3>
+            <div class="scout-profile-sub" id="teamProfileGroupSub">🏕️ 所属団・隊</div>
+            <div class="scout-swipe-hint">👉 右スワイプで閉じる</div>
+          </div>
+          <button type="button" class="scout-profile-close-x" onclick="closeTeamProfileModal()" aria-label="閉じる">✕</button>
+        </div>
+      </div>
+
+      <div class="scout-profile-body">
+        <div class="scout-section-box" style="margin-top:0; margin-bottom:10px;">
+          <div class="scout-bio-quote" id="teamProfileBioText"></div>
+        </div>
+
+        <div class="scout-stats-grid" style="grid-template-columns: repeat(2, 1fr);">
+          <div class="scout-stat-card">
+            <div class="scout-stat-label">📊 チーム平均スコア</div>
+            <div class="scout-stat-val" id="teamProfileAvgPt">0.00 pt</div>
+            <div class="scout-stat-note" id="teamProfileFormulaNote">総合 0pt ÷ 0人</div>
+          </div>
+          <div class="scout-stat-card">
+            <div class="scout-stat-label">🏆 総合ポイント内訳</div>
+            <div class="scout-stat-val indigo" id="teamProfileTotalPt">0 pt</div>
+            <div class="scout-stat-note" id="teamProfileBreakdownNote">レース 0 / デザイン 0 / 指導者 +0</div>
+          </div>
+        </div>
+
+        <div class="scout-section-box" id="teamProfileOshiSection">
+          <div class="scout-section-title">
+            <span>🧢 推し指導者マシン・連動ボーナス</span>
+            <span class="pill-tag" id="teamProfileBonusBadge">+0 pt</span>
+          </div>
+          <div id="teamProfileOshiBox"></div>
+        </div>
+
+        <div class="scout-section-box">
+          <div class="scout-section-title">
+            <span>🏎️ 所属スカウト＆出走マシン一覧</span>
+            <span class="pill-tag" id="teamProfileMembersCount">0名</span>
+          </div>
+          
+          <div class="team-member-chip-grid" id="teamProfileMembersList"></div>
+        </div>
+
+        <div class="scout-section-box" style="margin-bottom:14px;">
+          <div class="scout-section-title">
+            <span>📜 チームの最近のレース・表彰活躍</span>
+            <span class="pill-tag" id="teamProfileActivityCount">0件</span>
+          </div>
+          <div id="teamProfileActivityList"></div>
+        </div>
+
+        <div class="btn-row" style="margin-top:0;">
+          <button type="button" class="btn-rose" onclick="cheerForCurrentTeam()">💌 このチームに応援を送る</button>
+          <button type="button" class="btn-secondary" onclick="closeTeamProfileModal()">閉じる</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 指導者詳細プロフィール（左→右スワイプ＆ブラウザ戻る対応） -->
+  <div class="modal-backdrop" id="leaderProfileModal" onclick="if(event.target===this) closeLeaderProfileModal()">
+    <div class="modal-box scout-profile-modal-box" id="leaderProfileModalBox" role="dialog" aria-modal="true" aria-labelledby="leaderProfileNameHeading">
+      <div class="scout-profile-hero">
+        <div class="scout-profile-hero-top">
+          <div>
+            <div class="scout-profile-badges">
+              <span class="scout-div-pill" id="leaderProfileRoleBadge">🧢 指導者エキシビション</span>
+              <span class="scout-car-pill" id="leaderProfileCarBadge">🔢 カーナンバー</span>
+            </div>
+            <h3 class="scout-profile-name" id="leaderProfileNameHeading">指導者名</h3>
+            <div class="scout-profile-sub" id="leaderProfileMachineSub">🏎️ マシン名・所属団</div>
+            <div class="scout-swipe-hint">👉 右スワイプで閉じる</div>
+          </div>
+          <button type="button" class="scout-profile-close-x" onclick="closeLeaderProfileModal()" aria-label="閉じる">✕</button>
+        </div>
+      </div>
+
+      <div class="scout-profile-body">
+        <div class="machine-photo-card" id="leaderProfilePhotoCard">
+          <div class="machine-photo-stage" id="leaderProfilePhotoStage"></div>
+        </div>
+
+        <div class="scout-section-box" style="margin-top:10px; margin-bottom:10px;">
+          <div class="scout-bio-quote" id="leaderProfileBioText"></div>
+        </div>
+
+        <div class="scout-stats-grid" style="grid-template-columns: repeat(2, 1fr);">
+          <div class="scout-stat-card">
+            <div class="scout-stat-label">🏁 指導者レース最高着順</div>
+            <div class="scout-stat-val" id="leaderProfileBestRank">-</div>
+            <div class="scout-stat-note" id="leaderProfileMatchCountNote">記録 0試合</div>
+          </div>
+          <div class="scout-stat-card">
+            <div class="scout-stat-label">🎯 推し指名チーム</div>
+            <div class="scout-stat-val indigo" id="leaderProfileOshiTeams">指名なし</div>
+            <div class="scout-stat-note" id="leaderProfileBonusNote">指導者ボーナス連動</div>
+          </div>
+        </div>
+
+        <div class="scout-section-box" style="margin-bottom:14px;">
+          <div class="scout-section-title">
+            <span>🧢 指導者レース 出場・着順履歴</span>
+            <span class="pill-tag" id="leaderProfileRaceCount">0件</span>
+          </div>
+          <div id="leaderProfileRaceList"></div>
+        </div>
+
+        <div class="btn-row" style="margin-top:0;">
+          <button type="button" class="btn-rose" onclick="cheerForCurrentLeader()">💌 この指導者に応援を送る</button>
+          <button type="button" class="btn-secondary" onclick="closeLeaderProfileModal()">閉じる</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="ruleModal" onclick="if(event.target===this) closeRuleModal()">
+    <div class="modal-box rulebook-modal-box" role="dialog" aria-modal="true" aria-labelledby="rulebookModalTitle">
+      <div class="rulebook-hero">
+        <div class="rulebook-hero-top">
+          <div>
+            <span class="rulebook-kicker">OFFICIAL GUIDEBOOK ・ 大会ガイド</span>
+            <h3 class="rulebook-title" id="rulebookModalTitle">📖 かんたんルールブック・レース形式＆当日の流れ</h3>
+            <p class="rulebook-subtitle">下の4つのタブから、見たい項目の詳細モーダルを開けます</p>
+          </div>
+          <button type="button" class="rulebook-close-btn" onclick="closeRuleModal()" aria-label="閉じる">✕</button>
+        </div>
+      </div>
+
+      <div class="rulebook-body">
+
+
+        <div id="defaultModalRuleList" class="rulebook-cards-list">
+          <a class="rb-video-cta-btn" href="guide.html">
+            <span>🎬 60秒でわかる！動くルール解説動画を見る（自動再生・音声なし）</span>
+            <span style="font-size:1.15rem; flex-shrink:0;">›</span>
+          </a>
+
+          <div class="rb-launcher-intro">
+            📌 <strong>見たいルール・案内をタップしてください。</strong>それぞれの専用モーダルが開きます（詳細モーダル内からも4項目を自由に切り替えられます）。
+          </div>
+
+          <div class="rb-submodal-tabs-grid" role="tablist" aria-label="ルールブック詳細メニュー">
+            <button type="button" class="rb-submodal-tab-btn t-race" onclick="openRuleSubModal('race')">
+              <div class="rb-tab-top-row">
+                <span class="rb-tab-kicker">① レース形式</span>
+                <span class="rb-tab-arrow">›</span>
+              </div>
+              <div class="rb-tab-title">🏎️ 勝ち上がり＆総合戦</div>
+              <div class="rb-tab-desc">第1レース → チャンピオン戦／チャレンジ戦 → 総合チャンピオン戦の流れと配点</div>
+            </button>
+
+            <button type="button" class="rb-submodal-tab-btn t-team" onclick="openRuleSubModal('team')">
+              <div class="rb-tab-top-row">
+                <span class="rb-tab-kicker">② 表彰・チーム</span>
+                <span class="rb-tab-arrow">›</span>
+              </div>
+              <div class="rb-tab-title">🎨 デザイン賞＆チーム戦</div>
+              <div class="rb-tab-desc">COOL賞・CUTE賞（全8台）と、チーム平均スコアの計算ルール</div>
+            </button>
+
+            <button type="button" class="rb-submodal-tab-btn t-leader" onclick="openRuleSubModal('leader')">
+              <div class="rb-tab-top-row">
+                <span class="rb-tab-kicker">③ 大逆転ボーナス</span>
+                <span class="rb-tab-arrow">›</span>
+              </div>
+              <div class="rb-tab-title">🧢 指導者レース＆推し指名</div>
+              <div class="rb-tab-desc">17台以上3ラウンド制・ジャンケン上限・累積最大＋15点の配点表</div>
+            </button>
+
+            <button type="button" class="rb-submodal-tab-btn t-flow" onclick="openRuleSubModal('flow')">
+              <div class="rb-tab-top-row">
+                <span class="rb-tab-kicker">④ 当日進行</span>
+                <span class="rb-tab-arrow">›</span>
+              </div>
+              <div class="rb-tab-title">🧭 当日の進行・指導者の流れ</div>
+              <div class="rb-tab-desc">09:00設営〜撤収までのタイムラインと、MC・進行・ゴール確認の役割</div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="rulebook-footer">
+        <div class="btn-row">
+          <a class="btn-primary" style="text-align:center; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; background:linear-gradient(135deg, #db2777 0%, #be185d 100%);" href="https://tarsier-rrzzn0.my.canva.site/shiki-1-pc-2027pwd" target="_blank" rel="noopener noreferrer">🌐 大会公式HPを見る</a>
+          <button type="button" class="btn-secondary" onclick="closeRuleModal()">閉じる</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ルールブック詳細モーダル ① レース形式・勝ち上がり -->
+  <div class="modal-backdrop rule-submodal-backdrop" id="ruleSubModal-race" onclick="if(event.target===this) closeRuleSubModal()">
+    <div class="modal-box rulebook-modal-box" role="dialog" aria-modal="true" aria-labelledby="ruleSubTitleRace">
+      <div class="rulebook-hero">
+        <div class="rulebook-hero-top">
+          <div>
+            <span class="rulebook-kicker">GUIDE 1 / 4 ｜ レース形式</span>
+            <h3 class="rulebook-title" id="ruleSubTitleRace">🏎️ レース形式・勝ち上がり＆総合戦</h3>
+            <p class="rulebook-subtitle">全4部門の第1レース〜チャンピオン戦／チャレンジ戦〜頂上決戦</p>
+          </div>
+          <button type="button" class="rulebook-close-btn" onclick="closeRuleSubModal()" aria-label="閉じる">✕</button>
+        </div>
+      </div>
+      <div class="rb-submodal-nav-bar">
+        <button type="button" class="rb-subnav-pill active" onclick="openRuleSubModal('race')">① レース形式</button>
+        <button type="button" class="rb-subnav-pill" onclick="openRuleSubModal('team')">② デザイン・チーム</button>
+        <button type="button" class="rb-subnav-pill" onclick="openRuleSubModal('leader')">③ 指導者ボーナス</button>
+        <button type="button" class="rb-subnav-pill" onclick="openRuleSubModal('flow')">④ 当日の流れ</button>
+      </div>
+      <div class="rulebook-body">
+        <div class="rb-card rb-qual">
+          <div class="rb-card-head">
+            <span class="rb-badge b-qual">STEP 1 ｜ 全4部門別</span>
+            <span class="rb-card-title">🏎️ 第1レース・チャンピオン戦・チャレンジ戦</span>
+          </div>
+          <p class="rb-card-desc">
+            <strong>ビーバー・うさぎ・しか・くま</strong>の各部門ごとに「第1レース」を実施し、着順に応じて2つの勝ち抜きリーグへ進みます。
+          </p>
+          <div class="rb-split-pills">
+            <div class="rb-league-chip champ">
+              👑 <strong>1・2位 → チャンピオン戦</strong><br>
+              第1ラウンドと、1位のみが進む決勝ラウンドを実施！<br>
+              <span style="font-size:0.76rem;">配点（第1R・決勝Rとも各回）：1位 6pt / 2位 5pt / 3位 4pt / 4位 3pt</span>
+            </div>
+            <div class="rb-league-chip chal">
+              🛡️ <strong>3・4位 → チャレンジ戦</strong><br>
+              第1ラウンドと、1位のみが進む決勝ラウンドを実施！<br>
+              <span style="font-size:0.76rem;">配点（第1R・決勝Rとも各回）：1位 4pt / 2位 3pt / 3位 2pt / 4位 1pt</span>
+            </div>
+          </div>
+          <div style="margin-top:7px; font-size:0.78rem; font-weight:800; color:#4338ca; line-height:1.45;">
+            ★ チャンピオン戦・チャレンジ戦とも、<strong>第1ラウンドと決勝ラウンドの両方でそれぞれ順位ポイントを獲得</strong>できます（※少人数部門では決勝ラウンドがない場合があります）。
+          </div>
+          <div style="margin-top:9px; padding:8px 11px; border-radius:10px; background:#fffbeb; border:1.5px dashed #f59e0b; font-size:0.8rem; font-weight:800; color:#92400e; line-height:1.5;">
+            ⚠️ <strong>刺客マシン参戦時の順位扱いについて：</strong>端数レースで指導者の刺客マシンが上位着順となった場合のスカウト順位の扱いについては、今後変更となる可能性があります。
+          </div>
+        </div>
+
+        <div class="rb-card rb-grand">
+          <div class="rb-card-head">
+            <span class="rb-badge b-grand">STEP 2 ｜ 頂上決戦</span>
+            <span class="rb-card-title">🏆 総合チャンピオン戦</span>
+          </div>
+          <p class="rb-card-desc">
+            各部門（ビーバー・うさぎ・しか・くま）で優勝した<strong>4台による一発勝負</strong>で、スカウト総合チャンピオンを決定します！（配点：1位 6pt / 2位 5pt / 3位 4pt / 4位 3pt）
+          </p>
+        </div>
+      </div>
+      <div class="rulebook-footer">
+        <div class="btn-row">
+          <button type="button" class="btn-primary" onclick="backToRuleBookTop()">◀ ルールブックTOPへ戻る</button>
+          <button type="button" class="btn-secondary" onclick="closeAllRuleModals()">閉じる</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ルールブック詳細モーダル ② デザイン賞＆チーム戦 -->
+  <div class="modal-backdrop rule-submodal-backdrop" id="ruleSubModal-team" onclick="if(event.target===this) closeRuleSubModal()">
+    <div class="modal-box rulebook-modal-box" role="dialog" aria-modal="true" aria-labelledby="ruleSubTitleTeam">
+      <div class="rulebook-hero">
+        <div class="rulebook-hero-top">
+          <div>
+            <span class="rulebook-kicker">GUIDE 2 / 4 ｜ 表彰＆チーム戦</span>
+            <h3 class="rulebook-title" id="ruleSubTitleTeam">🎨 デザイン賞＆チーム戦ルール</h3>
+            <p class="rulebook-subtitle">COOL賞・CUTE賞の表彰と、チーム平均スコアの算出方法</p>
+          </div>
+          <button type="button" class="rulebook-close-btn" onclick="closeRuleSubModal()" aria-label="閉じる">✕</button>
+        </div>
+      </div>
+      <div class="rb-submodal-nav-bar">
+        <button type="button" class="rb-subnav-pill" onclick="openRuleSubModal('race')">① レース形式</button>
+        <button type="button" class="rb-subnav-pill active" onclick="openRuleSubModal('team')">② デザイン・チーム</button>
+        <button type="button" class="rb-subnav-pill" onclick="openRuleSubModal('leader')">③ 指導者ボーナス</button>
+        <button type="button" class="rb-subnav-pill" onclick="openRuleSubModal('flow')">④ 当日の流れ</button>
+      </div>
+      <div class="rulebook-body">
+        <div class="rb-card rb-design">
+          <div class="rb-card-head">
+            <span class="rb-badge b-design">AWARD ｜ 全8台表彰</span>
+            <span class="rb-card-title">🎨 デザイン賞</span>
+          </div>
+          <p class="rb-card-desc">
+            各部門（ビーバー・うさぎ・しか・くま）ごとに<strong>COOL賞・CUTE賞</strong>の最優秀（1位：ボーナス＋5pt）と2位〜5位を投票で決定します。
+          </p>
+        </div>
+
+        <div class="rb-card rb-team">
+          <div class="rb-card-head">
+            <span class="rb-badge b-team">TEAM ｜ 全<span class="js-team-count-num">11</span>チーム対抗</span>
+            <span class="rb-card-title">🚩 チーム戦</span>
+          </div>
+          <p class="rb-card-desc">
+            各チームの「レースpt＋デザイン賞pt＋推し指導者ボーナス」を合わせた総合スコアを、当日出走人数で割った平均ポイントで競います。人数が異なるチーム同士でも公平に勝負できます！
+          </p>
+          <div class="rb-formula-box">
+            平均pt ＝ 総合pt（レースpt ＋ デザイン賞pt ＋ 推し指導者ボーナス） ÷ 当日出走人数
+          </div>
+          <div style="margin-top:9px; background:#ffffff; border:1.5px solid #bfdbfe; border-radius:12px; padding:9px 11px;">
+            <div style="font-size:0.8rem; font-weight:900; color:#1e40af; margin-bottom:5px;">🏅 獲得シール（順位ポイント）表（1枚＝1pt）</div>
+            <table style="width:100%; border-collapse:collapse; font-size:0.78rem;">
+              <thead>
+                <tr style="background:#eff6ff; color:#1e3a8a;">
+                  <th style="padding:5px 7px; text-align:left; border-bottom:1px solid #bfdbfe;">レース区分</th>
+                  <th style="padding:5px 6px; text-align:center; border-bottom:1px solid #bfdbfe;">1位</th>
+                  <th style="padding:5px 6px; text-align:center; border-bottom:1px solid #bfdbfe;">2位</th>
+                  <th style="padding:5px 6px; text-align:center; border-bottom:1px solid #bfdbfe;">3位</th>
+                  <th style="padding:5px 6px; text-align:center; border-bottom:1px solid #bfdbfe;">4位</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td style="padding:5px 7px; font-weight:800; border-bottom:1px solid #f1f5f9;">第1レース</td><td style="padding:5px 6px; text-align:center; font-weight:900; color:#db2777; border-bottom:1px solid #f1f5f9;">4</td><td style="padding:5px 6px; text-align:center; font-weight:800; border-bottom:1px solid #f1f5f9;">3</td><td style="padding:5px 6px; text-align:center; font-weight:800; border-bottom:1px solid #f1f5f9;">2</td><td style="padding:5px 6px; text-align:center; font-weight:800; border-bottom:1px solid #f1f5f9;">1</td></tr>
+                <tr style="background:#f8fbff;"><td style="padding:5px 7px; font-weight:800; color:#1d4ed8; border-bottom:1px solid #e0f2fe;">チャレンジ戦（第1R）</td><td style="padding:5px 6px; text-align:center; font-weight:900; color:#db2777; border-bottom:1px solid #e0f2fe;">4</td><td style="padding:5px 6px; text-align:center; font-weight:800; border-bottom:1px solid #e0f2fe;">3</td><td style="padding:5px 6px; text-align:center; font-weight:800; border-bottom:1px solid #e0f2fe;">2</td><td style="padding:5px 6px; text-align:center; font-weight:800; border-bottom:1px solid #e0f2fe;">1</td></tr>
+                <tr style="background:#eff6ff;"><td style="padding:5px 7px; font-weight:900; color:#1e3a8a; border-bottom:1px solid #bfdbfe;">チャレンジ戦（決勝R・1位進出）</td><td style="padding:5px 6px; text-align:center; font-weight:900; color:#db2777; border-bottom:1px solid #bfdbfe;">4</td><td style="padding:5px 6px; text-align:center; font-weight:800; border-bottom:1px solid #bfdbfe;">3</td><td style="padding:5px 6px; text-align:center; font-weight:800; border-bottom:1px solid #bfdbfe;">2</td><td style="padding:5px 6px; text-align:center; font-weight:800; border-bottom:1px solid #bfdbfe;">1</td></tr>
+                <tr style="background:#fff5f7;"><td style="padding:5px 7px; font-weight:800; color:#be123c; border-bottom:1px solid #ffe4e6;">チャンピオン戦（第1R）</td><td style="padding:5px 6px; text-align:center; font-weight:900; color:#db2777; border-bottom:1px solid #ffe4e6;">6</td><td style="padding:5px 6px; text-align:center; font-weight:800; border-bottom:1px solid #ffe4e6;">5</td><td style="padding:5px 6px; text-align:center; font-weight:800; border-bottom:1px solid #ffe4e6;">4</td><td style="padding:5px 6px; text-align:center; font-weight:800; border-bottom:1px solid #ffe4e6;">3</td></tr>
+                <tr style="background:#ffe4e6;"><td style="padding:5px 7px; font-weight:900; color:#881337; border-bottom:1px solid #fda4af;">チャンピオン戦（決勝R・1位進出）</td><td style="padding:5px 6px; text-align:center; font-weight:900; color:#db2777; border-bottom:1px solid #fda4af;">6</td><td style="padding:5px 6px; text-align:center; font-weight:800; border-bottom:1px solid #fda4af;">5</td><td style="padding:5px 6px; text-align:center; font-weight:800; border-bottom:1px solid #fda4af;">4</td><td style="padding:5px 6px; text-align:center; font-weight:800; border-bottom:1px solid #fda4af;">3</td></tr>
+                <tr style="background:#fffbeb;"><td style="padding:5px 7px; font-weight:900; color:#b45309;">総合チャンピオン戦</td><td style="padding:5px 6px; text-align:center; font-weight:900; color:#db2777;">6</td><td style="padding:5px 6px; text-align:center; font-weight:800;">5</td><td style="padding:5px 6px; text-align:center; font-weight:800;">4</td><td style="padding:5px 6px; text-align:center; font-weight:800;">3</td></tr>
+              </tbody>
+            </table>
+            <div style="margin-top:5px; font-size:0.74rem; font-weight:800; color:#334155;">★ チャレンジ戦・チャンピオン戦とも、第1R・決勝Rの両方でそれぞれ順位ポイントを獲得できます（※少人数部門は決勝Rなしの場合あり）。</div>
+          </div>
+          <div style="margin-top:8px; padding:8px 11px; border-radius:10px; background:#fffbeb; border:1.5px dashed #f59e0b; font-size:0.8rem; font-weight:800; color:#92400e; line-height:1.5;">
+            ⚠️ <strong>換算方法について（検討中）：</strong>指導者レースの獲得スコアをチームスコアへ加点する際の補正・換算方法（獲得スコア÷5 等）は現在検討中です。
+          </div>
+        </div>
+      </div>
+      <div class="rulebook-footer">
+        <div class="btn-row">
+          <button type="button" class="btn-primary" onclick="backToRuleBookTop()">◀ ルールブックTOPへ戻る</button>
+          <button type="button" class="btn-secondary" onclick="closeAllRuleModals()">閉じる</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ルールブック詳細モーダル ③ 指導者レース＆推しボーナス -->
+  <div class="modal-backdrop rule-submodal-backdrop" id="ruleSubModal-leader" onclick="if(event.target===this) closeRuleSubModal()">
+    <div class="modal-box rulebook-modal-box" role="dialog" aria-modal="true" aria-labelledby="ruleSubTitleLeader">
+      <div class="rulebook-hero">
+        <div class="rulebook-hero-top">
+          <div>
+            <span class="rulebook-kicker">GUIDE 3 / 4 ｜ 大逆転演出</span>
+            <h3 class="rulebook-title" id="ruleSubTitleLeader">🧢 指導者レース連動ボーナス（推し指導者指名）</h3>
+            <p class="rulebook-subtitle">17台以上3ラウンド制・重複ジャンケン・累積最大＋15点</p>
+          </div>
+          <button type="button" class="rulebook-close-btn" onclick="closeRuleSubModal()" aria-label="閉じる">✕</button>
+        </div>
+      </div>
+      <div class="rb-submodal-nav-bar">
+        <button type="button" class="rb-subnav-pill" onclick="openRuleSubModal('race')">① レース形式</button>
+        <button type="button" class="rb-subnav-pill" onclick="openRuleSubModal('team')">② デザイン・チーム</button>
+        <button type="button" class="rb-subnav-pill active" onclick="openRuleSubModal('leader')">③ 指導者ボーナス</button>
+        <button type="button" class="rb-subnav-pill" onclick="openRuleSubModal('flow')">④ 当日の流れ</button>
+      </div>
+      <div class="rulebook-body">
+        <div class="rb-card rb-leader">
+          <div class="rb-card-head">
+            <span class="rb-badge b-leader">✨ 大逆転演出</span>
+            <span class="rb-card-title">🧢 指導者レース連動ボーナス（推し指導者指名）</span>
+          </div>
+          <p class="rb-card-desc">
+            昼休み中に各チームで展示スペースを観察しながら作戦会議を行い、指導者トーナメント（<span class="js-leader-count-num">28</span>台）の中から<strong>「1位になりそうな指導者のPWC」を1台指名</strong>します。<br>
+            <span style="font-size:0.82rem; color:#6b21a8; font-weight:800;">（早期敗退したスカウトも最後まで自分の選んだ指導者を全力応援できる仕組み）</span>
+          </p>
+
+          <div class="rb-sub-boxes">
+            <div class="rb-sub-item">
+              <div class="rb-sub-title">🏁 指導者トーナメント構成（台数連動）</div>
+              <div>
+                エントリー台数に応じて自動でレース構成を決定します。<strong>17台以上</strong>の場合は最優秀車の決定まで<strong>3ラウンド制（第1レース → 第2レース（準決勝） → 決勝戦）</strong>で行います。<br>
+                <span style="font-size:0.8rem; color:#64748b;">（※16台以下の場合は「第1レース → 決勝戦」の2ラウンド制）</span>
+              </div>
+            </div>
+
+            <div class="rb-sub-item">
+              <div class="rb-sub-title">✊✌️✋ 重複上限・ジャンケンルール</div>
+              <div>
+                1台の指導者PWCに投票できるのは<strong>2チームまで</strong>。3チーム以上が指名した場合は、該当チームの代表者全員でジャンケンを行い、勝った2チームが獲得します。<br>
+                <span style="font-size:0.8rem; color:#64748b;">（外れたチームは他の指導者を選択）</span>
+              </div>
+            </div>
+
+            <div class="rb-sub-item">
+              <div class="rb-sub-title">🎯 加算配点（チームボーナス・ラウンド累積加算）</div>
+              <div>
+                指名した指導者が<strong>第1レースを1位突破で＋5点</strong>、さらに<strong>第2レース（準決勝）の順位に応じて加点（5 / 3 / 2 / 1点）</strong>、そして<strong>決勝戦の順位に応じてさらに加点（5 / 3 / 2 / 1点）</strong>します！
+              </div>
+              <div class="rb-pts-grid">
+                <div class="rb-pt-pill">
+                  <span class="rb-pt-rank">① 第1レース</span>
+                  <span class="rb-pt-val">1位突破 ＋5点</span>
+                  <span class="rb-pt-sub">第2R進出ボーナス</span>
+                </div>
+                <div class="rb-pt-pill">
+                  <span class="rb-pt-rank">② 第2レース(準決勝)</span>
+                  <span class="rb-pt-val">＋5 / 3 / 2 / 1点</span>
+                  <span class="rb-pt-sub">1位〜4位の順に加点</span>
+                </div>
+                <div class="rb-pt-pill">
+                  <span class="rb-pt-rank">③ 決勝戦</span>
+                  <span class="rb-pt-val">＋5 / 3 / 2 / 1点</span>
+                  <span class="rb-pt-sub">1位〜4位の順に加点</span>
+                </div>
+                <div class="rb-pt-pill r1">
+                  <span class="rb-pt-rank">👑 全勝優勝時</span>
+                  <span class="rb-pt-val">最大 計＋15点</span>
+                  <span class="rb-pt-sub">(第1R+5 / 第2R+5 / 決勝+5)</span>
+                </div>
+              </div>
+              <div style="margin-top:9px; padding:8px 11px; border-radius:10px; background:#fffbeb; border:1.5px dashed #f59e0b; font-size:0.8rem; font-weight:800; color:#92400e; line-height:1.5;">
+                ⚠️ <strong>チームスコアへの換算・補正方法は検討中：</strong>指導者レースでの獲得スコアをチームスコアへ加点する際、補正をかける案（<strong>獲得スコア÷5</strong> が第一候補）を含め換算方法を現在検討中です。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="rulebook-footer">
+        <div class="btn-row">
+          <button type="button" class="btn-primary" onclick="backToRuleBookTop()">◀ ルールブックTOPへ戻る</button>
+          <button type="button" class="btn-secondary" onclick="closeAllRuleModals()">閉じる</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ルールブック詳細モーダル ④ 当日の進行・指導者の流れ -->
+  <div class="modal-backdrop rule-submodal-backdrop" id="ruleSubModal-flow" onclick="if(event.target===this) closeRuleSubModal()">
+    <div class="modal-box rulebook-modal-box" role="dialog" aria-modal="true" aria-labelledby="ruleSubTitleFlow">
+      <div class="rulebook-hero">
+        <div class="rulebook-hero-top">
+          <div>
+            <span class="rulebook-kicker">GUIDE 4 / 4 ｜ 当日の進行</span>
+            <h3 class="rulebook-title" id="ruleSubTitleFlow">🧭 当日の進行・指導者の流れ</h3>
+            <p class="rulebook-subtitle">09:00設営〜閉会式・撤収までのタイムラインと役割分担</p>
+          </div>
+          <button type="button" class="rulebook-close-btn" onclick="closeRuleSubModal()" aria-label="閉じる">✕</button>
+        </div>
+      </div>
+      <div class="rb-submodal-nav-bar">
+        <button type="button" class="rb-subnav-pill" onclick="openRuleSubModal('race')">① レース形式</button>
+        <button type="button" class="rb-subnav-pill" onclick="openRuleSubModal('team')">② デザイン・チーム</button>
+        <button type="button" class="rb-subnav-pill" onclick="openRuleSubModal('leader')">③ 指導者ボーナス</button>
+        <button type="button" class="rb-subnav-pill active" onclick="openRuleSubModal('flow')">④ 当日の流れ</button>
+      </div>
+      <div class="rulebook-body">
+        <div class="rb-card rb-leader-flow">
+          <div class="rb-card-head">
+            <span class="rb-badge b-leader-flow">🧭 当日の動き</span>
+            <span class="rb-card-title">📋 当日の指導者の流れ（進行・役割・見守り）</span>
+          </div>
+          <p class="rb-card-desc">
+            大会当日のタイムラインに沿った指導者の動きと担当役割です。スカウトが安全に楽しく進行できるよう、事前待機・セルフセット見守り・集計連携をスムーズにつなぎます。
+          </p>
+
+          <div class="rb-sub-boxes">
+            <div class="rb-sub-item">
+              <div class="rb-sub-title">⏰ 当日の進行スケジュール（指導者の動き）</div>
+              <div class="rb-flow-timeline">
+                <div class="rb-flow-row">
+                  <span class="rb-flow-time">09:00</span>
+                  <div class="rb-flow-main">
+                    <strong>指導者集合・設営開始</strong>
+                    <span class="rb-flow-subnote">誘導担当を除き全員で設営協力。「車検コーナー」と「展示テーブル・人工芝」を最優先で整備（9:30受付開始厳守）。</span>
+                  </div>
+                </div>
+                <div class="rb-flow-row">
+                  <span class="rb-flow-time">09:30</span>
+                  <div class="rb-flow-main">
+                    <strong>スカウト集合・順次車検・出走枠抽選</strong>
+                    <span class="rb-flow-subnote">サイズ・重量確認と出走枠抽選を行い、合格シール貼付後に常設展示スペースへ配置。</span>
+                  </div>
+                </div>
+                <div class="rb-flow-row">
+                  <span class="rb-flow-time">10:00</span>
+                  <div class="rb-flow-main">
+                    <strong>開会式・ルール説明（約15分）</strong>
+                    <span class="rb-flow-subnote">レーンの公平性、チーム戦シールボード、デザイン賞投票・推し指導者ルールの案内。</span>
+                  </div>
+                </div>
+                <div class="rb-flow-row">
+                  <span class="rb-flow-time">10:15</span>
+                  <div class="rb-flow-main">
+                    <strong>第1レース（約50分・4台同時一斉走行）</strong>
+                    <span class="rb-flow-subnote">観客席前での自己アピール（1人30秒程度）とスマホ動画判定・次走待機誘導を同時進行。ゴール後にポイントシール配布。</span>
+                  </div>
+                </div>
+                <div class="rb-flow-row">
+                  <span class="rb-flow-time">11:05</span>
+                  <div class="rb-flow-main">
+                    <strong>トイレ休憩・本戦組み合わせ作成（約10分）</strong>
+                    <span class="rb-flow-subnote">第1レース結果をもとに、チャンピオン戦／チャレンジ戦の枠組みを作成。</span>
+                  </div>
+                </div>
+                <div class="rb-flow-row">
+                  <span class="rb-flow-time">11:15</span>
+                  <div class="rb-flow-main">
+                    <strong>第2レース（約45分）</strong>
+                    <span class="rb-flow-subnote">チャレンジ戦（1回戦）→ チャンピオン戦（1回戦・決勝）の順で進行。</span>
+                  </div>
+                </div>
+                <div class="rb-flow-row">
+                  <span class="rb-flow-time">12:00</span>
+                  <div class="rb-flow-main">
+                    <strong>昼休憩・デザイン賞投票・作戦会議（約50分）</strong>
+                    <span class="rb-flow-subnote">展示スペースを見てCOOL賞・CUTE賞に投票＆「推し指導者（1台2チーム上限）」を決定。<strong>12:50投票締め切り・回収</strong>。</span>
+                  </div>
+                </div>
+                <div class="rb-flow-row">
+                  <span class="rb-flow-time">12:50</span>
+                  <div class="rb-flow-main">
+                    <strong>指導者トーナメント（約15分）</strong>
+                    <span class="rb-flow-subnote">台数に応じたトーナメント（17台以上は第1レース → 第2レース（準決勝） → 決勝戦の3ラウンド制）で午後イチの会場を盛り上げ。裏側でデザイン賞集計を開始。</span>
+                  </div>
+                </div>
+                <div class="rb-flow-row">
+                  <span class="rb-flow-time">13:05</span>
+                  <div class="rb-flow-main">
+                    <strong>最速王決定戦・チーム代表戦（約10分）</strong>
+                    <span class="rb-flow-subnote">各部門1位による最速決定戦。裏側でデザイン賞集計の完了・検算を実施。</span>
+                  </div>
+                </div>
+                <div class="rb-flow-row">
+                  <span class="rb-flow-time">13:20</span>
+                  <div class="rb-flow-main">
+                    <strong>デザイン賞発表・最終集計（約15分）</strong>
+                    <span class="rb-flow-subnote">COOL/CUTE賞発表、推し指導者ボーナス加算、チーム平均点の最終計算。</span>
+                  </div>
+                </div>
+                <div class="rb-flow-row">
+                  <span class="rb-flow-time">13:35</span>
+                  <div class="rb-flow-main">
+                    <strong>閉会式・表彰式（約30分）→ 14:05 記念撮影・解散</strong>
+                    <span class="rb-flow-subnote">各種表彰後、記念撮影を行い14:15〜14:30頃解散。</span>
+                  </div>
+                </div>
+                <div class="rb-flow-row">
+                  <span class="rb-flow-time">14:30</span>
+                  <div class="rb-flow-main">
+                    <strong>指導者によるコース撤収・清掃（16:00〜16:30頃完了）</strong>
+                    <span class="rb-flow-subnote">器材・展示スペースの撤収と会場清掃を実施（17:00完全撤収）。</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="rb-sub-item">
+              <div class="rb-sub-title">🤝 現場での主な担当役割・安全ポイント</div>
+              <div class="rb-roles-grid">
+                <div class="rb-role-pill">
+                  <strong>🎙️ MC（1名）</strong>
+                  自己アピール進行、カウントダウン、着順コール・会場盛り上げ。
+                </div>
+                <div class="rb-role-pill">
+                  <strong>🚦 進行管理（2名）</strong>
+                  次走呼び出し、レーンくじ引き、待機秤への誘導、セルフセット＆スタート見守り。
+                </div>
+                <div class="rb-role-pill">
+                  <strong>📱 ゴール確認係（2名）</strong>
+                  スマホ動画判定を必ず併用して着順を確定し、MCへ伝達。
+                </div>
+                <div class="rb-role-pill">
+                  <strong>🔍 車検・🗳️ 投票管理・🏷️ シール係</strong>
+                  車検・枠抽選、12:50投票回収＆ボーナス集計、着順シール配布・ピット立会修理。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="rulebook-footer">
+        <div class="btn-row">
+          <button type="button" class="btn-primary" onclick="backToRuleBookTop()">◀ ルールブックTOPへ戻る</button>
+          <button type="button" class="btn-secondary" onclick="closeAllRuleModals()">閉じる</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PWD＆ボーイスカウト 豆知識＆B-Pからの挑戦状 専用モーダル -->
+  <div class="modal-backdrop" id="triviaQuizModal" onclick="if(event.target===this) closeTriviaQuizModal()">
+    <div class="modal-box trivia-modal-box" role="dialog" aria-modal="true" aria-labelledby="triviaQuizModalTitle">
+      <div class="trivia-modal-hero">
+        <div class="rulebook-hero-top">
+          <div>
+            <span class="rulebook-kicker">SCOUT DISCOVERY ・ 厳選10選</span>
+            <h3 class="rulebook-title" id="triviaQuizModalTitle">🧭 PWD＆スカウトのひみつ</h3>
+            <p class="rulebook-subtitle">豆知識10選とB-Pからの挑戦状（全10問）を切り替えられます</p>
+          </div>
+          <button type="button" class="rulebook-close-btn" onclick="closeTriviaQuizModal()" aria-label="閉じる">✕</button>
+        </div>
+      </div>
+
+      <div class="trivia-modal-tabs-bar" role="tablist" aria-label="豆知識とクイズの切り替え">
+        <button type="button" class="trivia-modal-tab-btn active" id="triviaModalTabBtn-trivia" onclick="switchTriviaModalTab('trivia')">📚 豆知識（10選）</button>
+        <button type="button" class="trivia-modal-tab-btn quiz-tab" id="triviaModalTabBtn-quiz" onclick="switchTriviaModalTab('quiz')">🎩 B-Pからの挑戦状</button>
+      </div>
+
+      <div class="trivia-modal-body" id="triviaModalBody">
+        <!-- タブ①：厳選豆知識10選 -->
+        <div class="trivia-modal-pane active" id="triviaModalPane-trivia">
+          <div class="trivia-grid">
+            <div class="trivia-item-card parent-appeal">
+              <span class="trivia-badge">🌙 世界のトップリーダー輩出</span>
+              <h3 class="trivia-title">月面を歩いた12人のうち、11人が元ボーイスカウト！</h3>
+              <p class="trivia-text">人類で初めて月面に降り立ったアームストロング船長をはじめ、アポロ計画で月を歩いた宇宙飛行士12人のうち<strong>11人</strong>がボーイスカウト経験者です。日本でも宇宙飛行士の<strong>野口聡一さん</strong>、映画監督の<strong>スピルバーグ</strong>（きっかけは「写真」バッジ取得！）、<strong>ビル・ゲイツ</strong>など、世界で活躍するリーダーが多く育っています。</p>
+            </div>
+
+            <div class="trivia-item-card parent-appeal">
+              <span class="trivia-badge">🗻 一生の誇り・進路にも活きる</span>
+              <h3 class="trivia-title">最高位「富士スカウト章」は総理大臣官邸・皇室へ表敬！</h3>
+              <p class="trivia-text">ボーイスカウトを続けて最高位の<strong>「富士スカウト章」</strong>を取得すると、代表スカウトは<strong>内閣総理大臣官邸や皇室への表敬訪問</strong>に招かれます。計画力・奉仕精神・やり抜く力の証明として、大学の<strong>総合型選抜（旧AO入試）や就職活動</strong>でも高く評価される一生モノの経験になります。</p>
+            </div>
+
+            <div class="trivia-item-card parent-appeal">
+              <span class="trivia-badge">🧠 AI時代に一番伸びる力</span>
+              <h3 class="trivia-title">テストの点数では測れない「非認知能力」が育つ場所</h3>
+              <p class="trivia-text">AIが進化するこれからの時代に最も重要と言われるのが、<strong>「自分で考える力」「失敗から立て直す力」「異年齢の仲間と協力する力（非認知能力）」</strong>です。パインウッドダービーのマシン作りや、ボーイ隊以降の「班活動（子どもたちだけでキャンプを計画・実行）」は、まさにその実践の場です。</p>
+            </div>
+
+            <div class="trivia-item-card parent-appeal">
+              <span class="trivia-badge">🛟 いざという時の命を守る力</span>
+              <h3 class="trivia-title">電気もガスもない環境で生き抜く「最強の防災教育」</h3>
+              <p class="trivia-text">ロープワーク、火おこし、応急手当、地図読み、限られた水での調理など、スカウト活動で楽しく身につける技術は、そのまま<strong>災害時のサバイバルスキル</strong>になります。首に巻くチーフも応急時には<strong>三角巾</strong>として活用でき、自分と家族を守れる頼もしさが育ちます。</p>
+            </div>
+
+            <div class="trivia-item-card parent-appeal">
+              <span class="trivia-badge">🌐 地球規模のネットワーク</span>
+              <h3 class="trivia-title">世界176の国と地域がつながる「世界最大級の国際青少年キャンプ」</h3>
+              <p class="trivia-text">世界スカウト機構（WOSM）の公式資料によると、ボーイスカウトは<strong>世界176の国と地域</strong>に加盟連盟をもち、<strong>6,000万人以上の青少年とボランティア</strong>が活動する世界最大級の青少年教育運動です。4年に一度開かれる<strong>世界スカウトジャンボリー</strong>（次回・第26回は2027年夏にポーランド・グダニスク開催、テーマ「Bravely」）は、150を超える国と地域から数万人が集う<strong>世界最大級の国際青少年キャンプのひとつ</strong>として知られています。</p>
+            </div>
+
+            <div class="trivia-item-card">
+              <span class="trivia-badge">🏎️ パインウッドダービーの誕生</span>
+              <h3 class="trivia-title">1953年、お父さんの愛情から生まれた！</h3>
+              <p class="trivia-text">パインウッドダービーは<strong>1953年</strong>、アメリカ・カリフォルニア州のカブ隊長<strong>ドン・マーフィーさん</strong>が考案しました。当時10歳の息子さんが年齢制限で大型レースに出られず落ち込む姿を見て、「小さな子どもでも安全に、おうちの人と一緒に木から削って走らせられるレースを作ろう！」と思いついたのが始まりです。</p>
+            </div>
+
+            <div class="trivia-item-card">
+              <span class="trivia-badge">⚡ 速さの科学</span>
+              <h3 class="trivia-title">エンジンなし！重力と重心バランスの探究</h3>
+              <p class="trivia-text">マシンにはモーターも電池も入っていません。動力はスタート台の坂を下る<strong>「重力（位置エネルギー）」</strong>だけ！規定の重さ（約141.7g＝5オンス以内）の中で、<strong>「重心をどこに置くと速く真っ直ぐ走るか？」</strong>を自分の手で試行錯誤することこそ、最高の理科・物理実験になります。</p>
+            </div>
+
+            <div class="trivia-item-card scout-hist">
+              <span class="trivia-badge">🏕️ ボーイスカウトの原点</span>
+              <h3 class="trivia-title">1907年、ブラウンシー島の実験キャンプ！</h3>
+              <p class="trivia-text">ボーイスカウト運動は<strong>1907年</strong>、イギリスの<strong>ロバート・ベーデン・パウエル（B-P）卿</strong>によって始まりました。イギリス南部の小さな島<strong>「ブラウンシー島」</strong>に、育った環境の異なる20人の少年を集めて4つの班で実験キャンプを実施。自然の中で助け合い、自ら考え行動する楽しさが世界中へ広がりました。</p>
+            </div>
+
+            <div class="trivia-item-card scout-hist">
+              <span class="trivia-badge">🇯🇵 日本のスカウトの歴史</span>
+              <h3 class="trivia-title">1922年「少年団日本連盟」創立と初代総長・後藤新平</h3>
+              <p class="trivia-text"><strong>1922年（大正11年）4月13日</strong>、全国の少年団がまとまって<strong>「少年団日本連盟（現在のボーイスカウト日本連盟）」</strong>が誕生しました。初代総長を務めたのは、東京市長や鉄道院総裁などを歴任し、日本の近代化を支えた政治家・医師の<strong>後藤新平（ごとう しんぺい）</strong>です。</p>
+            </div>
+
+            <div class="trivia-item-card scout-hist">
+              <span class="trivia-badge">🤝 スカウトの精神と作法</span>
+              <h3 class="trivia-title">「そなえよつねに」と「左手の握手」の深い意味</h3>
+              <p class="trivia-text">モットー<strong>「そなえよつねに（Be Prepared）」</strong>は、いつでも人の役に立てるよう心と体を整えておくこと。また、スカウト同士が<strong>左手で握手</strong>するのは、心臓に近い手であり、かつて盾を持つ左手を差し出すことで「武器も盾も下ろして心を開く」という勇気と友情の証なのです。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- タブ②：B-Pからの挑戦状（厳選10問） -->
+        <div class="trivia-modal-pane" id="triviaModalPane-quiz">
+          <div class="bp-quiz-banner">
+            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+              <span style="font-size:1.06rem; font-weight:900;">🎩 B-Pからの挑戦状（厳選10問）</span>
+              <span style="background:rgba(255,255,255,0.2); padding:3px 10px; border-radius:999px; font-size:0.76rem; font-weight:800;">親子＆指導者でチャレンジ！</span>
+            </div>
+            <p class="bp-quiz-intro">
+              「やあ、スカウト諸君、そしてご家族・指導者のみなさん！わしが創始者のベーデン・パウエルじゃ。パインウッドダービーとスカウトの世界から、大人も思わず唸る厳選10問を用意したぞ。全問正解をめざして挑戦してくれたまえ！」
+            </p>
+          </div>
+
+          <div class="bp-quiz-scorebar">
+            <span id="bpQuizProgressText">📊 回答状況：0 / 10問 回答済み（正解 0問）</span>
+            <button type="button" class="btn-secondary" style="padding:6px 12px; font-size:0.8rem;" onclick="resetBpQuiz()">🔄 リセット</button>
+          </div>
+
+          <div id="bpQuizContainer"></div>
+        </div>
+      </div>
+
+      <div class="trivia-modal-footer">
+        <div class="btn-row">
+          <button type="button" class="btn-primary" id="triviaModalSwitchShortcutBtn" onclick="switchTriviaModalTab(currentTriviaModalTab === 'trivia' ? 'quiz' : 'trivia')">🎩 B-Pからの挑戦状へ</button>
+          <button type="button" class="btn-secondary" onclick="closeTriviaQuizModal()">閉じる</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="firebaseModal" onclick="if(event.target===this) closeFirebaseModal()">
+    <div class="modal-box">
+      <h3 style="margin-top:0;">同期データベース設定</h3>
+      <div style="margin-bottom:12px;">
+        <label for="fbUrlInput">データベース URL</label>
+        <input type="text" id="fbUrlInput" />
+      </div>
+      <div style="margin-bottom:16px;">
+        <label for="fbRoomInput">ルーム名</label>
+        <input type="text" id="fbRoomInput" />
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn-primary" onclick="saveFirebaseConfig()">保存して反映</button>
+        <button type="button" class="btn-secondary" onclick="closeFirebaseModal()">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" class="floating-home-btn" onclick="switchTab('ranking'); window.scrollTo({top:0, behavior:'smooth'});">🏠 個人スコア順位表へ戻る</button>
+  
+  <!-- 運営者パスコード確認モーダル（1回認証） -->
+  <div class="modal-backdrop" id="adminPasscodeModal" onclick="if(event.target===this) closeAdminPasscodeModal()">
+    <div class="modal-box passcode-modal-box" role="dialog" aria-modal="true" aria-labelledby="adminPasscodeTitle">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+        <h3 id="adminPasscodeTitle" style="margin:0; font-size:1.08rem; font-weight:900; color:#312e81;">🔒 運営者パスコード確認</h3>
+        <span class="passcode-hint-ghost" aria-hidden="true">CODE: 2027</span>
+      </div>
+      <div class="hint" style="margin-top:0; margin-bottom:12px;">
+        運営者画面を開くため、パスコードを入力してください（このブラウザでは1回入力すれば次回からそのまま開けます）。
+      </div>
+      <div>
+        <label for="adminPasscodeInput">パスコード（4桁）</label>
+        <input type="password" id="adminPasscodeInput" class="passcode-input-field" inputmode="numeric" pattern="[0-9]*" maxlength="12" placeholder="••••" autocomplete="off" onkeydown="if(event.key==='Enter'){ event.preventDefault(); verifyAdminPasscode(); }" />
+        <div class="passcode-error-msg" id="adminPasscodeError"></div>
+      </div>
+      <div class="btn-row" style="margin-top:12px;">
+        <button type="button" class="btn-primary" onclick="verifyAdminPasscode()">🔓 認証して開く</button>
+        <button type="button" class="btn-secondary" onclick="closeAdminPasscodeModal()">キャンセル</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+    <script defer src="./assets/js/config.js"></script>
+  <script defer src="./assets/js/state.js"></script>
+  <script defer src="./assets/js/render.js"></script>
+  <script defer src="./assets/js/projector-admin.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      });
+    }
+  </script>
+
+  <script id="club-header-watermark-script">
+(function initClubHeaderWatermarks() {
+  const CLUB_LOGO_MAP = {
+    shiki1: "2logo.png",     // 磯城1団
+    kashihara1: "3logo.png", // 橿原1団
+    ikoma2: "4logo.png",     // 生駒2団
+    kashihara5: "5logo.png", // 橿原5団
+    takada2: "6logo.png",    // 大和高田2団
+    nara4: "7logo.png"      // 奈良4団
+  };
+
+  function normalizeClubText(label) {
+    return String(label || "")
+      .replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+      .replace(/第/g, "")
+      .replace(/\s+/g, "");
+  }
+
+  function resolveClubKeyByText(label) {
+    const s = normalizeClubText(label);
+    if (s.includes("磯城1団")) return "shiki1";
+    if (s.includes("橿原1団")) return "kashihara1";
+    if (s.includes("生駒2団")) return "ikoma2";
+    if (s.includes("橿原5団")) return "kashihara5";
+    if (s.includes("大和高田2団")) return "takada2";
+    if (s.includes("奈良4団")) return "nara4";
+    if (typeof getLeaderClubKey === "function") {
+      const k = getLeaderClubKey(label);
+      if (k && CLUB_LOGO_MAP[k]) return k;
+    }
+    return "";
+  }
+
+  function applyWatermarkToHero(modalId, teamOrText) {
+    const modal = document.getElementById(modalId);
+    if (!modal) return;
+    const hero = modal.querySelector(".scout-profile-hero");
+    if (!hero) return;
+
+    const key = resolveClubKeyByText(teamOrText);
+    const logoFile = key ? CLUB_LOGO_MAP[key] : "logo.png";
+
+    let img = hero.querySelector("img.club-header-watermark");
+    if (!img) {
+      img = document.createElement("img");
+      img.className = "club-header-watermark";
+      img.alt = "";
+      img.setAttribute("aria-hidden", "true");
+      img.onerror = function () {
+        if (this.getAttribute("src") !== "logo.png") {
+          this.setAttribute("src", "logo.png");
+        } else {
+          this.style.display = "none";
+        }
+      };
+      hero.insertBefore(img, hero.firstChild);
+    }
+    img.style.display = "";
+    img.setAttribute("data-club-key", key || "default");
+    if (img.getAttribute("src") !== logoFile) {
+      img.setAttribute("src", logoFile);
+    }
+  }
+
+  function syncOpenModalFromDom(modalId) {
+    const m = document.getElementById(modalId);
+    if (!m || !m.classList.contains("open")) return;
+    const text = [
+      m.querySelector("#teamProfileNameHeading")?.textContent,
+      m.querySelector("#leaderProfileMachineSub")?.textContent,
+      m.querySelector("#scoutProfileBioText")?.textContent,
+      m.querySelector("#scoutProfileMachineSub")?.textContent
+    ].filter(Boolean).join(" ");
+    applyWatermarkToHero(modalId, text);
+  }
+
+  window.applyClubHeaderWatermark = applyWatermarkToHero;
+
+  function wrapModalOpeners() {
+    if (typeof window.openScoutProfileModal === "function" && !window.openScoutProfileModal.__wmWrapped) {
+      const origScout = window.openScoutProfileModal;
+      const wrappedScout = function (carNo) {
+        const res = origScout.apply(this, arguments);
+        try {
+          const p = (window.appState && Array.isArray(appState.participants))
+            ? appState.participants.find(x => x.carNo === carNo) : null;
+          const l = (!p && window.appState && Array.isArray(appState.leaders))
+            ? appState.leaders.find(x => x.carNo === carNo) : null;
+          const person = p || l;
+          applyWatermarkToHero("scoutProfileModal", person ? person.team : "");
+          setTimeout(() => syncOpenModalFromDom("scoutProfileModal"), 0);
+        } catch (_) {}
+        return res;
+      };
+      wrappedScout.__wmWrapped = true;
+      window.openScoutProfileModal = wrappedScout;
+    }
+
+    if (typeof window.openTeamProfileModal === "function" && !window.openTeamProfileModal.__wmWrapped) {
+      const origTeam = window.openTeamProfileModal;
+      const wrappedTeam = function (teamName) {
+        const res = origTeam.apply(this, arguments);
+        try {
+          applyWatermarkToHero("teamProfileModal", teamName || "");
+          setTimeout(() => syncOpenModalFromDom("teamProfileModal"), 0);
+        } catch (_) {}
+        return res;
+      };
+      wrappedTeam.__wmWrapped = true;
+      window.openTeamProfileModal = wrappedTeam;
+    }
+
+    if (typeof window.openLeaderProfileModal === "function" && !window.openLeaderProfileModal.__wmWrapped) {
+      const origLeader = window.openLeaderProfileModal;
+      const wrappedLeader = function (carNo) {
+        const res = origLeader.apply(this, arguments);
+        try {
+          const pool = (window.appState && Array.isArray(appState.leaders))
+            ? appState.leaders : (typeof DEFAULT_LEADERS !== "undefined" ? DEFAULT_LEADERS : []);
+          const l = pool.find(x => x.carNo === carNo);
+          applyWatermarkToHero("leaderProfileModal", l ? l.team : "");
+          setTimeout(() => syncOpenModalFromDom("leaderProfileModal"), 0);
+        } catch (_) {}
+        return res;
+      };
+      wrappedLeader.__wmWrapped = true;
+      window.openLeaderProfileModal = wrappedLeader;
+    }
+  }
+
+  const observer = new MutationObserver(() => {
+    ["scoutProfileModal", "teamProfileModal", "leaderProfileModal"].forEach(syncOpenModalFromDom);
+  });
+
+  function boot() {
+    wrapModalOpeners();
+    ["scoutProfileModal", "teamProfileModal", "leaderProfileModal"].forEach(id => {
+      const m = document.getElementById(id);
+      if (m) observer.observe(m, { attributes: true, attributeFilter: ["class"] });
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+  setTimeout(wrapModalOpeners, 0);
+})();
+  </script>
+</body>
+</html>
