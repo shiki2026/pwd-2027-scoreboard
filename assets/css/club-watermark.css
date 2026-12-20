@@ -71,45 +71,64 @@ img.club-header-watermark {
   }
 }
 
-/* === Card Right-Edge Overflowing Club Watermark (Dedicated Layer, Preserves Rank Watermarks) === */
+/* === Card Right-Edge Overflowing Club Watermark (IMG Layer, Preserves Rank Watermarks) === */
 .pwd-card-wm-host {
   position: relative !important;
   overflow: hidden !important;
 }
 
-.pwd-card-wm-host > *:not(.pwd-card-wm-layer) {
+.pwd-card-wm-host > *:not(.pwd-card-wm-img) {
   position: relative !important;
   z-index: 2 !important;
 }
 
-.pwd-card-wm-layer {
+.pwd-card-wm-img {
   position: absolute !important;
   right: -18px !important;
   top: 50% !important;
-  transform: translateY(-50%) !important;
-  height: 132% !important;
-  aspect-ratio: 1 / 1 !important;
-  width: auto !important;
-  background-size: contain !important;
-  background-repeat: no-repeat !important;
-  background-position: center !important;
-  opacity: 0.18 !important;
+  width: 112px !important;
+  height: 112px !important;
+  object-fit: contain !important;
+  border-radius: 9999px !important;
+  transform: translate3d(0, -50%, 0) scale(var(--pwd-card-wm-scale, 1)) !important;
+  opacity: 0.22 !important;
   pointer-events: none !important;
   user-select: none !important;
-  z-index: 1 !important;
+  z-index: 0 !important;
 }
 
-.pwd-card-wm-layer[data-club-key="kashihara5"] {
-  transform: translateY(-50%) scale(1.14) !important;
+.pwd-card-wm-img[data-club-key="kashihara5"] { --pwd-card-wm-scale: 1.14; }
+.pwd-card-wm-img[data-club-key="takada2"] { --pwd-card-wm-scale: 0.96; }
+
+/* Ranking table row: place watermark inside the last visible cell clip box */
+.pwd-row-wm-cell {
+  position: relative !important;
+  overflow: hidden !important;
 }
-.pwd-card-wm-layer[data-club-key="takada2"] {
-  transform: translateY(-50%) scale(0.95) !important;
+.pwd-row-wm-cell > *:not(.pwd-card-wm-img) {
+  position: relative !important;
+  z-index: 2 !important;
+}
+.pwd-row-wm-cell > .pwd-card-wm-img {
+  right: -20px !important;
+  width: 96px !important;
+  height: 96px !important;
+  opacity: 0.20 !important;
+}
+
+/* Leader match placement rows */
+.pwd-leader-wm-host > .pwd-card-wm-img {
+  right: -14px !important;
+  width: 68px !important;
+  height: 68px !important;
+  opacity: 0.20 !important;
 }
 
 @media (max-width: 640px) {
-  .pwd-card-wm-layer {
+  .pwd-card-wm-img {
     right: -14px !important;
-    height: 128% !important;
-    opacity: 0.19 !important;
+    width: 96px !important;
+    height: 96px !important;
+    opacity: 0.22 !important;
   }
 }
