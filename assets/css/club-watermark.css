@@ -1,0 +1,70 @@
+.scout-profile-hero {
+  position: relative !important;
+  overflow: hidden !important;
+  min-height: 128px;
+}
+
+.scout-profile-hero > .scout-profile-hero-top {
+  position: relative;
+  z-index: 2;
+  padding-right: 136px;
+}
+
+@keyframes clubHeaderLogoSpinCw {
+  0% {
+    transform: translate3d(0, -50%, 0) rotate(0deg) scale(var(--logo-scale, 1));
+  }
+  100% {
+    transform: translate3d(0, -50%, 0) rotate(360deg) scale(var(--logo-scale, 1));
+  }
+}
+
+.scout-profile-hero .club-header-watermark,
+.scout-profile-hero img.club-header-watermark {
+  position: absolute !important;
+  inset: 50% 56px auto auto !important;
+  left: auto !important;
+  right: 56px !important;
+  top: 50% !important;
+  bottom: auto !important;
+  width: 112px !important;
+  height: 112px !important;
+  min-width: 112px !important;
+  min-height: 112px !important;
+  max-width: 112px !important;
+  max-height: 112px !important;
+  object-fit: contain !important;
+  opacity: 0.24 !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+  transform-origin: center center !important;
+  animation: clubHeaderLogoSpinCw 28s linear infinite !important;
+  --logo-scale: 1;
+}
+
+/* 画像ごとの余白差をならす微調整（必要に応じて数値を変更） */
+.scout-profile-hero img.club-header-watermark[src*="2logo.png"] { --logo-scale: 1.04; }
+.scout-profile-hero img.club-header-watermark[src*="3logo.png"] { --logo-scale: 1.00; }
+.scout-profile-hero img.club-header-watermark[src*="4logo.png"] { --logo-scale: 1.02; }
+.scout-profile-hero img.club-header-watermark[src*="5logo.png"] { --logo-scale: 1.12; }
+.scout-profile-hero img.club-header-watermark[src*="6logo.png"] { --logo-scale: 1.00; }
+.scout-profile-hero img.club-header-watermark[src*="7logo.png"] { --logo-scale: 1.00; }
+
+@media (max-width: 640px) {
+  .scout-profile-hero > .scout-profile-hero-top {
+    padding-right: 104px;
+  }
+
+  .scout-profile-hero .club-header-watermark,
+  .scout-profile-hero img.club-header-watermark {
+    inset: 50% 46px auto auto !important;
+    right: 46px !important;
+    width: 88px !important;
+    height: 88px !important;
+    min-width: 88px !important;
+    min-height: 88px !important;
+    max-width: 88px !important;
+    max-height: 88px !important;
+    opacity: 0.22 !important;
+  }
+}
