@@ -1,35 +1,50 @@
-/* === Club Header Rotating Watermark (Modal Header Right Side Only) === */
 .scout-profile-hero {
-  position: relative;
-  overflow: hidden;
+  position: relative !important;
+  overflow: hidden !important;
+  min-height: 124px;
 }
+
 .scout-profile-hero > .scout-profile-hero-top {
   position: relative;
   z-index: 2;
+  padding-right: 128px; /* 右側のロゴと文字が重ならないように余白を確保 */
 }
+
 @keyframes clubHeaderLogoSpinCw {
-  from { transform: translateY(-50%) rotate(0deg); }
-  to   { transform: translateY(-50%) rotate(360deg); }
+  from {
+    transform: translate3d(0, -50%, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(0, -50%, 0) rotate(360deg);
+  }
 }
-.club-header-watermark {
-  position: absolute;
-  right: 54px;
-  top: 50%;
-  width: 112px;
-  height: 112px;
-  object-fit: contain;
-  opacity: 0.24;
+
+.scout-profile-hero img.club-header-watermark {
+  position: absolute !important;
+  left: auto !important;
+  right: 56px !important;
+  top: 50% !important;
+  width: 124px !important;
+  height: 124px !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  opacity: 0.26 !important;
   pointer-events: none;
   z-index: 1;
   transform-origin: center center;
-  animation: clubHeaderLogoSpinCw 28s linear infinite;
-  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.16));
+  animation: clubHeaderLogoSpinCw 28s linear infinite !important;
 }
+
 @media (max-width: 640px) {
-  .club-header-watermark {
-    right: 44px;
-    width: 86px;
-    height: 86px;
-    opacity: 0.22;
+  .scout-profile-hero > .scout-profile-hero-top {
+    padding-right: 96px;
+  }
+
+  .scout-profile-hero img.club-header-watermark {
+    right: 44px !important;
+    width: 96px !important;
+    height: 96px !important;
+    opacity: 0.24 !important;
   }
 }
