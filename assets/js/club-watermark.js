@@ -34,7 +34,7 @@
     const isMobile = window.innerWidth <= 640;
     const size = isMobile ? "84px" : "108px";
     const rightPos = isMobile ? "44px" : "54px";
-    const opacity = isMobile ? "0.24" : "0.26";
+    const opacity = isMobile ? "0.35" : "0.38";
 
     img.style.setProperty("position", "absolute", "important");
     img.style.setProperty("top", "50%", "important");
