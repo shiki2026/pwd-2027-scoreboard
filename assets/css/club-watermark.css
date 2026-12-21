@@ -194,3 +194,19 @@ img.club-header-watermark {
     height: 70px !important;
   }
 }
+/* === TOP3 1位カードの左余白解消（透かしは維持） === */
+#topThreeShowcase > * {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  margin-left: 0 !important;
+  padding-left: 10px !important;
+  padding-right: 12px !important;
+}
+
+#topThreeShowcase > * > *:not(.pwd-card-wm-img) {
+  margin-left: 0 !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+}
