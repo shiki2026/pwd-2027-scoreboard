@@ -1,0 +1,27 @@
+/* === Leader Race List Mobile Tab/Row Height Uniformity === */
+@media (max-width: 768px) {
+  #leaderMatchesBoard .leader-match-card > div > div,
+  #leaderMatchesBoard li,
+  #leaderMatchesBoard tr,
+  #leaderMatchesBoard [class*="row"],
+  #leaderMatchesBoard [class*="item"],
+  #leaderMatchesBoard [class*="place"],
+  #leaderMatchesBoard [class*="rank"] {
+    min-height: 48px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    box-sizing: border-box !important;
+  }
+
+  #leaderMatchesBoard [class*="badge"],
+  #leaderMatchesBoard .pill-tag {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 28px !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+}
