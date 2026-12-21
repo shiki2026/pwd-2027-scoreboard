@@ -229,3 +229,13 @@ img.club-header-watermark {
   border-color: #6d28d9 !important;
   box-shadow: 0 6px 16px rgba(109, 40, 217, 0.20) !important;
 }
+/* === TOP3 1位カード：::before による左余白を解消 === */
+#topThreeShowcase .podium-card.rank-1::before,
+#topThreeShowcase .podium-card.rank-1::after {
+  position: absolute !important;
+  pointer-events: none !important;
+  content: "" !important;
+  width: 0 !important;
+  height: 0 !important;
+  display: none !important;
+}
