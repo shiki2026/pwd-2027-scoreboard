@@ -252,3 +252,43 @@ img.club-header-watermark {
 #topThreeShowcase .podium-card.rank-1 > * {
   margin-left: 0 !important;
 }
+/* === DESIGN AWARD 2027：スマホでの縦積み崩れ解消 === */
+@media (max-width: 640px) {
+  .px-design-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  .px-design-card {
+    display: grid !important;
+    grid-template-columns: 88px minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding: 12px !important;
+  }
+
+  .px-design-artbox {
+    width: 88px !important;
+    min-width: 88px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .px-design-tag,
+  .px-design-title,
+  .px-design-desc,
+  .px-design-pill {
+    white-space: normal !important;
+    word-break: keep-all !important;
+    overflow-wrap: anywhere !important;
+    writing-mode: horizontal-tb !important;
+  }
+
+  .px-design-badge-row {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+}
