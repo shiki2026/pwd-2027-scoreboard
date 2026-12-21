@@ -1,0 +1,230 @@
+/* =========================================================================
+   Firstview Horizontal Swipe Tabs Enhancement (.fv-hslider-*)
+   - 縦幅を約1.5倍に拡張
+   - カード種別ごとのカラフルなアクセントカラー
+   - 「選択タブ」だと一目で分かる視認性改善
+   ========================================================================= */
+
+.fv-hslider-wrap {
+  position: relative !important;
+  margin-top: 12px !important;
+  margin-bottom: 10px !important;
+  padding: 10px 8px 8px !important;
+  border-radius: 18px !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.80) 0%, rgba(248, 250, 252, 0.72) 100%) !important;
+  border: 1.5px solid rgba(99, 102, 241, 0.22) !important;
+  box-shadow: 0 6px 18px rgba(30, 41, 59, 0.09) !important;
+  backdrop-filter: blur(6px) !important;
+}
+
+.fv-hslider-wrap::before {
+  content: "▼ 左右にスワイプしてメニュー・順位表を切り替え" !important;
+  display: block !important;
+  font-size: 0.73rem !important;
+  font-weight: 900 !important;
+  color: #334155 !important;
+  letter-spacing: 0.03em !important;
+  margin: 0 0 8px 6px !important;
+  line-height: 1.2 !important;
+}
+
+.fv-hslider-outer {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.fv-hslider-track {
+  display: flex !important;
+  align-items: stretch !important;
+  gap: 10px !important;
+  overflow-x: auto !important;
+  overflow-y: visible !important;
+  scroll-snap-type: x proximity !important;
+  -webkit-overflow-scrolling: touch !important;
+  padding: 4px 36px 8px !important;
+  scrollbar-width: none !important;
+}
+
+.fv-hslider-track::-webkit-scrollbar {
+  display: none !important;
+}
+
+.fv-hslide-card {
+  --fv-accent: #6366f1;
+  --fv-bg-top: #ffffff;
+  --fv-bg-bot: #f8fafc;
+  --fv-tag-bg: rgba(99, 102, 241, 0.14);
+  --fv-tag-fg: #3730a3;
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  flex: 0 0 auto !important;
+  min-width: 196px !important;
+  max-width: 224px !important;
+  min-height: 126px !important;
+  padding: 15px 14px 16px !important;
+  border-radius: 16px !important;
+  background: linear-gradient(180deg, var(--fv-bg-top) 0%, var(--fv-bg-bot) 100%) !important;
+  border: 2px solid color-mix(in srgb, var(--fv-accent) 36%, transparent) !important;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--fv-accent) 16%, transparent) !important;
+  text-align: left !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  scroll-snap-align: start !important;
+  overflow: hidden !important;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease !important;
+  box-sizing: border-box !important;
+}
+
+/* Colorful per-card accents */
+.fv-hslide-card.is-video    { --fv-accent: #ef4444; --fv-bg-top: #fff5f5; --fv-bg-bot: #fee2e2; --fv-tag-bg: #fee2e2; --fv-tag-fg: #991b1b; }
+.fv-hslide-card.is-rule     { --fv-accent: #2563eb; --fv-bg-top: #eff6ff; --fv-bg-bot: #dbeafe; --fv-tag-bg: #dbeafe; --fv-tag-fg: #1e40af; }
+.fv-hslide-card.is-test     { --fv-accent: #0d9488; --fv-bg-top: #f0fdfa; --fv-bg-bot: #ccfbf1; --fv-tag-bg: #ccfbf1; --fv-tag-fg: #115e59; }
+.fv-hslide-card.is-ranking  { --fv-accent: #d97706; --fv-bg-top: #fffbeb; --fv-bg-bot: #fef3c7; --fv-tag-bg: #fef3c7; --fv-tag-fg: #92400e; }
+.fv-hslide-card.is-team     { --fv-accent: #059669; --fv-bg-top: #ecfdf5; --fv-bg-bot: #d1fae5; --fv-tag-bg: #d1fae5; --fv-tag-fg: #065f46; }
+.fv-hslide-card.is-design   { --fv-accent: #db2777; --fv-bg-top: #fdf2f8; --fv-bg-bot: #fce7f3; --fv-tag-bg: #fce7f3; --fv-tag-fg: #9d174d; }
+.fv-hslide-card.is-history  { --fv-accent: #4f46e5; --fv-bg-top: #eef2ff; --fv-bg-bot: #e0e7ff; --fv-tag-bg: #e0e7ff; --fv-tag-fg: #3730a3; }
+.fv-hslide-card.is-leader   { --fv-accent: #ea580c; --fv-bg-top: #fff7ed; --fv-bg-bot: #ffedd5; --fv-tag-bg: #ffedd5; --fv-tag-fg: #9a3412; }
+.fv-hslide-card.is-entries  { --fv-accent: #0891b2; --fv-bg-top: #ecfeff; --fv-bg-bot: #cffafe; --fv-tag-bg: #cffafe; --fv-tag-fg: #155e75; }
+.fv-hslide-card.is-announce { --fv-accent: #e11d48; --fv-bg-top: #fff1f2; --fv-bg-bot: #ffe4e6; --fv-tag-bg: #ffe4e6; --fv-tag-fg: #9f1239; }
+.fv-hslide-card.is-trivia   { --fv-accent: #7c3aed; --fv-bg-top: #f5f3ff; --fv-bg-bot: #ede9fe; --fv-tag-bg: #ede9fe; --fv-tag-fg: #5b21b6; }
+
+.fv-hslide-card::after {
+  content: "" !important;
+  position: absolute !important;
+  left: 10px !important;
+  right: 10px !important;
+  bottom: 0 !important;
+  height: 4px !important;
+  border-radius: 999px 999px 0 0 !important;
+  background: var(--fv-accent) !important;
+  opacity: 0.45 !important;
+  transition: opacity 0.16s ease, height 0.16s ease !important;
+}
+
+.fv-hslide-card:hover {
+  transform: translateY(-2px) !important;
+  border-color: var(--fv-accent) !important;
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--fv-accent) 26%, transparent) !important;
+}
+
+.fv-hslide-card:active {
+  transform: translateY(1px) scale(0.985) !important;
+}
+
+.fv-hslide-card.is-current-tab,
+.fv-hslide-card.active {
+  border-color: var(--fv-accent) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--fv-accent) 28%, transparent), 0 8px 20px color-mix(in srgb, var(--fv-accent) 30%, transparent) !important;
+}
+
+.fv-hslide-card.is-current-tab::after,
+.fv-hslide-card.active::after {
+  height: 7px !important;
+  left: 6px !important;
+  right: 6px !important;
+  opacity: 1 !important;
+}
+
+.fv-hslide-top {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 6px !important;
+  margin-bottom: 6px !important;
+}
+
+.fv-hslide-tag {
+  font-size: 0.72rem !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+  padding: 3px 8px !important;
+  border-radius: 999px !important;
+  background: var(--fv-tag-bg) !important;
+  color: var(--fv-tag-fg) !important;
+  white-space: nowrap !important;
+}
+
+.fv-hslide-action {
+  font-size: 0.72rem !important;
+  font-weight: 900 !important;
+  color: var(--fv-tag-fg) !important;
+  white-space: nowrap !important;
+  padding: 2px 7px !important;
+  border-radius: 999px !important;
+}
+
+.fv-hslide-card.is-current-tab .fv-hslide-action,
+.fv-hslide-card.active .fv-hslide-action {
+  background: var(--fv-accent) !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--fv-accent) 40%, transparent) !important;
+}
+
+.fv-hslide-title {
+  font-size: 0.94rem !important;
+  font-weight: 900 !important;
+  line-height: 1.28 !important;
+  color: #0f172a !important;
+  margin: 0 0 4px !important;
+}
+
+.fv-hslide-desc {
+  font-size: 0.74rem !important;
+  font-weight: 600 !important;
+  line-height: 1.32 !important;
+  color: #475569 !important;
+  margin: 0 !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+}
+
+.fv-hslider-arrow {
+  position: absolute !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 999px !important;
+  border: 1.5px solid rgba(71, 85, 105, 0.28) !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  color: #334155 !important;
+  font-size: 0.85rem !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16) !important;
+  z-index: 5 !important;
+  cursor: pointer !important;
+}
+
+.fv-hslider-arrow.prev { left: 2px !important; }
+.fv-hslider-arrow.next { right: 2px !important; }
+
+.fv-hslider-dots {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 6px !important;
+  margin-top: 4px !important;
+}
+
+@media (max-width: 640px) {
+  .fv-hslider-wrap { padding: 8px 4px 7px !important; border-radius: 16px !important; }
+  .fv-hslider-wrap::before { font-size: 0.68rem !important; margin: 0 0 6px 8px !important; }
+  .fv-hslider-track { gap: 8px !important; padding: 3px 30px 7px !important; }
+  .fv-hslide-card {
+    min-width: 174px !important;
+    max-width: 196px !important;
+    min-height: 118px !important;
+    padding: 13px 12px 14px !important;
+    border-radius: 14px !important;
+  }
+  .fv-hslide-title { font-size: 0.88rem !important; line-height: 1.24 !important; }
+  .fv-hslide-desc { font-size: 0.71rem !important; line-height: 1.28 !important; }
+  .fv-hslider-arrow { width: 30px !important; height: 30px !important; font-size: 0.78rem !important; }
+}
