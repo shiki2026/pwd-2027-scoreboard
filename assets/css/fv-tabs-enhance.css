@@ -249,3 +249,22 @@
     font-size: 0.78rem !important;
   }
 }
+/* === 横スワイプタブ：目立ちすぎない微配色 === */
+.fv-hslide-card.is-video   { background: linear-gradient(180deg, #ffffff 0%, #f5f3ff 100%) !important; border-color: rgba(124, 58, 237, 0.22) !important; }
+.fv-hslide-card.is-rule    { background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%) !important; border-color: rgba(59, 130, 246, 0.22) !important; }
+.fv-hslide-card.is-test    { background: linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%) !important; border-color: rgba(20, 184, 166, 0.22) !important; }
+.fv-hslide-card.is-ranking { background: linear-gradient(180deg, #ffffff 0%, #fefce8 100%) !important; border-color: rgba(234, 179, 8, 0.25) !important; }
+.fv-hslide-card.is-team    { background: linear-gradient(180deg, #ffffff 0%, #ecfdf5 100%) !important; border-color: rgba(16, 185, 129, 0.22) !important; }
+.fv-hslide-card.is-design  { background: linear-gradient(180deg, #ffffff 0%, #fdf2f8 100%) !important; border-color: rgba(236, 72, 153, 0.22) !important; }
+.fv-hslide-card.is-history { background: linear-gradient(180deg, #ffffff 0%, #fff7ed 100%) !important; border-color: rgba(249, 115, 22, 0.22) !important; }
+.fv-hslide-card.is-leader  { background: linear-gradient(180deg, #ffffff 0%, #eef2ff 100%) !important; border-color: rgba(99, 102, 241, 0.22) !important; }
+.fv-hslide-card.is-entries { background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%) !important; border-color: rgba(14, 165, 233, 0.22) !important; }
+.fv-hslide-card.is-announce{ background: linear-gradient(180deg, #ffffff 0%, #faf5ff 100%) !important; border-color: rgba(168, 85, 247, 0.22) !important; }
+.fv-hslide-card.is-trivia  { background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%) !important; border-color: rgba(100, 116, 139, 0.22) !important; }
+
+/* 選択中タブは少しだけはっきり */
+.fv-hslide-card.is-current-tab,
+.fv-hslide-card.active {
+  border-color: #6d28d9 !important;
+  box-shadow: 0 6px 16px rgba(109, 40, 217, 0.20) !important;
+}
