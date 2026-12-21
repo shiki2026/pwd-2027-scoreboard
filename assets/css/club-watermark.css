@@ -239,3 +239,16 @@ img.club-header-watermark {
   height: 0 !important;
   display: none !important;
 }
+/* === 1位カード：中身全体を2位・3位と同じ左端へ揃える === */
+#topThreeShowcase .podium-card.rank-1 {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding-left: 8px !important;
+  padding-right: 12px !important;
+  column-gap: 8px !important;
+}
+
+#topThreeShowcase .podium-card.rank-1 > * {
+  margin-left: 0 !important;
+}
