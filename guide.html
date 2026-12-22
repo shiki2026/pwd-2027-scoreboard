@@ -2550,6 +2550,7 @@
     /* =====================================================================
        スマホ縦向き（720px以下）：上下5%余白＋中央90%バランス配置＋非太字・省カード内余白
        ===================================================================== */
+
     @media (max-width: 720px) {
       html, body {
         width: 100%;
@@ -2603,13 +2604,14 @@
         height: 100% !important;
         padding: 8px 8px !important;
         overflow-y: auto !important;
+        overflow-x: hidden !important;
       }
       .slide.exiting { display: none !important; }
       .slide.active {
         display: flex !important;
         flex-direction: column !important;
-        justify-content: space-between !important;
-        gap: 8px !important;
+        justify-content: flex-start !important;
+        gap: 6px !important;
       }
       .slide .pop, .slide .pop-left, .slide .pop-right {
         opacity: 1 !important;
@@ -2618,91 +2620,108 @@
       }
       .fx-spot.fx-sheen::before { display: none !important; }
 
-      /* フォントは太字を避けて見やすく */
-      .s-title, .s1-hero-title, .s1-goal-h, .s1-pillar-h, .s2-step-h,
-      .s3-dest-h, .s3-dest-p, .s5-cat-desc, .s5-rule-box, .s7-info-pill,
-      .s7-mode, .s8-t-h, .s8-t-p, .s9-feat-h, .s9-feat-p, .tentative-note {
+      /* 共通タイポグラフィ：太字を避け、はみ出し防止 */
+      .jp, .jp-strict, .s-title, .s1-hero-title, .s1-goal-h, .s1-goal-p,
+      .s1-pillar-h, .s1-pillar-p, .s2-step-h, .s2-step-p, .s3-dest-h,
+      .s3-dest-p, .s5-cat-desc, .s5-rule-box, .s7-info-pill, .s7-mode,
+      .s8-t-h, .s8-t-p, .s9-feat-h, .s9-feat-p, .tentative-note {
         font-weight: 500 !important;
-        letter-spacing: 0.01em;
+        word-break: normal !important;
+        overflow-wrap: anywhere !important;
+        white-space: normal !important;
       }
-      .s-badge, .s-counter, .toc-num { font-weight: 600 !important; }
+      .k { display: inline !important; white-space: normal !important; }
+      .s-badge, .s-counter, .toc-num { font-weight: 600 !important; white-space: nowrap !important; }
 
       /* ヘッダー */
-      .s-head { margin-bottom: 2px; gap: 6px; }
-      .s-title { font-size: 1.15rem !important; line-height: 1.25 !important; }
-      .s3-title-big { font-size: 1.55rem !important; line-height: 1.2 !important; }
-      .s-badge, .s-counter { font-size: 0.75rem; padding: 2px 8px; }
+      .s-head { margin-bottom: 2px; gap: 6px; flex-wrap: wrap; }
+      .s-head-left { gap: 4px; flex-wrap: wrap; }
+      .s-title { font-size: 1.05rem !important; line-height: 1.25 !important; }
+      .s3-title-big { font-size: 1.35rem !important; line-height: 1.2 !important; }
+      .s-badge, .s-counter { font-size: 0.72rem; padding: 2px 8px; }
 
-      /* カード内の余白を最小限に */
+      /* カード余白を最小化 */
       .glass-card, .s3-track-card, .s5-right-panel, .s7-left, .s7-right,
-      .s2-steps-panel, .s8-roles, .toc-panel {
-        padding: 8px !important;
-        border-radius: 12px;
-      }
+      .s2-steps-panel, .s8-roles, .toc-panel { padding: 7px !important; border-radius: 12px; }
       .s5-neon-card, .s5-ballot-row, .s5-rule-box, .s7-rps-banner,
-      .s7-info-pill, .s7-mode, .s2-step, .s8-t-card, .s9-feat, .s3-dest-card {
-        padding: 7px 8px !important;
-        border-radius: 10px;
-      }
+      .s7-info-pill, .s7-mode, .s2-step, .s8-t-card, .s9-feat, .s3-dest-card { padding: 6px 8px !important; border-radius: 10px; }
 
-      /* 目次：1列コンパクト */
-      .toc-grid { grid-template-columns: 1fr 1fr; gap: 5px; }
-      .toc-item { padding: 6px 8px; gap: 6px; }
-      .toc-lbl { font-size: 0.78rem; }
-      .toc-arr { display: none; }
+      /* ページ1（目標＆ルール） */
+      .slide-1 { gap: 6px !important; }
+      .s1-kicker { font-size: 0.72rem !important; padding: 3px 8px !important; max-width: 100%; }
+      .s1-hero-title { font-size: 1.45rem !important; line-height: 1.2 !important; }
+      .s1-hero-title .year { font-size: 1.55rem !important; margin-right: 4px; }
+      .s1-band-label { font-size: 0.76rem !important; padding: 2px 8px !important; }
+      .s1-goals-grid { grid-template-columns: 1fr !important; gap: 6px !important; }
+      .s1-goal-card { padding: 7px 9px !important; gap: 8px !important; }
+      .s1-goal-ico { font-size: 1.4rem !important; }
+      .s1-goal-h { font-size: 0.96rem !important; }
+      .s1-goal-p { font-size: 0.76rem !important; line-height: 1.35 !important; }
+      .s1-pillars { grid-template-columns: 1fr 1fr !important; gap: 6px !important; }
+      .s1-pillar { padding: 6px !important; gap: 3px !important; }
+      .s1-pillar-ico { font-size: 1.25rem !important; }
+      .s1-pillar-h { font-size: 0.84rem !important; }
+      .s1-pillar-p { font-size: 0.72rem !important; line-height: 1.3 !important; }
+
+      /* ページ2（車検規定） */
+      .s2-full-panel { padding: 8px !important; gap: 7px !important; }
+      .s2-full-head-row { flex-wrap: wrap; gap: 6px; }
+      .s2-panel-head { font-size: 0.86rem !important; }
+      .s2-pass-stamp { font-size: 0.74rem !important; padding: 3px 8px !important; transform: none !important; opacity: 1 !important; animation: none !important; }
+      .s2-spec-svg { max-height: 82px !important; }
+      .s2-gauge-grid { grid-template-columns: 1fr 1fr !important; gap: 6px !important; }
+      .s2-gauge-card { padding: 7px 6px !important; }
+      .s2-g-lbl { font-size: 0.76rem !important; }
+      .s2-g-val { font-size: 1.28rem !important; font-style: normal !important; }
+      .s2-gauge-card.free .s2-g-val { font-size: 1.05rem !important; padding: 2px 0 !important; }
+      .s2-g-unit { font-size: 0.74rem !important; }
+      .s2-bottom-rules { grid-template-columns: 1fr !important; gap: 5px !important; }
+      .s2-oil-badge { font-size: 0.78rem !important; padding: 6px 8px !important; gap: 6px !important; }
 
       /* ページ3（STEP2 第1レース） */
-      .s3-grid, .s3-track-card, .s3-v-layout {
-        flex: 1 1 auto;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        gap: 6px;
-        min-height: 0;
-      }
-      .s3-lead-short { font-size: 0.92rem !important; }
-      .s3-svg-box { flex: 0 0 auto; }
+      .s3-grid, .s3-track-card, .s3-v-layout { gap: 6px !important; height: auto !important; }
+      .s3-lead-short { font-size: 0.88rem !important; }
       .s3-svg-box svg { width: 100%; height: auto; display: block; }
-      .s3-dest-col { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-      .s3-dest-h { font-size: 0.94rem; }
-      .s3-dest-p { font-size: 0.84rem; }
-      .s3-pt-chip { font-size: 0.82rem; padding: 4px; }
-      .s3-pixel-race-anim {
-        display: block;
-        width: 100%;
-        height: 52px;
-        flex: 0 0 52px;
-      }
+      .s3-dest-col { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 6px !important; }
+      .s3-dest-h { font-size: 0.88rem !important; }
+      .s3-dest-p { font-size: 0.78rem !important; }
+      .s3-pt-chip { font-size: 0.76rem !important; padding: 4px !important; }
+      .s3-pixel-race-anim { display: block !important; width: 100% !important; height: 48px !important; }
 
-      /* デザイン賞（STEP 6） */
-      .s5-grid { display: flex; flex-direction: column; gap: 8px; flex: 1 1 auto; justify-content: space-between; }
-      .s5-left-stack { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-      .s5-gold-seal { width: auto; height: auto; border-radius: 999px; padding: 4px 8px; opacity: 1 !important; transform: none !important; animation: none !important; }
-      .s5-right-panel { display: flex; flex-direction: column; gap: 6px; }
-      .s5-rule-list { display: flex; flex-direction: column; gap: 6px; }
-      .s5-ballot-svg { width: 40px; height: 38px; }
+      /* 目次 */
+      .toc-grid { grid-template-columns: 1fr 1fr !important; gap: 5px !important; }
+      .toc-item { padding: 6px 8px !important; gap: 6px !important; }
+      .toc-lbl { font-size: 0.76rem !important; }
+      .toc-arr { display: none !important; }
 
-      /* 推し指導者（STEP 8） */
-      .s7-grid { display: flex; flex-direction: column; gap: 8px; flex: 1 1 auto; justify-content: space-between; }
-      .s7-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-      .s7-staircase { height: 120px; flex: 0 0 120px; padding: 6px; }
-      .s7-bar-pillar { font-size: 0.72rem; }
-      .tentative-note { font-size: 0.78rem; line-height: 1.38; }
+      /* デザイン賞 */
+      .s5-grid { display: flex !important; flex-direction: column !important; gap: 7px !important; }
+      .s5-left-stack { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 6px !important; }
+      .s5-gold-seal { width: auto !important; height: auto !important; border-radius: 999px !important; padding: 4px 8px !important; opacity: 1 !important; transform: none !important; animation: none !important; }
+      .s5-right-panel, .s5-rule-list { display: flex !important; flex-direction: column !important; gap: 6px !important; }
+      .s5-ballot-svg { width: 38px !important; height: 36px !important; }
 
-      /* 4ステップ出走手順（STEP 9） */
-      .s2-steps-panel { display: flex; flex-direction: column; gap: 8px; flex: 1 1 auto; justify-content: space-between; }
-      .s2-steps-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-      .s2-step-p { font-size: 0.78rem; line-height: 1.38; }
+      /* 推し指導者 */
+      .s7-grid { display: flex !important; flex-direction: column !important; gap: 7px !important; }
+      .s7-modes { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 6px !important; }
+      .s7-staircase { height: 112px !important; padding: 6px !important; }
+      .s7-bar-pillar { font-size: 0.70rem !important; }
+      .tentative-note { font-size: 0.76rem !important; line-height: 1.38 !important; }
+
+      /* 4ステップ出走手順 */
+      .s2-steps-panel, .s2-steps-row { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 6px !important; }
+      .s2-steps-panel > .jp-strict { grid-column: 1 / -1; font-size: 0.84rem !important; }
+      .s2-step-p { font-size: 0.76rem !important; line-height: 1.35 !important; }
 
       /* 速報ボード */
       .s9-phone-wrap { display: none !important; }
-      .s9-grid, .s9-feat-stack { display: flex; flex-direction: column; gap: 8px; flex: 1 1 auto; justify-content: space-between; }
-      .s9-btn { font-size: 0.9rem !important; padding: 8px 12px; width: 100%; justify-content: center; }
+      .s9-grid, .s9-feat-stack { display: flex !important; flex-direction: column !important; gap: 7px !important; }
+      .s9-btn { font-size: 0.86rem !important; padding: 8px 10px !important; width: 100% !important; justify-content: center !important; }
 
       /* コントロールバー */
       .desktop-nav-tabs { display: none !important; }
       .control-bar { padding: 4px 8px; gap: 6px; border-radius: 10px; justify-content: center; }
-      .ctrl-btn { font-size: 0.82rem; padding: 4px 10px; }
+      .ctrl-btn { font-size: 0.80rem; padding: 4px 10px; }
     }
 </style>
 </head>
