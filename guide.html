@@ -8,7 +8,7 @@
   <meta property="og:description" content="レース形式・刺客マシン・デザイン賞・チーム平均点・指導者レースを明るいアニメーションでわかりやすく解説！" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,700;1,700&family=M+PLUS+Rounded+1c:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,700;1,700&family=Noto+Sans+JP:wght@500;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --ink-main: #1e1b4b;
@@ -21,8 +21,8 @@
       --cyan: #0284c7;
       --gold: #d97706;
       --emerald: #059669;
-      --font-main: "M PLUS Rounded 1c", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
-      --font-racing: "Chakra Petch", "M PLUS Rounded 1c", sans-serif;
+      --font-main: "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", "Meiryo", sans-serif;
+      --font-racing: "Chakra Petch", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
     }
 
     * { box-sizing: border-box; }
@@ -3017,7 +3017,118 @@
       .ctrl-group { gap: 6px; justify-content: center; }
       .ctrl-btn { font-size: 0.85rem; padding: 5px 12px; border-radius: 8px; }
     }
-</style>
+
+    @media (max-width: 720px) {
+      body, .slide, .glass-card, .s-title, .s3-dest-h, .s3-dest-p, .s5-cat-desc, .s5-rule-box, .s7-info-pill, .s7-mode, .tentative-note {
+        font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", sans-serif;
+        letter-spacing: 0.01em;
+      }
+      .s3-dest-h, .s3-dest-p, .s5-cat-desc, .s5-rule-box, .s7-info-pill, .s7-mode, .tentative-note {
+        font-weight: 700 !important;
+      }
+      .s-title {
+        font-weight: 800 !important;
+      }
+
+      /* 1枚目 (SLIDE 9 / STEP 8): 下段文言切れ解消＆全体コンパクト化 */
+      .slide-7 .s7-grid {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 6px !important;
+        flex: 0 0 auto !important;
+      }
+      .slide-7 .s7-left {
+        padding: 7px 9px !important;
+        gap: 6px !important;
+      }
+      .slide-7 .s7-rps-banner {
+        padding: 6px 8px !important;
+        gap: 8px !important;
+      }
+      .slide-7 .s7-info-pill {
+        padding: 7px 9px !important;
+        font-size: 0.82rem !important;
+        line-height: 1.35 !important;
+      }
+      .slide-7 .s7-right {
+        padding: 8px 9px !important;
+        gap: 6px !important;
+      }
+      .slide-7 .s7-modes {
+        gap: 6px !important;
+      }
+      .slide-7 .s7-mode {
+        padding: 6px 8px !important;
+        font-size: 0.80rem !important;
+        line-height: 1.3 !important;
+      }
+      .slide-7 .s7-staircase {
+        height: 122px !important;
+        min-height: 122px !important;
+        max-height: 122px !important;
+        flex: 0 0 122px !important;
+        padding: 6px 6px 3px !important;
+      }
+      .slide-7 .s7-bar-pillar {
+        font-size: 0.72rem !important;
+        line-height: 1.15 !important;
+      }
+      .slide-7 .tentative-note {
+        font-size: 0.76rem !important;
+        line-height: 1.32 !important;
+        padding: 6px 8px !important;
+        white-space: normal !important;
+        overflow: visible !important;
+      }
+
+      /* 2枚目 (SLIDE 7 / STEP 6): カード内の余白削減＆縦幅縮小（下スペース空きOK） */
+      .slide-5 .s5-grid {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 7px !important;
+        flex: 0 0 auto !important;
+      }
+      .slide-5 .s5-left-stack {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 7px !important;
+        height: auto !important;
+      }
+      .slide-5 .s5-neon-card {
+        padding: 10px 10px !important;
+        gap: 6px !important;
+        min-height: 0 !important;
+      }
+      .slide-5 .s5-neon-card.cool .s5-cat-title,
+      .slide-5 .s5-neon-card.cute .s5-cat-title {
+        font-size: 1.12rem !important;
+      }
+      .slide-5 .s5-neon-card.cool .s5-cat-desc,
+      .slide-5 .s5-neon-card.cute .s5-cat-desc {
+        font-size: 0.80rem !important;
+        line-height: 1.3 !important;
+        margin-top: 2px !important;
+      }
+      .slide-5 .s5-gold-seal {
+        padding: 4px 8px !important;
+        font-size: 0.85rem !important;
+      }
+      .slide-5 .s5-right-panel {
+        padding: 8px 9px !important;
+        gap: 6px !important;
+        flex: 0 0 auto !important;
+      }
+      .slide-5 .s5-ballot-row {
+        padding: 6px 8px !important;
+      }
+      .slide-5 .s5-rule-box {
+        padding: 7px 9px !important;
+        font-size: 0.82rem !important;
+        line-height: 1.32 !important;
+      }
+    }
+
+  </style>
 </head>
 <body>
   <div id="swipeBackHint" class="swipe-back-hint" aria-hidden="true">← 右スワイプで前のスライド</div>
