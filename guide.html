@@ -951,7 +951,7 @@
     }
 
     /* =====================================================================
-       SLIDE 3: 第1レースの2ルート分岐（縦向きコース図でスマホ・PCとも見やすく）
+       SLIDE 3: 第1レース2ルート分岐（縦向きコース図でスマホ・PCとも見やすく）
        ===================================================================== */
     .slide-3 {
       background: linear-gradient(145deg, #fff1f2 0%, #ffffff 48%, #eff6ff 100%);
@@ -1008,6 +1008,17 @@
       animation: drawLine calc(0.55s / var(--spd, 1)) ease-out calc(0.85s / var(--spd, 1)) forwards;
     }
     @keyframes drawLine { to { stroke-dashoffset: 0; } }
+    @keyframes s3FxDash {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: -48; }
+    }
+    @keyframes s3FxCarRun {
+      0%, 100% { transform: translateX(0px) translateY(0px); }
+      50% { transform: translateX(18px) translateY(-1.5px); }
+    }
+    .slide.active .s3-fx-lines { animation: s3FxDash 0.65s linear infinite; }
+    .slide.active .s3-fx-car { animation: s3FxCarRun 0.9s ease-in-out infinite; }
+    .s3-race-fx-strip { display: none; }
 
     .s3-dest-col {
       display: flex;
@@ -1215,7 +1226,7 @@
     }
 
     /* =====================================================================
-       SLIDE 5（新設）: 総合チャンピオン決定戦（旧スライド4下段を独立1枚化）
+       SLIDE 5（新設）: 総合チャンピオン戦（旧スライド4下段を独立1枚化）
        ===================================================================== */
     .slide-grand {
       background:
@@ -1467,6 +1478,8 @@
       animation: skBadgePop 4.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
+    .stage-canvas.is-paused .slide.active .s3-fx-lines,
+    .stage-canvas.is-paused .slide.active .s3-fx-car,
     .stage-canvas.is-paused .slide.active [class*="sk-"] {
       animation-play-state: paused;
     }
@@ -2681,44 +2694,47 @@
         flex-shrink: 0;
       }
 
-      /* SLIDE 0 (TOC): 目次ページ */
+      /* SLIDE 0 (TOC): 目次ページ（スマホ縦画面 1列12行・コンパクト化） */
       .toc-panel {
         flex: 1 1 auto;
-        padding: 7px 7px;
-        gap: 6px;
-        border-top-width: 3.5px;
+        padding: 4px 6px;
+        gap: 3px;
+        border-top-width: 3px;
         min-height: 0;
       }
       .toc-lead {
-        font-size: 0.84rem;
-        line-height: 1.2;
+        font-size: 0.76rem;
+        line-height: 1.12;
       }
       .toc-grid {
         flex: 1 1 auto;
-        grid-template-columns: 1fr 1fr;
-        grid-template-rows: repeat(6, 1fr);
-        gap: 5px;
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(12, auto);
+        gap: 3px;
         min-height: 0;
       }
       .toc-item {
-        padding: 4px 6px;
-        gap: 5px;
-        border-radius: 9px;
-        border-width: 1.5px;
+        padding: 4px 8px;
+        gap: 6px;
+        border-radius: 8px;
+        border-width: 1px;
         border-left-width: 4px;
         min-width: 0;
       }
       .toc-num {
-        font-size: 0.72rem;
-        padding: 2px 5px;
-        border-radius: 6px;
+        font-size: 0.66rem;
+        padding: 1px 5px;
+        border-radius: 5px;
       }
       .toc-ico {
-        font-size: 1.15rem;
+        font-size: 0.92rem;
       }
       .toc-lbl {
-        font-size: 0.76rem;
-        line-height: 1.18;
+        font-size: clamp(0.78rem, 3.6vw, 0.92rem);
+        line-height: 1.15;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
       .toc-arr {
         display: none;
@@ -2767,19 +2783,29 @@
       .s2-bottom-rules { flex: 1.05 1 auto; display: flex; flex-direction: column; justify-content: space-between; gap: 4px; min-height: 0; }
       .s2-oil-badge { flex: 1 1 auto; font-size: clamp(0.92rem, 3.8vw, 1.02rem); padding: 6px 9px; border-radius: 10px; gap: 8px; line-height: 1.22; }
 
-      /* SLIDE 3（上下の空白削減＋下段カードの縦幅拡大） */
-      .s3-grid { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
-      .s3-track-card { flex: 1 1 auto; padding: 7px 7px 7px; gap: 6px; border-top-width: 4px; min-height: 0; justify-content: space-between; }
-      .s3-track-card > .jp-strict { font-size: 0.92rem !important; line-height: 1.22; }
-      .s3-v-layout { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; min-height: 0; }
-      .s3-svg-box { flex: 1.35 1 auto; width: 100%; min-height: 0; display: flex; align-items: stretch; }
-      .s3-svg-box svg { width: 100%; max-width: none; height: 100%; max-height: none; }
-      .s3-dest-col { flex: 0.85 1 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; align-items: stretch; min-height: 148px; }
-      .s3-dest-card { padding: 11px 9px; border-radius: 12px; gap: 6px; justify-content: space-evenly; }
-      .s3-dest-h { font-size: 1.06rem; }
-      .s3-dest-p { font-size: 0.90rem; line-height: 1.28; }
-      .s3-pts-pair { gap: 5px; }
-      .s3-pt-chip { font-size: 0.94rem; padding: 7px 3px; border-radius: 9px; }
+      /* SLIDE 3（余白ゼロ化＋疾走アニメ拡張で縦バランス最適化） */
+      .s3-grid { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; gap: 0; }
+      .s3-track-card { flex: 1 1 auto; padding: 5px 6px 6px; gap: 4px; border-top-width: 4px; min-height: 0; justify-content: space-between; }
+      .s3-track-card > .jp-strict { font-size: 0.88rem !important; line-height: 1.18; flex-shrink: 0; }
+      .s3-v-layout { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-between; gap: 5px; min-height: 0; }
+      .s3-svg-box { flex: 0 0 auto; width: 100%; display: flex; align-items: center; justify-content: center; }
+      .s3-svg-box svg { width: 100%; max-width: none; height: auto; aspect-ratio: 540 / 420; display: block; }
+      .s3-race-fx-strip {
+        display: block;
+        width: 100%;
+        flex: 1 1 auto;
+        min-height: 64px;
+        border-radius: 12px;
+        background: linear-gradient(90deg, #fff1f2 0%, #fef9c3 50%, #eff6ff 100%);
+        border: 1.5px solid #cbd5e1;
+        overflow: hidden;
+      }
+      .s3-dest-col { flex: 0 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5px; align-items: stretch; }
+      .s3-dest-card { padding: 9px 8px; border-radius: 11px; gap: 4px; justify-content: space-evenly; }
+      .s3-dest-h { font-size: 1.0rem; }
+      .s3-dest-p { font-size: 0.85rem; line-height: 1.24; }
+      .s3-pts-pair { gap: 4px; }
+      .s3-pt-chip { font-size: 0.89rem; padding: 6px 3px; border-radius: 8px; }
 
       /* SLIDE 4 */
       .s4-two-grid { flex: 1 1 auto; grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; gap: 5px; min-height: 0; }
@@ -3011,7 +3037,7 @@
             <div class="glass-card toc-panel pop" style="--d:0.05s;">
               <div class="toc-lead jp-strict">👆 <span class="k">見たい項目をタップすると</span><wbr><span class="k">そのページへ移動します</span></div>
               <div class="toc-grid">
-                <button type="button" class="toc-item" style="--tc-col:#e11d48;" onclick="goToSlide(1, true)"><span class="toc-num">01</span><span class="toc-ico">🎯</span><span class="toc-lbl jp-strict">大会目標＆4つのルール</span><span class="toc-arr">›</span></button><button type="button" class="toc-item" style="--tc-col:#0284c7;" onclick="goToSlide(2, true)"><span class="toc-num">02</span><span class="toc-ico">📏</span><span class="toc-lbl jp-strict">車検規定（サイズ・重量）</span><span class="toc-arr">›</span></button><button type="button" class="toc-item" style="--tc-col:#e11d48;" onclick="goToSlide(3, true)"><span class="toc-num">03</span><span class="toc-ico">🔀</span><span class="toc-lbl jp-strict">第1レースの2ルート分岐</span><span class="toc-arr">›</span></button><button type="button" class="toc-item" style="--tc-col:#7c3aed;" onclick="goToSlide(4, true)"><span class="toc-num">04</span><span class="toc-ico">🏆</span><span class="toc-lbl jp-strict">チャンピオン＆チャレンジ戦</span><span class="toc-arr">›</span></button><button type="button" class="toc-item" style="--tc-col:#d97706;" onclick="goToSlide(5, true)"><span class="toc-num">05</span><span class="toc-ico">👑</span><span class="toc-lbl jp-strict">総合チャンピオン決定戦</span><span class="toc-arr">›</span></button><button type="button" class="toc-item" style="--tc-col:#ea580c;" onclick="goToSlide(6, true)"><span class="toc-num">06</span><span class="toc-ico">🃏</span><span class="toc-lbl jp-strict">刺客マシン（4台公平化）</span><span class="toc-arr">›</span></button><button type="button" class="toc-item" style="--tc-col:#db2777;" onclick="goToSlide(7, true)"><span class="toc-num">07</span><span class="toc-ico">🎨</span><span class="toc-lbl jp-strict">デザイン賞（COOL・CUTE）</span><span class="toc-arr">›</span></button><button type="button" class="toc-item" style="--tc-col:#059669;" onclick="goToSlide(8, true)"><span class="toc-num">08</span><span class="toc-ico">🚩</span><span class="toc-lbl jp-strict">チーム対抗戦・1人平均点</span><span class="toc-arr">›</span></button><button type="button" class="toc-item" style="--tc-col:#0d9488;" onclick="goToSlide(9, true)"><span class="toc-num">09</span><span class="toc-ico">🧢</span><span class="toc-lbl jp-strict">指導者レース＆推し指導者</span><span class="toc-arr">›</span></button><button type="button" class="toc-item" style="--tc-col:#2563eb;" onclick="goToSlide(10, true)"><span class="toc-num">10</span><span class="toc-ico">🏎️</span><span class="toc-lbl jp-strict">4ステップの出走手順</span><span class="toc-arr">›</span></button><button type="button" class="toc-item" style="--tc-col:#4f46e5;" onclick="goToSlide(11, true)"><span class="toc-num">11</span><span class="toc-ico">⏰</span><span class="toc-lbl jp-strict">当日の流れ＆役割分担</span><span class="toc-arr">›</span></button><button type="button" class="toc-item" style="--tc-col:#f59e0b;" onclick="goToSlide(12, true)"><span class="toc-num">12</span><span class="toc-ico">📱</span><span class="toc-lbl jp-strict">大会速報ボード＆テスト体験</span><span class="toc-arr">›</span></button>
+                <button type="button" class="toc-item" style="--tc-col:#e11d48;" onclick="goToSlide(1, true)"><span class="toc-num">01</span><span class="toc-ico">🎯</span><span class="toc-lbl jp-strict">大会目標＆4つのルール</span><span class="toc-arr">›</span></button><button type="button" class="toc-item" style="--tc-col:#0284c7;" onclick="goToSlide(2, true)"><span class="toc-num">02</span><span class="toc-ico">📏</span><span class="toc-lbl jp-strict">車検規定（サイズ・重量）</span><span class="toc-arr">›</span></button><button type="button" class="toc-item" style="--tc-col:#e11d48;" onclick="goToSlide(3, true)"><span class="toc-num">03</span><span class="toc-ico">🔀</span><span class="toc-lbl jp-strict">第1レース2ルート分岐</span><span class="toc-arr">›</span></button><button type="button" class="toc-item" style="--tc-col:#7c3aed;" onclick="goToSlide(4, true)"><span class="toc-num">04</span><span class="toc-ico">🏆</span><span class="toc-lbl jp-strict">チャンピオン＆チャレンジ戦</span><span class="toc-arr">›</span></button><button type="button" class="toc-item" style="--tc-col:#d97706;" onclick="goToSlide(5, true)"><span class="toc-num">05</span><span class="toc-ico">👑</span><span class="toc-lbl jp-strict">総合チャンピオン戦</span><span class="toc-arr">›</span></button><button type="button" class="toc-item" style="--tc-col:#ea580c;" onclick="goToSlide(6, true)"><span class="toc-num">06</span><span class="toc-ico">🃏</span><span class="toc-lbl jp-strict">刺客マシン（4台公平化）</span><span class="toc-arr">›</span></button><button type="button" class="toc-item" style="--tc-col:#db2777;" onclick="goToSlide(7, true)"><span class="toc-num">07</span><span class="toc-ico">🎨</span><span class="toc-lbl jp-strict">デザイン賞（COOL・CUTE）</span><span class="toc-arr">›</span></button><button type="button" class="toc-item" style="--tc-col:#059669;" onclick="goToSlide(8, true)"><span class="toc-num">08</span><span class="toc-ico">🚩</span><span class="toc-lbl jp-strict">チーム対抗戦・1人平均点</span><span class="toc-arr">›</span></button><button type="button" class="toc-item" style="--tc-col:#0d9488;" onclick="goToSlide(9, true)"><span class="toc-num">09</span><span class="toc-ico">🧢</span><span class="toc-lbl jp-strict">指導者レース＆推し指導者</span><span class="toc-arr">›</span></button><button type="button" class="toc-item" style="--tc-col:#2563eb;" onclick="goToSlide(10, true)"><span class="toc-num">10</span><span class="toc-ico">🏎️</span><span class="toc-lbl jp-strict">4ステップ出走手順</span><span class="toc-arr">›</span></button><button type="button" class="toc-item" style="--tc-col:#4f46e5;" onclick="goToSlide(11, true)"><span class="toc-num">11</span><span class="toc-ico">⏰</span><span class="toc-lbl jp-strict">当日の流れ＆役割分担</span><span class="toc-arr">›</span></button><button type="button" class="toc-item" style="--tc-col:#f59e0b;" onclick="goToSlide(12, true)"><span class="toc-num">12</span><span class="toc-ico">📱</span><span class="toc-lbl jp-strict">大会速報ボード＆テスト体験</span><span class="toc-arr">›</span></button>
               </div>
             </div>
           </section>
@@ -3258,6 +3284,21 @@
                       <polygon points="380,388 399,416 418,388" fill="#2563eb"/>
                     </svg>
                   </div>
+
+                  <!-- 空いたスペース用：文字なしのレース疾走アニメーション -->
+                  <svg class="s3-race-fx-strip" viewBox="0 0 420 76" preserveAspectRatio="none" aria-hidden="true">
+                    <line class="s3-fx-lines" x1="0" y1="18" x2="420" y2="18" stroke="#fda4af" stroke-width="3" stroke-dasharray="18 12"/>
+                    <line class="s3-fx-lines" x1="0" y1="38" x2="420" y2="38" stroke="#fde047" stroke-width="2.5" stroke-dasharray="12 14"/>
+                    <line class="s3-fx-lines" x1="0" y1="58" x2="420" y2="58" stroke="#93c5fd" stroke-width="3" stroke-dasharray="20 12"/>
+                    <g class="s3-fx-car">
+                      <path d="M18 22 L30 12 L68 12 L80 22 Z" fill="#e11d48"/>
+                      <circle cx="32" cy="24" r="5" fill="#1e293b"/><circle cx="66" cy="24" r="5" fill="#1e293b"/>
+                      <path d="M150 44 L162 34 L202 34 L214 44 Z" fill="#2563eb"/>
+                      <circle cx="164" cy="46" r="5" fill="#1e293b"/><circle cx="200" cy="46" r="5" fill="#1e293b"/>
+                      <path d="M295 62 L305 53 L340 53 L350 62 Z" fill="#f59e0b"/>
+                      <circle cx="308" cy="64" r="4.5" fill="#1e293b"/><circle cx="337" cy="64" r="4.5" fill="#1e293b"/>
+                    </g>
+                  </svg>
 
                   <!-- 進出先カード（大きく読みやすい文字サイズ） -->
                   <div class="s3-dest-col">
