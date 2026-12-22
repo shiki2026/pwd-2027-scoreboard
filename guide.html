@@ -3082,7 +3082,129 @@
       .tentative-note { font-size: 0.94rem !important; }
       .control-bar .ctrl-btn { font-size: 0.92rem !important; padding: 7px 14px !important; }
     }
-    </style>
+    
+    /* === スクリーンショット指摘箇所の修正 === */
+    /* Slide 05: STAGE A / STAGE B バッジの文字視認性を改善 */
+    .champ .s4-stage-tag {
+      background: #ffe4e6 !important;
+      border: 1.5px solid #e11d48 !important;
+      color: #9f1239 !important;
+      font-weight: 600 !important;
+    }
+    .chal .s4-stage-tag {
+      background: #e0f2fe !important;
+      border: 1.5px solid #0284c7 !important;
+      color: #075985 !important;
+      font-weight: 600 !important;
+    }
+    .s4-col .s4-bracket-svg {
+      overflow: visible !important;
+      height: auto !important;
+      max-height: none !important;
+      min-height: 112px !important;
+    }
+
+    @media (max-width: 720px) {
+      /* Slide 04: 余白を詰めてトラック縦幅＆下部カード縦幅を拡大、文字はみ出し解消 */
+      .s3-track-card {
+        padding: 8px 8px 10px !important;
+        gap: 6px !important;
+        justify-content: flex-start !important;
+      }
+      .s3-v-layout {
+        flex: 1 1 auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 6px !important;
+        min-height: 0 !important;
+      }
+      .s3-svg-box {
+        flex: 1.55 1 auto !important;
+        min-height: 220px !important;
+      }
+      .s3-svg-box svg {
+        width: 100% !important;
+        height: 100% !important;
+        max-height: 360px !important;
+      }
+      .s3-dest-col {
+        flex: 1 0 auto !important;
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 7px !important;
+        min-height: 178px !important;
+      }
+      .s3-dest-card {
+        padding: 12px 8px !important;
+        gap: 6px !important;
+        justify-content: space-between !important;
+        overflow: visible !important;
+      }
+      .s3-dest-h {
+        font-size: 0.94rem !important;
+        line-height: 1.25 !important;
+        white-space: normal !important;
+      }
+      .s3-dest-p {
+        font-size: 0.84rem !important;
+        line-height: 1.3 !important;
+      }
+      .s3-pts-pair {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 4px !important;
+        justify-content: center !important;
+      }
+      .s3-pt-chip {
+        flex: 1 1 44% !important;
+        font-size: 0.82rem !important;
+        padding: 6px 4px !important;
+        white-space: nowrap !important;
+      }
+
+      /* Slide 05: トーナメントSVGが枠からはみ出さないように調整 */
+      .s4-col {
+        padding: 10px 10px 12px !important;
+        gap: 6px !important;
+        overflow: visible !important;
+      }
+      .s4-bracket-svg {
+        width: 100% !important;
+        height: auto !important;
+        min-height: 104px !important;
+        max-height: 140px !important;
+        padding: 4px !important;
+      }
+
+      /* Slide 06: 4枚の部門カードの縦幅を70%程度に縮小し、下部に王者マシンイラストを表示 */
+      .s5g-div-grid {
+        flex: 0 0 auto !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 7px !important;
+      }
+      .s5g-div-pill {
+        padding: 7px 6px !important;
+        min-height: 0 !important;
+        height: 92px !important;
+        justify-content: center !important;
+        gap: 2px !important;
+      }
+      .s5g-car-svg {
+        max-width: 86px !important;
+      }
+      .s5g-div-name {
+        font-size: 0.88rem !important;
+      }
+      .s5g-champion-art {
+        flex: 1 1 auto !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 4px 0 !important;
+      }
+    }
+    
+</style>
 </head>
 <body>
   <div id="swipeBackHint" class="swipe-back-hint" aria-hidden="true">← 右スワイプで前のスライド</div>
@@ -3331,30 +3453,34 @@
                       <rect x="306" y="320" width="32" height="10" fill="#fff"/><rect x="370" y="320" width="32" height="10" fill="#fff"/>
                       <rect x="434" y="320" width="32" height="10" fill="#fff"/><rect x="498" y="320" width="24" height="10" fill="#fff"/>
 
-                      <!-- 各レーンのマシン＆着順（大きく見やすい車体カード） -->
+                      <!-- 各レーンのマシン＆着順（走るマシンイラスト付き） -->
                       <g class="s3-vcar-1">
-                        <rect x="24" y="198" width="106" height="106" rx="18" fill="#e11d48" stroke="#ffffff" stroke-width="3"/>
-                        <polygon points="44,296 77,308 110,296" fill="#fef08a" opacity="0.9"/>
-                        <text x="77" y="242" text-anchor="middle" fill="#fef08a" font-size="27" font-weight="900">🥇1位</text>
-                        <text x="77" y="279" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="900">4 pt</text>
+                        <rect x="24" y="158" width="106" height="146" rx="18" fill="#e11d48" stroke="#ffffff" stroke-width="3"/>
+                        <path d="M40 202 L50 176 L77 170 L104 176 L114 202 Z" fill="#fef08a" stroke="#fff" stroke-width="2"/>
+                        <circle cx="54" cy="204" r="8" fill="#1e293b"/><circle cx="100" cy="204" r="8" fill="#1e293b"/>
+                        <text x="77" y="246" text-anchor="middle" fill="#fef08a" font-size="26" font-weight="700">🥇1位</text>
+                        <text x="77" y="280" text-anchor="middle" fill="#ffffff" font-size="23" font-weight="700">4 pt</text>
                       </g>
                       <g class="s3-vcar-2">
-                        <rect x="152" y="198" width="106" height="106" rx="18" fill="#fb7185" stroke="#ffffff" stroke-width="3"/>
-                        <polygon points="172,296 205,308 238,296" fill="#ffffff" opacity="0.85"/>
-                        <text x="205" y="242" text-anchor="middle" fill="#ffffff" font-size="27" font-weight="900">🥈2位</text>
-                        <text x="205" y="279" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="900">3 pt</text>
+                        <rect x="152" y="158" width="106" height="146" rx="18" fill="#fb7185" stroke="#ffffff" stroke-width="3"/>
+                        <path d="M168 202 L178 176 L205 170 L232 176 L242 202 Z" fill="#ffffff" stroke="#ffe4e6" stroke-width="2"/>
+                        <circle cx="182" cy="204" r="8" fill="#1e293b"/><circle cx="228" cy="204" r="8" fill="#1e293b"/>
+                        <text x="205" y="246" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700">🥈2位</text>
+                        <text x="205" y="280" text-anchor="middle" fill="#ffffff" font-size="23" font-weight="700">3 pt</text>
                       </g>
                       <g class="s3-vcar-3">
-                        <rect x="282" y="198" width="106" height="106" rx="18" fill="#2563eb" stroke="#ffffff" stroke-width="3"/>
-                        <polygon points="302,296 335,308 368,296" fill="#fef08a" opacity="0.9"/>
-                        <text x="335" y="242" text-anchor="middle" fill="#fef08a" font-size="27" font-weight="900">🥉3位</text>
-                        <text x="335" y="279" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="900">2 pt</text>
+                        <rect x="282" y="158" width="106" height="146" rx="18" fill="#2563eb" stroke="#ffffff" stroke-width="3"/>
+                        <path d="M298 202 L308 176 L335 170 L362 176 L372 202 Z" fill="#fef08a" stroke="#fff" stroke-width="2"/>
+                        <circle cx="312" cy="204" r="8" fill="#1e293b"/><circle cx="358" cy="204" r="8" fill="#1e293b"/>
+                        <text x="335" y="246" text-anchor="middle" fill="#fef08a" font-size="26" font-weight="700">🥉3位</text>
+                        <text x="335" y="280" text-anchor="middle" fill="#ffffff" font-size="23" font-weight="700">2 pt</text>
                       </g>
                       <g class="s3-vcar-4">
-                        <rect x="410" y="198" width="106" height="106" rx="18" fill="#38bdf8" stroke="#ffffff" stroke-width="3"/>
-                        <polygon points="430,296 463,308 496,296" fill="#082f49" opacity="0.5"/>
-                        <text x="463" y="242" text-anchor="middle" fill="#082f49" font-size="27" font-weight="900">4位</text>
-                        <text x="463" y="279" text-anchor="middle" fill="#082f49" font-size="24" font-weight="900">1 pt</text>
+                        <rect x="410" y="158" width="106" height="146" rx="18" fill="#38bdf8" stroke="#ffffff" stroke-width="3"/>
+                        <path d="M426 202 L436 176 L463 170 L490 176 L500 202 Z" fill="#e0f2fe" stroke="#082f49" stroke-width="2"/>
+                        <circle cx="440" cy="204" r="8" fill="#1e293b"/><circle cx="486" cy="204" r="8" fill="#1e293b"/>
+                        <text x="463" y="246" text-anchor="middle" fill="#082f49" font-size="26" font-weight="700">4位</text>
+                        <text x="463" y="280" text-anchor="middle" fill="#082f49" font-size="23" font-weight="700">1 pt</text>
                       </g>
 
                       <!-- ゴール後の下向き矢印分岐 -->
@@ -3415,7 +3541,7 @@
                   <div class="s4-b-item jp-strict"><span class="k">各組（2〜4台）で走行</span> → <wbr><strong><span class="k">1位のみ</span></strong><wbr><span class="k">決勝へ勝ち抜き</span></div>
                   <div class="s4-b-item jp-strict"><span class="k">各部門の</span><wbr><strong><span class="k">最速優勝者</span></strong>を<wbr><span class="k">決定！</span></div>
                 </div>
-                <svg class="s4-bracket-svg" viewBox="0 0 430 138" aria-hidden="true">
+                <svg class="s4-bracket-svg" viewBox="0 0 430 156" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
                   <defs>
                     <linearGradient id="s4RedGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f43f5e"/><stop offset="100%" stop-color="#9f1239"/></linearGradient>
                   </defs>
@@ -3448,7 +3574,7 @@
                   <div class="s4-b-item jp-strict"><span class="k">各組（2〜4台）で走行</span> → <wbr><strong><span class="k">1位のみ</span></strong><wbr><span class="k">決勝へ勝ち抜き</span></div>
                   <div class="s4-b-item jp-strict"><span class="k">逆転の</span><wbr><strong><span class="k">得点加算</span></strong>を<wbr><span class="k">狙える舞台！</span></div>
                 </div>
-                <svg class="s4-bracket-svg" viewBox="0 0 430 138" aria-hidden="true">
+                <svg class="s4-bracket-svg" viewBox="0 0 430 156" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
                   <defs>
                     <linearGradient id="s4BlueGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0ea5e9"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient>
                   </defs>
@@ -3554,6 +3680,36 @@
                 </div>
               </div>
 
+                            <div class="s5g-champion-art" aria-label="王者マシンのイラスト">
+                <svg viewBox="0 0 420 118" style="width:100%; max-width:360px; height:auto; display:block; margin:0 auto;">
+                  <defs>
+                    <linearGradient id="champGoldGrad" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#fef08a"/>
+                      <stop offset="50%" stop-color="#f59e0b"/>
+                      <stop offset="100%" stop-color="#d97706"/>
+                    </linearGradient>
+                  </defs>
+                  <!-- 栄光の光線 -->
+                  <polygon points="210,12 90,108 150,108" fill="rgba(250,204,21,0.18)"/>
+                  <polygon points="210,12 270,108 330,108" fill="rgba(250,204,21,0.18)"/>
+                  <!-- 王冠 -->
+                  <path d="M180 30 L188 12 L202 22 L210 6 L218 22 L232 12 L240 30 Z" fill="#facc15" stroke="#b45309" stroke-width="2" stroke-linejoin="round"/>
+                  <!-- スピードライン -->
+                  <line x1="24" y1="62" x2="82" y2="62" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+                  <line x1="42" y1="76" x2="90" y2="76" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+                  <line x1="338" y1="62" x2="396" y2="62" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+                  <line x1="330" y1="76" x2="378" y2="76" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+                  <!-- 王者マシン本体 -->
+                  <path d="M104 82 L124 50 L188 42 L262 48 L314 70 L322 82 Z" fill="url(#champGoldGrad)" stroke="#92400e" stroke-width="3" stroke-linejoin="round"/>
+                  <polygon points="168,46 232,48 214,62 158,60" fill="#fffbeb"/>
+                  <line x1="118" y1="70" x2="306" y2="72" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity="0.9"/>
+                  <circle cx="152" cy="86" r="16" fill="#0f172a" stroke="#facc15" stroke-width="3.5"/>
+                  <circle cx="152" cy="86" r="6" fill="#fef08a"/>
+                  <circle cx="272" cy="86" r="16" fill="#0f172a" stroke="#facc15" stroke-width="3.5"/>
+                  <circle cx="272" cy="86" r="6" fill="#fef08a"/>
+                  <text x="210" y="112" text-anchor="middle" fill="#92400e" font-size="13" font-weight="700" letter-spacing="1">★ GRAND CHAMPION MACHINE ★</text>
+                </svg>
+              </div>
               <svg class="s5g-converge" viewBox="0 0 600 36" aria-hidden="true">
                 <path class="bracket-line" style="--bd:0.45s;" d="M75 2 L75 18 L300 18 L300 32" stroke="#facc15" stroke-width="4" fill="none"/>
                 <path class="bracket-line" style="--bd:0.45s;" d="M225 2 L225 18" stroke="#facc15" stroke-width="4" fill="none"/>
