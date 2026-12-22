@@ -9361,159 +9361,6 @@ body.projector-mode .fv-hslider-wrap {
   color: #475569;
 }
 
-  
-    /* =====================================================================
-       USJアプリ風 テーマパークUI刷新（ワクワク感・大タブ・検索性・余白整理）
-       ===================================================================== */
-    body {
-      padding-bottom: 84px;
-    }
-    body.projector-mode {
-      padding-bottom: 16px;
-    }
-    .usj-hub-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 12px;
-    }
-    @media (max-width: 900px) {
-      .usj-hub-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-    }
-    @media (max-width: 640px) {
-      .usj-hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
-    }
-    .usj-hub-tile {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      min-height: 82px;
-      padding: 12px 10px;
-      border-radius: 18px;
-      border: 2px solid #e2e8f0;
-      border-bottom-width: 5px;
-      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-      color: #1e1b4b;
-      font-family: inherit;
-      font-weight: 900;
-      text-decoration: none;
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
-      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
-    }
-    .usj-hub-tile:hover {
-      transform: translateY(-2px);
-      border-color: #7c3aed;
-      box-shadow: 0 10px 22px rgba(109, 40, 217, 0.16);
-    }
-    .usj-hub-tile.is-active {
-      background: linear-gradient(135deg, #2563eb 0%, #7c3aed 55%, #db2777 100%);
-      color: #ffffff;
-      border-color: #1e3a8a;
-      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.28);
-    }
-    .usj-hub-tile.is-video {
-      background: linear-gradient(135deg, #fef9c3 0%, #fde047 100%);
-      border-color: #eab308;
-      color: #451a03;
-    }
-    .usj-hub-ico { font-size: 1.5rem; line-height: 1; }
-    .usj-hub-label { font-size: 0.92rem; letter-spacing: -0.01em; line-height: 1.2; white-space: nowrap; }
-    .usj-search-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
-      padding: 10px 12px;
-      border-radius: 14px;
-      background: #f8fafc;
-      border: 1.5px solid #cbd5e1;
-    }
-    .usj-search-input {
-      flex: 1 1 220px;
-      min-width: 0;
-      padding: 10px 14px !important;
-      border-radius: 999px !important;
-      border: 2px solid #93c5fd !important;
-      background: #ffffff !important;
-      font-size: 0.95rem !important;
-      font-weight: 700 !important;
-    }
-    .usj-search-input:focus {
-      outline: none;
-      border-color: #2563eb !important;
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
-    }
-    .usj-sort-select {
-      width: auto !important;
-      padding: 9px 12px !important;
-      border-radius: 999px !important;
-      border: 1.5px solid #cbd5e1 !important;
-      font-size: 0.85rem !important;
-      font-weight: 800 !important;
-      background: #ffffff !important;
-    }
-    .usj-bottom-nav {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 55;
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 4px;
-      padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-top: 1.5px solid #cbd5e1;
-      box-shadow: 0 -6px 22px rgba(15, 23, 42, 0.12);
-    }
-    body.projector-mode .usj-bottom-nav { display: none !important; }
-    .usj-bnav-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      padding: 6px 4px;
-      border: none;
-      border-radius: 12px;
-      background: transparent;
-      color: #475569;
-      font-family: inherit;
-      font-size: 0.7rem;
-      font-weight: 900;
-      cursor: pointer;
-      line-height: 1.15;
-    }
-    .usj-bnav-btn span:first-child { font-size: 1.22rem; line-height: 1; }
-    .usj-bnav-btn.is-active {
-      background: #eff6ff;
-      color: #1d4ed8;
-    }
-    /* コンパクト応援ティッカー（1〜2行） */
-    .cheer-spotlight-banner {
-      padding: 9px 14px !important;
-    }
-    .cheer-progress-track { display: none !important; }
-    /* 冗長な説明文・注意書きをスッキリ整理 */
-    #tab-leader .hint,
-    #tab-entries .hint,
-    .design-gallery-sub {
-      display: none;
-    }
-    @media (max-width: 640px) {
-      .hero-title { font-size: 1.22rem !important; }
-      .hero-subtitle-line { font-size: 0.76rem !important; }
-      .podium-card { padding: 10px 11px !important; }
-      .podium-meta { font-size: 0.74rem !important; }
-      .usj-hub-label { font-size: 0.84rem; }
-    }
-
   </style>
   <script>
     window.__earlySwitchTab = function (tabName) {
@@ -9874,41 +9721,116 @@ body.projector-mode .fv-hslider-wrap {
           <span class="proj-swipe-back-hint" id="projSwipeBackHint">👉 右スワイプで通常モードへ</span>
         </div>
 
-        <!-- USJアプリ風：大きくて選びやすいメインハブ（アイコン＋短いラベル中心） -->
-        <div class="usj-hub-grid" id="fvHeroSliderTrack" role="navigation" aria-label="メインメニュー">
-          <button type="button" class="usj-hub-tile is-active" data-fvtab="ranking" onclick="jumpToMainTab('ranking')">
-            <span class="usj-hub-ico">🏆</span>
-            <span class="usj-hub-label">個人順位</span>
-          </button>
-          <button type="button" class="usj-hub-tile" data-fvtab="team" onclick="jumpToMainTab('team')">
-            <span class="usj-hub-ico">🚩</span>
-            <span class="usj-hub-label">チーム戦</span>
-          </button>
-          <button type="button" class="usj-hub-tile" data-fvtab="entries" onclick="jumpToMainTab('entries')">
-            <span class="usj-hub-ico">🏎️</span>
-            <span class="usj-hub-label">マシン検索</span>
-          </button>
-          <button type="button" class="usj-hub-tile" data-fvtab="history" onclick="jumpToMainTab('history')">
-            <span class="usj-hub-ico">📜</span>
-            <span class="usj-hub-label">レース履歴</span>
-          </button>
-          <button type="button" class="usj-hub-tile" data-fvtab="design" onclick="jumpToMainTab('design')">
-            <span class="usj-hub-ico">🎨</span>
-            <span class="usj-hub-label">デザイン賞</span>
-          </button>
-          <button type="button" class="usj-hub-tile" data-fvtab="leader" onclick="jumpToMainTab('leader')">
-            <span class="usj-hub-ico">🧢</span>
-            <span class="usj-hub-label">指導者レース</span>
-          </button>
-          <button type="button" class="usj-hub-tile" data-fvtab="announce" onclick="jumpToMainTab('announce')">
-            <span class="usj-hub-ico">🎙️</span>
-            <span class="usj-hub-label">ご案内</span>
-          </button>
-          <a class="usj-hub-tile is-video" href="guide.html">
-            <span class="usj-hub-ico">🎬</span>
-            <span class="usj-hub-label">ルール動画</span>
-          </a>
+        <!-- 横スライド案内（左右スワイプ＆PC矢印ボタン＆ドットタップ対応・全11タブ） -->
+        <div class="fv-hslider-wrap" aria-label="大会ガイド・クイック移動スライド">
+          <div class="fv-hslider-outer">
+            <button type="button" class="fv-hslider-arrow prev" id="fvSliderPrevBtn" onclick="scrollFvSliderBy(-1)" aria-label="左へスクロール">◀</button>
+            <div class="fv-hslider-track" id="fvHeroSliderTrack" onscroll="syncFvSliderDots()">
+              <a class="fv-hslide-card is-video" href="guide.html">
+                <div class="fv-hslide-top">
+                  <span class="fv-hslide-tag">🎬 60秒アニメ解説</span>
+                  <span class="fv-hslide-action">再生 ›</span>
+                </div>
+                <div class="fv-hslide-title">動くルール＆速報ボード解説動画</div>
+                <div class="fv-hslide-desc">レース分岐・刺客・デザイン賞・平均点を紹介</div>
+              </a>
+
+              <button type="button" class="fv-hslide-card is-rule" onclick="openRuleModal(event)">
+                <div class="fv-hslide-top">
+                  <span class="fv-hslide-tag">📖 ルールブック</span>
+                  <span class="fv-hslide-action">開く ›</span>
+                </div>
+                <div class="fv-hslide-title">かんたんルール・レース形式・当日進行</div>
+                <div class="fv-hslide-desc">文字と図解で落ち着いて確認したい方へ</div>
+              </button>
+
+              <button type="button" class="fv-hslide-card is-test" id="prelaunchTestGuideBtn" data-prelaunch-only="true" onclick="openTestGuideModal(event)">
+                <div class="fv-hslide-top">
+                  <span class="fv-hslide-tag">🧪 TEST公開中</span>
+                  <span class="fv-hslide-action">体験 ›</span>
+                </div>
+                <div class="fv-hslide-title">仮想シミュレーション＆写真登録テスト</div>
+                <div class="fv-hslide-desc">88台サンプル試走や写真登録の即反映をお試し</div>
+              </button>
+
+              <button type="button" class="fv-hslide-card is-ranking is-current-tab" data-fvtab="ranking" onclick="jumpToMainTab('ranking')">
+                <div class="fv-hslide-top">
+                  <span class="fv-hslide-tag">🏆 個人スコア</span>
+                  <span class="fv-hslide-action">表示中</span>
+                </div>
+                <div class="fv-hslide-title">個人ランキング</div>
+                <div class="fv-hslide-desc">全4部門の総合スコア・順位一覧を表示</div>
+              </button>
+
+              <button type="button" class="fv-hslide-card is-team" data-fvtab="team" onclick="jumpToMainTab('team')">
+                <div class="fv-hslide-top">
+                  <span class="fv-hslide-tag">🚩 団体戦</span>
+                  <span class="fv-hslide-action">見る ›</span>
+                </div>
+                <div class="fv-hslide-title">チーム戦ランキング</div>
+                <div class="fv-hslide-desc">全11チームの平均スコア・内訳を比較</div>
+              </button>
+
+              <button type="button" class="fv-hslide-card is-design" data-fvtab="design" onclick="jumpToMainTab('design')">
+                <div class="fv-hslide-top">
+                  <span class="fv-hslide-tag">🎨 デザイン賞</span>
+                  <span class="fv-hslide-action">見る ›</span>
+                </div>
+                <div class="fv-hslide-title">デザイン賞（COOL・CUTE）</div>
+                <div class="fv-hslide-desc">ドット絵アニメで紹介！受賞発表は表彰式で</div>
+              </button>
+
+              <button type="button" class="fv-hslide-card is-history" data-fvtab="history" onclick="jumpToMainTab('history')">
+                <div class="fv-hslide-top">
+                  <span class="fv-hslide-tag">📜 レース履歴</span>
+                  <span class="fv-hslide-action">見る ›</span>
+                </div>
+                <div class="fv-hslide-title">レース履歴・最新結果ドーン！</div>
+                <div class="fv-hslide-desc">直前レース結果ドーン演出＆全試合履歴</div>
+              </button>
+
+              <button type="button" class="fv-hslide-card is-leader" data-fvtab="leader" onclick="jumpToMainTab('leader')">
+                <div class="fv-hslide-top">
+                  <span class="fv-hslide-tag">🧢 指導者レース</span>
+                  <span class="fv-hslide-action">見る ›</span>
+                </div>
+                <div class="fv-hslide-title">指導者レース＆推しボーナス</div>
+                <div class="fv-hslide-desc">個性派ピクセル指導者キャラ＆試合結果</div>
+              </button>
+
+              <button type="button" class="fv-hslide-card is-entries" data-fvtab="entries" onclick="jumpToMainTab('entries')">
+                <div class="fv-hslide-top">
+                  <span class="fv-hslide-tag">🏎️ 出走マシン</span>
+                  <span class="fv-hslide-action">見る ›</span>
+                </div>
+                <div class="fv-hslide-title">エントリーカー一覧</div>
+                <div class="fv-hslide-desc">スカウト＆指導者全88台のマシン・詳細</div>
+              </button>
+
+              <button type="button" class="fv-hslide-card is-announce" data-fvtab="announce" onclick="jumpToMainTab('announce')">
+                <div class="fv-hslide-top">
+                  <span class="fv-hslide-tag">🎙️ 大会アナウンス</span>
+                  <span class="fv-hslide-action">読む ›</span>
+                </div>
+                <div class="fv-hslide-title">大会長挨拶・保護者の皆さまへ</div>
+                <div class="fv-hslide-desc">開催にあたり＆スカウト活動のご案内</div>
+              </button>
+
+              <button type="button" class="fv-hslide-card is-trivia" onclick="openTriviaQuizModal('trivia')">
+                <div class="fv-hslide-top">
+                  <span class="fv-hslide-tag">🧭 豆知識・クイズ</span>
+                  <span class="fv-hslide-action">挑戦 ›</span>
+                </div>
+                <div class="fv-hslide-title">豆知識とクイズ</div>
+                <div class="fv-hslide-desc">PWDの歴史やB-Pからの挑戦状クイズ</div>
+              </button>
+            </div>
+            <button type="button" class="fv-hslider-arrow next" id="fvSliderNextBtn" onclick="scrollFvSliderBy(1)" aria-label="右へスクロール">▶</button>
+          </div>
+
+          <div class="fv-hslider-dots" id="fvHeroSliderDots" aria-hidden="true"></div>
         </div>
+      </div>
     </div>
 
     <!-- 既存の応援バナー・TOP3ショーケースはそのまま維持 -->
@@ -10001,14 +9923,6 @@ body.projector-mode .fv-hslider-wrap {
           <span class="pill-tag" id="entryCountBadge">表示 60 台</span>
         </div>
 
-        <div class="usj-search-bar">
-          <input type="search" id="rankingSearchInput" class="usj-search-input" placeholder="🔍 名前・マシン名・カーナンバー・団名で検索" oninput="renderIndividualRanking()" />
-          <select id="rankingSortSelect" class="usj-sort-select" onchange="renderIndividualRanking()" aria-label="並び替え">
-            <option value="score_desc">スコア順</option>
-            <option value="carno_asc">カーナンバー順</option>
-            <option value="name_asc">名前順</option>
-          </select>
-        </div>
         <div class="division-filter-bar" id="divisionFilterBar">
           <span class="division-label">🚗 部門リストアップ:</span>
           <button type="button" class="div-chip active" data-div="" onclick="selectDivision('')">すべて（4部門）</button>
@@ -10068,9 +9982,6 @@ body.projector-mode .fv-hslider-wrap {
           <h2 class="card-title">🚩 チーム戦ランキング（全<span class="js-team-count-num">11</span>チーム）</h2>
           <span class="pill-tag">平均pt ＝ 総合pt ÷ 出走人数 ・ タップで詳細</span>
         </div>
-        <div class="usj-search-bar">
-          <input type="search" id="teamSearchInput" class="usj-search-input" placeholder="🔍 チーム名・団名で検索" oninput="renderTeamCards()" />
-        </div>
         <div class="team-cards-grid" id="teamCardsGrid"></div>
       </div>
     </section>
@@ -10128,9 +10039,6 @@ body.projector-mode .fv-hslider-wrap {
           名前タブをタップすると、各スカウト・指導者のマシン写真やプロフィール詳細を確認できます。
         </div>
 
-        <div class="usj-search-bar">
-          <input type="search" id="entriesSearchInput" class="usj-search-input" placeholder="🔍 参加者・指導者・マシン名・団名で検索" oninput="renderEntriesRoster()" />
-        </div>
         <div class="division-filter-bar" id="entriesDivisionFilterBar">
           <span class="division-label">🚗 部門で絞り込み:</span>
           <button type="button" class="div-chip active" data-ediv="" onclick="selectEntriesDivision('')">すべて</button>
@@ -11744,7 +11652,7 @@ body.projector-mode .fv-hslider-wrap {
     </div>
   </div>
 
-  
+  <button type="button" class="floating-home-btn" onclick="switchTab('ranking'); window.scrollTo({top:0, behavior:'smooth'});">🏠 個人スコア順位表へ戻る</button>
   
   <!-- 運営者パスコード確認モーダル（1回認証） -->
   <div class="modal-backdrop" id="adminPasscodeModal" onclick="if(event.target===this) closeAdminPasscodeModal()">
@@ -12614,21 +12522,6 @@ const DEFAULT_TEST_LEADER_MATCHES = {"指導者 第1レース 第1試合": {"mat
     }
     
 function jumpToMainTab(tabName) {
-      document.querySelectorAll(".usj-bnav-btn[data-bnav]").forEach(function (b) {
-        b.classList.toggle("is-active", b.getAttribute("data-bnav") === tabName);
-      });
-      document.querySelectorAll(".usj-hub-tile[data-fvtab]").forEach(function (t) {
-        t.classList.toggle("is-active", t.getAttribute("data-fvtab") === tabName);
-      });
-      if (typeof window.__earlySwitchTab === "function") window.__earlySwitchTab(tabName);
-      const targetPanel = document.getElementById("tab-" + tabName);
-      if (targetPanel) {
-        const y = targetPanel.getBoundingClientRect().top + window.scrollY - 12;
-        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
-      }
-      return;
-    }
-    function __unused_jumpToMainTab(tabName) {
   if (typeof switchTab === "function") {
     switchTab(tabName);
   }
@@ -15201,7 +15094,7 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
         return {
           leaderCount: n,
           roundCount: 1,
-          formatText: "一回戦 → 準決勝 → 決勝戦",
+          formatText: `決勝戦（${n}台・一発勝負）`,
           r1Sizes: [],
           r2Sizes: [],
           finalSlots: Math.max(1, n),
@@ -15240,7 +15133,7 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
         return {
           leaderCount: n,
           roundCount: 2,
-          formatText: "一回戦 → 準決勝 → 決勝戦",
+          formatText: `第1レース${r1Heats.length}試合 → 決勝戦（2ラウンド制）`,
           r1Sizes,
           r2Sizes: [],
           finalSlots,
@@ -15286,7 +15179,7 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
       return {
         leaderCount: n,
         roundCount: 3,
-        formatText: "一回戦 → 準決勝 → 決勝戦",
+        formatText: `第1レース${r1Heats.length}試合 → 第2レース（準決勝）${r2Heats.length}試合 → 決勝戦（3ラウンド制）`,
         r1Sizes,
         r2Sizes,
         finalSlots,
@@ -19915,13 +19808,5 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
       });
     }
   </script>
-
-  <nav class="usj-bottom-nav" id="usjBottomNav" aria-label="ボトムナビゲーション">
-    <button type="button" class="usj-bnav-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})"><span>🏠</span><span>ホーム</span></button>
-    <button type="button" class="usj-bnav-btn is-active" data-bnav="ranking" onclick="jumpToMainTab('ranking')"><span>🏆</span><span>個人</span></button>
-    <button type="button" class="usj-bnav-btn" data-bnav="team" onclick="jumpToMainTab('team')"><span>🚩</span><span>チーム</span></button>
-    <button type="button" class="usj-bnav-btn" data-bnav="entries" onclick="jumpToMainTab('entries')"><span>🔍</span><span>検索</span></button>
-    <button type="button" class="usj-bnav-btn" data-bnav="history" onclick="jumpToMainTab('history')"><span>📜</span><span>履歴</span></button>
-  </nav>
 </body>
 </html>
