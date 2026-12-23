@@ -9866,6 +9866,161 @@ body.projector-mode .mc-tab-eyecatch {
   display: none !important;
 }
 
+  
+/* =====================================================================
+   ポリネシアントロピカル風デコレーション＆ビビッド差し色（全タブ＋動画＋テスト対応）
+   ===================================================================== */
+body.theme-tab-ranking:not(.projector-mode)  { --mc-accent: #ff5e5b; --mc-accent-2: #00b4d8; --mc-soft: #fff6f2; }
+body.theme-tab-team:not(.projector-mode)     { --mc-accent: #00a878; --mc-accent-2: #ffb703; --mc-soft: #ecfdf5; }
+body.theme-tab-design:not(.projector-mode)   { --mc-accent: #ff2e88; --mc-accent-2: #00c2d1; --mc-soft: #fdf2f8; }
+body.theme-tab-history:not(.projector-mode)  { --mc-accent: #ff6b2b; --mc-accent-2: #00b4d8; --mc-soft: #fff5eb; }
+body.theme-tab-leader:not(.projector-mode)   { --mc-accent: #0077b6; --mc-accent-2: #80ed99; --mc-soft: #eef8ff; }
+body.theme-tab-entries:not(.projector-mode)  { --mc-accent: #6c3ce9; --mc-accent-2: #ff5e5b; --mc-soft: #f5f3ff; }
+body.theme-tab-announce:not(.projector-mode) { --mc-accent: #e85d04; --mc-accent-2: #00b4d8; --mc-soft: #fff8ee; }
+
+/* 上部横スライド：全メインタブ＋解説動画＋仮想テストにイラスト透かしを割り当て */
+.fv-hslide-card[data-fvtab="history"] { --mc-card-art: url("illust-history.png"); }
+.fv-hslide-card[data-fvtab="entries"] { --mc-card-art: url("illust-entries.png"); }
+.fv-hslide-card.is-video              { --mc-card-art: url("illust-video.png"); }
+.fv-hslide-card.is-test               { --mc-card-art: url("illust-test.png"); }
+
+.fv-hslide-card.is-video {
+  border-color: #ff9f1c;
+  background: linear-gradient(135deg, #fff8e7 0%, #ffffff 62%, #ffe4ef 100%);
+}
+.fv-hslide-card.is-test {
+  border-color: #00b4d8;
+  background: linear-gradient(135deg, #ecfeff 0%, #ffffff 62%, #f3e8ff 100%);
+}
+
+/* ① NARA PINEWOOD DERBY 2027 バッジ：ポリネシアントロピカル・ワンポイント装飾 */
+body:not(.projector-mode) .hero-header.hero-bright-tone .hero-badge {
+  position: relative;
+  padding: 5px 14px 5px 12px;
+  background: linear-gradient(135deg, #fffdf8 0%, color-mix(in srgb, var(--mc-accent) 14%, #fffbeb) 100%);
+  border: 1.5px solid color-mix(in srgb, var(--mc-accent) 55%, #f59e0b);
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--mc-accent) 16%, transparent);
+}
+body:not(.projector-mode) .hero-header.hero-bright-tone .hero-badge::after {
+  content: "🌺";
+  margin-left: 5px;
+  font-size: 0.82rem;
+  line-height: 1;
+}
+
+/* ② 応援メッセージバナー：ポリネシアン・トロピカルのワンポイント＆ビビッドライン */
+body:not(.projector-mode) .hero-header.hero-bright-tone .cheer-spotlight-banner {
+  border: 1.5px solid color-mix(in srgb, var(--mc-accent) 32%, #e6dcc8);
+  border-top: 4px solid var(--mc-accent);
+  background:
+    radial-gradient(circle at 98% 12%, color-mix(in srgb, var(--mc-accent-2) 14%, transparent) 0%, transparent 32%),
+    linear-gradient(180deg, #ffffff 0%, #fffdf8 100%);
+}
+body:not(.projector-mode) .cheer-spot-badge {
+  background: linear-gradient(135deg, var(--mc-accent) 0%, var(--mc-accent-2) 100%);
+}
+body:not(.projector-mode) .cheer-progress-fill {
+  background: linear-gradient(90deg, #ff2e88 0%, #ff9f1c 50%, #00b4d8 100%);
+}
+
+/* ③ 上位優秀者TOP3カード：ポリネシアントロピカル・ワンポイント装飾 */
+body:not(.projector-mode) .hero-header.hero-bright-tone .podium-banner {
+  border: 1.5px solid color-mix(in srgb, var(--mc-accent) 28%, #e6dcc8);
+  background:
+    radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--mc-accent-2) 12%, transparent) 0%, transparent 36%),
+    rgba(255, 253, 248, 0.92);
+}
+body:not(.projector-mode) .podium-card {
+  border-top: 3px solid color-mix(in srgb, var(--mc-accent) 45%, #fde047);
+}
+body:not(.projector-mode) .podium-card.rank-1 { border-top-color: #ffb703; }
+body:not(.projector-mode) .podium-card.rank-2 { border-top-color: #00b4d8; }
+body:not(.projector-mode) .podium-card.rank-3 { border-top-color: #ff5e5b; }
+
+/* ④ デジタルSVG・ピクセルアートを差し替えたPNGイラスト表示スタイル */
+.mc-hero-illust-img {
+  width: 100%;
+  max-width: 210px;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+  border-radius: 16px;
+  background: rgba(255, 253, 248, 0.92);
+  padding: 8px;
+  border: 2px solid color-mix(in srgb, var(--mc-accent) 45%, #fef08a);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.22);
+}
+.mc-hero-split-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) 210px;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: linear-gradient(140deg, rgba(255, 253, 248, 0.96) 0%, var(--mc-soft) 100%);
+  border: 1.5px solid color-mix(in srgb, var(--mc-accent) 34%, #e6dcc8);
+}
+.mc-hero-split-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.mc-vivid-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.74rem;
+  font-weight: 900;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--mc-accent) 0%, var(--mc-accent-2) 100%);
+  color: #ffffff;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.14);
+}
+.mc-vivid-pill.is-soft {
+  background: #ffffff;
+  color: var(--mc-navy);
+  border: 1.5px solid color-mix(in srgb, var(--mc-accent) 42%, #cbd5e1);
+  box-shadow: none;
+}
+
+/* 仮想シミュレーションモーダル内のワンポイントイラスト */
+.tg-hero-art-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tg-hero-art-img {
+  width: 64px;
+  height: 64px;
+  flex: 0 0 64px;
+  object-fit: contain;
+  border-radius: 14px;
+  background: rgba(255, 253, 248, 0.94);
+  padding: 4px;
+  border: 2px solid rgba(254, 240, 138, 0.75);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.25);
+}
+
+@media (max-width: 720px) {
+  .mc-hero-split-stage {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 11px 12px;
+  }
+  .mc-hero-illust-img {
+    max-width: 156px;
+  }
+  .tg-hero-art-img {
+    width: 52px;
+    height: 52px;
+    flex: 0 0 52px;
+  }
+}
+
   </style>
   <script>
     window.__earlySwitchTab = function (tabName) {
@@ -10263,7 +10418,7 @@ body.projector-mode .mc-tab-eyecatch {
           <div class="fv-hslider-outer">
             <button type="button" class="fv-hslider-arrow prev" id="fvSliderPrevBtn" onclick="scrollFvSliderBy(-1)" aria-label="左へスクロール">◀</button>
             <div class="fv-hslider-track" id="fvHeroSliderTrack" onscroll="syncFvSliderDots()">
-              <a class="fv-hslide-card is-video" href="guide.html">
+              <a class="fv-hslide-card has-mc-art is-video" href="guide.html">
                 <div class="fv-hslide-top">
                   <span class="fv-hslide-tag">🎬 60秒アニメ解説</span>
                   <span class="fv-hslide-action">再生 ›</span>
@@ -10281,7 +10436,7 @@ body.projector-mode .mc-tab-eyecatch {
                 <div class="fv-hslide-desc">文字と図解で落ち着いて確認したい方へ</div>
               </button>
 
-              <button type="button" class="fv-hslide-card is-test" id="prelaunchTestGuideBtn" data-prelaunch-only="true" onclick="openTestGuideModal(event)">
+              <button type="button" class="fv-hslide-card has-mc-art is-test" id="prelaunchTestGuideBtn" data-prelaunch-only="true" onclick="openTestGuideModal(event)">
                 <div class="fv-hslide-top">
                   <span class="fv-hslide-tag">🧪 TEST公開中</span>
                   <span class="fv-hslide-action">体験 ›</span>
@@ -10317,7 +10472,7 @@ body.projector-mode .mc-tab-eyecatch {
                 <div class="fv-hslide-desc">ドット絵アニメで紹介！受賞発表は表彰式で</div>
               </button>
 
-              <button type="button" class="fv-hslide-card is-history" data-fvtab="history" onclick="jumpToMainTab('history')">
+              <button type="button" class="fv-hslide-card has-mc-art is-history" data-fvtab="history" onclick="jumpToMainTab('history')">
                 <div class="fv-hslide-top">
                   <span class="fv-hslide-tag">📜 レース履歴</span>
                   <span class="fv-hslide-action">見る ›</span>
@@ -10335,7 +10490,7 @@ body.projector-mode .mc-tab-eyecatch {
                 <div class="fv-hslide-desc">個性派ピクセル指導者キャラ＆試合結果</div>
               </button>
 
-              <button type="button" class="fv-hslide-card is-entries" data-fvtab="entries" onclick="jumpToMainTab('entries')">
+              <button type="button" class="fv-hslide-card has-mc-art is-entries" data-fvtab="entries" onclick="jumpToMainTab('entries')">
                 <div class="fv-hslide-top">
                   <span class="fv-hslide-tag">🏎️ 出走マシン</span>
                   <span class="fv-hslide-action">見る ›</span>
@@ -10576,6 +10731,14 @@ body.projector-mode .mc-tab-eyecatch {
           <h2 class="card-title">📜 レース＆表彰・指導者レース履歴</h2>
           <span class="pill-tag" id="historyCountBadge">4レース毎表示</span>
         </div>
+        <div class="mc-card-art-strip">
+          <img src="illust-history.png" alt="レース履歴イラスト" class="mc-card-art-img" />
+          <div class="mc-card-art-copy">
+            <span class="mc-card-art-kicker">RACE HISTORY &amp; LIVE RESULTS</span>
+            <div class="mc-card-art-title">白熱の全レース結果をリアルタイム記録！</div>
+            <div class="mc-card-art-sub">第1レース・チャンピオン戦・チャレンジ戦・指導者レースの軌跡をチェック</div>
+          </div>
+        </div>
         <div class="history-filter-bar" id="historyFilterBar">
           <button type="button" class="div-chip active" data-hcat="ALL" onclick="selectHistoryFilter('ALL')">すべて表示</button>
           <button type="button" class="div-chip" data-hcat="RACE1" onclick="selectHistoryFilter('RACE1')">⬜ 第1レース</button>
@@ -10601,6 +10764,14 @@ body.projector-mode .mc-tab-eyecatch {
           名前タブをタップすると、各スカウト・指導者のマシン写真やプロフィール詳細を確認できます。
         </div>
 
+        <div class="mc-card-art-strip">
+          <img src="illust-entries.png" alt="エントリー一覧イラスト" class="mc-card-art-img" />
+          <div class="mc-card-art-copy">
+            <span class="mc-card-art-kicker">PADDOCK &amp; CAR LINEUP</span>
+            <div class="mc-card-art-title">個性あふれる全88台のマシンが大集合！</div>
+            <div class="mc-card-art-sub">名前や写真アイコンをタップすると、こだわりメッセージと戦績が見られます</div>
+          </div>
+        </div>
         <div class="division-filter-bar" id="entriesDivisionFilterBar">
           <span class="division-label">🚗 部門で絞り込み:</span>
           <button type="button" class="div-chip active" data-ediv="" onclick="selectEntriesDivision('')">すべて</button>
@@ -11306,9 +11477,12 @@ body.projector-mode .mc-tab-eyecatch {
     <div class="modal-box test-guide-modal-box" role="dialog" aria-modal="true" aria-labelledby="testGuideModalTitle">
       <div class="test-guide-hero tg-hero-compact">
         <div class="rulebook-hero-top">
-          <div>
-            <span class="test-guide-kicker">🧪 TEST公開中 ・ どなたでも自由に体験OK</span>
+          <div class="tg-hero-art-wrap">
+            <img src="illust-test.png" alt="仮想シミュレーション＆写真登録テスト" class="tg-hero-art-img" />
+            <div>
+            <span class="test-guide-kicker">🌺 TEST公開中 ・ どなたでも自由に体験OK</span>
             <h3 class="rulebook-title" id="testGuideModalTitle">まずは気軽にワンタップ体験！</h3>
+            </div>
           </div>
           <button type="button" class="rulebook-close-btn" onclick="closeTestGuideModal()" aria-label="閉じる">✕</button>
         </div>
@@ -16695,9 +16869,7 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
               <span class="fv-tb-chip is-green">🧢 推し指導者ボーナス</span>
             </div>
           </div>
-          <div class="fv-tb-artbox">
-            ${getTeamBattleIllustrationSvg()}
-          </div>
+          <div class="fv-tb-artbox" style="background:transparent; border:none; box-shadow:none;"><img src="illust-team.png" alt="チーム戦イラスト" class="mc-hero-illust-img" /></div>
         </div>
       `;
     }
@@ -16804,39 +16976,28 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
       if (headingEl) {
         headingEl.innerHTML = `
           <span>🎨 DESIGN AWARD 2027 ｜ デザイン賞</span>
-          <span class="podium-heading-sub">🗳️ 昼休み投票 → 表彰式で発表！</span>
+          <span class="podium-heading-sub">🌺 昼休み投票 → 表彰式で発表！</span>
         `;
       }
       podium.className = "hero-custom-showcase fv-showcase-fade";
       podium.innerHTML = `
-        <div class="px-design-grid">
-          <div class="px-design-card is-cool">
-            <div class="px-design-artbox">${getPixelCoolCarSvg()}</div>
-            <div>
-              <span class="px-design-tag">⚡ PIXEL COOL AWARD</span>
-              <h3 class="px-design-title">COOL賞</h3>
-              <p class="px-design-desc">かっこいいフォルム・スピード感・アイデアあふれる工夫が光るマシンを選出！</p>
-              <div class="px-design-badge-row">
-                <span class="px-design-pill">4部門 各1台</span>
-                <span class="px-design-pill">最優秀 ＋5pt</span>
-              </div>
+        <div class="mc-hero-split-stage" style="background: linear-gradient(135deg, #1b1033 0%, #2d164a 55%, #0f2a3f 100%); border-color: #ff2e88; color: #ffffff;">
+          <div>
+            <span class="mc-vivid-pill">🌺 TROPICAL &amp; ARTISTIC DESIGN AWARD</span>
+            <h3 style="margin:8px 0 6px; font-size:clamp(1.12rem, 3vw, 1.52rem); font-weight:900; color:#ffffff; line-height:1.25;">
+              <span style="color:#38bdf8;">⚡ COOL賞</span> ＆ <span style="color:#ff5ea8;">🎀 CUTE賞</span>
+            </h3>
+            <p style="margin:0 0 8px; font-size:0.84rem; font-weight:700; color:#e2e8f0; line-height:1.5;">
+              かっこいいフォルム・かわいいデコレーション・ユニークな工夫が光るマシンをみんなで投票！受賞マシンは大会最終盤の表彰式で発表します。
+            </p>
+            <div class="mc-hero-split-pills">
+              <span class="mc-vivid-pill">4部門 各1台選出</span>
+              <span class="mc-vivid-pill" style="background:linear-gradient(135deg,#ffb703 0%,#fb8500 100%); color:#1b2a4a;">最優秀ボーナス ＋5pt</span>
             </div>
           </div>
-          <div class="px-design-card is-cute">
-            <div class="px-design-artbox">${getPixelCuteCarSvg()}</div>
-            <div>
-              <span class="px-design-tag">🎀 PIXEL CUTE AWARD</span>
-              <h3 class="px-design-title">CUTE賞</h3>
-              <p class="px-design-desc">かわいいデコレーション・ユニークな発想・思わず笑顔になるマシンを選出！</p>
-              <div class="px-design-badge-row">
-                <span class="px-design-pill">4部門 各1台</span>
-                <span class="px-design-pill">最優秀 ＋5pt</span>
-              </div>
-            </div>
+          <div>
+            <img src="illust-design.png" alt="デザイン賞イラスト" class="mc-hero-illust-img" style="border-color:#ff5ea8;" />
           </div>
-        </div>
-        <div class="px-design-secret-note">
-          🔒 デザイン賞の受賞マシンは大会最終盤の表彰式で発表します！昼休みの展示コーナーでお気に入りのマシンに投票しよう！
         </div>
       `;
     }
@@ -17164,15 +17325,23 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
       }
       podium.className = "hero-custom-showcase fv-showcase-fade";
       podium.innerHTML = `
-        <div class="px-leader-intro">
-          🌟 各団の個性豊かな指導者たちが自慢のマシンでガチンコ対決！チームの「推し指導者」を応援してボーナスptを狙おう！
-        </div>
-        <div class="px-leader-grid">
-          ${PIXEL_LEADER_ROSTER.slice(0, 4).map(ch => `
-            <div class="px-leader-card" style="--px-col:${ch.color}; --px-del:${ch.delay};">
-              <div class="px-leader-sprite-stage">${getPixelLeaderCharacterSvg(ch)}</div>
+        <div class="mc-hero-split-stage">
+          <div>
+            <span class="mc-vivid-pill">🌴 LEADER EXHIBITION RACE</span>
+            <h3 style="margin:8px 0 6px; font-size:clamp(1.1rem, 2.8vw, 1.48rem); font-weight:900; color:#1b2a4a; line-height:1.25;">
+              各団の指導者たちが自慢のマシンでガチンコ対決！
+            </h3>
+            <p style="margin:0 0 8px; font-size:0.82rem; font-weight:700; color:#334155; line-height:1.5;">
+              チームの「推し指導者」を応援しよう！勝ち進むほどチームスコアにボーナスポイント（最大＋15pt）が加算されます。
+            </p>
+            <div class="mc-hero-split-pills">
+              <span class="mc-vivid-pill">全28台エントリー</span>
+              <span class="mc-vivid-pill is-soft">推しボーナス連動</span>
             </div>
-          `).join("")}
+          </div>
+          <div>
+            <img src="illust-leader.png" alt="指導者レースイラスト" class="mc-hero-illust-img" />
+          </div>
         </div>
       `;
     }
@@ -20403,48 +20572,66 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
       var TAB_EYECATCH_MAP = {
         ranking: {
           img: "illust-ranking.png",
-          kicker: "SPEED RANKING",
+          kicker: "🌺 SPEED RANKING",
           title: "スピード個人順位",
           sub: "最速マシン＆総合スコアをリアルタイム速報",
-          accent: "#d97706",
-          accent2: "#e11d48",
-          bg: "#fffbeb"
+          accent: "#ff5e5b",
+          accent2: "#00b4d8",
+          bg: "#fff6f2"
         },
         team: {
           img: "illust-team.png",
-          kicker: "TEAM BATTLE",
+          kicker: "🌴 TEAM BATTLE",
           title: "チーム戦ランキング",
           sub: "仲間と力を合わせて平均スコアNo.1へ！",
-          accent: "#059669",
-          accent2: "#0284c7",
+          accent: "#00a878",
+          accent2: "#ffb703",
           bg: "#ecfdf5"
         },
         design: {
           img: "illust-design.png",
-          kicker: "DESIGN AWARD",
+          kicker: "🌺 DESIGN AWARD",
           title: "デザイン賞（COOL・CUTE）",
           sub: "世界に一台だけのオリジナリティが輝く！",
-          accent: "#db2777",
-          accent2: "#0891b2",
+          accent: "#ff2e88",
+          accent2: "#00c2d1",
           bg: "#fdf2f8"
+        },
+        history: {
+          img: "illust-history.png",
+          kicker: "🌊 RACE HISTORY",
+          title: "レース履歴・最新結果",
+          sub: "白熱の全レース結果をリアルタイム記録！",
+          accent: "#ff6b2b",
+          accent2: "#00b4d8",
+          bg: "#fff5eb"
         },
         leader: {
           img: "illust-leader.png",
-          kicker: "LEADER RACE",
+          kicker: "🌴 LEADER RACE",
           title: "指導者エキシビションレース",
           sub: "推し指導者の激走がチームを勝利へ導く！",
-          accent: "#2563eb",
-          accent2: "#10b981",
-          bg: "#eff6ff"
+          accent: "#0077b6",
+          accent2: "#80ed99",
+          bg: "#eef8ff"
+        },
+        entries: {
+          img: "illust-entries.png",
+          kicker: "🌺 PADDOCK LINEUP",
+          title: "エントリーカー一覧",
+          sub: "スカウト＆指導者 全88台のマシンが大集合！",
+          accent: "#6c3ce9",
+          accent2: "#ff5e5b",
+          bg: "#f5f3ff"
         },
         announce: {
           img: "illust-announce.png",
-          kicker: "OPENING GREETING",
+          kicker: "🌴 OPENING GREETING",
           title: "大会長ご挨拶・保護者の皆さまへ",
           sub: "2027奈良パインウッドダービーへようこそ",
-          accent: "#c2410c",
-          accent2: "#15803d",
-          bg: "#fff7ed"
+          accent: "#e85d04",
+          accent2: "#00b4d8",
+          bg: "#fff8ee"
         }
       };
 

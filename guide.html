@@ -292,6 +292,146 @@
       .control-bar { justify-content: center; padding: 5px 8px; border-radius: 12px; }
       .ctrl-btn { font-size: 0.88rem; padding: 6px 13px; }
     }
+  
+    /* =====================================================================
+       ポリネシアントロピカル風 ワンポイント装飾（index.html 統一アレンジ）
+       ===================================================================== */
+    :root {
+      --accent: #ff5e5b;
+      --accent-2: #00b4d8;
+      --bg-grad:
+        radial-gradient(circle at 12% 14%, rgba(255, 183, 3, 0.22) 0%, transparent 38%),
+        radial-gradient(circle at 88% 84%, rgba(0, 180, 216, 0.20) 0%, transparent 42%),
+        linear-gradient(145deg, #fffdf8 0%, #fef7e8 50%, #ecfeff 100%);
+    }
+    .stage-outer {
+      border-top: 4px solid #ff5e5b;
+      background:
+        radial-gradient(circle at 96% 6%, rgba(255, 94, 91, 0.10) 0%, transparent 32%),
+        radial-gradient(circle at 4% 94%, rgba(0, 168, 120, 0.10) 0%, transparent 34%),
+        rgba(255, 253, 248, 0.90);
+      box-shadow: 0 24px 60px rgba(27, 42, 74, 0.13), 0 0 0 2px rgba(255, 255, 255, 0.96);
+    }
+    .stage-outer::before {
+      content: "";
+      position: absolute;
+      top: 5px;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background-image: repeating-linear-gradient(
+        135deg,
+        #ff5e5b 0px, #ff5e5b 8px,
+        #ffb703 8px, #ffb703 16px,
+        #00a878 16px, #00a878 24px,
+        #00b4d8 24px, #00b4d8 32px
+      );
+      opacity: 0.72;
+      z-index: 25;
+      pointer-events: none;
+    }
+    .top-progress-fill {
+      background: linear-gradient(90deg, #ff2e88 0%, #ffb703 50%, #00b4d8 100%);
+    }
+    .s-badge {
+      background: linear-gradient(135deg, #ff5e5b 0%, #ff9f1c 100%);
+      box-shadow: 0 3px 10px rgba(255, 94, 91, 0.25);
+    }
+    .s-badge::before {
+      content: "🌺";
+      font-size: 0.9em;
+    }
+    .s-counter {
+      border-color: #f3d5a5;
+      background: #fffdf8;
+      color: #1b2a4a;
+    }
+    .s-title em {
+      color: #d9462f;
+      background: linear-gradient(transparent 64%, rgba(255, 214, 102, 0.72) 64%);
+    }
+    .card {
+      background: rgba(255, 253, 248, 0.95);
+      border-color: #ebe0cc;
+    }
+    .toc-btn {
+      background: linear-gradient(135deg, #ffffff 0%, #fffdf8 100%);
+      border-color: #ebe0cc;
+    }
+    .toc-btn:hover {
+      box-shadow: 0 8px 18px rgba(27, 42, 74, 0.10);
+    }
+    .note-box {
+      background: linear-gradient(135deg, #fff7ed 0%, #fef3c7 100%);
+      border-color: #f59e0b;
+      border-left: 5px solid #ff5e5b;
+    }
+    .control-bar {
+      background: rgba(255, 253, 248, 0.96);
+      border-color: #e6dcc8;
+    }
+    .ctrl-btn.is-back {
+      background: linear-gradient(135deg, #ffb703 0%, #ff5e5b 100%);
+      border-color: #e85d04;
+      color: #ffffff;
+    }
+    .ctrl-btn.nav-tab {
+      background: #ecfeff;
+      border-color: #67e8f9;
+      color: #0e7490;
+    }
+    .cta-primary {
+      background: linear-gradient(135deg, #ff5e5b 0%, #ff9f1c 50%, #00b4d8 100%);
+      box-shadow: 0 8px 20px rgba(255, 94, 91, 0.28);
+    }
+    /* 目次スライド用ワンポイント・トロピカルバナー */
+    .guide-tropical-strip {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #fff6f2 0%, #ffffff 55%, #ecfeff 100%);
+      border: 1.5px solid #fbd38d;
+      flex-shrink: 0;
+    }
+    .guide-tropical-img {
+      width: 56px;
+      height: 56px;
+      flex: 0 0 56px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #fffdf8;
+      padding: 3px;
+      border: 1.5px solid #f59e0b;
+    }
+    .guide-tropical-copy {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #1b2a4a;
+      line-height: 1.4;
+    }
+    .guide-tropical-copy strong {
+      color: #e85d04;
+    }
+    /* 各スライド右下にそっと添えるトロピカル・スタンプ装飾 */
+    .slide::after {
+      content: "🌴 🌺";
+      position: absolute;
+      right: 16px;
+      bottom: 8px;
+      font-size: 13px;
+      opacity: 0.26;
+      letter-spacing: 2px;
+      pointer-events: none;
+    }
+    @media (max-width: 720px) {
+      .guide-tropical-strip { padding: 6px 9px; gap: 8px; }
+      .guide-tropical-img { width: 42px; height: 42px; flex: 0 0 42px; }
+      .guide-tropical-copy { font-size: 0.8rem; }
+      .slide::after { right: 10px; bottom: 4px; font-size: 11px; }
+    }
+
   </style>
 </head>
 <body>
@@ -308,6 +448,10 @@
           <h2 class="s-title jp">2027奈良PWD <em>ルール解説 目次</em></h2>
         </div>
         <span class="s-counter">01 / 10</span>
+      </div>
+      <div class="guide-tropical-strip">
+        <img src="illust-video.png" alt="解説ガイド" class="guide-tropical-img" onerror="this.style.display='none';" />
+        <div class="guide-tropical-copy jp">🌺 <strong>2027 奈良パインウッドダービー</strong>｜見たい項目をタップするとすぐジャンプできます（画面タップで一時停止／左右スワイプで移動）</div>
       </div>
       <div class="toc-grid"><button type="button" class="toc-btn" style="--tc:#e11d48;" onclick="goToSlide(1)"><span class="toc-n">01</span><span>🎯</span><span class="toc-l jp">目標＆4ルール</span></button><button type="button" class="toc-btn" style="--tc:#0284c7;" onclick="goToSlide(2)"><span class="toc-n">02</span><span>📏</span><span class="toc-l jp">車検規定</span></button><button type="button" class="toc-btn" style="--tc:#e11d48;" onclick="goToSlide(3)"><span class="toc-n">03</span><span>🔀</span><span class="toc-l jp">第1レース 2ルート</span></button><button type="button" class="toc-btn" style="--tc:#7c3aed;" onclick="goToSlide(4)"><span class="toc-n">04</span><span>🏆</span><span class="toc-l jp">チャンピオン戦とチャレンジ戦</span></button><button type="button" class="toc-btn" style="--tc:#d97706;" onclick="goToSlide(5)"><span class="toc-n">05</span><span>👑</span><span class="toc-l jp">総合優勝戦</span></button><button type="button" class="toc-btn" style="--tc:#ea580c;" onclick="goToSlide(6)"><span class="toc-n">06</span><span>🃏</span><span class="toc-l jp">刺客マシン</span></button><button type="button" class="toc-btn" style="--tc:#db2777;" onclick="goToSlide(7)"><span class="toc-n">07</span><span>🎨</span><span class="toc-l jp">デザイン賞</span></button><button type="button" class="toc-btn" style="--tc:#059669;" onclick="goToSlide(8)"><span class="toc-n">08</span><span>🚩</span><span class="toc-l jp">チーム平均点＆推し指導者</span></button><button type="button" class="toc-btn" style="--tc:#2563eb;" onclick="goToSlide(9)"><span class="toc-n">09</span><span>⏰</span><span class="toc-l jp">当日進行・役割＆速報体験</span></button></div>
     </section>
@@ -689,7 +833,7 @@
     <div class="c-text jp" style="font-size:13px; color:#5b21b6;">🚦 出走4手順：①直前計量 → ②30秒アピール → ③セルフ発走 → ④動画判定</div>
   </div>
 </div>
-<div class="cta-row" style="justify-content:center; margin-top:4px;"><a class="cta-btn cta-primary" href="./">🚀 大会速報ボードを開く ›</a></div>
+<div class="cta-row" style="justify-content:center; margin-top:4px;"><a class="cta-btn cta-primary" href="./">🌺 大会速報ボードを開く ›</a></div>
     </section>
       </div>
     </div>
