@@ -9654,11 +9654,11 @@ body:not(.projector-mode) .fv-hslider-arrow:hover:not(:disabled) {
   opacity: 0.36;
   transform: scale(1.06) rotate(-2deg);
 }
-.fv-hslide-card[data-fvtab="ranking"] { --mc-card-art: url("illust-ranking.png"); }
-.fv-hslide-card[data-fvtab="team"]    { --mc-card-art: url("illust-team.png"); }
-.fv-hslide-card[data-fvtab="design"]  { --mc-card-art: url("illust-design.png"); }
-.fv-hslide-card[data-fvtab="leader"]  { --mc-card-art: url("illust-leader.png"); }
-.fv-hslide-card[data-fvtab="announce"]{ --mc-card-art: url("illust-announce.png"); }
+.fv-hslide-card[data-fvtab="ranking"] { --mc-card-art: url("illust/illust-ranking.png"); }
+.fv-hslide-card[data-fvtab="team"]    { --mc-card-art: url("illust/illust-team.png"); }
+.fv-hslide-card[data-fvtab="design"]  { --mc-card-art: url("illust/illust-design.png"); }
+.fv-hslide-card[data-fvtab="leader"]  { --mc-card-art: url("illust/illust-leader.png"); }
+.fv-hslide-card[data-fvtab="announce"]{ --mc-card-art: url("illust/illust-announce.png"); }
 
 /* 各タブ画面の隙間にそっと配置するミッドセンチュリー挿絵パーツ */
 .mc-card-art-strip {
@@ -9879,10 +9879,10 @@ body.theme-tab-entries:not(.projector-mode)  { --mc-accent: #6c3ce9; --mc-accent
 body.theme-tab-announce:not(.projector-mode) { --mc-accent: #e85d04; --mc-accent-2: #00b4d8; --mc-soft: #fff8ee; }
 
 /* 上部横スライド：全メインタブ＋解説動画＋仮想テストにイラスト透かしを割り当て */
-.fv-hslide-card[data-fvtab="history"] { --mc-card-art: url("illust-history.png"); }
-.fv-hslide-card[data-fvtab="entries"] { --mc-card-art: url("illust-entries.png"); }
-.fv-hslide-card.is-video              { --mc-card-art: url("illust-video.png"); }
-.fv-hslide-card.is-test               { --mc-card-art: url("illust-test.png"); }
+.fv-hslide-card[data-fvtab="history"] { --mc-card-art: url("illust/illust-history.png"); }
+.fv-hslide-card[data-fvtab="entries"] { --mc-card-art: url("illust/illust-entries.png"); }
+.fv-hslide-card.is-video              { --mc-card-art: url("illust/illust-video.png"); }
+.fv-hslide-card.is-test               { --mc-card-art: url("illust/illust-test.png"); }
 
 .fv-hslide-card.is-video {
   border-color: #ff9f1c;
@@ -10686,7 +10686,7 @@ body:not(.projector-mode) .fv-hslide-card {
   <div id="mcTabEyecatch" class="mc-tab-eyecatch" onclick="dismissMcTabEyecatch()" role="status" aria-live="polite">
     <div class="mc-eyecatch-card" id="mcEyecatchCard">
       <span class="mc-eyecatch-kicker" id="mcEyecatchKicker">SPEED RANKING</span>
-      <img id="mcEyecatchImg" class="mc-eyecatch-img" src="illust-ranking.png" alt="" />
+      <img id="mcEyecatchImg" class="mc-eyecatch-img" src="illust/illust-ranking.png" alt="" />
       <div class="mc-eyecatch-title" id="mcEyecatchTitle">個人スコアランキング</div>
       <div class="mc-eyecatch-sub" id="mcEyecatchSub">全4部門のスピード＆総合スコア</div>
       <div class="mc-eyecatch-bar"><div class="mc-eyecatch-bar-fill" id="mcEyecatchBarFill"></div></div>
@@ -10946,7 +10946,7 @@ body:not(.projector-mode) .fv-hslide-card {
           <span class="pill-tag" id="entryCountBadge">表示 60 台</span>
         </div>
         <div class="mc-card-art-strip">
-          <img src="illust-ranking.png" alt="スピード個人順位" class="mc-card-art-img" />
+          <img src="illust/illust-ranking.png" alt="スピード個人順位" class="mc-card-art-img" />
           <div class="mc-card-art-copy">
             <span class="mc-card-art-kicker">SPEED INDIVIDUAL RANKING</span>
             <div class="mc-card-art-title">最速をめざせ！4部門スピード＆総合スコア</div>
@@ -10998,7 +10998,7 @@ body:not(.projector-mode) .fv-hslide-card {
                 <h2 class="design-gallery-title">🎨 デザイン賞（COOL賞 ＆ CUTE賞）</h2>
                 <p class="design-gallery-sub">受賞マシンの発表は大会最終盤の表彰式までのお楽しみです！昼休みの投票にぜひご参加ください。</p>
               </div>
-              <img src="illust-design.png" alt="デザイン賞イラスト" class="mc-design-hero-art" />
+              <img src="illust/illust-design.png" alt="デザイン賞イラスト" class="mc-design-hero-art" />
             </div>
           </div>
         </div>
@@ -11015,7 +11015,7 @@ body:not(.projector-mode) .fv-hslide-card {
           <span class="pill-tag">平均pt ＝ 総合pt ÷ 出走人数 ・ タップで詳細</span>
         </div>
         <div class="mc-card-art-strip">
-          <img src="illust-team.png" alt="チーム戦イラスト" class="mc-card-art-img" />
+          <img src="illust/illust-team.png" alt="チーム戦イラスト" class="mc-card-art-img" />
           <div class="mc-card-art-copy">
             <span class="mc-card-art-kicker">NARA TEAM BATTLE</span>
             <div class="mc-card-art-title">みんなで勝ち取る！全チーム平均スコア対決</div>
@@ -11038,7 +11038,7 @@ body:not(.projector-mode) .fv-hslide-card {
 
         <h3 style="font-size:0.96rem; font-weight:900; color:#4c1d95; margin:0 0 8px;">🏁 指導者レース 試合結果（<span class="js-leader-format-text">第1レース7試合 → 第2レース（準決勝）2試合 → 決勝戦</span>）</h3>
         <div class="mc-card-art-strip">
-          <img src="illust-leader.png" alt="指導者レースイラスト" class="mc-card-art-img" />
+          <img src="illust/illust-leader.png" alt="指導者レースイラスト" class="mc-card-art-img" />
           <div class="mc-card-art-copy">
             <span class="mc-card-art-kicker">LEADER EXHIBITION RACE</span>
             <div class="mc-card-art-title">大人の本気対決！指導者エキシビション</div>
@@ -11063,7 +11063,7 @@ body:not(.projector-mode) .fv-hslide-card {
           <span class="pill-tag" id="historyCountBadge">4レース毎表示</span>
         </div>
         <div class="mc-card-art-strip">
-          <img src="illust-history.png" alt="レース履歴イラスト" class="mc-card-art-img" />
+          <img src="illust/illust-history.png" alt="レース履歴イラスト" class="mc-card-art-img" />
           <div class="mc-card-art-copy">
             <span class="mc-card-art-kicker">RACE HISTORY &amp; LIVE RESULTS</span>
             <div class="mc-card-art-title">白熱の全レース結果をリアルタイム記録！</div>
@@ -11096,7 +11096,7 @@ body:not(.projector-mode) .fv-hslide-card {
         </div>
 
         <div class="mc-card-art-strip">
-          <img src="illust-entries.png" alt="エントリー一覧イラスト" class="mc-card-art-img" />
+          <img src="illust/illust-entries.png" alt="エントリー一覧イラスト" class="mc-card-art-img" />
           <div class="mc-card-art-copy">
             <span class="mc-card-art-kicker">PADDOCK &amp; CAR LINEUP</span>
             <div class="mc-card-art-title">個性あふれる全88台のマシンが大集合！</div>
@@ -11139,7 +11139,7 @@ body:not(.projector-mode) .fv-hslide-card {
         </div>
         <div class="president-letter-box">
           <div class="mc-announce-art-wrap">
-            <img src="illust-announce.png" alt="大会長からご挨拶" class="mc-announce-art-img" />
+            <img src="illust/illust-announce.png" alt="大会長からご挨拶" class="mc-announce-art-img" />
           </div>
           <p style="text-align:center; font-weight:900; color:#92400e; padding:18px 0;">準備中</p>
         </div>
@@ -11809,7 +11809,7 @@ body:not(.projector-mode) .fv-hslide-card {
       <div class="test-guide-hero tg-hero-compact">
         <div class="rulebook-hero-top">
           <div class="tg-hero-art-wrap">
-            <img src="illust-test.png" alt="仮想シミュレーション＆写真登録テスト" class="tg-hero-art-img" />
+            <img src="illust/illust-test.png" alt="仮想シミュレーション＆写真登録テスト" class="tg-hero-art-img" />
             <div>
             <span class="test-guide-kicker">🌺 TEST公開中 ・ どなたでも自由に体験OK</span>
             <h3 class="rulebook-title" id="testGuideModalTitle">まずは気軽にワンタップ体験！</h3>
@@ -17200,7 +17200,7 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
               <span class="fv-tb-chip is-green">🧢 推し指導者ボーナス</span>
             </div>
           </div>
-          <div class="fv-tb-artbox" style="background:transparent; border:none; box-shadow:none;"><img src="illust-team.png" alt="チーム戦イラスト" class="mc-hero-illust-img" /></div>
+          <div class="fv-tb-artbox" style="background:transparent; border:none; box-shadow:none;"><img src="illust/illust-team.png" alt="チーム戦イラスト" class="mc-hero-illust-img" /></div>
         </div>
       `;
     }
@@ -17327,7 +17327,7 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
             </div>
           </div>
           <div>
-            <img src="illust-design.png" alt="デザイン賞イラスト" class="mc-hero-illust-img" style="border-color:#ff5ea8;" />
+            <img src="illust/illust-design.png" alt="デザイン賞イラスト" class="mc-hero-illust-img" style="border-color:#ff5ea8;" />
           </div>
         </div>
       `;
@@ -17373,7 +17373,7 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
             </div>
           </div>
           <div class="fv-entries-art">
-            <img src="illust-entries.png" alt="エントリーカー一覧 4レーン＆4台マシン" class="fv-entries-illust-img" />
+            <img src="illust/illust-entries.png" alt="エントリーカー一覧 4レーン＆4台マシン" class="fv-entries-illust-img" />
           </div>
         </div>
       `;
@@ -17671,7 +17671,7 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
             </div>
           </div>
           <div>
-            <img src="illust-leader.png" alt="指導者レースイラスト" class="mc-hero-illust-img" />
+            <img src="illust/illust-leader.png" alt="指導者レースイラスト" class="mc-hero-illust-img" />
           </div>
         </div>
       `;
@@ -20902,7 +20902,7 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
     (function initMidCenturyThemeAndEyecatch() {
       var TAB_EYECATCH_MAP = {
         ranking: {
-          img: "illust-ranking.png",
+          img: "illust/illust-ranking.png",
           kicker: "🌺 SPEED RANKING",
           title: "スピード個人順位",
           sub: "最速マシン＆総合スコアをリアルタイム速報",
@@ -20911,7 +20911,7 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
           bg: "#fff6f2"
         },
         team: {
-          img: "illust-team.png",
+          img: "illust/illust-team.png",
           kicker: "🌴 TEAM BATTLE",
           title: "チーム戦ランキング",
           sub: "仲間と力を合わせて平均スコアNo.1へ！",
@@ -20920,7 +20920,7 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
           bg: "#ecfdf5"
         },
         design: {
-          img: "illust-design.png",
+          img: "illust/illust-design.png",
           kicker: "🌺 DESIGN AWARD",
           title: "デザイン賞（COOL・CUTE）",
           sub: "世界に一台だけのオリジナリティが輝く！",
@@ -20929,7 +20929,7 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
           bg: "#fdf2f8"
         },
         history: {
-          img: "illust-history.png",
+          img: "illust/illust-history.png",
           kicker: "🌊 RACE HISTORY",
           title: "レース履歴・最新結果",
           sub: "白熱の全レース結果をリアルタイム記録！",
@@ -20938,7 +20938,7 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
           bg: "#fff5eb"
         },
         leader: {
-          img: "illust-leader.png",
+          img: "illust/illust-leader.png",
           kicker: "🌴 LEADER RACE",
           title: "指導者エキシビションレース",
           sub: "推し指導者の激走がチームを勝利へ導く！",
@@ -20947,7 +20947,7 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
           bg: "#eef8ff"
         },
         entries: {
-          img: "illust-entries.png",
+          img: "illust/illust-entries.png",
           kicker: "🌺 PADDOCK LINEUP",
           title: "エントリーカー一覧",
           sub: "スカウト＆指導者 全88台のマシンが大集合！",
@@ -20956,7 +20956,7 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
           bg: "#f5f3ff"
         },
         announce: {
-          img: "illust-announce.png",
+          img: "illust/illust-announce.png",
           kicker: "🌴 OPENING GREETING",
           title: "大会長ご挨拶・保護者の皆さまへ",
           sub: "2027奈良パインウッドダービーへようこそ",
