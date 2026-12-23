@@ -10122,6 +10122,220 @@ body:not(.projector-mode) .podium-card.rank-3 { border-top-color: #ff5e5b; }
   }
 }
 
+  
+/* =====================================================================
+   ヒーローヘッダー（スマホ上部）洗練リデザイン
+   - 中央揃えのシンメトリー構成・ゆったりした縦余白・落ち着いたボタン主従
+   ===================================================================== */
+body:not(.projector-mode) .hero-header.hero-bright-tone {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(254, 243, 199, 0.38) 0%, transparent 58%),
+    linear-gradient(180deg, #fffdf9 0%, #f8f4ec 100%) !important;
+  border-top: 4px solid transparent !important;
+  border-image: linear-gradient(
+    90deg,
+    #c85a32 0%, #c85a32 25%,
+    #c68b2c 25%, #c68b2c 50%,
+    #2f7d63 50%, #2f7d63 75%,
+    #2c4c6e 75%, #2c4c6e 100%
+  ) 1 !important;
+  border-bottom: 1px solid #e5dccb !important;
+  box-shadow: 0 6px 24px rgba(30, 41, 59, 0.05) !important;
+  padding: 20px 20px 22px !important;
+}
+
+body:not(.projector-mode) .hero-header.hero-bright-tone .hero-logo-watermark {
+  opacity: 0.05 !important;
+}
+
+/* 最上段：主張しすぎない静かなステータスバー */
+body:not(.projector-mode) .hero-header.hero-bright-tone .hero-badge-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  margin-bottom: 14px !important;
+}
+
+body:not(.projector-mode) .hero-header.hero-bright-tone .hero-badge {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 2px 0 !important;
+  border-radius: 0 !important;
+  font-size: 0.68rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.12em !important;
+  color: #7c6f5b !important;
+}
+body:not(.projector-mode) .hero-header.hero-bright-tone .hero-badge::after {
+  content: "" !important;
+  display: none !important;
+}
+
+body:not(.projector-mode) .hero-header.hero-bright-tone .live-pill {
+  background: rgba(255, 255, 255, 0.85) !important;
+  border: 1px solid #cce7d8 !important;
+  color: #1f6b4e !important;
+  padding: 3px 10px !important;
+  font-size: 0.68rem !important;
+  font-weight: 800 !important;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04) !important;
+}
+
+/* タイトルブロック：左縦線を外し、洗練された中央揃えの看板レイアウトへ */
+body:not(.projector-mode) .hero-header.hero-bright-tone .hero-title-group {
+  border-left: none !important;
+  padding: 14px 10px 15px !important;
+  margin: 0 auto 16px !important;
+  max-width: 680px;
+  align-items: center !important;
+  text-align: center !important;
+  gap: 7px !important;
+  position: relative;
+  border-top: 1px solid rgba(196, 178, 148, 0.45);
+  border-bottom: 1px solid rgba(196, 178, 148, 0.45);
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 14px;
+}
+
+body:not(.projector-mode) .hero-header.hero-bright-tone .hero-title {
+  font-size: clamp(1.22rem, 5.1vw, 1.98rem) !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.02em !important;
+  line-height: 1.28 !important;
+  color: #1e293b !important;
+  text-align: center !important;
+  width: 100%;
+}
+
+body:not(.projector-mode) .hero-header.hero-bright-tone .hero-title-year {
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  color: #c85a32 !important;
+  font-style: normal !important;
+  font-weight: 900 !important;
+  margin-right: 5px !important;
+  letter-spacing: 0.01em !important;
+}
+
+body:not(.projector-mode) .hero-header.hero-bright-tone .hero-subtitle-line {
+  justify-content: center !important;
+  text-align: center !important;
+  gap: 7px !important;
+  font-size: 0.82rem !important;
+  font-weight: 700 !important;
+  color: #5c5346 !important;
+}
+
+body:not(.projector-mode) .hero-header.hero-bright-tone .hero-subtitle-chip {
+  background: #fdf6e9 !important;
+  border: 1px solid #e2cfa8 !important;
+  color: #9a5b25 !important;
+  font-size: 0.64rem !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.08em !important;
+  padding: 2px 8px !important;
+  border-radius: 999px !important;
+}
+
+/* アクションボタン：派手なグラデ＆真っ黒をやめ、主従のはっきりした上品な2ボタンを中央配置 */
+body:not(.projector-mode) .hero-header.hero-bright-tone .hero-actions-bar {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  max-width: 390px !important;
+  width: 100% !important;
+  margin: 0 auto 14px !important;
+}
+
+body:not(.projector-mode) .hero-header.hero-bright-tone .hero-actions-bar > .cheer-trigger-btn {
+  background: #c85a32 !important;
+  color: #ffffff !important;
+  border: 1px solid #b54d27 !important;
+  border-bottom-width: 1px !important;
+  border-radius: 999px !important;
+  padding: 10px 14px !important;
+  min-height: 42px !important;
+  font-size: 0.84rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.02em !important;
+  box-shadow: 0 4px 12px rgba(200, 90, 50, 0.22) !important;
+}
+body:not(.projector-mode) .hero-header.hero-bright-tone .hero-actions-bar > .cheer-trigger-btn::after {
+  display: none !important;
+}
+
+body:not(.projector-mode) .hero-header.hero-bright-tone .hero-actions-bar > .projector-btn {
+  background: #ffffff !important;
+  color: #1e293b !important;
+  border: 1.5px solid #cbd5e1 !important;
+  border-bottom-width: 1.5px !important;
+  border-radius: 999px !important;
+  padding: 10px 14px !important;
+  min-height: 42px !important;
+  font-size: 0.84rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.02em !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05) !important;
+  backdrop-filter: none !important;
+}
+body:not(.projector-mode) .hero-header.hero-bright-tone .hero-actions-bar > .projector-btn::after {
+  display: none !important;
+}
+
+/* 横スライドとの余白も少し広げて呼吸感を確保 */
+body:not(.projector-mode) .hero-header.hero-bright-tone .fv-hslider-wrap {
+  margin-top: 6px !important;
+}
+
+@media (max-width: 640px) {
+  body:not(.projector-mode) .hero-header.hero-bright-tone {
+    padding: 14px 14px 16px !important;
+  }
+  body:not(.projector-mode) .hero-header.hero-bright-tone .hero-badge-row {
+    margin-bottom: 12px !important;
+  }
+  body:not(.projector-mode) .hero-header.hero-bright-tone .hero-badge {
+    font-size: 0.62rem !important;
+    letter-spacing: 0.08em !important;
+  }
+  body:not(.projector-mode) .hero-header.hero-bright-tone .live-pill {
+    font-size: 0.62rem !important;
+    padding: 2px 8px !important;
+  }
+  body:not(.projector-mode) .hero-header.hero-bright-tone .hero-title-group {
+    padding: 13px 8px 14px !important;
+    margin-bottom: 14px !important;
+    gap: 6px !important;
+  }
+  body:not(.projector-mode) .hero-header.hero-bright-tone .hero-title {
+    font-size: clamp(1.16rem, 5.2vw, 1.42rem) !important;
+  }
+  body:not(.projector-mode) .hero-header.hero-bright-tone .hero-subtitle-line {
+    font-size: 0.74rem !important;
+    gap: 5px !important;
+  }
+  body:not(.projector-mode) .hero-header.hero-bright-tone .hero-actions-bar {
+    gap: 9px !important;
+    margin-bottom: 12px !important;
+  }
+  body:not(.projector-mode) .hero-header.hero-bright-tone .hero-actions-bar > .cheer-trigger-btn,
+  body:not(.projector-mode) .hero-header.hero-bright-tone .hero-actions-bar > .projector-btn {
+    min-height: 40px !important;
+    padding: 9px 10px !important;
+    font-size: 0.8rem !important;
+    border-radius: 999px !important;
+  }
+  body:not(.projector-mode) .hero-header.hero-bright-tone .fv-hslider-wrap {
+    margin-top: 8px !important;
+  }
+  body:not(.projector-mode) .hero-header.hero-bright-tone .fv-hslider-dots {
+    margin-top: 6px !important;
+  }
+}
+
   </style>
   <script>
     window.__earlySwitchTab = function (tabName) {
