@@ -9482,6 +9482,390 @@ body.projector-mode .fv-hslider-wrap {
   letter-spacing: 0.08em;
 }
 
+  
+/* =====================================================================
+   Pattern B：ミッドセンチュリー奈良ベース × タブ別カラーテーマ＆イラスト演出
+   ===================================================================== */
+:root {
+  --mc-navy: #1b2a4a;
+  --mc-cream: #fdfaf3;
+  --mc-paper: #fffdf8;
+  --mc-border: #e6dcc8;
+  --mc-accent: #d97706;
+  --mc-accent-2: #e11d48;
+  --mc-soft: #fff7ed;
+}
+
+body:not(.projector-mode) {
+  background: linear-gradient(160deg, #fffdf8 0%, #fdf8ee 52%, #f4efe4 100%);
+  color: var(--mc-navy);
+  transition: background 0.35s ease;
+}
+
+/* タブ別のさりげない色調シフト（アースカラー基調＋鮮やかな差し色） */
+body.theme-tab-ranking:not(.projector-mode) {
+  --mc-accent: #d97706;
+  --mc-accent-2: #e11d48;
+  --mc-soft: #fffbeb;
+  background: linear-gradient(160deg, #fffdf7 0%, #fef7e6 55%, #fff1f2 100%);
+}
+body.theme-tab-team:not(.projector-mode) {
+  --mc-accent: #059669;
+  --mc-accent-2: #0284c7;
+  --mc-soft: #ecfdf5;
+  background: linear-gradient(160deg, #f9fdfb 0%, #ecfdf5 55%, #e0f2fe 100%);
+}
+body.theme-tab-design:not(.projector-mode) {
+  --mc-accent: #db2777;
+  --mc-accent-2: #0891b2;
+  --mc-soft: #fdf2f8;
+  background: linear-gradient(160deg, #fffbfd 0%, #fdf2f8 55%, #ecfeff 100%);
+}
+body.theme-tab-history:not(.projector-mode) {
+  --mc-accent: #ea580c;
+  --mc-accent-2: #d97706;
+  --mc-soft: #fff7ed;
+  background: linear-gradient(160deg, #fffdf8 0%, #fff7ed 55%, #fef3c7 100%);
+}
+body.theme-tab-leader:not(.projector-mode) {
+  --mc-accent: #2563eb;
+  --mc-accent-2: #10b981;
+  --mc-soft: #eff6ff;
+  background: linear-gradient(160deg, #f8fbff 0%, #eff6ff 55%, #ecfdf5 100%);
+}
+body.theme-tab-entries:not(.projector-mode) {
+  --mc-accent: #4f46e5;
+  --mc-accent-2: #eab308;
+  --mc-soft: #eef2ff;
+  background: linear-gradient(160deg, #fbfbff 0%, #eef2ff 55%, #fefce8 100%);
+}
+body.theme-tab-announce:not(.projector-mode) {
+  --mc-accent: #c2410c;
+  --mc-accent-2: #15803d;
+  --mc-soft: #fff7ed;
+  background: linear-gradient(160deg, #fffdf7 0%, #f9f3e6 55%, #f0fdf4 100%);
+}
+
+/* ヘッダーもスプラッシュイラストと自然につながるクリーム＆タブ色調へ */
+body:not(.projector-mode) .hero-header.hero-bright-tone {
+  background:
+    radial-gradient(circle at 88% 12%, color-mix(in srgb, var(--mc-accent) 22%, transparent) 0%, transparent 44%),
+    radial-gradient(circle at 12% 88%, color-mix(in srgb, var(--mc-accent-2) 18%, transparent) 0%, transparent 48%),
+    linear-gradient(155deg, #fffdf8 0%, var(--mc-soft) 60%, #ffffff 100%);
+  border-bottom: 2px solid color-mix(in srgb, var(--mc-accent) 28%, #e6dcc8);
+  transition: background 0.35s ease, border-color 0.35s ease;
+}
+
+body:not(.projector-mode) .hero-header.hero-bright-tone .hero-badge {
+  background: color-mix(in srgb, var(--mc-accent) 12%, #ffffff);
+  border-color: color-mix(in srgb, var(--mc-accent) 42%, #e6dcc8);
+  color: var(--mc-navy);
+}
+
+body:not(.projector-mode) .hero-header.hero-bright-tone .hero-title-group {
+  border-left: 4px solid var(--mc-accent);
+}
+
+body:not(.projector-mode) .hero-header.hero-bright-tone .hero-title {
+  color: var(--mc-navy);
+}
+
+body:not(.projector-mode) .hero-header.hero-bright-tone .hero-title-year {
+  background: linear-gradient(135deg, var(--mc-accent-2) 0%, var(--mc-accent) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+body:not(.projector-mode) .hero-header.hero-bright-tone .hero-subtitle-chip {
+  background: color-mix(in srgb, var(--mc-accent) 16%, #ffffff);
+  border-color: color-mix(in srgb, var(--mc-accent) 38%, #e2e8f0);
+  color: var(--mc-navy);
+}
+
+body:not(.projector-mode) .cheer-trigger-btn {
+  background: linear-gradient(135deg, #e11d48 0%, #ea580c 100%);
+  border-bottom-color: #9f1239 !important;
+}
+
+/* カード＆フィルタのアクセントもタブ色調と連動 */
+body:not(.projector-mode) .card {
+  background: rgba(255, 253, 248, 0.96);
+  border: 1.5px solid color-mix(in srgb, var(--mc-accent) 22%, #e6dcc8);
+  box-shadow: 0 10px 26px rgba(27, 42, 74, 0.06);
+}
+body:not(.projector-mode) .division-filter-bar {
+  background: color-mix(in srgb, var(--mc-accent) 7%, #fffdf8);
+  border-color: color-mix(in srgb, var(--mc-accent) 26%, #e6dcc8);
+}
+body:not(.projector-mode) .div-chip.active {
+  background: var(--mc-accent);
+  border-color: var(--mc-accent);
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--mc-accent) 30%, transparent);
+}
+body:not(.projector-mode) .fv-hslide-card.is-current-tab {
+  border-color: var(--mc-accent) !important;
+  box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--mc-accent) 28%, transparent), 0 6px 16px rgba(27, 42, 74, 0.12) !important;
+}
+body:not(.projector-mode) .fv-hslide-card.is-current-tab .fv-hslide-action {
+  background: var(--mc-accent);
+  color: #ffffff;
+}
+body:not(.projector-mode) .fv-hslider-dot.is-active {
+  background: var(--mc-accent);
+}
+body:not(.projector-mode) .fv-hslider-arrow {
+  border-color: color-mix(in srgb, var(--mc-accent) 45%, #cbd5e1);
+  color: var(--mc-navy);
+}
+body:not(.projector-mode) .fv-hslider-arrow:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--mc-accent) 0%, var(--mc-accent-2) 100%);
+  border-color: var(--mc-accent);
+}
+
+/* 上部横スライドカード内：そっと散りばめた幾何学イラストの透かしアクセント */
+.fv-hslide-card.has-mc-art {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.fv-hslide-card.has-mc-art > * {
+  position: relative;
+  z-index: 1;
+}
+.fv-hslide-card.has-mc-art::after {
+  content: "";
+  position: absolute;
+  right: -6px;
+  bottom: -8px;
+  width: 74px;
+  height: 74px;
+  background-image: var(--mc-card-art);
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: bottom right;
+  opacity: 0.24;
+  pointer-events: none;
+  z-index: 0;
+  transition: transform 0.22s ease, opacity 0.22s ease;
+}
+.fv-hslide-card.has-mc-art:hover::after,
+.fv-hslide-card.has-mc-art.is-current-tab::after {
+  opacity: 0.36;
+  transform: scale(1.06) rotate(-2deg);
+}
+.fv-hslide-card[data-fvtab="ranking"] { --mc-card-art: url("illust-ranking.png"); }
+.fv-hslide-card[data-fvtab="team"]    { --mc-card-art: url("illust-team.png"); }
+.fv-hslide-card[data-fvtab="design"]  { --mc-card-art: url("illust-design.png"); }
+.fv-hslide-card[data-fvtab="leader"]  { --mc-card-art: url("illust-leader.png"); }
+.fv-hslide-card[data-fvtab="announce"]{ --mc-card-art: url("illust-announce.png"); }
+
+/* 各タブ画面の隙間にそっと配置するミッドセンチュリー挿絵パーツ */
+.mc-card-art-strip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--mc-soft) 0%, #ffffff 72%);
+  border: 1.5px solid color-mix(in srgb, var(--mc-accent) 28%, #e6dcc8);
+  position: relative;
+  overflow: hidden;
+}
+.mc-card-art-img {
+  width: 74px;
+  height: 74px;
+  flex: 0 0 74px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.78);
+  padding: 4px;
+  border: 1px solid color-mix(in srgb, var(--mc-accent) 24%, #e2e8f0);
+  box-shadow: 0 4px 12px rgba(27, 42, 74, 0.08);
+}
+.mc-card-art-copy {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.mc-card-art-kicker {
+  display: inline-block;
+  font-size: 0.66rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mc-accent) 16%, #ffffff);
+  color: var(--mc-accent);
+  margin-bottom: 3px;
+}
+.mc-card-art-title {
+  font-size: 0.96rem;
+  font-weight: 900;
+  color: var(--mc-navy);
+  line-height: 1.3;
+}
+.mc-card-art-sub {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #475569;
+  line-height: 1.4;
+  margin-top: 2px;
+}
+
+/* デザイン賞ヒーロー内イラスト */
+.mc-design-hero-art {
+  width: 96px;
+  height: 96px;
+  flex: 0 0 96px;
+  object-fit: contain;
+  background: rgba(255, 253, 248, 0.94);
+  border-radius: 16px;
+  padding: 6px;
+  border: 2px solid rgba(253, 224, 71, 0.65);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+}
+
+/* 大会長ご挨拶カード内の象徴的な中央挿絵 */
+.mc-announce-art-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 10px 6px;
+}
+.mc-announce-art-img {
+  width: min(210px, 56vw);
+  height: auto;
+  object-fit: contain;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #fffdf8 0%, #fef7e6 100%);
+  padding: 10px;
+  border: 1.5px solid #f3d5a5;
+  box-shadow: 0 8px 22px rgba(194, 65, 12, 0.10);
+}
+
+@media (max-width: 640px) {
+  .mc-card-art-strip {
+    padding: 8px 10px;
+    gap: 9px;
+    margin-bottom: 10px;
+  }
+  .mc-card-art-img {
+    width: 58px;
+    height: 58px;
+    flex: 0 0 58px;
+  }
+  .mc-card-art-title { font-size: 0.86rem; }
+  .mc-card-art-sub { font-size: 0.7rem; }
+  .mc-design-hero-art {
+    width: 72px;
+    height: 72px;
+    flex: 0 0 72px;
+  }
+}
+
+/* =====================================================================
+   タブ切替時：約1.8秒ふわっと浮かぶミッドセンチュリー・アイキャッチ演出
+   ===================================================================== */
+.mc-tab-eyecatch {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(27, 42, 74, 0.26);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.28s ease, visibility 0s linear 0.28s;
+}
+.mc-tab-eyecatch.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.22s ease, visibility 0s linear 0s;
+}
+.mc-eyecatch-card {
+  width: min(320px, 86vw);
+  border-radius: 24px;
+  background: linear-gradient(160deg, #fffdf8 0%, var(--ec-bg, #fff7ed) 100%);
+  border: 2.5px solid var(--ec-accent, #d97706);
+  box-shadow: 0 24px 56px rgba(15, 23, 42, 0.34), 0 0 0 4px rgba(255, 255, 255, 0.72);
+  padding: 18px 18px 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transform: scale(0.9) translateY(14px);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+}
+.mc-tab-eyecatch.is-visible .mc-eyecatch-card {
+  transform: scale(1) translateY(0);
+}
+.mc-eyecatch-kicker {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--ec-accent, #d97706);
+  color: #ffffff;
+}
+.mc-eyecatch-img {
+  width: min(210px, 58vw);
+  height: min(210px, 58vw);
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 8px 16px rgba(27, 42, 74, 0.14));
+}
+.mc-eyecatch-title {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #1b2a4a;
+  line-height: 1.25;
+}
+.mc-eyecatch-sub {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #475569;
+  line-height: 1.35;
+}
+.mc-eyecatch-bar {
+  width: 78%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(27, 42, 74, 0.12);
+  overflow: hidden;
+  margin-top: 4px;
+}
+.mc-eyecatch-bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--ec-accent, #d97706) 0%, var(--ec-accent2, #e11d48) 100%);
+}
+.mc-tab-eyecatch.is-visible .mc-eyecatch-bar-fill {
+  animation: mcEyecatchProgress 1.8s linear forwards;
+}
+@keyframes mcEyecatchProgress {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+body.projector-mode .mc-tab-eyecatch {
+  display: none !important;
+}
+
   </style>
   <script>
     window.__earlySwitchTab = function (tabName) {
@@ -9812,6 +10196,17 @@ body.projector-mode .fv-hslider-wrap {
   </script>
 </head>
 <body>
+  <!-- タブ切替時：約1.8秒ふわっと浮かぶイラスト・アイキャッチ -->
+  <div id="mcTabEyecatch" class="mc-tab-eyecatch" onclick="dismissMcTabEyecatch()" role="status" aria-live="polite">
+    <div class="mc-eyecatch-card" id="mcEyecatchCard">
+      <span class="mc-eyecatch-kicker" id="mcEyecatchKicker">SPEED RANKING</span>
+      <img id="mcEyecatchImg" class="mc-eyecatch-img" src="illust-ranking.png" alt="" />
+      <div class="mc-eyecatch-title" id="mcEyecatchTitle">個人スコアランキング</div>
+      <div class="mc-eyecatch-sub" id="mcEyecatchSub">全4部門のスピード＆総合スコア</div>
+      <div class="mc-eyecatch-bar"><div class="mc-eyecatch-bar-fill" id="mcEyecatchBarFill"></div></div>
+    </div>
+  </div>
+
   <!-- アプリ起動時 2秒間ウェルカム・スプラッシュ画面 -->
   <div id="pwdSplashOverlay" class="pwd-splash-overlay" onclick="dismissPwdSplash()" role="dialog" aria-label="2027奈良パインウッドダービー ウェルカム画面">
     <div class="pwd-splash-frame">
@@ -9895,7 +10290,7 @@ body.projector-mode .fv-hslider-wrap {
                 <div class="fv-hslide-desc">88台サンプル試走や写真登録の即反映をお試し</div>
               </button>
 
-              <button type="button" class="fv-hslide-card is-ranking is-current-tab" data-fvtab="ranking" onclick="jumpToMainTab('ranking')">
+              <button type="button" class="fv-hslide-card has-mc-art is-ranking is-current-tab" data-fvtab="ranking" onclick="jumpToMainTab('ranking')">
                 <div class="fv-hslide-top">
                   <span class="fv-hslide-tag">🏆 個人スコア</span>
                   <span class="fv-hslide-action">表示中</span>
@@ -9904,7 +10299,7 @@ body.projector-mode .fv-hslider-wrap {
                 <div class="fv-hslide-desc">全4部門の総合スコア・順位一覧を表示</div>
               </button>
 
-              <button type="button" class="fv-hslide-card is-team" data-fvtab="team" onclick="jumpToMainTab('team')">
+              <button type="button" class="fv-hslide-card has-mc-art is-team" data-fvtab="team" onclick="jumpToMainTab('team')">
                 <div class="fv-hslide-top">
                   <span class="fv-hslide-tag">🚩 団体戦</span>
                   <span class="fv-hslide-action">見る ›</span>
@@ -9913,7 +10308,7 @@ body.projector-mode .fv-hslider-wrap {
                 <div class="fv-hslide-desc">全11チームの平均スコア・内訳を比較</div>
               </button>
 
-              <button type="button" class="fv-hslide-card is-design" data-fvtab="design" onclick="jumpToMainTab('design')">
+              <button type="button" class="fv-hslide-card has-mc-art is-design" data-fvtab="design" onclick="jumpToMainTab('design')">
                 <div class="fv-hslide-top">
                   <span class="fv-hslide-tag">🎨 デザイン賞</span>
                   <span class="fv-hslide-action">見る ›</span>
@@ -9931,7 +10326,7 @@ body.projector-mode .fv-hslider-wrap {
                 <div class="fv-hslide-desc">直前レース結果ドーン演出＆全試合履歴</div>
               </button>
 
-              <button type="button" class="fv-hslide-card is-leader" data-fvtab="leader" onclick="jumpToMainTab('leader')">
+              <button type="button" class="fv-hslide-card has-mc-art is-leader" data-fvtab="leader" onclick="jumpToMainTab('leader')">
                 <div class="fv-hslide-top">
                   <span class="fv-hslide-tag">🧢 指導者レース</span>
                   <span class="fv-hslide-action">見る ›</span>
@@ -9949,7 +10344,7 @@ body.projector-mode .fv-hslider-wrap {
                 <div class="fv-hslide-desc">スカウト＆指導者全88台のマシン・詳細</div>
               </button>
 
-              <button type="button" class="fv-hslide-card is-announce" data-fvtab="announce" onclick="jumpToMainTab('announce')">
+              <button type="button" class="fv-hslide-card has-mc-art is-announce" data-fvtab="announce" onclick="jumpToMainTab('announce')">
                 <div class="fv-hslide-top">
                   <span class="fv-hslide-tag">🎙️ 大会アナウンス</span>
                   <span class="fv-hslide-action">読む ›</span>
@@ -10064,6 +10459,14 @@ body.projector-mode .fv-hslider-wrap {
           <h2 class="card-title">🌟 個人スコアランキング</h2>
           <span class="pill-tag" id="entryCountBadge">表示 60 台</span>
         </div>
+        <div class="mc-card-art-strip">
+          <img src="illust-ranking.png" alt="スピード個人順位" class="mc-card-art-img" />
+          <div class="mc-card-art-copy">
+            <span class="mc-card-art-kicker">SPEED INDIVIDUAL RANKING</span>
+            <div class="mc-card-art-title">最速をめざせ！4部門スピード＆総合スコア</div>
+            <div class="mc-card-art-sub">各レースの獲得ポイントとデザイン賞ボーナスをリアルタイム集計中</div>
+          </div>
+        </div>
 
         <div class="division-filter-bar" id="divisionFilterBar">
           <span class="division-label">🚗 部門リストアップ:</span>
@@ -10109,6 +10512,7 @@ body.projector-mode .fv-hslider-wrap {
                 <h2 class="design-gallery-title">🎨 デザイン賞（COOL賞 ＆ CUTE賞）</h2>
                 <p class="design-gallery-sub">受賞マシンの発表は大会最終盤の表彰式までのお楽しみです！昼休みの投票にぜひご参加ください。</p>
               </div>
+              <img src="illust-design.png" alt="デザイン賞イラスト" class="mc-design-hero-art" />
             </div>
           </div>
         </div>
@@ -10123,6 +10527,14 @@ body.projector-mode .fv-hslider-wrap {
         <div class="card-header">
           <h2 class="card-title">🚩 チーム戦ランキング（全<span class="js-team-count-num">11</span>チーム）</h2>
           <span class="pill-tag">平均pt ＝ 総合pt ÷ 出走人数 ・ タップで詳細</span>
+        </div>
+        <div class="mc-card-art-strip">
+          <img src="illust-team.png" alt="チーム戦イラスト" class="mc-card-art-img" />
+          <div class="mc-card-art-copy">
+            <span class="mc-card-art-kicker">NARA TEAM BATTLE</span>
+            <div class="mc-card-art-title">みんなで勝ち取る！全チーム平均スコア対決</div>
+            <div class="mc-card-art-sub">スカウト全員の力＋推し指導者ボーナスでチーム優勝を狙え！</div>
+          </div>
         </div>
         <div class="team-cards-grid" id="teamCardsGrid"></div>
       </div>
@@ -10139,6 +10551,14 @@ body.projector-mode .fv-hslider-wrap {
         </div>
 
         <h3 style="font-size:0.96rem; font-weight:900; color:#4c1d95; margin:0 0 8px;">🏁 指導者レース 試合結果（<span class="js-leader-format-text">第1レース7試合 → 第2レース（準決勝）2試合 → 決勝戦</span>）</h3>
+        <div class="mc-card-art-strip">
+          <img src="illust-leader.png" alt="指導者レースイラスト" class="mc-card-art-img" />
+          <div class="mc-card-art-copy">
+            <span class="mc-card-art-kicker">LEADER EXHIBITION RACE</span>
+            <div class="mc-card-art-title">大人の本気対決！指導者エキシビション</div>
+            <div class="mc-card-art-sub">各チームの「推し指導者」が勝ち進むほどチームにボーナス加算！</div>
+          </div>
+        </div>
         <div class="leader-match-grid" id="leaderMatchesBoard" style="margin-bottom:16px;"></div>
 
         <div style="margin-top:4px; padding:12px 14px; border-radius:14px; background:#faf5ff; border:1.5px solid #e9d5ff; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
@@ -10216,6 +10636,9 @@ body.projector-mode .fv-hslider-wrap {
           <span class="pill-tag" style="background:#fef3c7; color:#92400e;">2027奈良パインウッドダービー大会</span>
         </div>
         <div class="president-letter-box">
+          <div class="mc-announce-art-wrap">
+            <img src="illust-announce.png" alt="大会長からご挨拶" class="mc-announce-art-img" />
+          </div>
           <p style="text-align:center; font-weight:900; color:#92400e; padding:18px 0;">準備中</p>
         </div>
       </div>
@@ -19971,6 +20394,148 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
       };
       // 約2.1秒後に自動でふわっと本編へ遷移
       setTimeout(window.dismissPwdSplash, 2100);
+    })();
+  </script>
+
+
+  <script>
+    (function initMidCenturyThemeAndEyecatch() {
+      var TAB_EYECATCH_MAP = {
+        ranking: {
+          img: "illust-ranking.png",
+          kicker: "SPEED RANKING",
+          title: "スピード個人順位",
+          sub: "最速マシン＆総合スコアをリアルタイム速報",
+          accent: "#d97706",
+          accent2: "#e11d48",
+          bg: "#fffbeb"
+        },
+        team: {
+          img: "illust-team.png",
+          kicker: "TEAM BATTLE",
+          title: "チーム戦ランキング",
+          sub: "仲間と力を合わせて平均スコアNo.1へ！",
+          accent: "#059669",
+          accent2: "#0284c7",
+          bg: "#ecfdf5"
+        },
+        design: {
+          img: "illust-design.png",
+          kicker: "DESIGN AWARD",
+          title: "デザイン賞（COOL・CUTE）",
+          sub: "世界に一台だけのオリジナリティが輝く！",
+          accent: "#db2777",
+          accent2: "#0891b2",
+          bg: "#fdf2f8"
+        },
+        leader: {
+          img: "illust-leader.png",
+          kicker: "LEADER RACE",
+          title: "指導者エキシビションレース",
+          sub: "推し指導者の激走がチームを勝利へ導く！",
+          accent: "#2563eb",
+          accent2: "#10b981",
+          bg: "#eff6ff"
+        },
+        announce: {
+          img: "illust-announce.png",
+          kicker: "OPENING GREETING",
+          title: "大会長ご挨拶・保護者の皆さまへ",
+          sub: "2027奈良パインウッドダービーへようこそ",
+          accent: "#c2410c",
+          accent2: "#15803d",
+          bg: "#fff7ed"
+        }
+      };
+
+      var ALL_THEME_CLASSES = [
+        "theme-tab-ranking",
+        "theme-tab-team",
+        "theme-tab-design",
+        "theme-tab-history",
+        "theme-tab-leader",
+        "theme-tab-entries",
+        "theme-tab-announce",
+        "theme-tab-input"
+      ];
+
+      var eyecatchTimer = null;
+      var lastAppliedTab = "ranking";
+
+      function applyBodyTabTheme(tabName) {
+        if (!document.body) return;
+        ALL_THEME_CLASSES.forEach(function (cls) {
+          document.body.classList.remove(cls);
+        });
+        document.body.classList.add("theme-tab-" + (tabName || "ranking"));
+      }
+
+      window.dismissMcTabEyecatch = function () {
+        var el = document.getElementById("mcTabEyecatch");
+        if (eyecatchTimer) {
+          clearTimeout(eyecatchTimer);
+          eyecatchTimer = null;
+        }
+        if (el) el.classList.remove("is-visible");
+      };
+
+      function showMcTabEyecatch(tabName) {
+        if (!document.body || document.body.classList.contains("projector-mode")) return;
+        // スプラッシュ表示中は重ねて出さない
+        var splash = document.getElementById("pwdSplashOverlay");
+        if (splash && !splash.classList.contains("is-hidden")) return;
+
+        var cfg = TAB_EYECATCH_MAP[tabName];
+        if (!cfg) return;
+
+        var el = document.getElementById("mcTabEyecatch");
+        var card = document.getElementById("mcEyecatchCard");
+        var img = document.getElementById("mcEyecatchImg");
+        var kicker = document.getElementById("mcEyecatchKicker");
+        var title = document.getElementById("mcEyecatchTitle");
+        var sub = document.getElementById("mcEyecatchSub");
+        var barFill = document.getElementById("mcEyecatchBarFill");
+        if (!el || !card || !img) return;
+
+        if (eyecatchTimer) clearTimeout(eyecatchTimer);
+
+        card.style.setProperty("--ec-accent", cfg.accent);
+        card.style.setProperty("--ec-accent2", cfg.accent2);
+        card.style.setProperty("--ec-bg", cfg.bg);
+        img.src = cfg.img;
+        img.alt = cfg.title;
+        if (kicker) kicker.textContent = cfg.kicker;
+        if (title) title.textContent = cfg.title;
+        if (sub) sub.textContent = cfg.sub;
+
+        // プログレスバーのアニメーションをリセットして再始動
+        if (barFill) {
+          barFill.style.animation = "none";
+          void barFill.offsetWidth;
+          barFill.style.animation = "";
+        }
+
+        el.classList.add("is-visible");
+        eyecatchTimer = setTimeout(window.dismissMcTabEyecatch, 1800);
+      }
+
+      // 初期テーマ適用
+      applyBodyTabTheme("ranking");
+
+      // 既存の switchTab をラップしてテーマ切替＆アイキャッチを連動
+      var origSwitchTab = window.switchTab;
+      window.switchTab = function (tabName) {
+        var nextTab = tabName || "ranking";
+        var isChanged = (nextTab !== lastAppliedTab);
+        lastAppliedTab = nextTab;
+        applyBodyTabTheme(nextTab);
+        if (typeof origSwitchTab === "function") {
+          origSwitchTab(nextTab);
+        }
+        if (isChanged) {
+          showMcTabEyecatch(nextTab);
+        }
+      };
     })();
   </script>
 
