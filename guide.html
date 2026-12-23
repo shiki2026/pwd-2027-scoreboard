@@ -393,6 +393,46 @@
       .bh-art-xs { width: 46px; height: 46px; }
       .bh-art-card-top { width: 52px; height: 52px; margin: 0 auto 6px; }
     }
+
+    /* スライド04等：16:9ワイドイラスト（スマホで横幅いっぱい表示） */
+    .bh-art-wide {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      background: var(--bh-bg);
+      border: 1.5px solid var(--bh-sand);
+      border-radius: 10px;
+    }
+    .slide04-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    .slide04-art-card {
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .slide04-art-card .bh-art-wide {
+      max-height: 255px;
+      width: auto;
+      max-width: 100%;
+    }
+    @media (max-width: 720px) {
+      .slide04-art-card {
+        padding: 8px;
+      }
+      .slide04-art-card .bh-art-wide {
+        width: 100%;
+        max-height: none;
+      }
+    }
   </style>
 </head>
 <body>
@@ -521,21 +561,21 @@
             </div>
             <span class="s-counter">04 / 12</span>
           </div>
-          <div class="split-art">
-            <div class="card t-red" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; text-align:center;">
-              <img src="illust/bh-05.png" alt="4レーン分岐" class="bh-art bh-art-lg" onerror="this.style.opacity='0.2';" />
+          <div class="slide04-stack">
+            <div class="card t-red slide04-art-card">
+              <img src="illust/bh-05.png" alt="第1レース 4台一斉発走・2ルート分岐" class="bh-art-wide" onerror="this.style.opacity='0.2';" />
               <span class="tag-pill tag-red">4台一斉発走</span>
             </div>
-            <div class="stack" style="justify-content:center;">
+            <div class="grid-2" style="flex:0 0 auto;">
               <div class="card t-red">
-                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
                   <div class="c-title" style="color:var(--bh-red);">👑 チャンピオン戦へ進出</div>
                   <span class="tag-pill tag-red">1位 4pt ／ 2位 3pt</span>
                 </div>
                 <div class="c-text jp">第1レースの上位2台が進出。高得点（6〜3pt）と部門優勝を狙う上位トーナメントへ！</div>
               </div>
               <div class="card t-blue">
-                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
                   <div class="c-title" style="color:var(--bh-blue);">🛡️ チャレンジ戦へ進出</div>
                   <span class="tag-pill tag-blue">3位 2pt ／ 4位 1pt</span>
                 </div>
