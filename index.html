@@ -20,6 +20,7 @@
   <meta name="twitter:image" content="https://shiki2026.github.io/pwd-2027-scoreboard/firstview-share-2027.png" />
   <!-- PWA・ホーム画面アイコン＆全画面起動設定（firstview-share-2027.png） -->
   <link rel="manifest" href="./manifest.json" />
+  <link rel="preload" as="image" href="./Gemini_Generated_Image.jpeg" fetchpriority="high" />
   <link rel="icon" type="image/png" href="./firstview-share-2027.png" />
   <link rel="apple-touch-icon" href="./firstview-share-2027.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -9401,8 +9402,16 @@ body.projector-mode .fv-hslider-wrap {
   object-fit: cover;
   object-position: center;
   display: block;
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity 0.35s ease, transform 2.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pwd-splash-overlay.is-image-ready .pwd-splash-img {
+  opacity: 1;
   transform: scale(1.0);
-  animation: pwdSplashZoom 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.pwd-splash-overlay.is-image-ready .pwd-splash-hint {
+  opacity: 0.92;
 }
 @media (min-width: 721px) {
   .pwd-splash-img {
@@ -10833,10 +10842,14 @@ body.projector-mode .retro70s-card-footer {
   <div id="pwdSplashOverlay" class="pwd-splash-overlay" onclick="dismissPwdSplash()" role="dialog" aria-label="2027奈良パインウッドダービー ウェルカム画面">
     <div class="pwd-splash-frame">
       <img
+        id="pwdSplashImg"
         src="Gemini_Generated_Image.jpeg"
         alt="Welcome to Nara Pinewood Derby 2027"
         class="pwd-splash-img"
-        onerror="this.style.display='none'; document.getElementById('pwdSplashFallback').style.display='flex';"
+        decoding="async"
+        fetchpriority="high"
+        onload="window.__markPwdSplashReady && window.__markPwdSplashReady();"
+        onerror="this.style.display='none'; document.getElementById('pwdSplashFallback').style.display='flex'; window.__markPwdSplashReady && window.__markPwdSplashReady();"
       />
       <div id="pwdSplashFallback" class="pwd-splash-fallback">
         <div style="font-size:3rem; line-height:1;">⚜️🦌🏎️</div>
@@ -21042,6 +21055,7 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
   <script>
     (function initPwdSplash() {
       var overlay = document.getElementById("pwdSplashOverlay");
+      var img = document.getElementById("pwdSplashImg");
       if (!overlay) return;
       // guide.html から戻ってきた時はスキップして即表示
       if (document.referrer && document.referrer.indexOf("guide") !== -1) {
@@ -21049,16 +21063,44 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
         return;
       }
       var dismissed = false;
+      var readyMarked = false;
+      var hideTimer = null;
+      var MIN_DISPLAY_MS = 2200;
+      var MAX_WAIT_MS = 3800;
+
+      function scheduleDismissAfterReady() {
+        if (dismissed || hideTimer) return;
+        hideTimer = setTimeout(function () {
+          window.dismissPwdSplash();
+        }, MIN_DISPLAY_MS);
+      }
+
+      window.__markPwdSplashReady = function () {
+        if (dismissed) return;
+        if (!readyMarked) {
+          readyMarked = true;
+          overlay.classList.add("is-image-ready");
+        }
+        scheduleDismissAfterReady();
+      };
+
       window.dismissPwdSplash = function () {
         if (dismissed) return;
         dismissed = true;
+        if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
         overlay.classList.add("is-hidden");
         setTimeout(function () {
           if (overlay && overlay.parentNode) overlay.parentNode.removeChild(overlay);
         }, 600);
       };
-      // 約2.1秒後に自動でふわっと本編へ遷移
-      setTimeout(window.dismissPwdSplash, 2100);
+
+      if (img && img.complete && img.naturalWidth > 0) {
+        window.__markPwdSplashReady();
+      } else {
+        setTimeout(function () {
+          if (!dismissed) window.__markPwdSplashReady();
+        }, MAX_WAIT_MS);
+      }
     })();
   </script>
 
