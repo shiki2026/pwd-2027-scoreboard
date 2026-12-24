@@ -10584,7 +10584,6 @@ body:not(.projector-mode) .hero-header.hero-bright-tone .hero-actions-bar {
     grid-template-columns: 1fr !important;
   }
 }
-#tab-design > .card .design-gallery-body,
 #tab-design > .card .retro70s-card-footer {
   display: none !important;
 }
@@ -10777,7 +10776,7 @@ body:not(.projector-mode) .hero-header.hero-bright-tone .hero-actions-bar > .che
 .hero-banner-wrap .hero-banner-img { width: 100%; height: 100%; max-height: none; aspect-ratio: 16 / 5; object-fit: cover; object-position: center top; }
 .hero-banner-wrap .live-pill { z-index: 10; }
 #tab-team .fv-teambattle-stage, #tab-team .mc-hero-split-stage, #tab-team .mc-card-art-strip { display: none !important; }
-#tab-design .design-gallery-body, #tab-design .retro70s-card-footer { display: none !important; }
+#tab-design .retro70s-card-footer { display: none !important; }
 
   
 /* =====================================================================
@@ -10891,6 +10890,796 @@ body:not(.projector-mode) .hero-header.hero-bright-tone .hero-actions-bar > .che
 }
 
   
+
+
+
+
+
+/* =====================================================================
+   バウハウス風：指導者レース結果カード＆順位別エンブレム（1位〜4位）
+   ===================================================================== */
+.bauhaus-rank-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 2px solid #0f172a;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
+  overflow: hidden;
+  padding: 2px;
+}
+.bauhaus-rank-logo svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.leader-placement-row.bauhaus-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 7px 11px 7px 8px;
+  margin-bottom: 7px;
+  border-radius: 4px;
+  background: #fafaf9 !important;
+  border: 2px solid #0f172a !important;
+  border-left-width: 7px !important;
+  box-shadow: 3px 3px 0 #0f172a;
+  color: #0f172a !important;
+}
+.leader-placement-row.bauhaus-row.rank-1 {
+  border-left-color: #e53935 !important;
+  background: linear-gradient(90deg, rgba(229, 57, 53, 0.10) 0%, #fffdf5 65%) !important;
+}
+.leader-placement-row.bauhaus-row.rank-2 {
+  border-left-color: #1e88e5 !important;
+  background: linear-gradient(90deg, rgba(30, 136, 229, 0.10) 0%, #f8fafc 65%) !important;
+}
+.leader-placement-row.bauhaus-row.rank-3 {
+  border-left-color: #c26a2d !important;
+  background: linear-gradient(90deg, rgba(194, 106, 45, 0.11) 0%, #fffaf5 65%) !important;
+}
+.leader-placement-row.bauhaus-row.rank-4 {
+  border-left-color: #0f766e !important;
+  background: linear-gradient(90deg, rgba(15, 118, 110, 0.10) 0%, #f0fdfa 65%) !important;
+}
+.leader-placement-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.leader-placement-text {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-width: 0;
+}
+.leader-placement-rank-lbl {
+  font-size: 0.92rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  color: #0f172a;
+}
+.leader-placement-machine-lbl {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #334155;
+}
+.leader-match-card.bauhaus-card {
+  border: 2.5px solid #0f172a !important;
+  border-radius: 6px !important;
+  background: #ffffff !important;
+  box-shadow: 5px 5px 0 #0f172a !important;
+  overflow: hidden;
+  position: relative;
+}
+.leader-match-card.bauhaus-card::before {
+  content: "";
+  display: block;
+  height: 7px;
+  width: 100%;
+  background: linear-gradient(90deg, #e53935 0% 34%, #fbc02d 34% 67%, #1e88e5 67% 100%);
+  margin: -12px -14px 10px -14px;
+  width: calc(100% + 28px);
+}
+.leader-match-card.bauhaus-card .leader-match-head {
+  border-bottom: 2px solid #0f172a !important;
+  padding-bottom: 7px;
+  margin-bottom: 10px;
+}
+.leader-match-card.bauhaus-card .leader-match-title {
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  color: #0f172a;
+}
+
+
+/* =====================================================================
+   ステップ2：上位成績優秀者3人（ポディウム）＆ 個人戦ランキング ネオバウハウス風
+   ===================================================================== */
+body:not(.projector-mode) .podium-banner {
+  background: #fffdf8 !important;
+  border: 2.5px solid #0f172a !important;
+  border-radius: 6px !important;
+  box-shadow: 6px 6px 0 #0f172a !important;
+  position: relative;
+  overflow: hidden;
+}
+body:not(.projector-mode) .podium-banner::before {
+  content: "";
+  display: block;
+  height: 6px;
+  width: 100%;
+  background: linear-gradient(90deg, #e53935 0% 34%, #fbc02d 34% 67%, #1e88e5 67% 100%);
+  margin: -14px -16px 12px -16px;
+  width: calc(100% + 32px);
+}
+body:not(.projector-mode) .podium-heading {
+  color: #0f172a !important;
+  letter-spacing: 0.03em;
+}
+body:not(.projector-mode) .podium-heading-sub {
+  background: #0f172a !important;
+  color: #fef08a !important;
+  border: 1.5px solid #0f172a !important;
+  border-radius: 4px !important;
+}
+body:not(.projector-mode) .podium-card {
+  border-radius: 4px !important;
+  border: 2px solid #0f172a !important;
+  box-shadow: 4px 4px 0 #0f172a !important;
+}
+body:not(.projector-mode) .podium-card.rank-1 {
+  background: linear-gradient(135deg, #fffbeb 0%, #fef08a 38%, #ffffff 100%) !important;
+  border-color: #0f172a !important;
+}
+body:not(.projector-mode) .podium-card.rank-1::before {
+  width: 7px !important;
+  background: #e53935 !important;
+}
+body:not(.projector-mode) .podium-card.rank-2 {
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 42%, #ffffff 100%) !important;
+  border-color: #0f172a !important;
+}
+body:not(.projector-mode) .podium-card.rank-2::before {
+  width: 7px !important;
+  background: #1e88e5 !important;
+}
+body:not(.projector-mode) .podium-card.rank-3 {
+  background: linear-gradient(135deg, #fff7ed 0%, #fed7aa 42%, #ffffff 100%) !important;
+  border-color: #0f172a !important;
+}
+body:not(.projector-mode) .podium-card.rank-3::before {
+  width: 7px !important;
+  background: #f59e0b !important;
+}
+body:not(.projector-mode) .podium-rank-tag {
+  background: #0f172a !important;
+  color: #ffffff !important;
+  border-radius: 2px !important;
+}
+body:not(.projector-mode) .podium-score {
+  border-radius: 4px !important;
+  border: 1.5px solid #0f172a !important;
+  box-shadow: 2px 2px 0 #0f172a !important;
+}
+
+/* 個人戦ランキング（#tab-ranking）ネオバウハウス風アレンジ */
+body:not(.projector-mode) #tab-ranking .card {
+  border: 2.5px solid #0f172a !important;
+  border-radius: 6px !important;
+  box-shadow: 6px 6px 0 #0f172a !important;
+  background: #fffdf8 !important;
+}
+body:not(.projector-mode) #tab-ranking .table-wrap {
+  border: 2px solid #0f172a !important;
+  border-radius: 4px !important;
+  box-shadow: 4px 4px 0 #0f172a !important;
+}
+body:not(.projector-mode) #tab-ranking thead th {
+  background: #0f172a !important;
+  color: #fef08a !important;
+  border-bottom: 2.5px solid #0f172a !important;
+  letter-spacing: 0.08em;
+}
+body:not(.projector-mode) #tab-ranking tbody tr.rank-row-top1 td:first-child {
+  box-shadow: inset 6px 0 0 #e53935 !important;
+}
+body:not(.projector-mode) #tab-ranking tbody tr.rank-row-top2 td:first-child {
+  box-shadow: inset 6px 0 0 #1e88e5 !important;
+}
+body:not(.projector-mode) #tab-ranking tbody tr.rank-row-top3 td:first-child {
+  box-shadow: inset 6px 0 0 #fbc02d !important;
+}
+body:not(.projector-mode) #tab-ranking .rank-score-pill {
+  border: 1.5px solid #0f172a !important;
+  border-radius: 3px !important;
+  box-shadow: 2px 2px 0 #0f172a !important;
+}
+body:not(.projector-mode) #tab-ranking .rank-pos-badge {
+  border: 1.5px solid #0f172a !important;
+  border-radius: 3px !important;
+}
+body:not(.projector-mode) #tab-ranking .scout-name-link {
+  border: 2px solid #0f172a !important;
+  border-bottom-width: 4px !important;
+  border-radius: 4px !important;
+  box-shadow: 2px 2px 0 #0f172a !important;
+}
+body:not(.projector-mode) #tab-ranking .division-filter-bar {
+  border: 2px solid #0f172a !important;
+  border-radius: 4px !important;
+  background: #ffffff !important;
+  box-shadow: 3px 3px 0 #0f172a !important;
+}
+body:not(.projector-mode) #tab-ranking .div-chip {
+  border: 1.5px solid #0f172a !important;
+  border-radius: 4px !important;
+}
+body:not(.projector-mode) #tab-ranking .div-chip.active {
+  background: #0f172a !important;
+  color: #fef08a !important;
+  border-color: #0f172a !important;
+}
+
+
+/* =====================================================================
+   ステップ3：チーム戦ランキング（#tab-team）アイソメトリック3D風アレンジ
+   ===================================================================== */
+body:not(.projector-mode) #tab-team .card {
+  border: 2px solid #93c5fd !important;
+  border-radius: 22px !important;
+  background:
+    radial-gradient(circle at 88% 10%, rgba(56, 189, 248, 0.14) 0%, transparent 45%),
+    linear-gradient(160deg, #f8fafc 0%, #eff6ff 55%, #ecfdf5 100%) !important;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.10) !important;
+}
+body:not(.projector-mode) #tab-team .team-cards-grid {
+  perspective: 1100px;
+}
+body:not(.projector-mode) #tab-team .team-cards-grid .podium-card.podium-team-card {
+  position: relative;
+  border-radius: 16px !important;
+  border: 1.5px solid rgba(148, 163, 184, 0.45) !important;
+  transform: translate3d(0, 0, 0) rotateX(4deg) rotateY(-3deg);
+  transform-style: preserve-3d;
+  box-shadow:
+    -6px 8px 0 rgba(15, 23, 42, 0.14),
+    -12px 18px 28px rgba(30, 41, 59, 0.14),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.92) !important;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease !important;
+}
+body:not(.projector-mode) #tab-team .team-cards-grid .podium-card.podium-team-card:hover {
+  transform: translate3d(2px, -6px, 14px) rotateX(1deg) rotateY(-1deg) !important;
+  box-shadow:
+    -9px 14px 0 rgba(15, 23, 42, 0.18),
+    -16px 26px 36px rgba(30, 41, 59, 0.20),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98) !important;
+}
+body:not(.projector-mode) #tab-team .team-cards-grid .podium-card.rank-1 {
+  background:
+    linear-gradient(145deg, rgba(254, 240, 138, 0.42) 0%, #fffbeb 48%, #ffffff 100%) !important;
+  border-color: #f59e0b !important;
+  box-shadow:
+    -7px 10px 0 rgba(180, 83, 9, 0.32),
+    -14px 20px 32px rgba(180, 83, 9, 0.18),
+    inset 0 2px 0 rgba(255, 255, 255, 0.95) !important;
+}
+body:not(.projector-mode) #tab-team .team-cards-grid .podium-card.rank-2 {
+  background:
+    linear-gradient(145deg, rgba(226, 232, 240, 0.55) 0%, #f8fafc 50%, #ffffff 100%) !important;
+  border-color: #94a3b8 !important;
+}
+body:not(.projector-mode) #tab-team .team-cards-grid .podium-card.rank-3 {
+  background:
+    linear-gradient(145deg, rgba(254, 215, 170, 0.45) 0%, #fff7ed 50%, #ffffff 100%) !important;
+  border-color: #ea580c !important;
+}
+body:not(.projector-mode) #tab-team .podium-team-emblem {
+  border-radius: 12px !important;
+  transform: skewY(-5deg);
+  box-shadow:
+    -3px 4px 0 rgba(15, 23, 42, 0.16),
+    0 6px 12px rgba(15, 23, 42, 0.12) !important;
+}
+body:not(.projector-mode) #tab-team .table-wrap {
+  border-radius: 18px !important;
+  border: 1.5px solid #cbd5e1 !important;
+  box-shadow:
+    -6px 10px 0 rgba(15, 23, 42, 0.10),
+    0 14px 30px rgba(15, 23, 42, 0.08) !important;
+}
+body:not(.projector-mode) #tab-team thead th {
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%) !important;
+  color: #e0f2fe !important;
+  border-bottom: 2px solid #38bdf8 !important;
+}
+body:not(.projector-mode) #tab-team tbody tr td:first-child {
+  box-shadow: inset 5px 0 0 var(--club-accent, #3b82f6) !important;
+}
+@media (max-width: 768px) {
+  body:not(.projector-mode) #tab-team .team-cards-grid .podium-card.podium-team-card {
+    transform: translate3d(0, 0, 0) rotateX(2deg) rotateY(-1.5deg);
+    box-shadow:
+      -4px 6px 0 rgba(15, 23, 42, 0.12),
+      0 8px 18px rgba(15, 23, 42, 0.10) !important;
+  }
+}
+
+
+/* =====================================================================
+   ステップ4：エントリー車一覧（#tab-entries）アブストラクト3D風アレンジ
+   ===================================================================== */
+body:not(.projector-mode) #tab-entries .card {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid rgba(167, 139, 250, 0.55) !important;
+  border-radius: 26px !important;
+  background:
+    radial-gradient(circle at 12% 14%, rgba(236, 72, 153, 0.16) 0%, transparent 42%),
+    radial-gradient(circle at 88% 18%, rgba(56, 189, 248, 0.18) 0%, transparent 44%),
+    radial-gradient(circle at 60% 92%, rgba(168, 85, 247, 0.16) 0%, transparent 48%),
+    linear-gradient(155deg, #ffffff 0%, #faf5ff 48%, #f0f9ff 100%) !important;
+  box-shadow:
+    0 22px 46px rgba(76, 29, 149, 0.14),
+    inset 0 2px 0 rgba(255, 255, 255, 0.95) !important;
+}
+body:not(.projector-mode) #tab-entries .card::before,
+body:not(.projector-mode) #tab-entries .card::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  border-radius: 50%;
+  filter: blur(2px);
+}
+body:not(.projector-mode) #tab-entries .card::before {
+  width: 240px;
+  height: 240px;
+  top: -80px;
+  right: -70px;
+  background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.9), rgba(168, 85, 247, 0.35) 55%, rgba(56, 189, 248, 0.25) 100%);
+  box-shadow: inset -12px -14px 24px rgba(76, 29, 149, 0.16);
+}
+body:not(.projector-mode) #tab-entries .card::after {
+  width: 180px;
+  height: 180px;
+  bottom: -60px;
+  left: -50px;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9), rgba(244, 114, 182, 0.32) 60%, rgba(251, 191, 36, 0.22) 100%);
+  box-shadow: inset -10px -10px 20px rgba(190, 24, 93, 0.14);
+}
+body:not(.projector-mode) #tab-entries .card > * {
+  position: relative;
+  z-index: 1;
+}
+body:not(.projector-mode) #tab-entries .division-filter-bar {
+  background: rgba(255, 255, 255, 0.72) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 1.5px solid rgba(196, 181, 253, 0.7) !important;
+  border-radius: 18px !important;
+  box-shadow:
+    0 10px 24px rgba(109, 40, 217, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+body:not(.projector-mode) #tab-entries .div-chip {
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.85) !important;
+  border: 1.5px solid rgba(192, 132, 252, 0.55) !important;
+  box-shadow:
+    0 4px 10px rgba(109, 40, 217, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+}
+body:not(.projector-mode) #tab-entries .div-chip.active {
+  background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 52%, #06b6d4 100%) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.7) !important;
+  box-shadow:
+    0 8px 18px rgba(139, 92, 246, 0.36),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.6) !important;
+}
+body:not(.projector-mode) #tab-entries .leader-roster-wrap {
+  border-radius: 22px !important;
+  border: 1.5px solid rgba(196, 181, 253, 0.65) !important;
+  background: rgba(255, 255, 255, 0.78) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  box-shadow:
+    0 18px 38px rgba(76, 29, 149, 0.12),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95) !important;
+  overflow: hidden !important;
+}
+body:not(.projector-mode) #tab-entries .leader-roster-table thead th {
+  background: linear-gradient(120deg, #4c1d95 0%, #6d28d9 52%, #0284c7 100%) !important;
+  color: #ffffff !important;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.45) !important;
+  letter-spacing: 0.06em;
+  text-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+}
+body:not(.projector-mode) #tab-entries .leader-roster-table tbody tr {
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+body:not(.projector-mode) #tab-entries .leader-roster-table tbody td {
+  border-bottom: 1px solid rgba(196, 181, 253, 0.35) !important;
+}
+body:not(.projector-mode) #tab-entries .leader-roster-table tbody tr:hover td {
+  background: rgba(255, 255, 255, 0.96) !important;
+}
+body:not(.projector-mode) #tab-entries .rank-mini-photo-btn {
+  border-radius: 14px !important;
+  border: 2px solid rgba(255, 255, 255, 0.95) !important;
+  box-shadow:
+    0 8px 16px rgba(109, 40, 217, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  transform: perspective(260px) rotateY(-6deg) rotateX(4deg);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease !important;
+}
+body:not(.projector-mode) #tab-entries .rank-mini-photo-btn:hover {
+  transform: perspective(260px) rotateY(0deg) rotateX(0deg) scale(1.1) !important;
+  box-shadow:
+    0 12px 22px rgba(219, 39, 119, 0.32),
+    0 0 0 2px rgba(255, 255, 255, 0.9) !important;
+}
+body:not(.projector-mode) #tab-entries .lroster-carno-chip {
+  border-radius: 999px !important;
+  background: linear-gradient(135deg, #ffffff 0%, #f3e8ff 100%) !important;
+  border: 1.5px solid rgba(192, 132, 252, 0.65) !important;
+  color: #4c1d95 !important;
+  box-shadow: 0 3px 8px rgba(109, 40, 217, 0.12) !important;
+}
+body:not(.projector-mode) #tab-entries .leader-roster-table .scout-name-link {
+  border-radius: 14px !important;
+  box-shadow:
+    0 6px 14px rgba(109, 40, 217, 0.16),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95) !important;
+}
+
+
+/* =====================================================================
+   分割ステップA：レース結果履歴（#tab-history）小窓化＆ページネーション非表示
+   ===================================================================== */
+#tab-history .ranking-pagination-bar,
+#tab-history #historyPaginationTop,
+#tab-history #historyPaginationBottom,
+#tab-history .history-pagination,
+#tab-history .pagination-bar,
+#tab-history .pager-bar,
+#tab-history .page-count,
+#tab-history .history-count,
+#tab-history .record-count {
+  display: none !important;
+}
+
+#tab-history .history-list,
+#tab-history .history-scroll-box,
+#tab-history #historyList,
+#tab-history .history-cards-wrap {
+  max-height: 315px !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior-y: contain !important;
+  padding-right: 4px;
+}
+
+/* 履歴カード自体がラッパーになっていない場合のフォールバック */
+#tab-history .card > .history-card:first-of-type {
+  scroll-margin-top: 8px;
+}
+
+
+/* =====================================================================
+   分割ステップB：成績優秀者3台表示（ポディウム）＆ 個人戦ランキング パステルバウハウス風
+   ===================================================================== */
+body:not(.projector-mode) .podium-banner {
+  background: linear-gradient(155deg, #fffdf9 0%, #fdf6f8 52%, #f4f8ff 100%) !important;
+  border: 2.5px solid #334155 !important;
+  border-radius: 10px !important;
+  box-shadow: 6px 6px 0 #cbd5e1 !important;
+  position: relative;
+  overflow: hidden;
+}
+body:not(.projector-mode) .podium-banner::before {
+  content: "";
+  display: block;
+  height: 7px;
+  margin: -14px -16px 12px -16px;
+  width: calc(100% + 32px);
+  background: linear-gradient(90deg, #f9a8d4 0% 34%, #fde68a 34% 67%, #93c5fd 67% 100%) !important;
+}
+body:not(.projector-mode) .podium-heading {
+  color: #1e293b !important;
+  letter-spacing: 0.03em;
+}
+body:not(.projector-mode) .podium-heading-sub {
+  background: #fef3c7 !important;
+  color: #334155 !important;
+  border: 1.5px solid #475569 !important;
+  border-radius: 6px !important;
+}
+body:not(.projector-mode) .podium-card {
+  border-radius: 8px !important;
+  border: 2px solid #334155 !important;
+  box-shadow: 4px 4px 0 #cbd5e1 !important;
+}
+body:not(.projector-mode) .podium-card.rank-1 {
+  background: linear-gradient(135deg, #fef9c3 0%, #fffbeb 48%, #ffffff 100%) !important;
+}
+body:not(.projector-mode) .podium-card.rank-1::before {
+  width: 7px !important;
+  background: #f472b6 !important;
+}
+body:not(.projector-mode) .podium-card.rank-2 {
+  background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 48%, #ffffff 100%) !important;
+}
+body:not(.projector-mode) .podium-card.rank-2::before {
+  width: 7px !important;
+  background: #60a5fa !important;
+}
+body:not(.projector-mode) .podium-card.rank-3 {
+  background: linear-gradient(135deg, #ffedd5 0%, #fff7ed 48%, #ffffff 100%) !important;
+}
+body:not(.projector-mode) .podium-card.rank-3::before {
+  width: 7px !important;
+  background: #fbbf24 !important;
+}
+body:not(.projector-mode) .podium-rank-tag {
+  background: #334155 !important;
+  color: #fef9c3 !important;
+  border-radius: 4px !important;
+}
+body:not(.projector-mode) .podium-score {
+  border-radius: 6px !important;
+  border: 1.5px solid #334155 !important;
+  box-shadow: 2px 2px 0 #cbd5e1 !important;
+}
+
+/* 個人戦ランキング（#tab-ranking）パステルバウハウス風アレンジ */
+body:not(.projector-mode) #tab-ranking .card {
+  border: 2.5px solid #334155 !important;
+  border-radius: 10px !important;
+  box-shadow: 6px 6px 0 #cbd5e1 !important;
+  background: linear-gradient(160deg, #fffdf9 0%, #fdf7fa 55%, #f5f9ff 100%) !important;
+}
+body:not(.projector-mode) #tab-ranking .table-wrap {
+  border: 2px solid #334155 !important;
+  border-radius: 8px !important;
+  box-shadow: 4px 4px 0 #e2e8f0 !important;
+}
+body:not(.projector-mode) #tab-ranking thead th {
+  background: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 100%) !important;
+  color: #1e293b !important;
+  border-bottom: 2.5px solid #334155 !important;
+  letter-spacing: 0.06em;
+}
+body:not(.projector-mode) #tab-ranking tbody tr.rank-row-top1 td:first-child {
+  box-shadow: inset 6px 0 0 #f472b6 !important;
+}
+body:not(.projector-mode) #tab-ranking tbody tr.rank-row-top2 td:first-child {
+  box-shadow: inset 6px 0 0 #60a5fa !important;
+}
+body:not(.projector-mode) #tab-ranking tbody tr.rank-row-top3 td:first-child {
+  box-shadow: inset 6px 0 0 #fbbf24 !important;
+}
+body:not(.projector-mode) #tab-ranking .rank-score-pill {
+  border: 1.5px solid #334155 !important;
+  border-radius: 6px !important;
+  background: #fef9c3 !important;
+  color: #831843 !important;
+  box-shadow: 2px 2px 0 #e2e8f0 !important;
+}
+body:not(.projector-mode) #tab-ranking .rank-pos-badge {
+  border: 1.5px solid #334155 !important;
+  border-radius: 6px !important;
+  background: #f1f5f9 !important;
+  color: #1e293b !important;
+}
+body:not(.projector-mode) #tab-ranking .scout-name-link {
+  border: 2px solid #334155 !important;
+  border-bottom-width: 4px !important;
+  border-radius: 8px !important;
+  box-shadow: 2px 2px 0 #cbd5e1 !important;
+}
+body:not(.projector-mode) #tab-ranking .division-filter-bar {
+  border: 2px solid #334155 !important;
+  border-radius: 8px !important;
+  background: #fffdf9 !important;
+  box-shadow: 3px 3px 0 #cbd5e1 !important;
+}
+body:not(.projector-mode) #tab-ranking .div-chip {
+  border: 1.5px solid #334155 !important;
+  border-radius: 6px !important;
+  background: #ffffff !important;
+  color: #334155 !important;
+}
+body:not(.projector-mode) #tab-ranking .div-chip.active {
+  background: #fde68a !important;
+  color: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+
+/* =====================================================================
+   分割ステップC：横スライドタブ群（#fvHeroSliderTrack > .fv-hslide-card）
+   各タブの横幅0.8倍・縦幅1.3倍調整
+   ===================================================================== */
+body:not(.projector-mode) #fvHeroSliderTrack > .fv-hslide-card {
+  width: calc(248px * 0.8) !important;
+  max-width: calc(248px * 0.8) !important;
+  min-width: calc(220px * 0.8) !important;
+  min-height: calc(112px * 1.3) !important;
+  padding: calc(9px * 1.3) calc(11px * 0.8) !important;
+  gap: calc(5px * 1.3) !important;
+}
+body:not(.projector-mode) #fvHeroSliderTrack > .fv-hslide-card .fv-hslide-title {
+  font-size: 0.82rem !important;
+  line-height: 1.25 !important;
+}
+body:not(.projector-mode) #fvHeroSliderTrack > .fv-hslide-card .fv-hslide-desc {
+  font-size: 0.66rem !important;
+  line-height: 1.38 !important;
+}
+@media (max-width: 640px) {
+  body:not(.projector-mode) #fvHeroSliderTrack > .fv-hslide-card {
+    width: calc(68vw * 0.8) !important;
+    max-width: calc(248px * 0.8) !important;
+    min-width: calc(210px * 0.8) !important;
+    min-height: calc(118px * 1.3) !important;
+    padding: calc(9px * 1.3) calc(10px * 0.8) !important;
+  }
+}
+
+
+/* =====================================================================
+   アーストーンミニマリズム風アレンジ：ポディウム（上位3台）＆ 個人戦ランキング
+   ===================================================================== */
+body:not(.projector-mode) .podium-banner {
+  background: linear-gradient(160deg, #f7f4ee 0%, #f2ede3 100%) !important;
+  border: 1.5px solid #c9beab !important;
+  border-radius: 14px !important;
+  box-shadow: 5px 5px 0 #d6cbb8 !important;
+  position: relative;
+  overflow: hidden;
+}
+body:not(.projector-mode) .podium-banner::before {
+  content: "";
+  display: block;
+  height: 4px;
+  margin: -14px -16px 12px -16px;
+  width: calc(100% + 32px);
+  background: linear-gradient(90deg, #8c6d46 0% 34%, #6b7f6b 34% 67%, #9e7b66 67% 100%) !important;
+}
+body:not(.projector-mode) .podium-heading {
+  color: #3a332c !important;
+  letter-spacing: 0.04em;
+}
+body:not(.projector-mode) .podium-heading-sub {
+  background: #e8e1d5 !important;
+  color: #4f463c !important;
+  border: 1px solid #c9beab !important;
+  border-radius: 999px !important;
+}
+body:not(.projector-mode) .podium-card {
+  border-radius: 12px !important;
+  border: 1.5px solid #c9beab !important;
+  box-shadow: 3px 3px 0 #dfd6c7 !important;
+  background: #fcfaf6 !important;
+}
+body:not(.projector-mode) .podium-card.rank-1 {
+  background: linear-gradient(145deg, #f4ece0 0%, #fcfaf6 68%) !important;
+  border-color: #b59a6a !important;
+  box-shadow: 4px 4px 0 #d4c5ab !important;
+}
+body:not(.projector-mode) .podium-card.rank-1::before {
+  width: 5px !important;
+  background: #9c7a4c !important;
+}
+body:not(.projector-mode) .podium-card.rank-2 {
+  background: linear-gradient(145deg, #eceee9 0%, #fcfaf6 68%) !important;
+  border-color: #9aa59c !important;
+  box-shadow: 4px 4px 0 #cfd6ce !important;
+}
+body:not(.projector-mode) .podium-card.rank-2::before {
+  width: 5px !important;
+  background: #6b7f6b !important;
+}
+body:not(.projector-mode) .podium-card.rank-3 {
+  background: linear-gradient(145deg, #f3e8e2 0%, #fcfaf6 68%) !important;
+  border-color: #b58d78 !important;
+  box-shadow: 4px 4px 0 #d9c8be !important;
+}
+body:not(.projector-mode) .podium-card.rank-3::before {
+  width: 5px !important;
+  background: #9e7b66 !important;
+}
+body:not(.projector-mode) .podium-rank-tag {
+  background: #5c5349 !important;
+  color: #f7f4ee !important;
+  border-radius: 6px !important;
+}
+body:not(.projector-mode) .podium-score {
+  border-radius: 8px !important;
+  border: 1px solid #c9beab !important;
+  background: #f7f4ee !important;
+  color: #5c4938 !important;
+  box-shadow: 2px 2px 0 #e3dacb !important;
+}
+
+/* 個人戦ランキング（#tab-ranking）アーストーンミニマリズム風アレンジ */
+body:not(.projector-mode) #tab-ranking .card {
+  border: 1.5px solid #c9beab !important;
+  border-radius: 16px !important;
+  box-shadow: 5px 5px 0 #dcd3c4 !important;
+  background: #fcfaf6 !important;
+}
+body:not(.projector-mode) #tab-ranking .table-wrap {
+  border: 1.5px solid #c9beab !important;
+  border-radius: 12px !important;
+  box-shadow: 3px 3px 0 #e4dcd0 !important;
+  background: #fcfaf6 !important;
+}
+body:not(.projector-mode) #tab-ranking thead th {
+  background: #ebe4d8 !important;
+  color: #3f3831 !important;
+  border-bottom: 1.5px solid #c9beab !important;
+  letter-spacing: 0.06em;
+}
+body:not(.projector-mode) #tab-ranking tbody tr.rank-row-top1 td:first-child {
+  box-shadow: inset 4px 0 0 #9c7a4c !important;
+}
+body:not(.projector-mode) #tab-ranking tbody tr.rank-row-top2 td:first-child {
+  box-shadow: inset 4px 0 0 #6b7f6b !important;
+}
+body:not(.projector-mode) #tab-ranking tbody tr.rank-row-top3 td:first-child {
+  box-shadow: inset 4px 0 0 #9e7b66 !important;
+}
+body:not(.projector-mode) #tab-ranking .rank-score-pill {
+  border: 1px solid #c9beab !important;
+  border-radius: 8px !important;
+  background: #f4efe6 !important;
+  color: #5c4938 !important;
+  box-shadow: 2px 2px 0 #e4dcd0 !important;
+}
+body:not(.projector-mode) #tab-ranking .rank-pos-badge {
+  border: 1px solid #c9beab !important;
+  border-radius: 8px !important;
+  background: #f7f4ee !important;
+  color: #4f463c !important;
+}
+body:not(.projector-mode) #tab-ranking .scout-name-link {
+  border: 1.5px solid #b8ab96 !important;
+  border-bottom-width: 3px !important;
+  border-radius: 10px !important;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f0e6 100%) !important;
+  color: #3a332c !important;
+  box-shadow: 2px 2px 0 #e2d9ca !important;
+}
+body:not(.projector-mode) #tab-ranking .division-filter-bar {
+  border: 1.5px solid #c9beab !important;
+  border-radius: 12px !important;
+  background: #f5f1e8 !important;
+  box-shadow: 2px 2px 0 #e2d9ca !important;
+}
+body:not(.projector-mode) #tab-ranking .div-chip {
+  border: 1px solid #c9beab !important;
+  border-radius: 8px !important;
+  background: #fcfaf6 !important;
+  color: #4f463c !important;
+  box-shadow: none !important;
+}
+body:not(.projector-mode) #tab-ranking .div-chip.active {
+  background: #5c5349 !important;
+  color: #f7f4ee !important;
+  border-color: #5c5349 !important;
+}
 
 </style>
   <script>
@@ -11543,18 +12332,6 @@ body:not(.projector-mode) .hero-header.hero-bright-tone .hero-actions-bar > .che
 
     <section id="tab-design" class="tab-panel">
       <div class="card">
-        <div class="design-gallery-hero">
-          <div class="design-gallery-hero-inner">
-            <div class="design-gallery-top">
-              <div>
-                <span class="design-gallery-kicker">✨ DESIGN AWARD 2027 ・ 表彰式で発表！</span>
-                <h2 class="design-gallery-title">🎨 デザイン賞（COOL賞 ＆ CUTE賞）</h2>
-                <p class="design-gallery-sub">受賞マシンの発表は大会最終盤の表彰式までのお楽しみです！昼休みの投票にぜひご参加ください。</p>
-              </div>
-              <img src="illust/illust-design.png" alt="デザイン賞イラスト" class="mc-design-hero-art" />
-            </div>
-          </div>
-        </div>
         <div class="design-gallery-body">
           <div id="designAwardsBoard"></div>
           <div class="retro70s-card-footer">
@@ -15145,26 +15922,119 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
     function renderDesignAwardsBoard() {
       const board = document.getElementById("designAwardsBoard");
       if (!board) return;
+
+      const divisions = ["ビーバー", "うさぎ", "しか", "くま"];
+      const catFilter = (typeof currentDesignCatFilter !== "undefined" && currentDesignCatFilter) ? currentDesignCatFilter : "ALL";
+      const votesMap = (appState && appState.designVotes) ? appState.designVotes : {};
+
+      const computeList = (divName, awardType) => {
+        const prefix = `${divName}_${awardType}_`;
+        const rows = (appState.entries || [])
+          .filter(e => e.division === divName)
+          .map(e => {
+            const v = Number(votesMap[`${prefix}${e.carNo}`] || 0);
+            return { entry: e, votes: v };
+          })
+          .filter(x => x.votes > 0)
+          .sort((a, b) => b.votes - a.votes || String(a.entry.carNo).localeCompare(String(b.entry.carNo)));
+        return rows;
+      };
+
+      const renderAwardCard = (divName, awardType) => {
+        const isCool = awardType === "COOL";
+        const rows = computeList(divName, awardType);
+        const top = rows[0] || null;
+        const runners = rows.slice(1, 5);
+        const badgeText = isCool ? "⚡ COOL賞" : "🎀 CUTE賞";
+        const cardClass = isCool ? "is-cool" : "is-cute";
+
+        let winnerHtml = "";
+        if (top) {
+          const e = top.entry;
+          const photoHtml = (typeof renderMachinePhotoStageHtml === "function")
+            ? renderMachinePhotoStageHtml(e, true)
+            : "";
+          winnerHtml = `
+            <div class="design-winner-spotlight">
+              <button type="button" class="design-winner-photo-btn" onclick="openScoutProfileModal('${escapeHtml(e.carNo)}')">
+                <span class="design-gp-crown-pill">👑 最優秀賞</span>
+                <span class="design-gp-bonus-pill">+5pt</span>
+                ${photoHtml ? `<div class="design-winner-prep">${photoHtml}</div>` : `<div class="design-winner-prep"><div class="design-winner-prep-cap">NO PHOTO</div></div>`}
+                <span class="design-gp-tap-hint">タップで詳細</span>
+              </button>
+              <div class="design-winner-plate">
+                <div class="design-winner-machine-row">
+                  <h4 class="design-winner-machine">${escapeHtml(e.machine || "-")}</h4>
+                  <span class="design-winner-votes">${top.votes}票</span>
+                </div>
+                <div class="design-winner-creator-row">
+                  ${renderScoutNameLink(e)}
+                  <span class="design-subtle-club">${escapeHtml(e.team || "")}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        } else {
+          winnerHtml = `<div class="design-empty-stage">まだ投票データがありません（表彰式で発表予定）</div>`;
+        }
+
+        let runnersHtml = "";
+        if (runners.length > 0) {
+          runnersHtml = `
+            <div class="design-runners-section">
+              <div class="design-runners-label">入賞マシン</div>
+              ${runners.map((r, idx) => `
+                <div class="design-runner-row">
+                  <span class="design-runner-rank">${idx + 2}</span>
+                  <div class="design-runner-info">
+                    <div class="design-runner-machine" onclick="openScoutProfileModal('${escapeHtml(r.entry.carNo)}')">${escapeHtml(r.entry.machine || "-")}</div>
+                    <div class="design-runner-sub">
+                      <button type="button" class="design-runner-scout-link" onclick="openScoutProfileModal('${escapeHtml(r.entry.carNo)}')">${escapeHtml(r.entry.name || "")}</button>
+                      <span class="design-subtle-club">${escapeHtml(r.entry.team || "")}</span>
+                    </div>
+                  </div>
+                  <span class="design-runner-votes">${r.votes}票</span>
+                </div>
+              `).join("")}
+            </div>
+          `;
+        }
+
+        return `
+          <div class="design-award-card ${cardClass}">
+            <div class="design-award-head">
+              <span class="design-award-badge">${badgeText}</span>
+              <span class="design-award-div-tag">${escapeHtml(divName)}部門</span>
+            </div>
+            <div class="design-winners-wrap">${winnerHtml}</div>
+            ${runnersHtml}
+          </div>
+        `;
+      };
+
+      const sectionsHtml = divisions.map(divName => {
+        const cards = (catFilter === "ALL")
+          ? [renderAwardCard(divName, "COOL"), renderAwardCard(divName, "CUTE")]
+          : [renderAwardCard(divName, catFilter)];
+        const gridClass = (catFilter === "ALL") ? "design-award-pair-grid" : "design-single-cat-grid";
+        return `
+          <div class="design-div-section">
+            <div class="design-div-header">
+              <span class="design-div-pill">${escapeHtml(divName)}部門</span>
+              <span class="design-div-rule"></span>
+            </div>
+            <div class="${gridClass}">${cards.join("")}</div>
+          </div>
+        `;
+      }).join("");
+
       board.innerHTML = `
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:14px;">
-          <div style="background:linear-gradient(155deg,#0f172a 0%,#1e1b4b 100%); color:#f8fafc; border:2px solid #38bdf8; border-radius:18px; padding:16px;">
-            <div style="font-size:0.78rem; font-weight:900; color:#7dd3fc; letter-spacing:0.06em; margin-bottom:4px;">🗳️ VOTING GUIDE</div>
-            <h3 style="margin:0 0 8px; font-size:1.05rem; font-weight:900; color:#fef08a;">投票＆審査ルール</h3>
-            <ul style="margin:0; padding-left:18px; font-size:0.86rem; line-height:1.7; color:#e2e8f0;">
-              <li><strong>昼休み（12:00〜12:50）</strong>に展示コーナーで全マシンを鑑賞し、投票箱へ投票します。</li>
-              <li><strong>COOL賞</strong>・<strong>CUTE賞</strong>それぞれ4部門（ビーバー／うさぎ／しか／くま）ごとに最優秀1台を表彰します。</li>
-              <li>最優秀マシンには<strong>＋5pt</strong>（）が加算されます。</li>
-            </ul>
-          </div>
-          <div style="background:linear-gradient(155deg,#1f102e 0%,#341136 100%); color:#fdf2f8; border:2px solid #f472b6; border-radius:18px; padding:16px;">
-            <div style="font-size:0.78rem; font-weight:900; color:#f9a8d4; letter-spacing:0.06em; margin-bottom:4px;">🏆 ANNOUNCEMENT</div>
-            <h3 style="margin:0 0 8px; font-size:1.05rem; font-weight:900; color:#fef08a;">発表は表彰式までシークレット！</h3>
-            <p style="margin:0; font-size:0.86rem; line-height:1.7; color:#fce7f3;">
-              デザイン賞の結果は、午後のレース終了後に行われる<strong>表彰式</strong>でサプライズ発表されます。<br>
-              レースの速さだけでなく、こだわりのデザインやアイデアでチームの大逆転を狙おう！
-            </p>
-          </div>
+        <div class="design-filter-pills" style="margin-bottom:14px;">
+          <button type="button" class="div-chip ${catFilter === "ALL" ? "active" : ""}" data-dcat="ALL" onclick="setDesignCatFilter('ALL')">すべて</button>
+          <button type="button" class="div-chip ${catFilter === "COOL" ? "active" : ""}" data-dcat="COOL" onclick="setDesignCatFilter('COOL')">⚡ COOL賞</button>
+          <button type="button" class="div-chip ${catFilter === "CUTE" ? "active" : ""}" data-dcat="CUTE" onclick="setDesignCatFilter('CUTE')">🎀 CUTE賞</button>
         </div>
+        <div class="design-sections-stack">${sectionsHtml}</div>
       `;
     }
 
@@ -15317,6 +16187,21 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
       return `<span class="leader-club-badge c-${key}">${labelMap[key] || labelMap.default}</span>`;
     }
 
+    
+    function getBauhausRankLogoSvg(rank) {
+      const r = Number(rank) || 4;
+      if (r === 1) {
+        return `<span class="bauhaus-rank-logo" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#E53935"/><polygon points="32,10 54,48 10,48" fill="#1E88E5"/><path d="M32 19 L37 29 L47 26 L41 35 L48 43 L37 41 L32 50 L27 41 L16 43 L23 35 L17 26 L27 29 Z" fill="#FBC02D"/><rect x="12" y="47" width="40" height="7" fill="#0F172A"/><text x="32" y="53" text-anchor="middle" font-size="6.5" font-weight="900" fill="#FBC02D" font-family="sans-serif">1</text></svg></span>`;
+      }
+      if (r === 2) {
+        return `<span class="bauhaus-rank-logo" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#64748B"/><rect x="13" y="13" width="38" height="38" fill="#1E88E5" stroke="#F8FAFC" stroke-width="3"/><path d="M32 20 L36 28 L44 26 L39 33 L44 40 L36 38 L32 46 L28 38 L20 40 L25 33 L20 26 L28 28 Z" fill="#FBC02D"/><rect x="16" y="45" width="32" height="7" fill="#0F172A"/><text x="32" y="51" text-anchor="middle" font-size="6.5" font-weight="900" fill="#F8FAFC" font-family="sans-serif">2</text></svg></span>`;
+      }
+      if (r === 3) {
+        return `<span class="bauhaus-rank-logo" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#C26A2D"/><polygon points="32,11 53,47 11,47" fill="#334155"/><circle cx="32" cy="33" r="13" fill="none" stroke="#F8FAFC" stroke-width="2.5"/><path d="M32 23 L35 30 L42 29 L38 35 L41 41 L32 38 L23 41 L26 35 L22 29 L29 30 Z" fill="#C26A2D"/><rect x="16" y="46" width="32" height="7" fill="#0F172A"/><text x="32" y="52" text-anchor="middle" font-size="6.5" font-weight="900" fill="#F8FAFC" font-family="sans-serif">3</text></svg></span>`;
+      }
+      return `<span class="bauhaus-rank-logo" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#0F766E"/><rect x="14" y="14" width="36" height="36" fill="#1E293B"/><path d="M32 20 L36 28 L44 26 L39 33 L44 40 L36 38 L32 46 L28 38 L20 40 L25 33 L20 26 L28 28 Z" fill="#F8FAFC"/><rect x="16" y="45" width="32" height="7" fill="#0F766E"/><text x="32" y="51" text-anchor="middle" font-size="6.5" font-weight="900" fill="#F8FAFC" font-family="sans-serif">4</text></svg></span>`;
+    }
+
     function renderLeaderRaceBoard() {
       const matchesEl = document.getElementById("leaderMatchesBoard");
       const rosterEl = document.getElementById("leaderRosterTableBody");
@@ -15345,12 +16230,16 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
           const itemsHtml = rec.placements.map(pl => {
             const cKey = getLeaderClubKey(pl.team);
             const rowCls = cKey !== "default" ? `row-${cKey}` : "";
-            const medal = pl.rank === 1 ? "🥇 " : (pl.rank === 2 ? "🥈 " : (pl.rank === 3 ? "🥉 " : ""));
+            const rankNum = Number(pl.rank) || 4;
+            const rankCls = `rank-${Math.min(Math.max(rankNum, 1), 4)}`;
             return `
-              <div class="leader-placement-row ${rowCls} ${pl.rank === 1 ? "is-top1" : ""}">
-                <div style="display:flex; align-items:center; flex-wrap:wrap; gap:5px; min-width:0;">
-                  <span>${medal}${pl.rank}位：${escapeHtml(pl.name)}</span>
-                  <span style="font-size:0.8rem; opacity:0.88;">（${escapeHtml(pl.machine)}）</span>
+              <div class="leader-placement-row bauhaus-row ${rankCls} ${rowCls} ${rankNum === 1 ? "is-top1" : ""}">
+                <div class="leader-placement-left">
+                  ${getBauhausRankLogoSvg(rankNum)}
+                  <div class="leader-placement-text">
+                    <span class="leader-placement-rank-lbl">${rankNum}位：${escapeHtml(pl.name)}</span>
+                    <span class="leader-placement-machine-lbl">（${escapeHtml(pl.machine)}）</span>
+                  </div>
                 </div>
                 <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
                   ${getLeaderClubBadgeHtml(pl.team)}
@@ -15360,7 +16249,7 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
           }).join("");
 
           return `
-            <div class="leader-match-card ${cardThemeCls} ${isFinal ? "final-match" : ""}">
+            <div class="leader-match-card bauhaus-card ${cardThemeCls} ${isFinal ? "final-match" : ""}">
               <div class="leader-match-head">
                 <span class="leader-match-title">${isFinal ? "🏆 " : "🏁 "}${escapeHtml(mName)}</span>
                 <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
@@ -21830,5 +22719,33 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
   document.addEventListener("DOMContentLoaded", syncActiveAnimations);
 })();
 </script>
+
+<script>
+(function () {
+  function applyHistoryCompactWindow() {
+    var tab = document.getElementById("tab-history");
+    if (!tab) return;
+    tab.querySelectorAll('[id*="Pagination"], [class*="pagination"], [class*="pager"]').forEach(function (el) {
+      el.style.setProperty("display", "none", "important");
+    });
+    var cards = Array.prototype.slice.call(tab.querySelectorAll(".history-card"));
+    if (cards.length > 0) {
+      var parent = cards[0].parentElement;
+      if (parent && parent !== tab && !parent.classList.contains("tab-panel")) {
+        parent.style.setProperty("max-height", "315px", "important");
+        parent.style.setProperty("overflow-y", "auto", "important");
+        parent.style.setProperty("-webkit-overflow-scrolling", "touch", "important");
+      }
+    }
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", applyHistoryCompactWindow);
+  } else {
+    applyHistoryCompactWindow();
+  }
+  setTimeout(applyHistoryCompactWindow, 400);
+})();
+</script>
+
 </body>
 </html>
