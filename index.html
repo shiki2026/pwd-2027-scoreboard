@@ -10890,7 +10890,72 @@ body:not(.projector-mode) .hero-header.hero-bright-tone .hero-actions-bar > .che
   height: min(184px, 52vw) !important;
 }
 
-  </style>
+  
+/* =====================================================================
+   3枚PNGループアニメ（GIF不使用・表示中のみ再生・約2.5レース小窓）
+   ===================================================================== */
+#tab-history #historyPaginationTop,
+#tab-history #historyPaginationBottom,
+#tab-history .history-count-label,
+#tab-history [id*="historyCount"],
+#tab-history .pagination-bar {
+  display: none !important;
+}
+#tab-history .history-list-wrap,
+#tab-history #historyList {
+  max-height: 315px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  border: 1.5px solid #e9d5ff;
+  border-radius: 14px;
+  background: #fdfaff;
+  padding: 10px;
+}
+.ranking-3frame-anim {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fffdf8 0%, #fef7e6 100%);
+  border: 1.5px solid #e6dcc8;
+  margin-bottom: 8px;
+}
+.ranking-3frame-stage {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  flex: 0 0 64px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+}
+.ranking-3frame-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  pointer-events: none;
+}
+.ranking-3frame-img.is-frame-active {
+  opacity: 1;
+}
+.ranking-3frame-caption {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #1e1b4b;
+  line-height: 1.35;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ranking-3frame-img { opacity: 0; }
+  .ranking-3frame-img[data-frame="0"] { opacity: 1; }
+}
+</style>
   <script>
     window.__earlySwitchTab = function (tabName) {
       document.querySelectorAll(".tab-btn").forEach(function (btn) {
@@ -11287,7 +11352,7 @@ body:not(.projector-mode) .hero-header.hero-bright-tone .hero-actions-bar > .che
                   <span class="fv-hslide-tag">🎬 60秒アニメ解説</span>
                   <span class="fv-hslide-action">再生 ›</span>
                 </div>
-                <div class="fv-hslide-title">動くルール＆速報ボード解説動画</div>
+                <div class="fv-hslide-title">ルール解説動画</div>
                 <div class="fv-hslide-desc">レース分岐・刺客・デザイン賞・平均点を紹介</div>
               </a>
 
@@ -11296,7 +11361,7 @@ body:not(.projector-mode) .hero-header.hero-bright-tone .hero-actions-bar > .che
                   <span class="fv-hslide-tag">📖 ルールブック</span>
                   <span class="fv-hslide-action">開く ›</span>
                 </div>
-                <div class="fv-hslide-title">かんたんルール・レース形式・当日進行</div>
+                <div class="fv-hslide-title">かんたんルール・当日進行</div>
                 <div class="fv-hslide-desc">文字と図解で落ち着いて確認したい方へ</div>
               </button>
 
@@ -11305,7 +11370,7 @@ body:not(.projector-mode) .hero-header.hero-bright-tone .hero-actions-bar > .che
                   <span class="fv-hslide-tag">🧪 TEST公開中</span>
                   <span class="fv-hslide-action">体験 ›</span>
                 </div>
-                <div class="fv-hslide-title">仮想シミュレーション＆写真登録テスト</div>
+                <div class="fv-hslide-title">仮想シュミレーション</div>
                 <div class="fv-hslide-desc">88台サンプル試走や写真登録の即反映をお試し</div>
               </button>
 
@@ -11314,7 +11379,7 @@ body:not(.projector-mode) .hero-header.hero-bright-tone .hero-actions-bar > .che
                   <span class="fv-hslide-tag">🏆 個人スコア</span>
                   <span class="fv-hslide-action">表示中</span>
                 </div>
-                <div class="fv-hslide-title">個人ランキング</div>
+                <div class="fv-hslide-title">スカウト個人ランキング</div>
                 <div class="fv-hslide-desc">全4部門の総合スコア・順位一覧を表示</div>
               </button>
 
@@ -11341,7 +11406,7 @@ body:not(.projector-mode) .hero-header.hero-bright-tone .hero-actions-bar > .che
                   <span class="fv-hslide-tag">📜 レース履歴</span>
                   <span class="fv-hslide-action">見る ›</span>
                 </div>
-                <div class="fv-hslide-title">レース履歴・最新結果ドーン！</div>
+                <div class="fv-hslide-title">レース結果</div>
                 <div class="fv-hslide-desc">直前レース結果ドーン演出＆全試合履歴</div>
               </button>
 
@@ -11350,7 +11415,7 @@ body:not(.projector-mode) .hero-header.hero-bright-tone .hero-actions-bar > .che
                   <span class="fv-hslide-tag">🧢 指導者レース</span>
                   <span class="fv-hslide-action">見る ›</span>
                 </div>
-                <div class="fv-hslide-title">指導者レース＆推しボーナス</div>
+                <div class="fv-hslide-title">指導者レース・推しボーナス</div>
                 <div class="fv-hslide-desc">個性派ピクセル指導者キャラ＆試合結果</div>
               </button>
 
@@ -11359,7 +11424,7 @@ body:not(.projector-mode) .hero-header.hero-bright-tone .hero-actions-bar > .che
                   <span class="fv-hslide-tag">🏎️ 出走マシン</span>
                   <span class="fv-hslide-action">見る ›</span>
                 </div>
-                <div class="fv-hslide-title">エントリーカー一覧</div>
+                <div class="fv-hslide-title">エントリーマシン一覧</div>
                 <div class="fv-hslide-desc">スカウト＆指導者全88台のマシン・詳細</div>
               </button>
 
@@ -11377,7 +11442,7 @@ body:not(.projector-mode) .hero-header.hero-bright-tone .hero-actions-bar > .che
                   <span class="fv-hslide-tag">🧭 豆知識・クイズ</span>
                   <span class="fv-hslide-action">挑戦 ›</span>
                 </div>
-                <div class="fv-hslide-title">豆知識とクイズ</div>
+                <div class="fv-hslide-title">豆知識＆クイズ</div>
                 <div class="fv-hslide-desc">PWDの歴史やB-Pからの挑戦状クイズ</div>
               </button>
             </div>
@@ -21513,7 +21578,7 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
         history: {
           img: "illust/illust-history.png",
           kicker: "🌊 RACE HISTORY",
-          title: "レース履歴・最新結果",
+          title: "レース結果",
           sub: "白熱の全レース結果をリアルタイム記録！",
           accent: "#ff6b2b",
           accent2: "#00b4d8",
@@ -21531,7 +21596,7 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
         entries: {
           img: "illust/illust-entries.png",
           kicker: "🌺 PADDOCK LINEUP",
-          title: "エントリーカー一覧",
+          title: "エントリーマシン一覧",
           sub: "スカウト＆指導者 全88台のマシンが大集合！",
           accent: "#6c3ce9",
           accent2: "#ff5e5b",
@@ -21668,12 +21733,12 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
   var MC_EYECATCH_MAP = {
     guide:    { kicker: "VIDEO GUIDE",   title: "動くルール＆速報ボード解説動画", sub: "60秒アニメでルールと仕組みをチェック", img: "illust/illust-video.png",   accent: "#f59e0b", accent2: "#ec4899", bg: "#fffbeb" },
     test:     { kicker: "SIMULATION",    title: "仮想シミュレーション＆写真テスト", sub: "88台サンプル試走や写真登録をお試し", img: "illust/illust-test.png",    accent: "#0284c7", accent2: "#7c3aed", bg: "#ecfeff" },
-    ranking:  { kicker: "SPEED RANKING", title: "個人スコアランキング",          sub: "全4部門のスピード＆総合スコア",     img: "illust/illust-ranking.png", accent: "#ff5e5b", accent2: "#00b4d8", bg: "#fff6f2" },
+    ranking:  { kicker: "SPEED RANKING", title: "スカウト個人ランキング",          sub: "全4部門のスピード＆総合スコア",     img: "illust/illust-ranking.png", accent: "#ff5e5b", accent2: "#00b4d8", bg: "#fff6f2" },
     team:     { kicker: "TEAM BATTLE",   title: "チーム戦ランキング",            sub: "全11チームの平均スコア・内訳",      img: "illust/illust-team.png",    accent: "#00a878", accent2: "#ffb703", bg: "#ecfdf5" },
     design:   { kicker: "DESIGN AWARD",  title: "デザイン賞（COOL・CUTE）",      sub: "昼休みにみんなで投票！表彰式で発表😊", img: "illust/illust-design.png", accent: "#ff2e88", accent2: "#00c2d1", bg: "#fdf2f8" },
     history:  { kicker: "RACE HISTORY",  title: "レース履歴・最新結果ドーン！",  sub: "直前レース結果＆全試合履歴",        img: "illust/illust-history.png", accent: "#ff6b2b", accent2: "#00b4d8", bg: "#fff5eb" },
     leader:   { kicker: "LEADER RACE",   title: "指導者レース＆推しボーナス",    sub: "個性派指導者の激走＆試合結果",      img: "illust/illust-leader.png",  accent: "#0077b6", accent2: "#80ed99", bg: "#eef8ff" },
-    entries:  { kicker: "CAR LINEUP",    title: "エントリーカー一覧",            sub: "スカウト＆指導者全88台のマシン",    img: "illust/illust-entries.png", accent: "#6c3ce9", accent2: "#ff5e5b", bg: "#f5f3ff" },
+    entries:  { kicker: "CAR LINEUP",    title: "エントリーマシン一覧",            sub: "スカウト＆指導者全88台のマシン",    img: "illust/illust-entries.png", accent: "#6c3ce9", accent2: "#ff5e5b", bg: "#f5f3ff" },
     announce: { kicker: "ANNOUNCEMENT",  title: "大会長挨拶・保護者の皆さまへ",  sub: "開催にあたり＆スカウト活動のご案内", img: "illust/illust-announce.png",accent: "#e85d04", accent2: "#00b4d8", bg: "#fff8ee" }
   };
 
@@ -21790,5 +21855,64 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
 })();
 </script>
 
+<script>
+(function initThreeFramePngAnimator() {
+  var frames = ["illust/illust-ranking.png", "illust/illust-team.png", "illust/illust-design.png"];
+  var frameIdx = 0;
+  var timerId = null;
+
+  function ensureWidget() {
+    var rankingTab = document.getElementById("tab-ranking");
+    if (!rankingTab) return null;
+    var existing = document.getElementById("rankingThreeFrameAnim");
+    if (existing) return existing;
+    var wrap = document.createElement("div");
+    wrap.id = "rankingThreeFrameAnim";
+    wrap.className = "ranking-3frame-anim";
+    wrap.innerHTML =
+      '<div class="ranking-3frame-stage">' +
+        frames.map(function (src, i) {
+          return '<img src="' + src + '" alt="" class="ranking-3frame-img' + (i === 0 ? ' is-frame-active' : '') + '" data-frame="' + i + '" decoding="async" />';
+        }).join("") +
+      '</div>' +
+      '<div class="ranking-3frame-caption">3枚PNGループアニメ（表示中のみ再生）<br><span style="font-size:0.7rem;color:#64748b;">GIF不使用・軽量コマ送り</span></div>';
+    var card = rankingTab.querySelector(".card");
+    if (card) card.insertBefore(wrap, card.firstChild);
+    return wrap;
+  }
+
+  function stepFrames() {
+    var wrap = ensureWidget();
+    if (!wrap) return;
+    var imgs = wrap.querySelectorAll(".ranking-3frame-img");
+    frameIdx = (frameIdx + 1) % imgs.length;
+    imgs.forEach(function (img, i) {
+      img.classList.toggle("is-frame-active", i === frameIdx);
+    });
+  }
+
+  function syncActiveAnimations() {
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var rankingTab = document.getElementById("tab-ranking");
+    var isActive = !!(rankingTab && rankingTab.classList.contains("active") && !document.hidden);
+    if (isActive && !reduced) {
+      ensureWidget();
+      if (!timerId) timerId = window.setInterval(stepFrames, 450);
+    } else if (timerId) {
+      window.clearInterval(timerId);
+      timerId = null;
+    }
+  }
+
+  window.syncActiveAnimations = syncActiveAnimations;
+  document.addEventListener("visibilitychange", syncActiveAnimations);
+  var origSwitch = window.switchTab;
+  window.switchTab = function (tabName) {
+    if (typeof origSwitch === "function") origSwitch(tabName);
+    setTimeout(syncActiveAnimations, 30);
+  };
+  document.addEventListener("DOMContentLoaded", syncActiveAnimations);
+})();
+</script>
 </body>
 </html>
