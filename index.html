@@ -15924,15 +15924,68 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
       if (!board) return;
 
       const divisions = ["ビーバー", "うさぎ", "しか", "くま"];
-      const catFilter = (typeof currentDesignCatFilter !== "undefined" && currentDesignCatFilter) ? currentDesignCatFilter : "ALL";
+      const catFilter = (typeof selectedDesignCategory !== "undefined" && selectedDesignCategory)
+        ? selectedDesignCategory
+        : ((typeof currentDesignCatFilter !== "undefined" && currentDesignCatFilter) ? currentDesignCatFilter : "ALL");
       const votesMap = (appState && appState.designVotes) ? appState.designVotes : {};
+      const entriesPool = (Array.isArray(appState.entries) && appState.entries.length > 0)
+        ? appState.entries
+        : (Array.isArray(appState.participants) ? appState.participants : []);
+      const designEntriesList = Array.isArray(appState.designEntries) ? appState.designEntries : [];
+
+      const findEntryByCar = (carNo, divName) => {
+        if (!carNo) return null;
+        return entriesPool.find(e => e.carNo === carNo) || {
+          carNo,
+          name: carNo,
+          machine: carNo,
+          team: "",
+          division: divName || ""
+        };
+      };
 
       const computeList = (divName, awardType) => {
+        // 1. まず登録済みのデザイン賞結果（シミュレーション・一括登録）から取得
+        const matchingEntries = designEntriesList.filter(d => {
+          const dDiv = d.division || "";
+          const dType = d.awardType || d.category || "";
+          return (dDiv === divName || (typeof matchesDivision === "function" && matchesDivision({ division: dDiv }, divName)))
+            && dType === awardType;
+        });
+
+        if (matchingEntries.length > 0) {
+          const latest = matchingEntries[matchingEntries.length - 1];
+          const placements = Array.isArray(latest.placements) ? latest.placements : [];
+          if (placements.length > 0) {
+            return placements
+              .slice()
+              .sort((a, b) => (Number(a.rank || 999) - Number(b.rank || 999)) || ((Number(b.votes || 0)) - (Number(a.votes || 0))))
+              .map(pl => {
+                const baseEntry = findEntryByCar(pl.carNo, divName);
+                const merged = {
+                  ...baseEntry,
+                  carNo: pl.carNo || baseEntry.carNo,
+                  name: pl.name || baseEntry.name,
+                  machine: pl.machine || baseEntry.machine,
+                  team: pl.team || baseEntry.team,
+                  division: divName
+                };
+                return {
+                  entry: merged,
+                  votes: Number(pl.votes || 0),
+                  rank: Number(pl.rank || 0),
+                  bonusAwarded: Number(pl.bonusAwarded || pl.pts || 0)
+                };
+              });
+          }
+        }
+
+        // 2. 投票マップ（designVotes）から集計
         const prefix = `${divName}_${awardType}_`;
-        const rows = (appState.entries || [])
-          .filter(e => e.division === divName)
+        const rows = entriesPool
+          .filter(e => typeof matchesDivision === "function" ? matchesDivision(e, divName) : e.division === divName)
           .map(e => {
-            const v = Number(votesMap[`${prefix}${e.carNo}`] || 0);
+            const v = Number(votesMap[`${prefix}${e.carNo}`] || votesMap[`${e.carNo}_${awardType}`] || 0);
             return { entry: e, votes: v };
           })
           .filter(x => x.votes > 0)
@@ -15954,21 +16007,22 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
           const photoHtml = (typeof renderMachinePhotoStageHtml === "function")
             ? renderMachinePhotoStageHtml(e, true)
             : "";
+          const bonusBadge = top.bonusAwarded ? `<span class="design-gp-bonus-pill">+${top.bonusAwarded}pt</span>` : "";
           winnerHtml = `
             <div class="design-winner-spotlight">
-              <button type="button" class="design-winner-photo-btn" onclick="openScoutProfileModal('${escapeHtml(e.carNo)}')">
+              <button type="button" class="design-winner-photo-btn" onclick="openScoutProfileModal('${escapeHtml(e.carNo || "")}')">
+                ${photoHtml}
                 <span class="design-gp-crown-pill">👑 最優秀賞</span>
-                <span class="design-gp-bonus-pill">+5pt</span>
-                ${photoHtml ? `<div class="design-winner-prep">${photoHtml}</div>` : `<div class="design-winner-prep"><div class="design-winner-prep-cap">NO PHOTO</div></div>`}
+                ${bonusBadge}
                 <span class="design-gp-tap-hint">タップで詳細</span>
               </button>
               <div class="design-winner-plate">
                 <div class="design-winner-machine-row">
-                  <h4 class="design-winner-machine">${escapeHtml(e.machine || "-")}</h4>
+                  <h4 class="design-winner-machine">${escapeHtml(e.machine || e.name || "")}</h4>
                   <span class="design-winner-votes">${top.votes}票</span>
                 </div>
                 <div class="design-winner-creator-row">
-                  ${renderScoutNameLink(e)}
+                  ${typeof renderScoutNameLink === "function" ? renderScoutNameLink(e) : escapeHtml(e.name || "")}
                   <span class="design-subtle-club">${escapeHtml(e.team || "")}</span>
                 </div>
               </div>
@@ -15983,19 +16037,26 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
           runnersHtml = `
             <div class="design-runners-section">
               <div class="design-runners-label">入賞マシン</div>
-              ${runners.map((r, idx) => `
-                <div class="design-runner-row">
-                  <span class="design-runner-rank">${idx + 2}</span>
-                  <div class="design-runner-info">
-                    <div class="design-runner-machine" onclick="openScoutProfileModal('${escapeHtml(r.entry.carNo)}')">${escapeHtml(r.entry.machine || "-")}</div>
-                    <div class="design-runner-sub">
-                      <button type="button" class="design-runner-scout-link" onclick="openScoutProfileModal('${escapeHtml(r.entry.carNo)}')">${escapeHtml(r.entry.name || "")}</button>
-                      <span class="design-subtle-club">${escapeHtml(r.entry.team || "")}</span>
+              ${runners.map((r, idx) => {
+                const re = r.entry;
+                const thumbHtml = (typeof renderMachinePhotoThumbHtml === "function")
+                  ? renderMachinePhotoThumbHtml(re)
+                  : "";
+                return `
+                  <div class="design-runner-row">
+                    <span class="design-runner-rank">${r.rank || (idx + 2)}</span>
+                    <button type="button" class="design-runner-thumb-btn" onclick="openScoutProfileModal('${escapeHtml(re.carNo || "")}')">${thumbHtml}</button>
+                    <div class="design-runner-info">
+                      <div class="design-runner-machine" onclick="openScoutProfileModal('${escapeHtml(re.carNo || "")}')">${escapeHtml(re.machine || re.name || "")}</div>
+                      <div class="design-runner-sub">
+                        <button type="button" class="design-runner-scout-link" onclick="openScoutProfileModal('${escapeHtml(re.carNo || "")}')">${escapeHtml(re.name || "")}</button>
+                        <span class="design-subtle-club">${escapeHtml(re.team || "")}</span>
+                      </div>
                     </div>
+                    <span class="design-runner-votes">${r.votes}票</span>
                   </div>
-                  <span class="design-runner-votes">${r.votes}票</span>
-                </div>
-              `).join("")}
+                `;
+              }).join("")}
             </div>
           `;
         }
@@ -16013,26 +16074,28 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
       };
 
       const sectionsHtml = divisions.map(divName => {
-        const cards = (catFilter === "ALL")
-          ? [renderAwardCard(divName, "COOL"), renderAwardCard(divName, "CUTE")]
-          : [renderAwardCard(divName, catFilter)];
-        const gridClass = (catFilter === "ALL") ? "design-award-pair-grid" : "design-single-cat-grid";
+        const cards = [];
+        if (catFilter === "ALL" || catFilter === "COOL") cards.push(renderAwardCard(divName, "COOL"));
+        if (catFilter === "ALL" || catFilter === "CUTE") cards.push(renderAwardCard(divName, "CUTE"));
         return `
           <div class="design-div-section">
             <div class="design-div-header">
               <span class="design-div-pill">${escapeHtml(divName)}部門</span>
               <span class="design-div-rule"></span>
             </div>
-            <div class="${gridClass}">${cards.join("")}</div>
+            <div class="${catFilter === "ALL" ? "design-award-pair-grid" : "design-single-cat-grid"}">
+              ${cards.join("")}
+            </div>
           </div>
         `;
       }).join("");
 
       board.innerHTML = `
-        <div class="design-filter-pills" style="margin-bottom:14px;">
-          <button type="button" class="div-chip ${catFilter === "ALL" ? "active" : ""}" data-dcat="ALL" onclick="setDesignCatFilter('ALL')">すべて</button>
-          <button type="button" class="div-chip ${catFilter === "COOL" ? "active" : ""}" data-dcat="COOL" onclick="setDesignCatFilter('COOL')">⚡ COOL賞</button>
-          <button type="button" class="div-chip ${catFilter === "CUTE" ? "active" : ""}" data-dcat="CUTE" onclick="setDesignCatFilter('CUTE')">🎀 CUTE賞</button>
+        <div class="design-filter-bar" id="designCategoryFilterBar">
+          <span class="division-label">表示：</span>
+          <button type="button" class="div-chip ${catFilter === "ALL" ? "active" : ""}" data-dcat="ALL" onclick="selectDesignCategory('ALL')">すべて</button>
+          <button type="button" class="div-chip ${catFilter === "COOL" ? "active" : ""}" data-dcat="COOL" onclick="selectDesignCategory('COOL')">⚡ COOL賞</button>
+          <button type="button" class="div-chip ${catFilter === "CUTE" ? "active" : ""}" data-dcat="CUTE" onclick="selectDesignCategory('CUTE')">🎀 CUTE賞</button>
         </div>
         <div class="design-sections-stack">${sectionsHtml}</div>
       `;
