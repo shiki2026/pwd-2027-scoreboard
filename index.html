@@ -10686,6 +10686,91 @@ body:not(.projector-mode) .fv-entries-illust-img {
   }
 }
 
+  
+/* =====================================================================
+   第2弾：hero-banner-2027.jpg（16:5）＆「応援を送る」ボタン色合わせ
+   ===================================================================== */
+.hero-banner-wrap {
+  position: relative;
+  aspect-ratio: 16 / 5;
+  max-height: 210px;
+  overflow: hidden;
+  border-radius: 16px;
+}
+.hero-banner-wrap .hero-banner-img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  aspect-ratio: 16 / 5;
+  object-fit: cover;
+  object-position: center 45%;
+  display: block;
+}
+.hero-banner-wrap .live-pill {
+  z-index: 5;
+  top: 10px;
+  right: 10px;
+  background: rgba(15, 23, 42, 0.78) !important;
+  border: 1px solid rgba(254, 240, 138, 0.85) !important;
+}
+body:not(.projector-mode) .hero-header.hero-bright-tone .hero-actions-bar > .cheer-trigger-btn {
+  background: linear-gradient(135deg, #ec4899 0%, #db2777 55%, #be185d 100%) !important;
+  color: #ffffff !important;
+  border: 1.5px solid #fbcfe8 !important;
+  border-bottom-color: #9d174d !important;
+  box-shadow: 0 6px 16px rgba(219, 39, 119, 0.28) !important;
+}
+
+  
+/* 第2弾：重複ブロック整理（チーム戦・指導者レース・エントリーカー一覧） */
+#tab-team .fv-teambattle-stage,
+#tab-team .mc-hero-split-stage,
+#tab-leader .mc-card-art-strip,
+#tab-entries .mc-card-art-strip {
+  display: none !important;
+}
+
+  
+/* =====================================================================
+   第3弾：デザイン賞（#tab-design）集計欄＆主要タブアイキャッチ拡張
+   ===================================================================== */
+#tab-design > .card .design-gallery-body,
+#tab-design > .card .retro70s-card-footer {
+  display: block !important;
+}
+#tab-design .design-tally-board {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border: 1.5px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 16px;
+  color: #0f172a;
+}
+#tab-design .design-tally-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+#tab-design .design-tally-card {
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+#tab-design .design-tally-card h4 {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+  font-weight: 900;
+  color: #1e1b4b;
+}
+#tab-design .design-tally-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.84rem;
+  line-height: 1.65;
+  color: #334155;
+}
+
   </style>
   <script>
     window.__earlySwitchTab = function (tabName) {
@@ -17549,21 +17634,7 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
       }
       podium.className = "hero-custom-showcase fv-showcase-fade";
       podium.innerHTML = `
-        <div class="fv-teambattle-stage">
-          <div class="fv-tb-copy">
-            <span class="fv-tb-kicker">🔥 ALL FOR ONE, ONE FOR ALL</span>
-            <h2 class="fv-tb-headline">
-              仲間と力を合わせて優勝をつかめ！<em>チームバトル！！</em>
-            </h2>
-            <p class="fv-tb-sub">
-              レースpt ＋ デザイン賞pt ＋ 推し指導者ボーナスを、チーム人数で割った<strong>「1人平均点」</strong>で勝負！全員の1点がチームの逆転優勝を呼び込みます！
-            </p>
-            <div class="fv-tb-chips">
-              <span class="fv-tb-chip">🏎️ 全員のレースpt合計</span>
-              <span class="fv-tb-chip is-gold">🎨 デザイン賞 ＋5pt</span>
-              <span class="fv-tb-chip is-green">🧢 推し指導者ボーナス</span>
-            </div>
-          </div>
+        
           <div class="fv-tb-artbox" style="background:transparent; border:none; box-shadow:none;"><img src="illust/illust-team.png" alt="チーム戦イラスト" class="mc-hero-illust-img" /></div>
         </div>
       `;
@@ -17683,8 +17754,7 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
               <span style="color:#38bdf8;">⚡ COOL賞</span> ＆ <span style="color:#ff5ea8;">🎀 CUTE賞</span>
             </h3>
             <p style="margin:0 0 8px; font-size:0.84rem; font-weight:700; color:#e2e8f0; line-height:1.5;">
-              かっこいいフォルム・かわいいデコレーション・ユニークな工夫が光るマシンをみんなで投票！受賞マシンは大会最終盤の表彰式で発表します。
-            </p>
+              昼休みにみんなで投票！表彰式で発表😊</p>
             <div class="mc-hero-split-pills">
               <span class="mc-vivid-pill">4部門 各1台選出</span>
               <span class="mc-vivid-pill" style="background:linear-gradient(135deg,#ffb703 0%,#fb8500 100%); color:#1b2a4a;">最優秀ボーナス ＋5pt</span>
@@ -21470,6 +21540,134 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
   };
   document.addEventListener("DOMContentLoaded", ensureSliderScrollable);
   window.addEventListener("load", ensureSliderScrollable);
+})();
+</script>
+
+
+<script>
+(function () {
+  var MC_EYECATCH_MAP = {
+    guide:    { kicker: "VIDEO GUIDE",   title: "動くルール＆速報ボード解説動画", sub: "60秒アニメでルールと仕組みをチェック", img: "illust/illust-video.png",   accent: "#f59e0b", accent2: "#ec4899", bg: "#fffbeb" },
+    test:     { kicker: "SIMULATION",    title: "仮想シミュレーション＆写真テスト", sub: "88台サンプル試走や写真登録をお試し", img: "illust/illust-test.png",    accent: "#0284c7", accent2: "#7c3aed", bg: "#ecfeff" },
+    ranking:  { kicker: "SPEED RANKING", title: "個人スコアランキング",          sub: "全4部門のスピード＆総合スコア",     img: "illust/illust-ranking.png", accent: "#ff5e5b", accent2: "#00b4d8", bg: "#fff6f2" },
+    team:     { kicker: "TEAM BATTLE",   title: "チーム戦ランキング",            sub: "全11チームの平均スコア・内訳",      img: "illust/illust-team.png",    accent: "#00a878", accent2: "#ffb703", bg: "#ecfdf5" },
+    design:   { kicker: "DESIGN AWARD",  title: "デザイン賞（COOL・CUTE）",      sub: "昼休みにみんなで投票！表彰式で発表😊", img: "illust/illust-design.png", accent: "#ff2e88", accent2: "#00c2d1", bg: "#fdf2f8" },
+    history:  { kicker: "RACE HISTORY",  title: "レース履歴・最新結果ドーン！",  sub: "直前レース結果＆全試合履歴",        img: "illust/illust-history.png", accent: "#ff6b2b", accent2: "#00b4d8", bg: "#fff5eb" },
+    leader:   { kicker: "LEADER RACE",   title: "指導者レース＆推しボーナス",    sub: "個性派指導者の激走＆試合結果",      img: "illust/illust-leader.png",  accent: "#0077b6", accent2: "#80ed99", bg: "#eef8ff" },
+    entries:  { kicker: "CAR LINEUP",    title: "エントリーカー一覧",            sub: "スカウト＆指導者全88台のマシン",    img: "illust/illust-entries.png", accent: "#6c3ce9", accent2: "#ff5e5b", bg: "#f5f3ff" },
+    announce: { kicker: "ANNOUNCEMENT",  title: "大会長挨拶・保護者の皆さまへ",  sub: "開催にあたり＆スカウト活動のご案内", img: "illust/illust-announce.png",accent: "#e85d04", accent2: "#00b4d8", bg: "#fff8ee" }
+  };
+
+  var __eyecatchTimer = null;
+  window.triggerMcTabEyecatch = function (key) {
+    var cfg = MC_EYECATCH_MAP[key];
+    var overlay = document.getElementById("mcTabEyecatch");
+    var card = document.getElementById("mcEyecatchCard");
+    if (!cfg || !overlay || !card) return;
+    card.style.setProperty("--ec-accent", cfg.accent);
+    card.style.setProperty("--ec-accent2", cfg.accent2);
+    card.style.setProperty("--ec-bg", cfg.bg);
+    var kEl = document.getElementById("mcEyecatchKicker");
+    var iEl = document.getElementById("mcEyecatchImg");
+    var tEl = document.getElementById("mcEyecatchTitle");
+    var sEl = document.getElementById("mcEyecatchSub");
+    var bEl = document.getElementById("mcEyecatchBarFill");
+    if (kEl) kEl.textContent = cfg.kicker;
+    if (iEl) { iEl.src = cfg.img; iEl.alt = cfg.title; }
+    if (tEl) tEl.textContent = cfg.title;
+    if (sEl) sEl.textContent = cfg.sub;
+    if (bEl) { bEl.style.animation = "none"; void bEl.offsetWidth; bEl.style.animation = ""; }
+    overlay.classList.add("is-visible");
+    if (__eyecatchTimer) clearTimeout(__eyecatchTimer);
+    __eyecatchTimer = setTimeout(function () {
+      overlay.classList.remove("is-visible");
+    }, 1800);
+  };
+
+  window.dismissMcTabEyecatch = function () {
+    if (__eyecatchTimer) clearTimeout(__eyecatchTimer);
+    var overlay = document.getElementById("mcTabEyecatch");
+    if (overlay) overlay.classList.remove("is-visible");
+  };
+
+  var prevJump = window.jumpToMainTab;
+  window.jumpToMainTab = function (tabName) {
+    if (typeof prevJump === "function") prevJump(tabName);
+    if (typeof window.__earlySwitchTab === "function") window.__earlySwitchTab(tabName);
+    window.triggerMcTabEyecatch(tabName);
+  };
+
+  function renderDesignDivisionTally() {
+    var sec = document.getElementById("tab-design");
+    if (!sec) return;
+    var card = sec.querySelector(".card");
+    if (!card) return;
+    var board = card.querySelector(".design-tally-board");
+    if (!board) {
+      board = document.createElement("div");
+      board.className = "design-tally-board";
+      card.appendChild(board);
+    }
+    var divs = ["ビーバー", "うさぎ", "しか", "くま"];
+    var st = (window.appState && typeof window.appState === "object") ? window.appState : {};
+    var votes = (st.designVotes && typeof st.designVotes === "object") ? st.designVotes : {};
+    var scouts = Array.isArray(st.scouts) ? st.scouts : [];
+
+    board.innerHTML =
+      '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">' +
+        '<strong style="font-size:1rem;color:#1e1b4b;">🏅 部門別 デザイン賞 集計（COOL賞・CUTE賞 上位5台）</strong>' +
+        '<span style="font-size:0.78rem;color:#64748b;font-weight:800;">昼休みにみんなで投票！表彰式で発表😊</span>' +
+      '</div>' +
+      '<div class="design-tally-grid">' +
+        divs.map(function (d) {
+          var pool = scouts.filter(function (s) { return s.division === d; });
+          function top5(catKey) {
+            var scored = pool.map(function (s) {
+              var k = s.carNo + "_" + catKey;
+              var v = Number(votes[k] || 0);
+              return { name: s.name || s.carNo, machine: s.machine || "-", votes: v };
+            });
+            scored.sort(function (a, b) { return b.votes - a.votes; });
+            return scored.slice(0, 5);
+          }
+          var coolList = top5("COOL");
+          var cuteList = top5("CUTE");
+          return (
+            '<div class="design-tally-card">' +
+              '<h4>🚗 ' + d + '部門</h4>' +
+              '<div style="font-size:0.78rem;font-weight:900;color:#0369a1;margin-bottom:2px;">⚡ COOL賞 上位5台</div>' +
+              '<ol class="design-tally-list">' +
+                coolList.map(function (it) { return '<li>' + it.name + '（' + it.machine + '）— ' + it.votes + '票</li>'; }).join("") +
+              '</ol>' +
+              '<div style="font-size:0.78rem;font-weight:900;color:#be185d;margin:8px 0 2px;">💖 CUTE賞 上位5台</div>' +
+              '<ol class="design-tally-list">' +
+                cuteList.map(function (it) { return '<li>' + it.name + '（' + it.machine + '）— ' + it.votes + '票</li>'; }).join("") +
+              '</ol>' +
+            '</div>'
+          );
+        }).join("") +
+      '</div>';
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    renderDesignDivisionTally();
+    var videoLink = document.querySelector('.fv-hslide-card.is-video');
+    if (videoLink) {
+      videoLink.addEventListener("click", function (e) {
+        var href = videoLink.getAttribute("href");
+        if (!href) return;
+        e.preventDefault();
+        window.triggerMcTabEyecatch("guide");
+        setTimeout(function () { window.location.href = href; }, 900);
+      });
+    }
+    var testBtn = document.getElementById("prelaunchTestGuideBtn");
+    if (testBtn) {
+      testBtn.addEventListener("click", function () {
+        window.triggerMcTabEyecatch("test");
+      }, true);
+    }
+  });
 })();
 </script>
 
