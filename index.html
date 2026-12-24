@@ -22747,5 +22747,23 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
 })();
 </script>
 
+
+<script>
+(function(){
+  // leader-rank 画像の配置先を illust/ フォルダへ統一するヘルパー
+  window.getLeaderRankImgPath = function(rank) {
+    return './illust/leader-rank-' + String(rank) + '.png';
+  };
+  document.addEventListener('DOMContentLoaded', function(){
+    document.querySelectorAll('img[src]').forEach(function(img){
+      var s = img.getAttribute('src') || '';
+      if (/^(?:\.\/)?leader-rank-\d+\.png$/i.test(s)) {
+        img.setAttribute('src', s.replace(/^(?:\.\/)?/, './illust/'));
+      }
+    });
+  });
+})();
+</script>
+
 </body>
 </html>
