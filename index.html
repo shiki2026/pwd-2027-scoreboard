@@ -10771,6 +10771,125 @@ body:not(.projector-mode) .hero-header.hero-bright-tone .hero-actions-bar > .che
   color: #334155;
 }
 
+  
+/* 分割反映：16:5比率バナー＆重複ブロック削除＆デザイン賞整理 */
+.hero-banner-wrap { aspect-ratio: 16 / 5; max-height: none; margin-top: 0 !important; margin-bottom: 8px !important; position: relative; }
+.hero-banner-wrap .hero-banner-img { width: 100%; height: 100%; max-height: none; aspect-ratio: 16 / 5; object-fit: cover; object-position: center top; }
+.hero-banner-wrap .live-pill { z-index: 10; }
+#tab-team .fv-teambattle-stage, #tab-team .mc-hero-split-stage, #tab-team .mc-card-art-strip { display: none !important; }
+#tab-design .design-gallery-body, #tab-design .retro70s-card-footer { display: none !important; }
+
+  
+/* =====================================================================
+   分割ステップ（デザイン賞集計細部＆アイキャッチ微調整＆バナー上端R）
+   ===================================================================== */
+.hero-header.hero-bright-tone {
+  border-top: none !important;
+  border-image: none !important;
+}
+.hero-banner-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 5;
+  max-height: 220px;
+  overflow: hidden;
+  border-radius: 18px 18px 14px 14px !important;
+  border: 1.5px solid #e6dcc8 !important;
+  margin-top: 0 !important;
+  margin-bottom: 10px !important;
+}
+.hero-banner-wrap .hero-banner-img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  aspect-ratio: 16 / 5;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+@media (max-width: 640px) {
+  .hero-header.hero-bright-tone {
+    padding: 0 0 12px !important;
+  }
+  .hero-header.hero-bright-tone .hero-inner {
+    padding: 0 !important;
+  }
+  .hero-header.hero-bright-tone .hero-main-block > :not(.hero-banner-wrap) {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .hero-header.hero-bright-tone .hero-inner > :not(.hero-top) {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .hero-banner-wrap {
+    width: 100% !important;
+    border-radius: 18px 18px 0 0 !important;
+    border-left: none !important;
+    border-right: none !important;
+    border-top: none !important;
+    max-height: 132px !important;
+    margin-bottom: 8px !important;
+  }
+}
+
+/* デザイン賞集計欄：細部調整 */
+#tab-design .design-tally-board {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border: 1.5px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 16px;
+  color: #0f172a;
+  margin-top: 12px;
+}
+#tab-design .design-tally-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1.5px dashed #e2e8f0;
+}
+#tab-design .design-tally-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+#tab-design .design-tally-card {
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-top: 4px solid #7c3aed;
+  border-radius: 14px;
+  padding: 12px 14px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+#tab-design .design-tally-card h4 {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+  font-weight: 900;
+  color: #1e1b4b;
+}
+#tab-design .design-tally-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.83rem;
+  line-height: 1.65;
+  color: #334155;
+}
+
+/* 主要タブアイキャッチ：微調整（短め・軽快） */
+.mc-eyecatch-card {
+  width: min(304px, 84vw) !important;
+  border-radius: 22px !important;
+  padding: 16px 16px 14px !important;
+}
+.mc-eyecatch-img {
+  width: min(184px, 52vw) !important;
+  height: min(184px, 52vw) !important;
+}
+
   </style>
   <script>
     window.__earlySwitchTab = function (tabName) {
@@ -15032,7 +15151,7 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
             <ul style="margin:0; padding-left:18px; font-size:0.86rem; line-height:1.7; color:#e2e8f0;">
               <li><strong>昼休み（12:00〜12:50）</strong>に展示コーナーで全マシンを鑑賞し、投票箱へ投票します。</li>
               <li><strong>COOL賞</strong>・<strong>CUTE賞</strong>それぞれ4部門（ビーバー／うさぎ／しか／くま）ごとに最優秀1台を表彰します。</li>
-              <li>最優秀マシンには<strong>個人＆チームスコアに＋5pt</strong>（金色ビッグシール）が加算されます。</li>
+              <li>最優秀マシンには<strong>＋5pt</strong>（）が加算されます。</li>
             </ul>
           </div>
           <div style="background:linear-gradient(155deg,#1f102e 0%,#341136 100%); color:#fdf2f8; border:2px solid #f472b6; border-radius:18px; padding:16px;">
@@ -21497,7 +21616,7 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
         }
 
         el.classList.add("is-visible");
-        eyecatchTimer = setTimeout(window.dismissMcTabEyecatch, 1800);
+        eyecatchTimer = setTimeout(window.dismissMcTabEyecatch, 1350);
       }
 
       // 初期テーマ適用
@@ -21581,7 +21700,7 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
     if (__eyecatchTimer) clearTimeout(__eyecatchTimer);
     __eyecatchTimer = setTimeout(function () {
       overlay.classList.remove("is-visible");
-    }, 1800);
+    }, 1350);
   };
 
   window.dismissMcTabEyecatch = function () {
@@ -21614,7 +21733,7 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
     var scouts = Array.isArray(st.scouts) ? st.scouts : [];
 
     board.innerHTML =
-      '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">' +
+      '<div class="design-tally-header">' +
         '<strong style="font-size:1rem;color:#1e1b4b;">🏅 部門別 デザイン賞 集計（COOL賞・CUTE賞 上位5台）</strong>' +
         '<span style="font-size:0.78rem;color:#64748b;font-weight:800;">昼休みにみんなで投票！表彰式で発表😊</span>' +
       '</div>' +
