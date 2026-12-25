@@ -15460,7 +15460,7 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
       meta.textContent = metaText || `正式保存ファイル名目安: photos/${slugName}`;
     }
 
-    function compressImageFileToBase64(file, maxSide = 880, quality = 0.78) {
+    function compressImageFileToBase64(file, maxSide = 680, quality = 0.68) {
       return new Promise((resolve, reject) => {
         if (!file || !file.type || !file.type.startsWith("image/")) {
           reject(new Error("画像ファイルを選択してください"));
@@ -15935,12 +15935,23 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
 
       const findEntryByCar = (carNo, divName) => {
         if (!carNo) return null;
-        return entriesPool.find(e => e.carNo === carNo) || {
+        const pHit = (typeof findPersonByCarNo === "function") ? findPersonByCarNo(carNo)?.person : null;
+        const eHit = entriesPool.find(e => e.carNo === carNo) || null;
+        const base = eHit || pHit || {
           carNo,
           name: carNo,
           machine: carNo,
           team: "",
           division: divName || ""
+        };
+        const latestPhoto = (typeof getPhotoPath === "function" ? getPhotoPath(pHit || base) : "")
+          || (pHit && (pHit.photo || pHit.photoUrl))
+          || (eHit && (eHit.photo || eHit.photoUrl))
+          || "";
+        return {
+          ...base,
+          photo: latestPhoto || base.photo || "",
+          photoUrl: latestPhoto || base.photoUrl || ""
         };
       };
 
@@ -15962,13 +15973,17 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
               .sort((a, b) => (Number(a.rank || 999) - Number(b.rank || 999)) || ((Number(b.votes || 0)) - (Number(a.votes || 0))))
               .map(pl => {
                 const baseEntry = findEntryByCar(pl.carNo, divName);
+                const livePhoto = (typeof getPhotoPath === "function" ? getPhotoPath(baseEntry) : "")
+                  || baseEntry.photo || baseEntry.photoUrl || "";
                 const merged = {
                   ...baseEntry,
                   carNo: pl.carNo || baseEntry.carNo,
                   name: pl.name || baseEntry.name,
                   machine: pl.machine || baseEntry.machine,
                   team: pl.team || baseEntry.team,
-                  division: divName
+                  division: divName,
+                  photo: livePhoto,
+                  photoUrl: livePhoto
                 };
                 return {
                   entry: merged,
