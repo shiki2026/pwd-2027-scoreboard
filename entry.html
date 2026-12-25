@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>2027奈良パインウッドダービー エントリー登録フォーム</title>
+  <meta name="theme-color" content="#059669" />
+  <style>
+    :root {
+      --bg-grad: linear-gradient(160deg, #fffdf8 0%, #fef7e6 50%, #ecfdf5 100%);
+      --card-bg: #ffffff;
+      --text-main: #1b2a4a;
+      --text-muted: #5c6678;
+      --accent: #059669;
+      --accent-dark: #047857;
+      --accent-2: #d97706;
+      --border: #e5dcc8;
+      --danger: #dc2626;
+      --shadow: 0 12px 30px rgba(27, 42, 74, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding: 14px 12px 48px;
+    }
+
+    .wrap {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #065f46 0%, #059669 55%, #0d9488 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 20px 18px 18px;
+      box-shadow: 0 14px 30px rgba(6, 95, 70, 0.24);
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: #fef08a;
+      color: #451a03;
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: clamp(1.25rem, 5vw, 1.65rem);
+      font-weight: 900;
+      line-height: 1.3;
+    }
+
+    .hero-sub {
+      margin: 6px 0 0;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .form-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .req-badge {
+      background: #fee2e2;
+      color: #b91c1c;
+      font-size: 0.68rem;
+      font-weight: 900;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .opt-badge {
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 13px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      background: #f8fafc;
+      color: var(--text-main);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    input[type="text"]:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .hint {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .photo-box {
+      border: 2px dashed #6ee7b7;
+      border-radius: 16px;
+      background: #f0fdf4;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .photo-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 480px) {
+      .photo-btns { grid-template-columns: 1fr; }
+    }
+
+    .btn-photo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 900;
+      cursor: pointer;
+      border: 2px solid #059669;
+      border-bottom-width: 4px;
+      transition: transform 0.12s ease;
+    }
+
+    .btn-photo.camera {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      border-color: #047857;
+    }
+
+    .btn-photo.library {
+      background: #ffffff;
+      color: #065f46;
+      border-color: #34d399;
+    }
+
+    .btn-photo:active {
+      transform: translateY(1px);
+      border-bottom-width: 2px;
+    }
+
+    .preview-wrap {
+      display: none;
+      margin-top: 12px;
+      background: #ffffff;
+      border: 1.5px solid #a7f3d0;
+      border-radius: 12px;
+      padding: 8px;
+    }
+
+    .preview-wrap.show {
+      display: block;
+    }
+
+    .preview-img {
+      width: 100%;
+      max-height: 260px;
+      object-fit: contain;
+      border-radius: 8px;
+      display: block;
+      background: #f8fafc;
+    }
+
+    .preview-meta {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #065f46;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-clear-photo {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+      border-radius: 8px;
+      padding: 3px 9px;
+      font-size: 0.74rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-bottom: 4px solid #b45309;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 900;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(234, 88, 12, 0.28);
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .status-box {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      line-height: 1.5;
+    }
+
+    .status-box.show { display: block; }
+    .status-box.ok { background: #dcfce7; border: 1.5px solid #4ade80; color: #14532d; }
+    .status-box.err { background: #fee2e2; border: 1.5px solid #fca5a5; color: #991b1b; }
+    .status-box.loading { background: #eff6ff; border: 1.5px solid #93c5fd; color: #1e3a8a; }
+
+    .hidden-file {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .setup-warning {
+      display: none;
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+      color: #92400e;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+    .setup-warning.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero-card">
+      <div class="hero-badge">🏎 2027 奈良パインウッドダービー</div>
+      <h1 class="hero-title">エントリー＆マシン写真登録</h1>
+      <p class="hero-sub">Googleアカウント不要！スマホからそのまま写真撮影・登録ができます。送信時に写真は自動で軽量化されます。</p>
+    </header>
+
+    <div id="setupWarning" class="setup-warning">
+      ⚠️ 運営者さまへ：このHTMLファイル内の <code>GAS_WEBAPP_URL</code> を、デプロイした Google Apps Script のウェブアプリURLに書き換えてから公開してください。
+    </div>
+
+    <main class="form-card">
+      <form id="entryForm" novalidate>
+        <div class="field">
+          <label class="field-label" for="division">部門 <span class="req-badge">必須</span></label>
+          <select id="division" required>
+            <option value="">-- 選択してください --</option>
+            <option value="ビーバー">ビーバー</option>
+            <option value="うさぎ">うさぎ</option>
+            <option value="しか">しか</option>
+            <option value="くま">くま</option>
+            <option value="指導者">指導者</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="team">所属団・隊 <span class="req-badge">必須</span></label>
+          <input type="text" id="team" placeholder="例：磯城1団ビーバー隊、橿原1団カブ隊" required />
+          <div class="hint">※組まで分かる場合は「磯城1団カブ隊1組」のようにご記入ください。</div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="name">スカウト名／指導者名 <span class="req-badge">必須</span></label>
+          <input type="text" id="name" placeholder="例：ゆうま" required />
+          <div class="hint">※当日の速報ボードに表示するお名前（ひらがな・ニックネーム可）</div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="machine">マシン名 <span class="req-badge">必須</span></label>
+          <input type="text" id="machine" placeholder="例：川西サンダー" required />
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="gender">性別 <span class="opt-badge">任意</span></label>
+          <select id="gender">
+            <option value="">-- 選択しない --</option>
+            <option value="男">男</option>
+            <option value="女">女</option>
+            <option value="その他">その他</option>
+          </select>
+          <div class="hint">※速報ボードの名札カラー（ブルー／ピンク）に反映されます。</div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="intro">アピールポイント・意気込み <span class="opt-badge">任意</span></label>
+          <textarea id="intro" placeholder="例：タイヤがよく回るようにがんばって作りました！ベストタイムをめざします！"></textarea>
+        </div>
+
+        <div class="field">
+          <label class="field-label">マシン写真 <span class="opt-badge">推奨</span></label>
+          <div class="photo-box">
+            <div class="photo-btns">
+              <button type="button" class="btn-photo camera" onclick="document.getElementById('cameraInput').click()">
+                📷 カメラで撮影
+              </button>
+              <button type="button" class="btn-photo library" onclick="document.getElementById('libraryInput').click()">
+                🖼️ アルバムから選択
+              </button>
+            </div>
+            <input type="file" id="cameraInput" class="hidden-file" accept="image/*" capture="environment" />
+            <input type="file" id="libraryInput" class="hidden-file" accept="image/*" />
+            <div class="hint" style="margin-top:8px;">
+              ※横向きでマシン全体が写るように撮ると、速報ボードできれいに表示されます。<br />
+              ※長辺1000px・軽量JPEGへ自動圧縮して送信します。
+            </div>
+
+            <div id="previewWrap" class="preview-wrap">
+              <img id="previewImg" class="preview-img" alt="マシン写真プレビュー" />
+              <div class="preview-meta">
+                <span id="previewInfo">圧縮済み</span>
+                <button type="button" class="btn-clear-photo" onclick="clearSelectedPhoto()">写真を外す</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" id="submitBtn" class="submit-btn">
+          🏁 この内容でエントリーを送信する
+        </button>
+
+        <div id="statusBox" class="status-box" role="status" aria-live="polite"></div>
+      </form>
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // ★ 運営者設定：デプロイした Google Apps Script のウェブアプリURLを貼り付け
+    // =========================================================================
+    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec";
+
+    let compressedPhotoDataUrl = "";
+    let compressedPhotoKb = 0;
+
+    if (!GAS_WEBAPP_URL || GAS_WEBAPP_URL.includes("YOUR_SCRIPT_ID")) {
+      document.getElementById("setupWarning").classList.add("show");
+    }
+
+    function setStatus(type, msg) {
+      const box = document.getElementById("statusBox");
+      box.className = "status-box show " + type;
+      box.textContent = msg;
+    }
+
+    function clearSelectedPhoto() {
+      compressedPhotoDataUrl = "";
+      compressedPhotoKb = 0;
+      document.getElementById("cameraInput").value = "";
+      document.getElementById("libraryInput").value = "";
+      document.getElementById("previewWrap").classList.remove("show");
+      document.getElementById("previewImg").src = "";
+    }
+
+    function compressImageFile(file, maxSide = 1000, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        if (!file || !file.type || !file.type.startsWith("image/")) {
+          reject(new Error("画像ファイルを選択してください。"));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("画像の読み込みに失敗しました。"));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("画像の変換に失敗しました。"));
+          img.onload = () => {
+            try {
+              const origW = img.naturalWidth || img.width || 1;
+              const origH = img.naturalHeight || img.height || 1;
+              let w = origW;
+              let h = origH;
+              if (Math.max(origW, origH) > maxSide) {
+                if (origW >= origH) {
+                  w = maxSide;
+                  h = Math.max(1, Math.round((origH * maxSide) / origW));
+                } else {
+                  h = maxSide;
+                  w = Math.max(1, Math.round((origW * maxSide) / origH));
+                }
+              }
+              const canvas = document.createElement("canvas");
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext("2d");
+              ctx.fillStyle = "#ffffff";
+              ctx.fillRect(0, 0, w, h);
+              ctx.drawImage(img, 0, 0, w, h);
+              const dataUrl = canvas.toDataURL("image/jpeg", quality);
+              const approxBytes = Math.round((dataUrl.length * 3) / 4);
+              const kb = Math.max(1, Math.round(approxBytes / 1024));
+              resolve({ dataUrl, kb, w, h });
+            } catch (e) {
+              reject(e);
+            }
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleFileSelect(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      try {
+        setStatus("loading", "写真を軽量JPEGへ圧縮しています…");
+        const res = await compressImageFile(file, 1000, 0.78);
+        compressedPhotoDataUrl = res.dataUrl;
+        compressedPhotoKb = res.kb;
+        document.getElementById("previewImg").src = res.dataUrl;
+        document.getElementById("previewInfo").textContent = `軽量JPG圧縮済（${res.w}×${res.h}px / 約${res.kb}KB）`;
+        document.getElementById("previewWrap").classList.add("show");
+        setStatus("ok", "写真の準備ができました。このまま下の送信ボタンを押してください。");
+      } catch (err) {
+        clearSelectedPhoto();
+        setStatus("err", err.message || "写真の処理に失敗しました。");
+      }
+    }
+
+    document.getElementById("cameraInput").addEventListener("change", handleFileSelect);
+    document.getElementById("libraryInput").addEventListener("change", handleFileSelect);
+
+    document.getElementById("entryForm").addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      if (!GAS_WEBAPP_URL || GAS_WEBAPP_URL.includes("YOUR_SCRIPT_ID")) {
+        setStatus("err", "送信先の GAS_WEBAPP_URL が未設定です。運営者にご確認ください。");
+        return;
+      }
+
+      const division = document.getElementById("division").value.trim();
+      const team = document.getElementById("team").value.trim();
+      const name = document.getElementById("name").value.trim();
+      const machine = document.getElementById("machine").value.trim();
+      const gender = document.getElementById("gender").value.trim();
+      const intro = document.getElementById("intro").value.trim();
+
+      if (!division || !team || !name || !machine) {
+        setStatus("err", "「部門」「所属団・隊」「スカウト名／指導者名」「マシン名」は必須項目です。");
+        return;
+      }
+
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = true;
+      setStatus("loading", "送信しています…そのまま数秒お待ちください。");
+
+      const payload = {
+        division,
+        team,
+        name,
+        machine,
+        gender,
+        intro,
+        photoDataUrl: compressedPhotoDataUrl || ""
+      };
+
+      try {
+        // GAS の CORS 回避のため text/plain で送信
+        const res = await fetch(GAS_WEBAPP_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const text = await res.text();
+        let json = null;
+        try { json = JSON.parse(text); } catch (_) {}
+
+        if (res.ok && (!json || json.ok !== false)) {
+          setStatus("ok", `✅ 送信が完了しました！\n「${machine}（${name}）」のエントリーを受け付けました。ご協力ありがとうございます！`);
+          document.getElementById("entryForm").reset();
+          clearSelectedPhoto();
+        } else {
+          setStatus("err", "送信に失敗しました：" + (json && json.error ? json.error : "通信エラーが発生しました。"));
+        }
+      } catch (err) {
+        setStatus("err", "送信中に通信エラーが発生しました。電波の良い場所でもう一度お試しください。");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
