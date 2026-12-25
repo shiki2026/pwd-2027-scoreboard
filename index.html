@@ -12009,6 +12009,9 @@ body:not(.projector-mode) #tab-ranking .div-chip.active {
 
     document.addEventListener("DOMContentLoaded", syncProjectorTabLabels);
   </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600;700&family=Noto+Sans+JP:wght@400;700;800;900&family=Shippori+Mincho+B1:wght@700;800&display=swap" rel="stylesheet" />
 </head>
 <body>
   <!-- タブ切替時：約1.8秒ふわっと浮かぶイラスト・アイキャッチ -->
@@ -22825,6 +22828,187 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
       }
     });
   });
+})();
+</script>
+
+<style id="earth-unified-theme">
+  :root {
+    --font-sans: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+    --font-serif: "Shippori Mincho B1", "Hiragino Mincho ProN", serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --earth-bg: #f6f2ea;
+    --earth-surface: #fcfaf6;
+    --earth-card: #ffffff;
+    --earth-ink: #2c2621;
+    --earth-muted: #6e6459;
+    --earth-border: #dfd5c5;
+    --earth-accent: #8c5a3c;
+    --earth-accent-2: #5b7065;
+    --earth-gold: #b0894c;
+    --earth-shadow: 0 8px 24px rgba(44, 38, 33, 0.06);
+  }
+
+  /* 投影モード以外：フォント・色調・カード枠・影をアーストーンミニマリズムに統一 */
+  body:not(.projector-mode),
+  body:not(.projector-mode) button,
+  body:not(.projector-mode) input,
+  body:not(.projector-mode) select,
+  body:not(.projector-mode) textarea {
+    font-family: var(--font-sans) !important;
+  }
+
+  body:not(.projector-mode) {
+    background: linear-gradient(180deg, #f8f5ef 0%, #f2ece1 100%) !important;
+    color: var(--earth-ink) !important;
+  }
+
+  body:not(.projector-mode) .hero-header,
+  body:not(.projector-mode) .hero-header.hero-bright-tone {
+    background: linear-gradient(180deg, #fbf8f2 0%, #f3ede2 100%) !important;
+    border-bottom: 1.5px solid var(--earth-border) !important;
+    box-shadow: 0 6px 20px rgba(44, 38, 33, 0.05) !important;
+    color: var(--earth-ink) !important;
+  }
+
+  body:not(.projector-mode) .hero-title,
+  body:not(.projector-mode) .card-title,
+  body:not(.projector-mode) .podium-heading,
+  body:not(.projector-mode) .design-gallery-title {
+    font-family: var(--font-serif) !important;
+    color: var(--earth-ink) !important;
+    text-shadow: none !important;
+  }
+
+  body:not(.projector-mode) .podium-score,
+  body:not(.projector-mode) .rank-score-pill,
+  body:not(.projector-mode) .rank-pos-badge,
+  body:not(.projector-mode) .rank-carno-chip,
+  body:not(.projector-mode) .lroster-carno-chip,
+  body:not(.projector-mode) .design-runner-votes,
+  body:not(.projector-mode) .design-winner-votes {
+    font-family: var(--font-mono) !important;
+    font-variant-numeric: tabular-nums;
+  }
+
+  body:not(.projector-mode) .card,
+  body:not(.projector-mode) #tab-ranking .card,
+  body:not(.projector-mode) #tab-team .card,
+  body:not(.projector-mode) #tab-entries .card,
+  body:not(.projector-mode) #tab-design > .card,
+  body:not(.projector-mode) .podium-banner,
+  body:not(.projector-mode) .podium-card,
+  body:not(.projector-mode) .leader-match-card,
+  body:not(.projector-mode) .leader-placement-row,
+  body:not(.projector-mode) .history-card,
+  body:not(.projector-mode) .division-filter-bar,
+  body:not(.projector-mode) .table-wrap,
+  body:not(.projector-mode) .leader-roster-wrap,
+  body:not(.projector-mode) .fv-hslide-card {
+    background: var(--earth-card) !important;
+    border-color: var(--earth-border) !important;
+    border-radius: 14px !important;
+    box-shadow: var(--earth-shadow) !important;
+    transform: none !important;
+  }
+
+  body:not(.projector-mode) .podium-banner::before,
+  body:not(.projector-mode) .leader-match-card.bauhaus-card::before,
+  body:not(.projector-mode) #tab-entries .card::before,
+  body:not(.projector-mode) #tab-entries .card::after {
+    display: none !important;
+  }
+
+  body:not(.projector-mode) thead th,
+  body:not(.projector-mode) #tab-ranking thead th,
+  body:not(.projector-mode) #tab-team thead th,
+  body:not(.projector-mode) #tab-entries .leader-roster-table thead th {
+    background: #efe9de !important;
+    color: var(--earth-ink) !important;
+    border-bottom: 1.5px solid var(--earth-border) !important;
+  }
+
+  body:not(.projector-mode) .tab-btn,
+  body:not(.projector-mode) .div-chip,
+  body:not(.projector-mode) .page-nav-btn,
+  body:not(.projector-mode) .btn-secondary {
+    background: #fcfaf6 !important;
+    color: var(--earth-ink) !important;
+    border: 1.5px solid var(--earth-border) !important;
+    border-bottom-width: 2px !important;
+    border-radius: 12px !important;
+    box-shadow: 0 2px 6px rgba(44, 38, 33, 0.04) !important;
+  }
+
+  body:not(.projector-mode) .tab-btn.active,
+  body:not(.projector-mode) .div-chip.active,
+  body:not(.projector-mode) .page-nav-btn.active {
+    background: var(--earth-accent) !important;
+    color: #ffffff !important;
+    border-color: var(--earth-accent) !important;
+  }
+
+  /* デザイン賞：COOL / CUTE の対比はアクセント枠・バッジのみで維持 */
+  body:not(.projector-mode) .design-gallery-hero {
+    background: linear-gradient(135deg, #3c352f 0%, #5b4a3e 100%) !important;
+    border-bottom: 1.5px solid var(--earth-border) !important;
+  }
+  body:not(.projector-mode) .design-award-card.is-cool {
+    background: #f8fafb !important;
+    border: 1.5px solid #94a3b8 !important;
+    color: var(--earth-ink) !important;
+  }
+  body:not(.projector-mode) .design-award-card.is-cute {
+    background: #fdf9f7 !important;
+    border: 1.5px solid #d6a99a !important;
+    color: var(--earth-ink) !important;
+  }
+  body:not(.projector-mode) .design-winner-machine,
+  body:not(.projector-mode) .design-runner-machine {
+    color: var(--earth-ink) !important;
+  }
+
+  /* 投影モード：高コントラスト・放送可読性を維持 */
+  body.projector-mode,
+  body.projector-mode button,
+  body.projector-mode input,
+  body.projector-mode select {
+    font-family: var(--font-sans);
+  }
+  body.projector-mode .proj-winner-pts-val,
+  body.projector-mode .proj-runner-pts,
+  body.projector-mode .proj-top3-score {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+</style>
+
+<style id="photo-space-fix">
+  /* 写真読み込みエラー時や未設定時も白い空き枠を残さずSVGプレースホルダーへ統一 */
+  .rank-mini-photo-btn:has(.rank-mini-photo[style*="display: none"]),
+  .design-runner-thumb-btn:has(.design-runner-thumb[style*="display: none"]) {
+    background: #f6f2ea !important;
+  }
+  .rank-mini-photo-btn {
+    background: #f6f2ea !important;
+    border-color: #dfd5c5 !important;
+  }
+</style>
+<script>
+(function(){
+  if (!window.handleMiniPhotoError) {
+    window.handleMiniPhotoError = function(img, prepClass) {
+      if (!img) return;
+      img.style.display = 'none';
+      var parent = img.parentElement;
+      if (parent && !parent.querySelector('.js-photo-fallback-svg')) {
+        var span = document.createElement('span');
+        span.className = (prepClass || 'rank-mini-prep') + ' js-photo-fallback-svg';
+        span.innerHTML = (typeof getPodiumMiniRaceCarSvgHtml === 'function') ? getPodiumMiniRaceCarSvgHtml() : '🏎️';
+        parent.appendChild(span);
+      }
+    };
+  }
 })();
 </script>
 
