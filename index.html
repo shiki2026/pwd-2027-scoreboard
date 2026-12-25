@@ -11873,6 +11873,174 @@ body:not(.projector-mode) .podium-banner .podium-name .scout-name-link.gender-gi
   }
 }
 
+
+/* === 修正：破線の細・薄化 / 上位3名枠削除 / 個人一覧TOP3の金銀銅強調 / エントリー一覧のすっきりリンク化 === */
+
+/* 1. 上位3名ポディウム枠（個人戦ランキングタブ時のみ非表示） */
+body:not(.projector-mode) #heroShowcaseBanner.banner-mode-ranking,
+body.theme-tab-ranking:not(.projector-mode) #heroShowcaseBanner {
+  display: none !important;
+}
+
+/* 2. 個人ランキング＆エントリーマシン一覧のスカウト・指導者名：細く薄い男女破線＋極小› */
+body:not(.projector-mode) #tab-ranking .scout-name-link,
+body:not(.projector-mode) #tab-entries .leader-roster-table .scout-name-link {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px dashed rgba(100, 116, 139, 0.42) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  min-width: auto !important;
+  width: auto !important;
+  max-width: 100% !important;
+  height: auto !important;
+  min-height: 26px !important;
+  padding: 2px 3px 2px 1px !important;
+  gap: 4px !important;
+  justify-content: flex-start !important;
+  color: #1e293b !important;
+  font-weight: 900 !important;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease !important;
+}
+body:not(.projector-mode) #tab-entries .leader-roster-table .scout-name-link {
+  border-bottom-color: rgba(124, 58, 237, 0.38) !important;
+}
+body:not(.projector-mode) #tab-ranking .scout-name-link .scout-name-text,
+body:not(.projector-mode) #tab-entries .leader-roster-table .scout-name-link .scout-name-text {
+  text-align: left !important;
+  flex: 0 1 auto !important;
+}
+body:not(.projector-mode) #tab-ranking .scout-name-link::after,
+body:not(.projector-mode) #tab-entries .leader-roster-table .scout-name-link::after {
+  content: "›" !important;
+  width: auto !important;
+  height: auto !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  font-size: 0.9em !important;
+  line-height: 1 !important;
+  color: rgba(100, 116, 139, 0.65) !important;
+  opacity: 0.72 !important;
+  margin-left: 1px !important;
+}
+/* 男子：細く薄いブルー破線 */
+body:not(.projector-mode) #tab-ranking .scout-name-link.gender-boy,
+body:not(.projector-mode) #tab-entries .leader-roster-table .scout-name-link.gender-boy {
+  background: transparent !important;
+  border-bottom: 1px dashed rgba(59, 130, 246, 0.48) !important;
+  color: #1e293b !important;
+}
+body:not(.projector-mode) #tab-ranking .scout-name-link.gender-boy::after,
+body:not(.projector-mode) #tab-entries .leader-roster-table .scout-name-link.gender-boy::after {
+  color: rgba(59, 130, 246, 0.65) !important;
+}
+/* 女子：細く薄いピンク破線 */
+body:not(.projector-mode) #tab-ranking .scout-name-link.gender-girl,
+body:not(.projector-mode) #tab-entries .leader-roster-table .scout-name-link.gender-girl {
+  background: transparent !important;
+  border-bottom: 1px dashed rgba(236, 72, 153, 0.48) !important;
+  color: #1e293b !important;
+}
+body:not(.projector-mode) #tab-ranking .scout-name-link.gender-girl::after,
+body:not(.projector-mode) #tab-entries .leader-roster-table .scout-name-link.gender-girl::after {
+  color: rgba(236, 72, 153, 0.65) !important;
+}
+/* ホバー・タップ時 */
+body:not(.projector-mode) #tab-ranking .scout-name-link:hover,
+body:not(.projector-mode) #tab-ranking .scout-name-link:active,
+body:not(.projector-mode) #tab-entries .leader-roster-table .scout-name-link:hover,
+body:not(.projector-mode) #tab-entries .leader-roster-table .scout-name-link:active {
+  background: rgba(124, 58, 237, 0.08) !important;
+  border-radius: 5px 5px 0 0 !important;
+  border-bottom-style: solid !important;
+  color: #0f172a !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+body:not(.projector-mode) #tab-ranking .scout-name-link.gender-boy:hover,
+body:not(.projector-mode) #tab-ranking .scout-name-link.gender-boy:active,
+body:not(.projector-mode) #tab-entries .leader-roster-table .scout-name-link.gender-boy:hover,
+body:not(.projector-mode) #tab-entries .leader-roster-table .scout-name-link.gender-boy:active {
+  background: rgba(59, 130, 246, 0.09) !important;
+  color: #1d4ed8 !important;
+  border-bottom-color: rgba(37, 99, 235, 0.8) !important;
+}
+body:not(.projector-mode) #tab-ranking .scout-name-link.gender-girl:hover,
+body:not(.projector-mode) #tab-ranking .scout-name-link.gender-girl:active,
+body:not(.projector-mode) #tab-entries .leader-roster-table .scout-name-link.gender-girl:hover,
+body:not(.projector-mode) #tab-entries .leader-roster-table .scout-name-link.gender-girl:active {
+  background: rgba(236, 72, 153, 0.09) !important;
+  color: #be185d !important;
+  border-bottom-color: rgba(219, 39, 119, 0.8) !important;
+}
+
+/* 3. 個人成績一覧（小ウインドウ含む）上位3台のゴールド・シルバー・ブロンズ強調 */
+/* 1位：ゴールド */
+body:not(.projector-mode) #tab-ranking tbody tr.rank-row-top1 td {
+  background: linear-gradient(90deg, #fef08a 0%, #fef9c3 45%, #fffbeb 100%) !important;
+  border-bottom: 1.5px solid #eab308 !important;
+}
+body:not(.projector-mode) #tab-ranking tbody tr.rank-row-top1 td:first-child {
+  box-shadow: inset 6px 0 0 #d97706 !important;
+}
+body:not(.projector-mode) #tab-ranking tbody tr.rank-row-top1 .rank-pos-badge {
+  background: linear-gradient(135deg, #fde047 0%, #f59e0b 55%, #d97706 100%) !important;
+  color: #ffffff !important;
+  border-color: #b45309 !important;
+  text-shadow: 0 1px 2px rgba(120, 53, 15, 0.45);
+  box-shadow: 0 2px 8px rgba(217, 119, 6, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.7) !important;
+}
+body:not(.projector-mode) #tab-ranking tbody tr.rank-row-top1 .rank-score-pill {
+  background: linear-gradient(180deg, #fffbeb 0%, #fde68a 100%) !important;
+  color: #92400e !important;
+  border-color: #d97706 !important;
+  box-shadow: 0 2px 6px rgba(217, 119, 6, 0.22) !important;
+}
+
+/* 2位：シルバー */
+body:not(.projector-mode) #tab-ranking tbody tr.rank-row-top2 td {
+  background: linear-gradient(90deg, #cbd5e1 0%, #e2e8f0 45%, #f8fafc 100%) !important;
+  border-bottom: 1.5px solid #94a3b8 !important;
+}
+body:not(.projector-mode) #tab-ranking tbody tr.rank-row-top2 td:first-child {
+  box-shadow: inset 6px 0 0 #64748b !important;
+}
+body:not(.projector-mode) #tab-ranking tbody tr.rank-row-top2 .rank-pos-badge {
+  background: linear-gradient(135deg, #f1f5f9 0%, #94a3b8 55%, #64748b 100%) !important;
+  color: #ffffff !important;
+  border-color: #475569 !important;
+  text-shadow: 0 1px 2px rgba(15, 23, 42, 0.4);
+  box-shadow: 0 2px 8px rgba(100, 116, 139, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+}
+body:not(.projector-mode) #tab-ranking tbody tr.rank-row-top2 .rank-score-pill {
+  background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%) !important;
+  color: #334155 !important;
+  border-color: #64748b !important;
+  box-shadow: 0 2px 6px rgba(71, 85, 105, 0.18) !important;
+}
+
+/* 3位：ブロンズ */
+body:not(.projector-mode) #tab-ranking tbody tr.rank-row-top3 td {
+  background: linear-gradient(90deg, #fed7aa 0%, #ffedd5 48%, #fff7ed 100%) !important;
+  border-bottom: 1.5px solid #ea580c !important;
+}
+body:not(.projector-mode) #tab-ranking tbody tr.rank-row-top3 td:first-child {
+  box-shadow: inset 6px 0 0 #c2410c !important;
+}
+body:not(.projector-mode) #tab-ranking tbody tr.rank-row-top3 .rank-pos-badge {
+  background: linear-gradient(135deg, #fdba74 0%, #d97706 52%, #9a3412 100%) !important;
+  color: #ffffff !important;
+  border-color: #7c2d12 !important;
+  text-shadow: 0 1px 2px rgba(67, 20, 7, 0.45);
+  box-shadow: 0 2px 8px rgba(194, 65, 12, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.65) !important;
+}
+body:not(.projector-mode) #tab-ranking tbody tr.rank-row-top3 .rank-score-pill {
+  background: linear-gradient(180deg, #fff7ed 0%, #fed7aa 100%) !important;
+  color: #9a3412 !important;
+  border-color: #c2410c !important;
+  box-shadow: 0 2px 6px rgba(194, 65, 12, 0.2) !important;
+}
+
 </style>
   <script>
     window.__earlySwitchTab = function (tabName) {
