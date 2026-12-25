@@ -11690,6 +11690,30 @@ body:not(.projector-mode) #tab-ranking .div-chip.active {
   background: #d1fae5;
   color: #065f46;
 }
+
+/* === 修正：エントリーマシン一覧イラスト横幅拡張＆タブ切替アイキャッチ完全無効化 === */
+@media (max-width: 760px) {
+  .banner-mode-entries .fv-entries-art {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+  .fv-entries-illust-img {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 2 / 1 !important;
+    object-fit: cover !important;
+    border-radius: 14px !important;
+  }
+}
+.mc-tab-eyecatch {
+  display: none !important;
+  pointer-events: none !important;
+}
+
 </style>
   <script>
     window.__earlySwitchTab = function (tabName) {
@@ -22633,7 +22657,7 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
           origSwitchTab(nextTab);
         }
         if (isChanged) {
-          showMcTabEyecatch(nextTab);
+          /* eyecatch disabled */
         }
       };
     })();
@@ -22713,7 +22737,7 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
   window.jumpToMainTab = function (tabName) {
     if (typeof prevJump === "function") prevJump(tabName);
     if (typeof window.__earlySwitchTab === "function") window.__earlySwitchTab(tabName);
-    window.triggerMcTabEyecatch(tabName);
+    /* eyecatch disabled */
   };
 
   function renderDesignDivisionTally() {
@@ -22775,15 +22799,13 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
       videoLink.addEventListener("click", function (e) {
         var href = videoLink.getAttribute("href");
         if (!href) return;
-        e.preventDefault();
-        window.triggerMcTabEyecatch("guide");
-        setTimeout(function () { window.location.href = href; }, 900);
+        /* eyecatch disabled: navigate immediately */
       });
     }
     var testBtn = document.getElementById("prelaunchTestGuideBtn");
     if (testBtn) {
       testBtn.addEventListener("click", function () {
-        window.triggerMcTabEyecatch("test");
+        /* eyecatch disabled */
       }, true);
     }
   });
