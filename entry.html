@@ -12,15 +12,10 @@
       --text-main: #1b2a4a;
       --text-muted: #5c6678;
       --accent: #059669;
-      --accent-dark: #047857;
-      --accent-2: #d97706;
       --border: #e5dcc8;
-      --danger: #dc2626;
       --shadow: 0 12px 30px rgba(27, 42, 74, 0.08);
     }
-
     * { box-sizing: border-box; }
-
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
@@ -30,12 +25,7 @@
       min-height: 100vh;
       padding: 14px 12px 48px;
     }
-
-    .wrap {
-      max-width: 600px;
-      margin: 0 auto;
-    }
-
+    .wrap { max-width: 620px; margin: 0 auto; }
     .hero-card {
       background: linear-gradient(135deg, #065f46 0%, #059669 55%, #0d9488 100%);
       color: #ffffff;
@@ -43,10 +33,7 @@
       padding: 20px 18px 18px;
       box-shadow: 0 14px 30px rgba(6, 95, 70, 0.24);
       margin-bottom: 16px;
-      position: relative;
-      overflow: hidden;
     }
-
     .hero-badge {
       display: inline-block;
       background: #fef08a;
@@ -55,24 +42,10 @@
       font-weight: 900;
       padding: 3px 10px;
       border-radius: 999px;
-      letter-spacing: 0.04em;
       margin-bottom: 8px;
     }
-
-    .hero-title {
-      margin: 0;
-      font-size: clamp(1.25rem, 5vw, 1.65rem);
-      font-weight: 900;
-      line-height: 1.3;
-    }
-
-    .hero-sub {
-      margin: 6px 0 0;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: rgba(255, 255, 255, 0.92);
-    }
-
+    .hero-title { margin: 0; font-size: clamp(1.25rem, 5vw, 1.65rem); font-weight: 900; line-height: 1.3; }
+    .hero-sub { margin: 6px 0 0; font-size: 0.85rem; font-weight: 700; color: rgba(255,255,255,0.92); }
     .form-card {
       background: var(--card-bg);
       border: 1.5px solid var(--border);
@@ -80,231 +53,55 @@
       padding: 20px 18px;
       box-shadow: var(--shadow);
     }
-
-    .field {
-      margin-bottom: 16px;
-    }
-
-    .field-label {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.9rem;
-      font-weight: 900;
-      color: var(--text-main);
-      margin-bottom: 6px;
-    }
-
-    .req-badge {
-      background: #fee2e2;
-      color: #b91c1c;
-      font-size: 0.68rem;
-      font-weight: 900;
-      padding: 1px 7px;
-      border-radius: 999px;
-    }
-
-    .opt-badge {
-      background: #f1f5f9;
-      color: #475569;
-      font-size: 0.68rem;
-      font-weight: 800;
-      padding: 1px 7px;
-      border-radius: 999px;
-    }
-
-    input[type="text"],
-    select,
-    textarea {
-      width: 100%;
-      padding: 12px 13px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 12px;
-      font-size: 1rem;
-      font-family: inherit;
-      background: #f8fafc;
-      color: var(--text-main);
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-
-    input[type="text"]:focus,
-    select:focus,
-    textarea:focus {
-      outline: none;
-      border-color: var(--accent);
-      background: #ffffff;
-      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
-    }
-
-    textarea {
-      min-height: 92px;
-      resize: vertical;
-    }
-
-    .hint {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-
-    .photo-box {
-      border: 2px dashed #6ee7b7;
-      border-radius: 16px;
-      background: #f0fdf4;
-      padding: 14px;
-      text-align: center;
-    }
-
-    .photo-btns {
+    .grid-3 {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 4px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
     }
-
-    @media (max-width: 480px) {
-      .photo-btns { grid-template-columns: 1fr; }
+    @media (max-width: 540px) { .grid-3 { grid-template-columns: 1fr; } }
+    .field { margin-bottom: 16px; }
+    .field-label {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 0.9rem; font-weight: 900; margin-bottom: 6px;
     }
-
+    .req-badge { background: #fee2e2; color: #b91c1c; font-size: 0.68rem; font-weight: 900; padding: 1px 7px; border-radius: 999px; }
+    .opt-badge { background: #f1f5f9; color: #475569; font-size: 0.68rem; font-weight: 800; padding: 1px 7px; border-radius: 999px; }
+    input[type="text"], select, textarea {
+      width: 100%; padding: 12px 13px; border: 1.5px solid #cbd5e1;
+      border-radius: 12px; font-size: 1rem; font-family: inherit; background: #f8fafc; color: var(--text-main);
+    }
+    input[type="text"]:focus, select:focus, textarea:focus {
+      outline: none; border-color: var(--accent); background: #fff; box-shadow: 0 0 0 3px rgba(5,150,105,0.14);
+    }
+    textarea { min-height: 92px; resize: vertical; }
+    .hint { font-size: 0.76rem; color: var(--text-muted); margin-top: 4px; }
+    .photo-box { border: 2px dashed #6ee7b7; border-radius: 16px; background: #f0fdf4; padding: 14px; text-align: center; }
+    .photo-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    @media (max-width: 480px) { .photo-btns { grid-template-columns: 1fr; } }
     .btn-photo {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 11px 12px;
-      border-radius: 12px;
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 900;
-      cursor: pointer;
-      border: 2px solid #059669;
-      border-bottom-width: 4px;
-      transition: transform 0.12s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 11px 12px; border-radius: 12px; font-family: inherit; font-size: 0.9rem; font-weight: 900; cursor: pointer;
+      border: 2px solid #059669; border-bottom-width: 4px;
     }
-
-    .btn-photo.camera {
-      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-      color: #ffffff;
-      border-color: #047857;
-    }
-
-    .btn-photo.library {
-      background: #ffffff;
-      color: #065f46;
-      border-color: #34d399;
-    }
-
-    .btn-photo:active {
-      transform: translateY(1px);
-      border-bottom-width: 2px;
-    }
-
-    .preview-wrap {
-      display: none;
-      margin-top: 12px;
-      background: #ffffff;
-      border: 1.5px solid #a7f3d0;
-      border-radius: 12px;
-      padding: 8px;
-    }
-
-    .preview-wrap.show {
-      display: block;
-    }
-
-    .preview-img {
-      width: 100%;
-      max-height: 260px;
-      object-fit: contain;
-      border-radius: 8px;
-      display: block;
-      background: #f8fafc;
-    }
-
-    .preview-meta {
-      margin-top: 6px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: #065f46;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .btn-clear-photo {
-      background: #fee2e2;
-      color: #991b1b;
-      border: 1px solid #fca5a5;
-      border-radius: 8px;
-      padding: 3px 9px;
-      font-size: 0.74rem;
-      font-weight: 900;
-      cursor: pointer;
-    }
-
+    .btn-photo.camera { background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #fff; border-color: #047857; }
+    .btn-photo.library { background: #fff; color: #065f46; border-color: #34d399; }
+    .preview-wrap { display: none; margin-top: 12px; background: #fff; border: 1.5px solid #a7f3d0; border-radius: 12px; padding: 8px; }
+    .preview-wrap.show { display: block; }
+    .preview-img { width: 100%; max-height: 260px; object-fit: contain; border-radius: 8px; display: block; background: #f8fafc; }
+    .preview-meta { margin-top: 6px; font-size: 0.78rem; font-weight: 800; color: #065f46; display: flex; justify-content: space-between; align-items: center; }
+    .btn-clear-photo { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; border-radius: 8px; padding: 3px 9px; font-size: 0.74rem; font-weight: 900; cursor: pointer; }
     .submit-btn {
-      width: 100%;
-      padding: 14px 18px;
-      border: none;
-      border-bottom: 4px solid #b45309;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
-      color: #ffffff;
-      font-size: 1.05rem;
-      font-weight: 900;
-      font-family: inherit;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(234, 88, 12, 0.28);
-      transition: transform 0.12s ease, filter 0.12s ease;
+      width: 100%; padding: 14px 18px; border: none; border-bottom: 4px solid #b45309;
+      border-radius: 14px; background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+      color: #fff; font-size: 1.05rem; font-weight: 900; font-family: inherit; cursor: pointer;
     }
-
-    .submit-btn:hover:not(:disabled) {
-      filter: brightness(1.04);
-      transform: translateY(-1px);
-    }
-
-    .submit-btn:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-
-    .status-box {
-      display: none;
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      font-size: 0.88rem;
-      font-weight: 800;
-      line-height: 1.5;
-    }
-
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .status-box { display: none; margin-top: 14px; padding: 12px 14px; border-radius: 12px; font-size: 0.88rem; font-weight: 800; white-space: pre-line; }
     .status-box.show { display: block; }
     .status-box.ok { background: #dcfce7; border: 1.5px solid #4ade80; color: #14532d; }
     .status-box.err { background: #fee2e2; border: 1.5px solid #fca5a5; color: #991b1b; }
     .status-box.loading { background: #eff6ff; border: 1.5px solid #93c5fd; color: #1e3a8a; }
-
-    .hidden-file {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .setup-warning {
-      display: none;
-      margin-bottom: 14px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: #fffbeb;
-      border: 1.5px solid #f59e0b;
-      color: #92400e;
-      font-size: 0.8rem;
-      font-weight: 800;
-    }
-    .setup-warning.show { display: block; }
+    .hidden-file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
   </style>
 </head>
 <body>
@@ -312,37 +109,29 @@
     <header class="hero-card">
       <div class="hero-badge">🏎 2027 奈良パインウッドダービー</div>
       <h1 class="hero-title">エントリー＆マシン写真登録</h1>
-      <p class="hero-sub">Googleアカウント不要！スマホからそのまま写真撮影・登録ができます。送信時に写真は自動で軽量化されます。</p>
+      <p class="hero-sub">所属団・部門・組を選んで登録できます。送信時に写真は自動で軽量JPEGへ圧縮されます。</p>
     </header>
-
-    <div id="setupWarning" class="setup-warning">
-      ⚠️ 運営者さまへ：このHTMLファイル内の <code>GAS_WEBAPP_URL</code> を、デプロイした Google Apps Script のウェブアプリURLに書き換えてから公開してください。
-    </div>
 
     <main class="form-card">
       <form id="entryForm" novalidate>
-        <div class="field">
-          <label class="field-label" for="division">部門 <span class="req-badge">必須</span></label>
-          <select id="division" required>
-            <option value="">-- 選択してください --</option>
-            <option value="ビーバー">ビーバー</option>
-            <option value="うさぎ">うさぎ</option>
-            <option value="しか">しか</option>
-            <option value="くま">くま</option>
-            <option value="指導者">指導者</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label class="field-label" for="team">所属団・隊 <span class="req-badge">必須</span></label>
-          <input type="text" id="team" placeholder="例：磯城1団ビーバー隊、橿原1団カブ隊" required />
-          <div class="hint">※組まで分かる場合は「磯城1団カブ隊1組」のようにご記入ください。</div>
+        <div class="grid-3">
+          <div class="field">
+            <label class="field-label" for="dan">所属団 <span class="req-badge">必須</span></label>
+            <select id="dan" required></select>
+          </div>
+          <div class="field">
+            <label class="field-label" for="division">部門 <span class="req-badge">必須</span></label>
+            <select id="division" required></select>
+          </div>
+          <div class="field">
+            <label class="field-label" for="kumi">組 <span class="opt-badge">任意</span></label>
+            <select id="kumi"></select>
+          </div>
         </div>
 
         <div class="field">
           <label class="field-label" for="name">スカウト名／指導者名 <span class="req-badge">必須</span></label>
           <input type="text" id="name" placeholder="例：ゆうま" required />
-          <div class="hint">※当日の速報ボードに表示するお名前（ひらがな・ニックネーム可）</div>
         </div>
 
         <div class="field">
@@ -358,34 +147,25 @@
             <option value="女">女</option>
             <option value="その他">その他</option>
           </select>
-          <div class="hint">※速報ボードの名札カラー（ブルー／ピンク）に反映されます。</div>
         </div>
 
         <div class="field">
           <label class="field-label" for="intro">アピールポイント・意気込み <span class="opt-badge">任意</span></label>
-          <textarea id="intro" placeholder="例：タイヤがよく回るようにがんばって作りました！ベストタイムをめざします！"></textarea>
+          <textarea id="intro" placeholder="例：タイヤがよく回るようにがんばって作りました！"></textarea>
         </div>
 
         <div class="field">
           <label class="field-label">マシン写真 <span class="opt-badge">推奨</span></label>
           <div class="photo-box">
             <div class="photo-btns">
-              <button type="button" class="btn-photo camera" onclick="document.getElementById('cameraInput').click()">
-                📷 カメラで撮影
-              </button>
-              <button type="button" class="btn-photo library" onclick="document.getElementById('libraryInput').click()">
-                🖼️ アルバムから選択
-              </button>
+              <button type="button" class="btn-photo camera" onclick="document.getElementById('cameraInput').click()">📷 カメラで撮影</button>
+              <button type="button" class="btn-photo library" onclick="document.getElementById('libraryInput').click()">🖼️ アルバムから選択</button>
             </div>
             <input type="file" id="cameraInput" class="hidden-file" accept="image/*" capture="environment" />
             <input type="file" id="libraryInput" class="hidden-file" accept="image/*" />
-            <div class="hint" style="margin-top:8px;">
-              ※横向きでマシン全体が写るように撮ると、速報ボードできれいに表示されます。<br />
-              ※長辺1000px・軽量JPEGへ自動圧縮して送信します。
-            </div>
-
+            <div class="hint" style="margin-top:8px;">※長辺1000px・軽量JPEGへ自動圧縮して送信します。</div>
             <div id="previewWrap" class="preview-wrap">
-              <img id="previewImg" class="preview-img" alt="マシン写真プレビュー" />
+              <img id="previewImg" class="preview-img" alt="プレビュー" />
               <div class="preview-meta">
                 <span id="previewInfo">圧縮済み</span>
                 <button type="button" class="btn-clear-photo" onclick="clearSelectedPhoto()">写真を外す</button>
@@ -394,27 +174,34 @@
           </div>
         </div>
 
-        <button type="submit" id="submitBtn" class="submit-btn">
-          🏁 この内容でエントリーを送信する
-        </button>
-
+        <button type="submit" id="submitBtn" class="submit-btn">🏁 この内容でエントリーを送信する</button>
         <div id="statusBox" class="status-box" role="status" aria-live="polite"></div>
       </form>
     </main>
   </div>
 
   <script>
-    // =========================================================================
-    // ★ 運営者設定：デプロイした Google Apps Script のウェブアプリURLを貼り付け
-    // =========================================================================
     const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxloU1hQp-kS2XeMzpz2Hjzg7ZAhPkasXWUgXN-pw-kbKs6RgkTEFSj1SIz_Agwpe0W1Q/exec";
 
-    let compressedPhotoDataUrl = "";
-    let compressedPhotoKb = 0;
+    // 後日追加しやすいマスタ定義
+    const MASTER_OPTIONS = {
+      danList: ["磯城1団", "橿原5団", "橿原1団", "大和高田2団", "生駒2団", "奈良4団"],
+      divisionList: ["ビーバー", "うさぎ", "しか", "くま", "指導者"],
+      kumiList: ["1組", "2組", "3組"]
+    };
 
-    if (!GAS_WEBAPP_URL || GAS_WEBAPP_URL.includes("YOUR_SCRIPT_ID")) {
-      document.getElementById("setupWarning").classList.add("show");
+    function populateSelect(id, items, placeholder, required) {
+      const el = document.getElementById(id);
+      el.innerHTML = `<option value="">${placeholder}</option>` +
+        items.map(v => `<option value="${v}">${v}</option>`).join("");
+      if (required) el.required = true;
     }
+
+    populateSelect("dan", MASTER_OPTIONS.danList, "-- 所属団を選択 --", true);
+    populateSelect("division", MASTER_OPTIONS.divisionList, "-- 部門を選択 --", true);
+    populateSelect("kumi", MASTER_OPTIONS.kumiList, "-- 組を選択（任意） --", false);
+
+    let compressedPhotoDataUrl = "";
 
     function setStatus(type, msg) {
       const box = document.getElementById("statusBox");
@@ -424,7 +211,6 @@
 
     function clearSelectedPhoto() {
       compressedPhotoDataUrl = "";
-      compressedPhotoKb = 0;
       document.getElementById("cameraInput").value = "";
       document.getElementById("libraryInput").value = "";
       document.getElementById("previewWrap").classList.remove("show");
@@ -443,34 +229,22 @@
           const img = new Image();
           img.onerror = () => reject(new Error("画像の変換に失敗しました。"));
           img.onload = () => {
-            try {
-              const origW = img.naturalWidth || img.width || 1;
-              const origH = img.naturalHeight || img.height || 1;
-              let w = origW;
-              let h = origH;
-              if (Math.max(origW, origH) > maxSide) {
-                if (origW >= origH) {
-                  w = maxSide;
-                  h = Math.max(1, Math.round((origH * maxSide) / origW));
-                } else {
-                  h = maxSide;
-                  w = Math.max(1, Math.round((origW * maxSide) / origH));
-                }
-              }
-              const canvas = document.createElement("canvas");
-              canvas.width = w;
-              canvas.height = h;
-              const ctx = canvas.getContext("2d");
-              ctx.fillStyle = "#ffffff";
-              ctx.fillRect(0, 0, w, h);
-              ctx.drawImage(img, 0, 0, w, h);
-              const dataUrl = canvas.toDataURL("image/jpeg", quality);
-              const approxBytes = Math.round((dataUrl.length * 3) / 4);
-              const kb = Math.max(1, Math.round(approxBytes / 1024));
-              resolve({ dataUrl, kb, w, h });
-            } catch (e) {
-              reject(e);
+            const origW = img.naturalWidth || img.width || 1;
+            const origH = img.naturalHeight || img.height || 1;
+            let w = origW, h = origH;
+            if (Math.max(origW, origH) > maxSide) {
+              if (origW >= origH) { w = maxSide; h = Math.max(1, Math.round((origH * maxSide) / origW)); }
+              else { h = maxSide; w = Math.max(1, Math.round((origW * maxSide) / origH)); }
             }
+            const canvas = document.createElement("canvas");
+            canvas.width = w; canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL("image/jpeg", quality);
+            const kb = Math.max(1, Math.round((dataUrl.length * 3) / 4 / 1024));
+            resolve({ dataUrl, kb, w, h });
           };
           img.src = reader.result;
         };
@@ -485,11 +259,10 @@
         setStatus("loading", "写真を軽量JPEGへ圧縮しています…");
         const res = await compressImageFile(file, 1000, 0.78);
         compressedPhotoDataUrl = res.dataUrl;
-        compressedPhotoKb = res.kb;
         document.getElementById("previewImg").src = res.dataUrl;
-        document.getElementById("previewInfo").textContent = `軽量JPG圧縮済（${res.w}×${res.h}px / 約${res.kb}KB）`;
+        document.getElementById("previewInfo").textContent = `圧縮済（${res.w}×${res.h}px / 約${res.kb}KB）`;
         document.getElementById("previewWrap").classList.add("show");
-        setStatus("ok", "写真の準備ができました。このまま下の送信ボタンを押してください。");
+        setStatus("ok", "写真の準備ができました。送信ボタンを押してください。");
       } catch (err) {
         clearSelectedPhoto();
         setStatus("err", err.message || "写真の処理に失敗しました。");
@@ -501,57 +274,42 @@
 
     document.getElementById("entryForm").addEventListener("submit", async (ev) => {
       ev.preventDefault();
-      if (!GAS_WEBAPP_URL || GAS_WEBAPP_URL.includes("YOUR_SCRIPT_ID")) {
-        setStatus("err", "送信先の GAS_WEBAPP_URL が未設定です。運営者にご確認ください。");
-        return;
-      }
-
+      const dan = document.getElementById("dan").value.trim();
       const division = document.getElementById("division").value.trim();
-      const team = document.getElementById("team").value.trim();
+      const kumi = document.getElementById("kumi").value.trim();
       const name = document.getElementById("name").value.trim();
       const machine = document.getElementById("machine").value.trim();
       const gender = document.getElementById("gender").value.trim();
       const intro = document.getElementById("intro").value.trim();
+      const team = [dan, division ? division + "隊" : "", kumi].filter(Boolean).join(" ");
 
-      if (!division || !team || !name || !machine) {
-        setStatus("err", "「部門」「所属団・隊」「スカウト名／指導者名」「マシン名」は必須項目です。");
+      if (!dan || !division || !name || !machine) {
+        setStatus("err", "「所属団」「部門」「スカウト名／指導者名」「マシン名」は必須項目です。");
         return;
       }
 
       const btn = document.getElementById("submitBtn");
       btn.disabled = true;
-      setStatus("loading", "送信しています…そのまま数秒お待ちください。");
-
-      const payload = {
-        division,
-        team,
-        name,
-        machine,
-        gender,
-        intro,
-        photoDataUrl: compressedPhotoDataUrl || ""
-      };
+      setStatus("loading", "送信しています…");
 
       try {
-        // GAS の CORS 回避のため text/plain で送信
         const res = await fetch(GAS_WEBAPP_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
+          body: JSON.stringify({ dan, division, kumi, team, name, machine, gender, intro, photoDataUrl: compressedPhotoDataUrl || "" })
         });
         const text = await res.text();
         let json = null;
         try { json = JSON.parse(text); } catch (_) {}
-
         if (res.ok && (!json || json.ok !== false)) {
-          setStatus("ok", `✅ 送信が完了しました！\n「${machine}（${name}）」のエントリーを受け付けました。ご協力ありがとうございます！`);
+          setStatus("ok", `✅ 送信が完了しました！\n「${machine}（${name}）」を受け付けました。`);
           document.getElementById("entryForm").reset();
           clearSelectedPhoto();
         } else {
-          setStatus("err", "送信に失敗しました：" + (json && json.error ? json.error : "通信エラーが発生しました。"));
+          setStatus("err", "送信に失敗しました：" + (json && json.error ? json.error : "通信エラー"));
         }
       } catch (err) {
-        setStatus("err", "送信中に通信エラーが発生しました。電波の良い場所でもう一度お試しください。");
+        setStatus("err", "送信中に通信エラーが発生しました。");
       } finally {
         btn.disabled = false;
       }
