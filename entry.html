@@ -107,6 +107,9 @@
 <body>
   <div class="wrap">
     <header class="hero-card">
+      <div style="margin-bottom:10px; border-radius:14px; overflow:hidden; border:1.5px solid rgba(255,255,255,0.45); box-shadow:0 6px 16px rgba(0,0,0,0.18);">
+        <img src="./hero-banner-2027.jpeg" alt="2027奈良パインウッドダービー バナー" style="width:100%; max-height:170px; object-fit:cover; display:block;" />
+      </div>
       <div class="hero-badge">🏎 2027 奈良パインウッドダービー</div>
       <h1 class="hero-title">エントリー＆マシン写真登録</h1>
       <p class="hero-sub">所属団・部門・組を選んで登録できます。送信時に写真は自動で軽量JPEGへ圧縮されます。</p>
@@ -154,6 +157,14 @@
           <textarea id="intro" placeholder="例：タイヤがよく回るようにがんばって作りました！"></textarea>
         </div>
 
+        <div class="field" id="divisionPreviewCard" style="background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:14px; padding:11px 13px;">
+          <div style="font-size:0.82rem; font-weight:900; color:#065f46; margin-bottom:4px;">🏷️ 部門連動の車番・写真ファイル名プレビュー</div>
+          <div style="font-size:0.8rem; color:#334155; line-height:1.55;">
+            車番候補：<strong id="carNoPreview">部門を選択してください</strong><br />
+            写真ファイル名候補：<code id="photoSlugPreview" style="background:#fff; padding:1px 6px; border-radius:6px; border:1px solid #cbd5e1;">beaver00X.jpg</code>
+          </div>
+        </div>
+
         <div class="field">
           <label class="field-label">マシン写真 <span class="opt-badge">推奨</span></label>
           <div class="photo-box">
@@ -181,13 +192,13 @@
   </div>
 
   <script>
-    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbyhVBFXVBvSWSmLkAZsOmkEdGhSW1csczskVxrCTs_iH-FCur4IHiVZ7GS01uJTj4OpgA/exec";
+    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxloU1hQp-kS2XeMzpz2Hjzg7ZAhPkasXWUgXN-pw-kbKs6RgkTEFSj1SIz_Agwpe0W1Q/exec";
 
     // 後日追加しやすいマスタ定義
     const MASTER_OPTIONS = {
       danList: ["磯城1団", "橿原5団", "橿原1団", "大和高田2団", "生駒2団", "奈良4団"],
       divisionList: ["ビーバー", "うさぎ", "しか", "くま", "指導者"],
-      kumiList: ["1組", "2組", "3組"]
+      kumiList: ["無し", "1組", "2組", "3組"]
     };
 
     function populateSelect(id, items, placeholder, required) {
@@ -281,7 +292,18 @@
       const machine = document.getElementById("machine").value.trim();
       const gender = document.getElementById("gender").value.trim();
       const intro = document.getElementById("intro").value.trim();
-      const team = [dan, division ? division + "隊" : "", kumi].filter(Boolean).join(" ");
+      const DIV_META = {
+        "ビーバー": { code: "beaver", label: "ビーバー", carPrefix: "ビーバー" },
+        "うさぎ":   { code: "rabbit", label: "うさぎ",   carPrefix: "うさぎ" },
+        "しか":     { code: "deer",   label: "しか",     carPrefix: "しか" },
+        "くま":     { code: "bear",   label: "くま",     carPrefix: "くま" },
+        "指導者":   { code: "leader", label: "指導者",   carPrefix: "指導者" }
+      };
+      const divMeta = DIV_META[division] || { code: "entry", label: division, carPrefix: division };
+      const kumiText = (kumi && kumi !== "無し") ? kumi : "";
+      const team = [dan, division ? division + "隊" : "", kumiText].filter(Boolean).join(" ");
+      const carNoCandidate = division ? `${divMeta.carPrefix}00X` : "";
+      const photoFileCandidate = division ? `${divMeta.code}00X.jpg` : "";
 
       if (!dan || !division || !name || !machine) {
         setStatus("err", "「所属団」「部門」「スカウト名／指導者名」「マシン名」は必須項目です。");
@@ -296,7 +318,19 @@
         const res = await fetch(GAS_WEBAPP_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ dan, division, kumi, team, name, machine, gender, intro, photoDataUrl: compressedPhotoDataUrl || "" })
+          body: JSON.stringify({
+            dan,
+            division,
+            kumi: kumi || "無し",
+            team,
+            name,
+            machine,
+            gender,
+            intro,
+            carNoCandidate,
+            photoFileCandidate,
+            photoDataUrl: compressedPhotoDataUrl || ""
+          })
         });
         const text = await res.text();
         let json = null;
@@ -314,6 +348,31 @@
         btn.disabled = false;
       }
     });
+
+    const DIV_PREVIEW_META = {
+      "ビーバー": { code: "beaver", prefix: "ビーバー" },
+      "うさぎ":   { code: "rabbit", prefix: "うさぎ" },
+      "しか":     { code: "deer",   prefix: "しか" },
+      "くま":     { code: "bear",   prefix: "くま" },
+      "指導者":   { code: "leader", prefix: "指導者" }
+    };
+    function updateDivisionPreview() {
+      const divVal = document.getElementById("division").value;
+      const carEl = document.getElementById("carNoPreview");
+      const slugEl = document.getElementById("photoSlugPreview");
+      if (!carEl || !slugEl) return;
+      if (!divVal) {
+        carEl.textContent = "部門を選択してください";
+        slugEl.textContent = "beaver00X.jpg";
+        return;
+      }
+      const m = DIV_PREVIEW_META[divVal] || { code: "entry", prefix: divVal };
+      carEl.textContent = `${m.prefix}001 〜（該当部門のみ）`;
+      slugEl.textContent = `${m.code}001.jpg（${m.code}系のみ）`;
+    }
+    document.getElementById("division").addEventListener("change", updateDivisionPreview);
+    updateDivisionPreview();
+
   </script>
 </body>
 </html>

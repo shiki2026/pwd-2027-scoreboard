@@ -10660,7 +10660,7 @@ body:not(.projector-mode) .fv-entries-illust-img {
   overflow-x: auto !important;
   overflow-y: hidden !important;
   -webkit-overflow-scrolling: touch !important;
-  scroll-snap-type: x proximity !important;
+  scroll-snap-type: none !important;
   overscroll-behavior-x: contain !important;
   touch-action: pan-x !important;
   padding: 2px 18px 8px 4px !important;
@@ -12169,7 +12169,7 @@ body:not(.projector-mode) #tab-ranking .div-chip.active {
                   <span class="fv-hslide-action">見る ›</span>
                 </div>
                 <div class="fv-hslide-title">エントリーマシン一覧</div>
-                <div class="fv-hslide-desc">スカウト＆指導者全88台のマシン・詳細</div>
+                <div class="fv-hslide-desc">スカウト＆指導者のマシン・詳細</div>
               </button>
 
               <button type="button" class="fv-hslide-card has-mc-art is-announce" data-fvtab="announce" onclick="jumpToMainTab('announce')">
@@ -12391,7 +12391,7 @@ body:not(.projector-mode) #tab-ranking .div-chip.active {
     <section id="tab-leader" class="tab-panel">
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">🧢 指導者エキシビションレース（全<span class="js-leader-count-num">28</span>台）</h2>
+          <h2 class="card-title">🧢 指導者エキシビションレース</h2>
           <span class="pill-tag js-leader-format-text">第1レース7試合 → 第2レース（準決勝）2試合 → 決勝戦</span>
         </div>
         <div class="hint" style="margin-top:0; margin-bottom:12px;">
@@ -12411,7 +12411,7 @@ body:not(.projector-mode) #tab-ranking .div-chip.active {
 
         <div style="margin-top:4px; padding:12px 14px; border-radius:14px; background:#faf5ff; border:1.5px solid #e9d5ff; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
           <div style="font-size:0.84rem; font-weight:800; color:#4c1d95;">
-            <span style="display:inline-flex; align-items:center; gap:9px;"><img src="illust/retro70s-11.png" alt="" class="retro70s-inline-badge" aria-hidden="true" onerror="this.style.display='none';" /><span>📋 指導者エントリー一覧（全<span class="js-leader-count-num">28</span>台）は「🏎️ エントリー一覧」タブに統合しました</span></span>
+            <span style="display:inline-flex; align-items:center; gap:9px;"><img src="illust/retro70s-11.png" alt="" class="retro70s-inline-badge" aria-hidden="true" onerror="this.style.display='none';" /><span>📋 指導者エントリー一覧は「🏎️ エントリー一覧」タブに統合しました</span></span>
           </div>
           <button type="button" class="btn-secondary" style="padding:7px 13px; font-size:0.82rem;" onclick="openEntriesForDivision('指導者')">🧢 指導者エントリー一覧を見る ›</button>
         </div>
@@ -12451,7 +12451,7 @@ body:not(.projector-mode) #tab-ranking .div-chip.active {
     <section id="tab-entries" class="tab-panel">
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">🏎️ 全エントリー車一覧（スカウト＋指導者・全<span class="js-total-cars-num">88</span>台）</h2>
+          <h2 class="card-title">🏎️ エントリー車一覧（スカウト＋指導者）</h2>
           <span class="pill-tag" id="entriesCountBadge">表示 88 台</span>
         </div>
         <div class="hint" style="margin-top:0; margin-bottom:10px;">
@@ -12462,7 +12462,7 @@ body:not(.projector-mode) #tab-ranking .div-chip.active {
           <img src="illust/illust-entries.png" alt="エントリー一覧イラスト" class="mc-card-art-img" />
           <div class="mc-card-art-copy">
             <span class="mc-card-art-kicker">PADDOCK &amp; CAR LINEUP</span>
-            <div class="mc-card-art-title">個性あふれる全88台のマシンが大集合！</div>
+            <div class="mc-card-art-title">個性あふれるマシンが大集合！</div>
             <div class="mc-card-art-sub">名前や写真アイコンをタップすると、こだわりメッセージと戦績が見られます</div>
           </div>
         </div>
@@ -12751,7 +12751,7 @@ body:not(.projector-mode) #tab-ranking .div-chip.active {
         </div>
         <div class="division-filter-bar" id="photoDivisionFilterBar">
           <span class="division-label">🎯 部門で絞り込み:</span>
-          <button type="button" class="div-chip active" data-div="" onclick="selectPhotoDivision('')">すべて（全<span class="js-total-cars-num">88</span>台）</button>
+          <button type="button" class="div-chip active" data-div="" onclick="selectPhotoDivision('')">すべて</button>
           <button type="button" class="div-chip" data-div="ビーバー" onclick="selectPhotoDivision('ビーバー')">ビーバー</button>
           <button type="button" class="div-chip" data-div="うさぎ" onclick="selectPhotoDivision('うさぎ')">うさぎ</button>
           <button type="button" class="div-chip" data-div="しか" onclick="selectPhotoDivision('しか')">しか</button>
@@ -12772,7 +12772,7 @@ body:not(.projector-mode) #tab-ranking .div-chip.active {
               <button type="button" class="photo-capture-trigger is-camera" onclick="triggerMachinePhotoPicker('library')">🖼️ 写真一覧から選んで即反映（iPhone / Googleフォト）</button>
               <button type="button" class="photo-capture-trigger is-library" onclick="triggerMachinePhotoPicker('camera')">📷 その場でカメラ撮影して即反映</button>
             </div>
-            <div class="hint" id="photoInstantStatus" style="margin-top:5px; color:#0369a1; font-weight:800;">スマホの写真一覧（iPhoneの写真・Googleフォト等）から選んで登録すると、自動軽量化され順位表や詳細画面へすぐ反映＆同期されます。</div>
+            <div class="hint" id="photoInstantStatus" style="margin-top:5px; color:#0369a1; font-weight:800;">スマホの写真一覧（iPhoneの写真・Googleフォト等）から選んで登録すると、自動軽量化され順位表や詳細画面へすぐ反映＆同期されます。<br>📸 <strong>撮影のコツ：</strong>スマホは<strong>横向き</strong>がおすすめ。<strong>写真の中央</strong>にマシンを入れ、左右に少し余白を残してください。</div>
           </div>
           <div>
             <label for="photoUrlInput">③ 手動パス / 画像URL（空欄＝写真なし）</label>
@@ -19219,7 +19219,7 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
               チームの「推し指導者」を応援しよう！勝ち進むほどチームスコアにボーナスポイント（最大＋15pt）が加算されます。
             </p>
             <div class="mc-hero-split-pills">
-              <span class="mc-vivid-pill">全28台エントリー</span>
+              <span class="mc-vivid-pill">指導者エントリー</span>
               <span class="mc-vivid-pill is-soft">推しボーナス連動</span>
             </div>
           </div>
@@ -19306,14 +19306,14 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
       const isMobileScrollView = typeof window !== "undefined" && window.innerWidth <= 768;
 
       const totalFiltered = filtered.length;
-      const mobileMaxItems = Math.min(50, totalFiltered);
+      const mobileMaxItems = totalFiltered;
       const totalPages = Math.max(1, Math.ceil(totalFiltered / RANKING_PAGE_SIZE));
       if (rankingCurrentPage > totalPages) rankingCurrentPage = totalPages;
       if (rankingCurrentPage < 1) rankingCurrentPage = 1;
 
       const startIdx = isMobileScrollView ? 0 : (rankingCurrentPage - 1) * RANKING_PAGE_SIZE;
       const endIdx = isMobileScrollView ? mobileMaxItems : Math.min(startIdx + RANKING_PAGE_SIZE, totalFiltered);
-      const pageItems = filtered.slice(startIdx, endIdx);
+      const pageItems = filtered;
 
       const badge = document.getElementById("entryCountBadge");
       if (badge) {
@@ -19321,9 +19321,9 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
         if (totalFiltered === 0) {
           badge.textContent = `${divLabel}該当 0 / ${appState.participants.length} 台`;
         } else if (isMobileScrollView) {
-          badge.textContent = `${divLabel}1〜${endIdx}位スクロール（全${totalFiltered}台）`;
+          badge.textContent = `${divLabel}1〜${endIdx}位（最下位まで表示）`;
         } else {
-          badge.textContent = `${divLabel}${startIdx + 1}〜${endIdx}件目（全${totalFiltered}台）`;
+          badge.textContent = `${divLabel}${startIdx + 1}〜${endIdx}件目`;
         }
       }
 
@@ -19516,10 +19516,10 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
 
       const startIdx = (historyCurrentPage - 1) * HISTORY_PAGE_SIZE;
       const endIdx = Math.min(startIdx + HISTORY_PAGE_SIZE, totalFiltered);
-      const pageItems = filtered.slice(startIdx, endIdx);
+      const pageItems = filtered;
 
       if (countBadge) {
-        countBadge.textContent = `${startIdx + 1}〜${endIdx}件目 / 全${totalFiltered}件（4件毎）`;
+        countBadge.textContent = `${totalFiltered}件`;
       }
 
       const renderHistoryPagerHtml = (scrollFlag) => {
@@ -22532,7 +22532,7 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
           img: "illust/illust-entries.png",
           kicker: "🌺 PADDOCK LINEUP",
           title: "エントリーマシン一覧",
-          sub: "スカウト＆指導者 全88台のマシンが大集合！",
+          sub: "スカウト＆指導者のマシンが大集合！",
           accent: "#6c3ce9",
           accent2: "#ff5e5b",
           bg: "#f5f3ff"
@@ -22673,7 +22673,7 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
     design:   { kicker: "DESIGN AWARD",  title: "デザイン賞（COOL・CUTE）",      sub: "昼休みにみんなで投票！表彰式で発表😊", img: "illust/illust-design.png", accent: "#ff2e88", accent2: "#00c2d1", bg: "#fdf2f8" },
     history:  { kicker: "RACE HISTORY",  title: "レース履歴・最新結果ドーン！",  sub: "直前レース結果＆全試合履歴",        img: "illust/illust-history.png", accent: "#ff6b2b", accent2: "#00b4d8", bg: "#fff5eb" },
     leader:   { kicker: "LEADER RACE",   title: "指導者レース＆推しボーナス",    sub: "個性派指導者の激走＆試合結果",      img: "illust/illust-leader.png",  accent: "#0077b6", accent2: "#80ed99", bg: "#eef8ff" },
-    entries:  { kicker: "CAR LINEUP",    title: "エントリーマシン一覧",            sub: "スカウト＆指導者全88台のマシン",    img: "illust/illust-entries.png", accent: "#6c3ce9", accent2: "#ff5e5b", bg: "#f5f3ff" },
+    entries:  { kicker: "CAR LINEUP",    title: "エントリーマシン一覧",            sub: "スカウト＆指導者のマシン",    img: "illust/illust-entries.png", accent: "#6c3ce9", accent2: "#ff5e5b", bg: "#f5f3ff" },
     announce: { kicker: "ANNOUNCEMENT",  title: "大会長挨拶・保護者の皆さまへ",  sub: "開催にあたり＆スカウト活動のご案内", img: "illust/illust-announce.png",accent: "#e85d04", accent2: "#00b4d8", bg: "#fff8ee" }
   };
 
@@ -22871,6 +22871,83 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
       }
     });
   });
+})();
+</script>
+
+
+<script>
+(function () {
+  function bindSliderBidirectionalSwipe() {
+    var track = document.getElementById("fvHeroSliderTrack");
+    if (!track || track.dataset.bidirBound === "1") return;
+    track.dataset.bidirBound = "1";
+
+    // ブラウザ標準の横スクロールを最優先（touchstart/touchmove で奪わない）
+    track.style.touchAction = "pan-x";
+    track.style.webkitOverflowScrolling = "touch";
+    track.style.scrollSnapType = "none";
+    track.style.overscrollBehaviorX = "contain";
+
+    // マウスドラッグ（PCブラウザ向け）の双方向サポート
+    var isMouseDown = false;
+    var startX = 0;
+    var startScrollLeft = 0;
+    var moved = false;
+
+    track.addEventListener("mousedown", function (e) {
+      if (e.button !== 0) return;
+      isMouseDown = true;
+      moved = false;
+      startX = e.pageX;
+      startScrollLeft = track.scrollLeft;
+    });
+
+    window.addEventListener("mousemove", function (e) {
+      if (!isMouseDown) return;
+      var dx = e.pageX - startX;
+      if (Math.abs(dx) > 4) moved = true;
+      track.scrollLeft = startScrollLeft - dx;
+      if (typeof window.syncFvSliderDots === "function") {
+        window.syncFvSliderDots();
+      }
+    });
+
+    window.addEventListener("mouseup", function () {
+      if (!isMouseDown) return;
+      isMouseDown = false;
+      if (moved) {
+        setTimeout(function () { moved = false; }, 0);
+      }
+    });
+
+    // リンク・ボタンの誤クリック防止（ドラッグ移動時のみ）
+    track.addEventListener("click", function (e) {
+      if (moved) {
+        e.preventDefault();
+        e.stopPropagation();
+        moved = false;
+      }
+    }, true);
+
+    // タッチ終了時に矢印・ドット状態を確実に同期（scrollLeftを強制上書きしない）
+    track.addEventListener("touchend", function () {
+      setTimeout(function () {
+        if (typeof window.syncFvSliderDots === "function") {
+          window.syncFvSliderDots();
+        }
+        if (typeof window.updateFvSliderArrows === "function") {
+          window.updateFvSliderArrows();
+        }
+      }, 60);
+    }, { passive: true });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bindSliderBidirectionalSwipe);
+  } else {
+    bindSliderBidirectionalSwipe();
+  }
+  window.addEventListener("load", bindSliderBidirectionalSwipe);
 })();
 </script>
 
