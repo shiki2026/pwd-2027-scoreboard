@@ -12041,6 +12041,172 @@ body:not(.projector-mode) #tab-ranking tbody tr.rank-row-top3 .rank-score-pill {
   box-shadow: 0 2px 6px rgba(194, 65, 12, 0.2) !important;
 }
 
+
+/* === 修正：応援メッセージ枠1.5倍＆フォント700 / 全画面のスカウト・指導者名をすっきりタイプ＆フォント700統一 === */
+
+/* 1. みんなの応援メッセージカード（案1：枠1.5倍・フォント700・行間ゆったり） */
+body:not(.projector-mode) .hero-header.hero-bright-tone .cheer-spotlight-banner,
+body:not(.projector-mode) .cheer-spotlight-banner {
+  min-height: 142px !important;
+  padding: 18px 20px 16px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+}
+body:not(.projector-mode) .cheer-spot-body {
+  flex: 1 1 auto !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  padding: 6px 0 !important;
+}
+body:not(.projector-mode) .cheer-spot-msg {
+  font-weight: 700 !important;
+  line-height: 1.65 !important;
+  letter-spacing: 0.01em !important;
+}
+body:not(.projector-mode) .cheer-spot-author {
+  font-weight: 700 !important;
+}
+@media (max-width: 640px) {
+  body:not(.projector-mode) .hero-header.hero-bright-tone .cheer-spotlight-banner,
+  body:not(.projector-mode) .cheer-spotlight-banner {
+    min-height: 122px !important;
+    padding: 14px 14px 12px !important;
+  }
+  body:not(.projector-mode) .cheer-spot-msg {
+    font-size: 0.94rem !important;
+    line-height: 1.58 !important;
+  }
+}
+
+/* 2. 全画面のスカウト・指導者名（.scout-name-link）をすっきりタイプ＆フォント700に統一 */
+body:not(.projector-mode) .scout-name-link {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px dashed rgba(100, 116, 139, 0.42) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  min-width: auto !important;
+  width: auto !important;
+  max-width: 100% !important;
+  height: auto !important;
+  min-height: 26px !important;
+  padding: 2px 3px 2px 1px !important;
+  gap: 4px !important;
+  justify-content: flex-start !important;
+  color: #1e293b !important;
+  font-weight: 700 !important;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease !important;
+}
+body:not(.projector-mode) .scout-name-link .scout-name-text {
+  text-align: left !important;
+  flex: 0 1 auto !important;
+  font-weight: 700 !important;
+}
+body:not(.projector-mode) .scout-name-link::after {
+  content: "›" !important;
+  width: auto !important;
+  height: auto !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  font-size: 0.88em !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  color: rgba(100, 116, 139, 0.58) !important;
+  opacity: 0.68 !important;
+  margin-left: 1px !important;
+}
+
+/* 男子：1px 細い半透明ブルー破線＋控えめ› */
+body:not(.projector-mode) .scout-name-link.gender-boy {
+  background: transparent !important;
+  border-bottom: 1px dashed rgba(59, 130, 246, 0.48) !important;
+  color: #1e293b !important;
+}
+body:not(.projector-mode) .scout-name-link.gender-boy::after {
+  color: rgba(59, 130, 246, 0.60) !important;
+}
+
+/* 女子：1px 細い半透明ピンク破線＋控えめ› */
+body:not(.projector-mode) .scout-name-link.gender-girl {
+  background: transparent !important;
+  border-bottom: 1px dashed rgba(236, 72, 153, 0.48) !important;
+  color: #1e293b !important;
+}
+body:not(.projector-mode) .scout-name-link.gender-girl::after {
+  color: rgba(236, 72, 153, 0.60) !important;
+}
+
+/* ホバー・タップ時 */
+body:not(.projector-mode) .scout-name-link:hover,
+body:not(.projector-mode) .scout-name-link:active {
+  background: rgba(124, 58, 237, 0.08) !important;
+  border-radius: 5px 5px 0 0 !important;
+  border-bottom-style: solid !important;
+  color: #0f172a !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+body:not(.projector-mode) .scout-name-link.gender-boy:hover,
+body:not(.projector-mode) .scout-name-link.gender-boy:active {
+  background: rgba(59, 130, 246, 0.09) !important;
+  color: #1d4ed8 !important;
+  border-bottom-color: rgba(37, 99, 235, 0.78) !important;
+}
+body:not(.projector-mode) .scout-name-link.gender-girl:hover,
+body:not(.projector-mode) .scout-name-link.gender-girl:active {
+  background: rgba(236, 72, 153, 0.09) !important;
+  color: #be185d !important;
+  border-bottom-color: rgba(219, 39, 119, 0.78) !important;
+}
+
+/* ダーク背景（デザイン賞 COOLカード等）上での視認性確保 */
+body:not(.projector-mode) .design-award-card.is-cool .scout-name-link {
+  color: #f8fafc !important;
+  border-bottom-color: rgba(148, 163, 184, 0.5) !important;
+}
+body:not(.projector-mode) .design-award-card.is-cool .scout-name-link.gender-boy {
+  color: #f8fafc !important;
+  border-bottom-color: rgba(96, 165, 250, 0.6) !important;
+}
+body:not(.projector-mode) .design-award-card.is-cool .scout-name-link.gender-girl {
+  color: #f8fafc !important;
+  border-bottom-color: rgba(244, 114, 182, 0.6) !important;
+}
+body:not(.projector-mode) .design-award-card.is-cool .scout-name-link::after {
+  color: rgba(226, 232, 240, 0.65) !important;
+}
+body:not(.projector-mode) .design-award-card.is-cool .scout-name-link:hover {
+  background: rgba(255, 255, 255, 0.10) !important;
+  color: #ffffff !important;
+}
+
+/* 3. 指導者レース結果・デザイン賞入賞者・インライン名もフォント700＆細い破線に統一 */
+body:not(.projector-mode) .leader-placement-rank-lbl,
+body:not(.projector-mode) .leader-placement-name-link {
+  font-weight: 700 !important;
+}
+body:not(.projector-mode) .leader-placement-name-link {
+  text-decoration: none !important;
+  border-bottom: 1px dashed rgba(100, 116, 139, 0.48) !important;
+  padding: 1px 2px !important;
+}
+body:not(.projector-mode) .leader-placement-name-link::after {
+  content: " ›";
+  font-size: 0.88em;
+  opacity: 0.62;
+}
+body:not(.projector-mode) .design-runner-scout-link {
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  border-bottom: 1px dashed rgba(100, 116, 139, 0.45);
+}
+body:not(.projector-mode) .name-pill-inline,
+body:not(.projector-mode) .kid-name-main,
+body:not(.projector-mode) .col-name-first {
+  font-weight: 700 !important;
+}
+
 </style>
   <script>
     window.__earlySwitchTab = function (tabName) {
