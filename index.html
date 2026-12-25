@@ -11773,6 +11773,106 @@ body:not(.projector-mode) #tab-ranking .div-chip.active {
   outline: none;
 }
 
+
+/* === 修正：個人ランキング＆上位3台（ポディウム）のスカウト名を「男女カラー破線＋極小›」のすっきりリンク風へ === */
+body:not(.projector-mode) #tab-ranking .scout-name-link,
+body:not(.projector-mode) .podium-banner .podium-name .scout-name-link {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 2px dashed #64748b !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  min-width: auto !important;
+  width: auto !important;
+  max-width: 100% !important;
+  height: auto !important;
+  min-height: 28px !important;
+  padding: 2px 3px 3px 1px !important;
+  gap: 5px !important;
+  justify-content: flex-start !important;
+  color: #1e293b !important;
+  font-weight: 900 !important;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease !important;
+}
+body:not(.projector-mode) #tab-ranking .scout-name-link .scout-name-text,
+body:not(.projector-mode) .podium-banner .podium-name .scout-name-link .scout-name-text {
+  text-align: left !important;
+  flex: 0 1 auto !important;
+}
+body:not(.projector-mode) #tab-ranking .scout-name-link::after,
+body:not(.projector-mode) .podium-banner .podium-name .scout-name-link::after {
+  content: "›" !important;
+  width: auto !important;
+  height: auto !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  font-size: 0.95em !important;
+  line-height: 1 !important;
+  color: #64748b !important;
+  opacity: 0.8 !important;
+  margin-left: 1px !important;
+}
+/* 男子：ブルー破線 */
+body:not(.projector-mode) #tab-ranking .scout-name-link.gender-boy,
+body:not(.projector-mode) .podium-banner .podium-name .scout-name-link.gender-boy {
+  background: transparent !important;
+  border-bottom: 2px dashed #3b82f6 !important;
+  color: #1e293b !important;
+}
+body:not(.projector-mode) #tab-ranking .scout-name-link.gender-boy::after,
+body:not(.projector-mode) .podium-banner .podium-name .scout-name-link.gender-boy::after {
+  color: #3b82f6 !important;
+}
+/* 女子：ローズピンク破線 */
+body:not(.projector-mode) #tab-ranking .scout-name-link.gender-girl,
+body:not(.projector-mode) .podium-banner .podium-name .scout-name-link.gender-girl {
+  background: transparent !important;
+  border-bottom: 2px dashed #ec4899 !important;
+  color: #1e293b !important;
+}
+body:not(.projector-mode) #tab-ranking .scout-name-link.gender-girl::after,
+body:not(.projector-mode) .podium-banner .podium-name .scout-name-link.gender-girl::after {
+  color: #ec4899 !important;
+}
+/* ホバー・タップ時の淡いハイライト */
+body:not(.projector-mode) #tab-ranking .scout-name-link:hover,
+body:not(.projector-mode) #tab-ranking .scout-name-link:active,
+body:not(.projector-mode) .podium-banner .podium-name .scout-name-link:hover,
+body:not(.projector-mode) .podium-banner .podium-name .scout-name-link:active {
+  background: rgba(148, 163, 184, 0.14) !important;
+  border-radius: 6px 6px 0 0 !important;
+  border-bottom-style: solid !important;
+  color: #0f172a !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+body:not(.projector-mode) #tab-ranking .scout-name-link.gender-boy:hover,
+body:not(.projector-mode) #tab-ranking .scout-name-link.gender-boy:active,
+body:not(.projector-mode) .podium-banner .podium-name .scout-name-link.gender-boy:hover,
+body:not(.projector-mode) .podium-banner .podium-name .scout-name-link.gender-boy:active {
+  background: rgba(59, 130, 246, 0.10) !important;
+  color: #1d4ed8 !important;
+  border-bottom-color: #2563eb !important;
+}
+body:not(.projector-mode) #tab-ranking .scout-name-link.gender-girl:hover,
+body:not(.projector-mode) #tab-ranking .scout-name-link.gender-girl:active,
+body:not(.projector-mode) .podium-banner .podium-name .scout-name-link.gender-girl:hover,
+body:not(.projector-mode) .podium-banner .podium-name .scout-name-link.gender-girl:active {
+  background: rgba(236, 72, 153, 0.10) !important;
+  color: #be185d !important;
+  border-bottom-color: #db2777 !important;
+}
+@media (max-width: 768px) {
+  body:not(.projector-mode) #tab-ranking .scout-name-link,
+  body:not(.projector-mode) .podium-banner .podium-name .scout-name-link {
+    min-width: auto !important;
+    height: auto !important;
+    min-height: 26px !important;
+    padding: 1px 2px 2px 1px !important;
+    gap: 4px !important;
+  }
+}
+
 </style>
   <script>
     window.__earlySwitchTab = function (tabName) {
