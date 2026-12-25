@@ -11714,6 +11714,65 @@ body:not(.projector-mode) #tab-ranking .div-chip.active {
   pointer-events: none !important;
 }
 
+
+/* === 修正：スマホ画面ヘッダーイラスト左右余白ゼロ（全幅表示）＆logo.png透かし削除 === */
+.hero-logo-watermark {
+  display: none !important;
+}
+@media (max-width: 640px) {
+  body:not(.projector-mode) .hero-header.hero-bright-tone {
+    padding-top: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  body:not(.projector-mode) .hero-header.hero-bright-tone .hero-inner {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  body:not(.projector-mode) .hero-header.hero-bright-tone .hero-banner-wrap {
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    margin-top: 0 !important;
+    border-radius: 0 !important;
+    border-left: none !important;
+    border-right: none !important;
+    border-top: none !important;
+  }
+  body:not(.projector-mode) .hero-header.hero-bright-tone .hero-main-block > :not(.hero-banner-wrap),
+  body:not(.projector-mode) .hero-header.hero-bright-tone .hero-inner > :not(.hero-top) {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+}
+
+
+/* === 修正：指導者レース結果一覧の指導者名すっきりリンク === */
+.leader-placement-name-link {
+  background: none;
+  border: none;
+  padding: 0 2px;
+  margin: 0;
+  font: inherit;
+  font-weight: 900;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  display: inline;
+  line-height: inherit;
+  transition: color 0.14s ease, text-decoration-color 0.14s ease;
+}
+.leader-placement-name-link:hover,
+.leader-placement-name-link:focus-visible {
+  color: #1d4ed8;
+  text-decoration-style: solid;
+  text-decoration-color: #1d4ed8;
+  outline: none;
+}
+
 </style>
   <script>
     window.__earlySwitchTab = function (tabName) {
@@ -12082,7 +12141,7 @@ body:not(.projector-mode) #tab-ranking .div-chip.active {
 
   <div id="modalSwipeBackHint" class="modal-swipe-back-hint" aria-hidden="true">→ 右スワイプで閉じる</div>
 <header class="hero-header hero-bright-tone">
-  <img class="hero-logo-watermark" src="logo.png" alt="" aria-hidden="true" />
+  
   <div class="hero-inner">
     <div class="hero-top">
       <div class="hero-main-block">
@@ -16365,12 +16424,21 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
             const rowCls = cKey !== "default" ? `row-${cKey}` : "";
             const rankNum = Number(pl.rank) || 4;
             const rankCls = `rank-${Math.min(Math.max(rankNum, 1), 4)}`;
+            const matchedLeader = pl.carNo
+              ? null
+              : leaders.find(l => (l.name === pl.name && l.machine === pl.machine) || l.name === pl.name);
+            const targetCarNo = pl.carNo || (matchedLeader ? matchedLeader.carNo : "");
+            const safeCarNo = escapeHtml(targetCarNo);
+            const safeName = escapeHtml(pl.name);
+            const nameNode = targetCarNo
+              ? `<button type="button" class="leader-placement-name-link" onclick="openLeaderProfileModal('${safeCarNo}')" title="${safeName}さんのプロフィールを見る">${safeName}</button>`
+              : safeName;
             return `
               <div class="leader-placement-row bauhaus-row ${rankCls} ${rowCls} ${rankNum === 1 ? "is-top1" : ""}">
                 <div class="leader-placement-left">
                   ${getBauhausRankLogoSvg(rankNum)}
                   <div class="leader-placement-text">
-                    <span class="leader-placement-rank-lbl">${rankNum}位：${escapeHtml(pl.name)}</span>
+                    <span class="leader-placement-rank-lbl">${rankNum}位：${nameNode}</span>
                     <span class="leader-placement-machine-lbl">（${escapeHtml(pl.machine)}）</span>
                   </div>
                 </div>
