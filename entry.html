@@ -25,12 +25,12 @@
       min-height: 100vh;
       padding: 14px 12px 48px;
     }
-    .wrap { max-width: 620px; margin: 0 auto; }
+    .wrap { max-width: 640px; margin: 0 auto; }
     .hero-card {
       background: linear-gradient(135deg, #065f46 0%, #059669 55%, #0d9488 100%);
       color: #ffffff;
-      border-radius: 20px;
-      padding: 20px 18px 18px;
+      border-radius: 22px;
+      padding: 18px 18px 18px;
       box-shadow: 0 14px 30px rgba(6, 95, 70, 0.24);
       margin-bottom: 16px;
     }
@@ -49,16 +49,18 @@
     .form-card {
       background: var(--card-bg);
       border: 1.5px solid var(--border);
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 20px 18px;
       box-shadow: var(--shadow);
     }
+
+    /* 訂正ボックス */
     .edit-box {
-      background: #eff6ff;
+      background: linear-gradient(145deg, #eff6ff 0%, #f8fafc 100%);
       border: 1.5px solid #93c5fd;
-      border-radius: 14px;
-      padding: 12px 14px;
-      margin-bottom: 18px;
+      border-radius: 16px;
+      padding: 13px 14px;
+      margin-bottom: 20px;
     }
     .edit-box-title {
       font-size: 0.86rem;
@@ -69,11 +71,77 @@
       align-items: center;
       gap: 6px;
     }
+    .edit-div-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+    @media (max-width: 480px) {
+      .edit-div-tabs { grid-template-columns: repeat(3, 1fr); }
+    }
+    .edit-div-tab {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      background: #ffffff;
+      color: #1e3a8a;
+      border: 1.5px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 7px 4px 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    }
+    .edit-div-tab:hover {
+      background: #eff6ff;
+      border-color: #60a5fa;
+      transform: translateY(-1px);
+    }
+    .edit-div-tab.active {
+      background: linear-gradient(155deg, #eff6ff 0%, #dbeafe 100%);
+      color: #1e3a8a;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.22), 0 4px 10px rgba(37, 99, 235, 0.16);
+    }
+    .edit-div-tab.active::after {
+      content: "✓";
+      position: absolute;
+      top: 4px;
+      right: 5px;
+      width: 15px;
+      height: 15px;
+      border-radius: 999px;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 0.62rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .edit-div-tab-icon {
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .edit-div-tab-icon svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
     .edit-row {
       display: flex;
       gap: 8px;
       align-items: center;
-      margin-top: 8px;
+      margin-top: 9px;
     }
     .edit-row input[type="text"] {
       flex: 1 1 auto;
@@ -94,27 +162,272 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+    .edit-preview-pill {
+      display: none;
+      margin-top: 8px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-size: 0.8rem;
+      font-weight: 900;
     }
-    @media (max-width: 540px) { .grid-3 { grid-template-columns: 1fr; } }
-    .field { margin-bottom: 16px; }
+    .edit-preview-pill.show { display: block; }
+    .edit-preview-pill.warn {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .field { margin-bottom: 18px; }
     .field-label {
       display: flex; align-items: center; gap: 6px;
-      font-size: 0.9rem; font-weight: 900; margin-bottom: 6px;
+      font-size: 0.92rem; font-weight: 900; margin-bottom: 8px;
+      color: var(--text-main);
     }
     .req-badge { background: #fee2e2; color: #b91c1c; font-size: 0.68rem; font-weight: 900; padding: 1px 7px; border-radius: 999px; }
     .opt-badge { background: #f1f5f9; color: #475569; font-size: 0.68rem; font-weight: 800; padding: 1px 7px; border-radius: 999px; }
-    input[type="text"], select, textarea {
+
+    /* ===== オシャレなビジュアル選択タブ（所属団：ロゴカード） ===== */
+    .dan-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+    }
+    @media (max-width: 440px) {
+      .dan-picker-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    }
+    .dan-tile {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 8px 10px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #ffffff 0%, #fafaf9 100%);
+      border: 1.5px solid #e2e8f0;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--text-main);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+    .dan-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--tile-accent, #059669);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.09);
+    }
+    .dan-tile:active {
+      transform: scale(0.98);
+    }
+    .dan-tile.active {
+      background: linear-gradient(160deg, var(--tile-tint, #ecfdf5) 0%, #ffffff 72%);
+      border: 2px solid var(--tile-accent, #059669);
+      box-shadow: 0 0 0 3px var(--tile-ring, rgba(5, 150, 105, 0.18)), 0 8px 18px rgba(15, 23, 42, 0.10);
+      transform: translateY(-1px);
+    }
+    .dan-tile.active::after {
+      content: "✓";
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--tile-accent, #059669);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.2);
+    }
+    .dan-logo-frame {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1.5px solid rgba(148, 163, 184, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+    .dan-tile.active .dan-logo-frame {
+      border-color: var(--tile-accent, #059669);
+    }
+    .dan-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transform: scale(var(--logo-scale, 1));
+    }
+    .dan-logo-fallback {
+      display: none;
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+    .dan-tile-name {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.2;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    /* ===== オシャレなビジュアル選択タブ（部門：イラストカード） ===== */
+    .div-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 520px) {
+      .div-picker-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    }
+    .div-tile {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 6px 9px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #ffffff 0%, #fafaf9 100%);
+      border: 1.5px solid #e2e8f0;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--text-main);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+    .div-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--div-accent, #059669);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.09);
+    }
+    .div-tile:active {
+      transform: scale(0.98);
+    }
+    .div-tile.active {
+      background: linear-gradient(160deg, var(--div-tint, #ecfdf5) 0%, #ffffff 74%);
+      border: 2px solid var(--div-accent, #059669);
+      box-shadow: 0 0 0 3px var(--div-ring, rgba(5, 150, 105, 0.18)), 0 8px 18px rgba(15, 23, 42, 0.10);
+      transform: translateY(-1px);
+    }
+    .div-tile.active::after {
+      content: "✓";
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--div-accent, #059669);
+      color: #ffffff;
+      font-size: 0.68rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.2);
+    }
+    .div-illust-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 999px;
+      background: var(--div-tint, #f8fafc);
+      border: 1.5px solid rgba(148, 163, 184, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .div-tile.active .div-illust-circle {
+      border-color: var(--div-accent, #059669);
+      transform: scale(1.06);
+    }
+    .div-illust-circle svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .div-tile-name {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    /* 組・性別用のすっきりピル型選択タブ */
+    .pill-picker-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill-choice {
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      color: #334155;
+      font-size: 0.86rem;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .pill-choice:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+    .pill-choice.active {
+      background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+      border-color: #047857;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(5, 150, 105, 0.24);
+    }
+    .pill-choice.gender-boy.active {
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      border-color: #1d4ed8;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.24);
+    }
+    .pill-choice.gender-girl.active {
+      background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+      border-color: #be185d;
+      box-shadow: 0 3px 10px rgba(219, 39, 119, 0.24);
+    }
+
+    input[type="text"], textarea {
       width: 100%; padding: 12px 13px; border: 1.5px solid #cbd5e1;
       border-radius: 12px; font-size: 1rem; font-family: inherit; background: #f8fafc; color: var(--text-main);
     }
-    input[type="text"]:focus, select:focus, textarea:focus {
+    input[type="text"]:focus, textarea:focus {
       outline: none; border-color: var(--accent); background: #fff; box-shadow: 0 0 0 3px rgba(5,150,105,0.14);
     }
     textarea { min-height: 92px; resize: vertical; }
+    .name-privacy-note {
+      margin-top: 7px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: #fffbeb;
+      border: 1.5px solid #fcd34d;
+      color: #92400e;
+      font-size: 0.79rem;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+    .name-privacy-note strong {
+      color: #78350f;
+      font-weight: 900;
+    }
     .hint { font-size: 0.76rem; color: var(--text-muted); margin-top: 4px; }
     .photo-box { border: 2px dashed #6ee7b7; border-radius: 16px; background: #f0fdf4; padding: 14px; text-align: center; }
     .photo-advice {
@@ -204,7 +517,7 @@
       </div>
       <div class="hero-badge">🏎 2027 奈良パインウッドダービー</div>
       <h1 class="hero-title">エントリー＆マシン写真登録</h1>
-      <p class="hero-sub">所属団・部門・組を選んで登録できます。送信時に車番が発行されます。</p>
+      <p class="hero-sub">所属団ロゴや部門イラストをタップしてかんたん登録！送信時に車番が発行されます。</p>
     </header>
 
     <main class="form-card">
@@ -212,33 +525,41 @@
         <div class="edit-box">
           <div class="edit-box-title">✏️ 登録内容の訂正・写真差し替え（車番をお持ちの方のみ）</div>
           <div class="hint" style="margin-top:0; color:#1e3a8a;">
-            ※<strong>はじめて登録する方は空欄のまま</strong>下へ進んでください。<br />
-            ※発行された車番を入力して送信すると、新しい車番は発行されず、その車番の内容が上書き訂正されます（写真を未選択のまま送信すると元の写真を維持します）。
+            ※<strong>はじめて登録する方は未選択・空欄のまま</strong>下へ進んでください。<br />
+            ※部門イラストを選び、番号（全角・半角どちらでもOK）を入力して送信すると、その車番の内容が上書き訂正されます（写真を未選択のまま送信すると元の写真を維持します）。
           </div>
+          <div class="edit-div-tabs" id="editDivTabs" role="group" aria-label="訂正用 部門選択"></div>
           <div class="edit-row">
-            <input type="text" id="editCarNo" placeholder="訂正時のみ入力（例：ビーバー001）" />
+            <input type="text" id="editCarNum" inputmode="numeric" placeholder="数字番号を入力（例：2 や 002／全角もOK）" />
             <button type="button" class="btn-clear-edit" onclick="clearEditCarNo()">クリア</button>
           </div>
+          <div id="editPreviewPill" class="edit-preview-pill"></div>
         </div>
 
-        <div class="grid-3">
-          <div class="field">
-            <label class="field-label" for="dan">所属団 <span class="req-badge">必須</span></label>
-            <select id="dan" required></select>
-          </div>
-          <div class="field">
-            <label class="field-label" for="division">部門 <span class="req-badge">必須</span></label>
-            <select id="division" required></select>
-          </div>
-          <div class="field">
-            <label class="field-label" for="kumi">組 <span class="opt-badge">任意</span></label>
-            <select id="kumi"></select>
-          </div>
+        <div class="field">
+          <label class="field-label">所属団（ロゴをタップ） <span class="req-badge">必須</span></label>
+          <div class="dan-picker-grid" id="danPickerGrid" role="group" aria-label="所属団選択"></div>
+          <input type="hidden" id="dan" value="" />
+        </div>
+
+        <div class="field">
+          <label class="field-label">部門（イラストをタップ） <span class="req-badge">必須</span></label>
+          <div class="div-picker-grid" id="divisionPickerGrid" role="group" aria-label="部門選択"></div>
+          <input type="hidden" id="division" value="" />
+        </div>
+
+        <div class="field">
+          <label class="field-label">組 <span class="opt-badge">任意</span></label>
+          <div class="pill-picker-row" id="kumiPickerRow" role="group" aria-label="組選択"></div>
+          <input type="hidden" id="kumi" value="無し" />
         </div>
 
         <div class="field">
           <label class="field-label" for="name">スカウト名／指導者名 <span class="req-badge">必須</span></label>
-          <input type="text" id="name" placeholder="例：ゆうま" required />
+          <input type="text" id="name" placeholder="例：ゆうま（下の名前・かな入力）" required />
+          <div class="name-privacy-note">
+            ⚠️ <strong>個人情報保護のお願い</strong>：ご入力いただいたお名前は、大会当日の速報ボードや会場スクリーンに表示されます。スカウトは個人特定を避けるため、<strong>下の名前のみ（ひらがな・カタカナ）</strong>でのご登録をお願いいたします（例：ゆうま）。送信をもって表示にご了承いただいたものといたします。
+          </div>
         </div>
 
         <div class="field">
@@ -247,13 +568,9 @@
         </div>
 
         <div class="field">
-          <label class="field-label" for="gender">性別 <span class="opt-badge">任意</span></label>
-          <select id="gender">
-            <option value="">-- 選択しない --</option>
-            <option value="男">男</option>
-            <option value="女">女</option>
-            <option value="その他">その他</option>
-          </select>
+          <label class="field-label">性別 <span class="opt-badge">任意</span></label>
+          <div class="pill-picker-row" id="genderPickerRow" role="group" aria-label="性別選択"></div>
+          <input type="hidden" id="gender" value="" />
         </div>
 
         <div class="field">
@@ -291,7 +608,7 @@
           <div class="issued-label" id="issuedLabel">🎫 発行された車番（控え）</div>
           <div class="issued-carno" id="issuedCarNoText">---</div>
           <div class="issued-note">
-            あとから名前・コメント・写真を訂正したい場合は、フォーム上部の「訂正用車番」にこの番号を入力して再送信してください。<br />
+            あとから名前・コメント・写真を訂正したい場合は、フォーム上部の「訂正用タブ」で部門と番号を選んで再送信してください。<br />
             ※スクリーンショットやメモで控えておくと安心です。
           </div>
           <div class="issued-actions">
@@ -306,25 +623,237 @@
   <script>
     const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwhDZfC5r4JDe__rIL6nWTu-IZG6wCbCP8U3hBf0bmWS5VFochmGgAcS9p8Mv3a6MhU/exec";
 
-    const MASTER_OPTIONS = {
-      danList: ["磯城1団", "橿原5団", "橿原1団", "大和高田2団", "生駒2団", "奈良4団"],
-      divisionList: ["ビーバー", "うさぎ", "しか", "くま", "指導者"],
-      kumiList: ["無し", "1組", "2組", "3組"]
-    };
+    const DAN_ITEMS = [
+      { name: "磯城1団",     logo: "./2logo.png", accent: "#10b981", tint: "#ecfdf5", ring: "rgba(16,185,129,0.20)", scale: 1.00 },
+      { name: "橿原5団",     logo: "./5logo.png", accent: "#84cc16", tint: "#f7fee7", ring: "rgba(132,204,22,0.22)", scale: 1.00 },
+      { name: "橿原1団",     logo: "./3logo.png", accent: "#3b82f6", tint: "#eff6ff", ring: "rgba(59,130,246,0.20)", scale: 1.00 },
+      { name: "大和高田2団", logo: "./6logo.png", accent: "#047857", tint: "#d1fae5", ring: "rgba(4,120,87,0.20)",   scale: 0.91 },
+      { name: "生駒2団",     logo: "./4logo.png", accent: "#f97316", tint: "#fff7ed", ring: "rgba(249,115,22,0.20)", scale: 1.00 },
+      { name: "奈良4団",     logo: "./7logo.png", accent: "#ef4444", tint: "#fef2f2", ring: "rgba(239,68,68,0.20)",  scale: 0.91 }
+    ];
 
-    function populateSelect(id, items, placeholder, required) {
-      const el = document.getElementById(id);
-      el.innerHTML = `<option value="">${placeholder}</option>` +
-        items.map(v => `<option value="${v}">${v}</option>`).join("");
-      if (required) el.required = true;
-    }
+    const DIVISION_ITEMS = [
+      {
+        name: "ビーバー",
+        accent: "#0ea5e9",
+        tint: "#e0f2fe",
+        ring: "rgba(14,165,233,0.22)",
+        svg: `<svg viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="17" cy="20" r="7" fill="#92400e"/>
+          <circle cx="47" cy="20" r="7" fill="#92400e"/>
+          <circle cx="17" cy="20" r="3.5" fill="#fed7aa"/>
+          <circle cx="47" cy="20" r="3.5" fill="#fed7aa"/>
+          <ellipse cx="32" cy="35" rx="20" ry="18" fill="#b45309"/>
+          <ellipse cx="32" cy="40" rx="12" ry="9" fill="#fef3c7"/>
+          <circle cx="24" cy="31" r="3" fill="#1e293b"/>
+          <circle cx="40" cy="31" r="3" fill="#1e293b"/>
+          <circle cx="25" cy="30" r="1" fill="#ffffff"/>
+          <circle cx="41" cy="30" r="1" fill="#ffffff"/>
+          <ellipse cx="32" cy="36" rx="4.5" ry="3.2" fill="#451a03"/>
+          <rect x="27.5" y="40" width="4" height="6" rx="1.2" fill="#ffffff" stroke="#d97706" stroke-width="1"/>
+          <rect x="32.5" y="40" width="4" height="6" rx="1.2" fill="#ffffff" stroke="#d97706" stroke-width="1"/>
+        </svg>`
+      },
+      {
+        name: "うさぎ",
+        accent: "#ec4899",
+        tint: "#fce7f3",
+        ring: "rgba(236,72,153,0.22)",
+        svg: `<svg viewBox="0 0 64 64" aria-hidden="true">
+          <ellipse cx="23" cy="17" rx="5.5" ry="14" transform="rotate(-8 23 17)" fill="#ffffff" stroke="#f472b6" stroke-width="2"/>
+          <ellipse cx="41" cy="17" rx="5.5" ry="14" transform="rotate(8 41 17)" fill="#ffffff" stroke="#f472b6" stroke-width="2"/>
+          <ellipse cx="23" cy="18" rx="2.6" ry="9" transform="rotate(-8 23 18)" fill="#fbcfe8"/>
+          <ellipse cx="41" cy="18" rx="2.6" ry="9" transform="rotate(8 41 18)" fill="#fbcfe8"/>
+          <circle cx="32" cy="39" r="17" fill="#ffffff" stroke="#f472b6" stroke-width="2"/>
+          <circle cx="25" cy="36" r="2.8" fill="#1e293b"/>
+          <circle cx="39" cy="36" r="2.8" fill="#1e293b"/>
+          <circle cx="25.8" cy="35" r="0.9" fill="#ffffff"/>
+          <circle cx="39.8" cy="35" r="0.9" fill="#ffffff"/>
+          <ellipse cx="20" cy="41" rx="3.2" ry="2" fill="#fbcfe8"/>
+          <ellipse cx="44" cy="41" rx="3.2" ry="2" fill="#fbcfe8"/>
+          <polygon points="32,42 29,39 35,39" fill="#ec4899"/>
+          <path d="M29 44 Q32 47 35 44" fill="none" stroke="#be185d" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        name: "しか",
+        accent: "#f59e0b",
+        tint: "#fef3c7",
+        ring: "rgba(245,158,11,0.24)",
+        svg: `<svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M22 20 L18 8 M18 13 L13 11 M20 15 L23 10" stroke="#92400e" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M42 20 L46 8 M46 13 L51 11 M44 15 L41 10" stroke="#92400e" stroke-width="2.8" stroke-linecap="round"/>
+          <ellipse cx="15" cy="26" rx="6" ry="3.5" transform="rotate(-20 15 26)" fill="#d97706"/>
+          <ellipse cx="49" cy="26" rx="6" ry="3.5" transform="rotate(20 49 26)" fill="#d97706"/>
+          <ellipse cx="32" cy="38" rx="17" ry="16" fill="#d97706"/>
+          <circle cx="25" cy="28" r="2" fill="#fef3c7"/>
+          <circle cx="32" cy="26" r="2.2" fill="#fef3c7"/>
+          <circle cx="39" cy="28" r="2" fill="#fef3c7"/>
+          <ellipse cx="32" cy="44" rx="9" ry="7" fill="#fef3c7"/>
+          <circle cx="24.5" cy="35" r="2.8" fill="#1e293b"/>
+          <circle cx="39.5" cy="35" r="2.8" fill="#1e293b"/>
+          <ellipse cx="32" cy="41.5" rx="4" ry="2.8" fill="#451a03"/>
+        </svg>`
+      },
+      {
+        name: "くま",
+        accent: "#8b5cf6",
+        tint: "#ede9fe",
+        ring: "rgba(139,92,246,0.22)",
+        svg: `<svg viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="17" cy="19" r="7.5" fill="#78350f"/>
+          <circle cx="47" cy="19" r="7.5" fill="#78350f"/>
+          <circle cx="17" cy="19" r="3.8" fill="#d6a574"/>
+          <circle cx="47" cy="19" r="3.8" fill="#d6a574"/>
+          <circle cx="32" cy="37" r="19" fill="#78350f"/>
+          <ellipse cx="32" cy="42" rx="10.5" ry="8" fill="#fde68a"/>
+          <circle cx="24" cy="33" r="2.9" fill="#0f172a"/>
+          <circle cx="40" cy="33" r="2.9" fill="#0f172a"/>
+          <circle cx="24.8" cy="32" r="0.9" fill="#ffffff"/>
+          <circle cx="40.8" cy="32" r="0.9" fill="#ffffff"/>
+          <ellipse cx="32" cy="39" rx="4.5" ry="3.2" fill="#1e293b"/>
+          <path d="M28.5 44 Q32 47 35.5 44" fill="none" stroke="#451a03" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        name: "指導者",
+        accent: "#10b981",
+        tint: "#d1fae5",
+        ring: "rgba(16,185,129,0.22)",
+        svg: `<svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M12 31 C12 18 21 12 32 12 C43 12 52 18 52 31 Z" fill="#047857"/>
+          <rect x="10" y="29" width="44" height="5" rx="2.5" fill="#064e3b"/>
+          <path d="M46 29 L58 32 L55 36 L44 34 Z" fill="#065f46"/>
+          <circle cx="32" cy="21" r="4" fill="#fde047"/>
+          <circle cx="32" cy="42" r="13" fill="#fed7aa"/>
+          <circle cx="27" cy="41" r="2.2" fill="#1e293b"/>
+          <circle cx="37" cy="41" r="2.2" fill="#1e293b"/>
+          <path d="M27 47 Q32 51 37 47" fill="none" stroke="#9a3412" stroke-width="2" stroke-linecap="round"/>
+        </svg>`
+      }
+    ];
 
-    populateSelect("dan", MASTER_OPTIONS.danList, "-- 所属団を選択 --", true);
-    populateSelect("division", MASTER_OPTIONS.divisionList, "-- 部門を選択 --", true);
-    populateSelect("kumi", MASTER_OPTIONS.kumiList, "-- 組を選択（任意） --", false);
+    const KUMI_ITEMS = ["無し", "1組", "2組", "3組"];
+    const GENDER_ITEMS = [
+      { value: "", label: "選択しない", cls: "" },
+      { value: "男", label: "男", cls: "gender-boy" },
+      { value: "女", label: "女", cls: "gender-girl" }
+    ];
 
     let compressedPhotoDataUrl = "";
     let lastIssuedCarNo = "";
+    let selectedEditDivision = "";
+    let selectedDan = "";
+    let selectedDivision = "";
+    let selectedKumi = "無し";
+    let selectedGender = "";
+
+    function toHalfWidthDigits(str) {
+      return String(str || "")
+        .replace(/[０-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0))
+        .replace(/[^0-9]/g, "");
+    }
+
+    function renderDanPicker() {
+      const wrap = document.getElementById("danPickerGrid");
+      wrap.innerHTML = DAN_ITEMS.map(item => {
+        const activeCls = selectedDan === item.name ? " active" : "";
+        return `
+          <button type="button" class="dan-tile${activeCls}"
+            style="--tile-accent:${item.accent}; --tile-tint:${item.tint}; --tile-ring:${item.ring}; --logo-scale:${item.scale};"
+            onclick="selectDan('${item.name}')">
+            <span class="dan-logo-frame">
+              <img class="dan-logo-img" src="${item.logo}" alt="${item.name}ロゴ"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+              <span class="dan-logo-fallback">⚜️</span>
+            </span>
+            <span class="dan-tile-name">${item.name}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectDan(name) {
+      selectedDan = name;
+      document.getElementById("dan").value = name;
+      renderDanPicker();
+    }
+
+    function renderDivisionPicker() {
+      const wrap = document.getElementById("divisionPickerGrid");
+      wrap.innerHTML = DIVISION_ITEMS.map(item => {
+        const activeCls = selectedDivision === item.name ? " active" : "";
+        return `
+          <button type="button" class="div-tile${activeCls}"
+            style="--div-accent:${item.accent}; --div-tint:${item.tint}; --div-ring:${item.ring};"
+            onclick="selectDivision('${item.name}')">
+            <span class="div-illust-circle">${item.svg}</span>
+            <span class="div-tile-name">${item.name}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectDivision(name) {
+      selectedDivision = name;
+      document.getElementById("division").value = name;
+      renderDivisionPicker();
+    }
+
+    function renderKumiPicker() {
+      const wrap = document.getElementById("kumiPickerRow");
+      wrap.innerHTML = KUMI_ITEMS.map(k => {
+        const activeCls = selectedKumi === k ? " active" : "";
+        return `<button type="button" class="pill-choice${activeCls}" onclick="selectKumi('${k}')">${k}</button>`;
+      }).join("");
+    }
+
+    function selectKumi(val) {
+      selectedKumi = val;
+      document.getElementById("kumi").value = val;
+      renderKumiPicker();
+    }
+
+    function renderGenderPicker() {
+      const wrap = document.getElementById("genderPickerRow");
+      wrap.innerHTML = GENDER_ITEMS.map(g => {
+        const activeCls = selectedGender === g.value ? " active" : "";
+        return `<button type="button" class="pill-choice ${g.cls}${activeCls}" onclick="selectGender('${g.value}')">${g.label}</button>`;
+      }).join("");
+    }
+
+    function selectGender(val) {
+      selectedGender = val;
+      document.getElementById("gender").value = val;
+      renderGenderPicker();
+    }
+
+    function renderEditDivisionTabs() {
+      const wrap = document.getElementById("editDivTabs");
+      wrap.innerHTML = DIVISION_ITEMS.map(item => {
+        const activeCls = selectedEditDivision === item.name ? " active" : "";
+        return `
+          <button type="button" class="edit-div-tab${activeCls}" onclick="toggleEditDivision('${item.name}')">
+            <span class="edit-div-tab-icon">${item.svg}</span>
+            <span>${item.name}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function toggleEditDivision(div) {
+      selectedEditDivision = (selectedEditDivision === div) ? "" : div;
+      renderEditDivisionTabs();
+      updateSubmitModeUI();
+    }
+
+    function getResolvedEditCarNo() {
+      const digits = toHalfWidthDigits(document.getElementById("editCarNum").value);
+      if (!selectedEditDivision || !digits) return "";
+      const numInt = parseInt(digits, 10);
+      if (isNaN(numInt) || numInt <= 0) return "";
+      return `${selectedEditDivision}${String(numInt).padStart(3, "0")}`;
+    }
 
     function setStatus(type, msg) {
       const box = document.getElementById("statusBox");
@@ -333,23 +862,62 @@
     }
 
     function updateSubmitModeUI() {
-      const editVal = document.getElementById("editCarNo").value.trim();
+      const digits = toHalfWidthDigits(document.getElementById("editCarNum").value);
+      const resolved = getResolvedEditCarNo();
       const btn = document.getElementById("submitBtn");
-      if (editVal) {
-        btn.textContent = `🔄 車番「${editVal}」の内容を上書き訂正する`;
+      const pill = document.getElementById("editPreviewPill");
+
+      if (resolved) {
+        btn.textContent = `🔄 車番「${resolved}」の内容を上書き訂正する`;
         btn.classList.add("is-update");
+        pill.textContent = `🔄 上書き訂正の対象車番：${resolved}`;
+        pill.className = "edit-preview-pill show";
+      } else if (selectedEditDivision && !digits) {
+        btn.textContent = "🏁 この内容でエントリーを送信する";
+        btn.classList.remove("is-update");
+        pill.textContent = `⚠️ 「${selectedEditDivision}」が選択中です。数字番号も入力してください（新規登録の場合は「クリア」を押してください）。`;
+        pill.className = "edit-preview-pill show warn";
+      } else if (!selectedEditDivision && digits) {
+        btn.textContent = "🏁 この内容でエントリーを送信する";
+        btn.classList.remove("is-update");
+        pill.textContent = `⚠️ 番号「${digits}」が入力中です。上の部門イラストも選択してください。`;
+        pill.className = "edit-preview-pill show warn";
       } else {
         btn.textContent = "🏁 この内容でエントリーを送信する";
         btn.classList.remove("is-update");
+        pill.className = "edit-preview-pill";
+        pill.textContent = "";
       }
     }
 
     function clearEditCarNo() {
-      document.getElementById("editCarNo").value = "";
+      selectedEditDivision = "";
+      document.getElementById("editCarNum").value = "";
+      renderEditDivisionTabs();
       updateSubmitModeUI();
     }
 
-    document.getElementById("editCarNo").addEventListener("input", updateSubmitModeUI);
+    function resetAllPickers() {
+      selectedDan = "";
+      selectedDivision = "";
+      selectedKumi = "無し";
+      selectedGender = "";
+      document.getElementById("dan").value = "";
+      document.getElementById("division").value = "";
+      document.getElementById("kumi").value = "無し";
+      document.getElementById("gender").value = "";
+      renderDanPicker();
+      renderDivisionPicker();
+      renderKumiPicker();
+      renderGenderPicker();
+    }
+
+    document.getElementById("editCarNum").addEventListener("input", updateSubmitModeUI);
+    renderEditDivisionTabs();
+    renderDanPicker();
+    renderDivisionPicker();
+    renderKumiPicker();
+    renderGenderPicker();
 
     function showIssuedCarNo(carNo, isUpdate) {
       if (!carNo) return;
@@ -373,7 +941,11 @@
 
     function applyIssuedCarNoToEdit() {
       if (!lastIssuedCarNo) return;
-      document.getElementById("editCarNo").value = lastIssuedCarNo;
+      const matched = DIVISION_ITEMS.find(d => lastIssuedCarNo.startsWith(d.name));
+      const digits = toHalfWidthDigits(lastIssuedCarNo);
+      selectedEditDivision = matched ? matched.name : "";
+      document.getElementById("editCarNum").value = digits;
+      renderEditDivisionTabs();
       updateSubmitModeUI();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -443,7 +1015,13 @@
 
     document.getElementById("entryForm").addEventListener("submit", async (ev) => {
       ev.preventDefault();
-      const editCarNo = document.getElementById("editCarNo").value.trim();
+      const rawNum = toHalfWidthDigits(document.getElementById("editCarNum").value);
+      if ((selectedEditDivision && !rawNum) || (!selectedEditDivision && rawNum)) {
+        setStatus("err", "訂正する場合は「部門イラスト」と「数字番号」の両方を入力してください。新規登録の場合は「クリア」を押してください。");
+        return;
+      }
+
+      const editCarNo = getResolvedEditCarNo();
       const isUpdate = Boolean(editCarNo);
       const dan = document.getElementById("dan").value.trim();
       const division = document.getElementById("division").value.trim();
@@ -499,8 +1077,9 @@
             showIssuedCarNo(returnedCarNo, isUpdate);
           }
           document.getElementById("entryForm").reset();
+          resetAllPickers();
+          clearEditCarNo();
           clearSelectedPhoto();
-          updateSubmitModeUI();
         } else {
           setStatus("err", "送信に失敗しました：" + (json && json.error ? json.error : "通信エラー"));
         }
