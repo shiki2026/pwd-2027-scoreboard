@@ -429,6 +429,77 @@
       margin: 0 auto 12px;
     }
 
+  
+    /* 歌詞表示タブパネル＆マイ歌詞エディタ */
+    .btn.lyrics-tab {
+      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+      color: #065f46;
+      border-color: #34d399;
+    }
+    .btn.lyrics-tab.open {
+      background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+      color: #fef08a;
+      border-color: #064e3b;
+    }
+    .song-lyrics-panel {
+      display: none;
+      margin-top: 10px;
+      background: #ffffff;
+      border: 1.5px solid #a7f3d0;
+      border-radius: 14px;
+      padding: 13px 15px;
+      box-shadow: inset 0 2px 6px rgba(6, 95, 70, 0.05);
+    }
+    .song-lyrics-panel.open {
+      display: block;
+    }
+    .song-lyrics-body {
+      font-size: 0.92rem;
+      line-height: 1.85;
+      white-space: pre-line;
+      color: #1e293b;
+      font-weight: 600;
+    }
+    .song-lyrics-notice {
+      font-size: 0.78rem;
+      color: #64748b;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      line-height: 1.55;
+    }
+    .song-lyrics-editor {
+      display: none;
+      margin-top: 10px;
+    }
+    .song-lyrics-editor.open {
+      display: block;
+    }
+    .song-lyrics-textarea {
+      width: 100%;
+      min-height: 140px;
+      padding: 10px 12px;
+      border: 1.5px solid #6ee7b7;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: #1e293b;
+      resize: vertical;
+    }
+    .song-lyrics-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed #d1fae5;
+    }
+
   </style>
 </head>
 <body>
@@ -1690,6 +1761,98 @@
       filterSongs();
     }
 
+    const BUILTIN_LYRICS = {
+      kimigayo: `君が代は
+千代に八千代に
+さざれ石の
+いわおとなりて
+こけのむすまで`,
+      renmei: `（一）
+花はかおるよ そよ風ふけば
+鳥もさえずる ほがらかに
+われら日本の ボーイスカウト
+いざや進まん 高らかに
+
+（二）
+空は晴れたり 朝日はのぼる
+山もかがやく みどり色
+われら日本の ボーイスカウト
+いざや励まん 健やかに
+
+（三）
+ちかいとおきて 心にきざみ
+人のためにも つくしつつ
+われら日本の ボーイスカウト
+いざや歩まん まっすぐに`,
+      mayim: `【掛け声・コール】
+マイム マイム マイム マイム
+マイム ベッサッソン
+マイム マイム マイム マイム
+マイム ベッサッソン
+
+ハイ！ ハイ！ ハイ！ ハイ！
+マイム マイム マイム マイム
+マイム ベッサッソン
+
+※手をつないで大きな輪になり、右へステップ→中央へ前進・後退を繰り返します。`
+    };
+
+    const LYRICS_STORAGE_PREFIX = 'scout_park_lyrics_v1_';
+
+    function getSongLyrics(key) {
+      try {
+        const saved = localStorage.getItem(LYRICS_STORAGE_PREFIX + key);
+        if (saved && saved.trim()) return { text: saved, isCustom: true };
+      } catch (e) {}
+      if (BUILTIN_LYRICS[key]) return { text: BUILTIN_LYRICS[key], isCustom: false };
+      return { text: '', isCustom: false };
+    }
+
+    function escapeHtmlText(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function toggleLyricsPanel(key) {
+      const panel = document.getElementById('lyrics-panel-' + key);
+      const btn = document.getElementById('lyrics-btn-' + key);
+      if (!panel) return;
+      const isOpen = panel.classList.toggle('open');
+      if (btn) {
+        btn.classList.toggle('open', isOpen);
+        btn.textContent = isOpen ? '📖 歌詞を閉じる' : '📖 歌詞を表示';
+      }
+    }
+
+    function toggleLyricsEditor(key) {
+      const ed = document.getElementById('lyrics-editor-' + key);
+      if (!ed) return;
+      ed.classList.toggle('open');
+    }
+
+    function saveCustomLyrics(key) {
+      const ta = document.getElementById('lyrics-ta-' + key);
+      if (!ta) return;
+      const val = ta.value.trim();
+      try {
+        if (val) {
+          localStorage.setItem(LYRICS_STORAGE_PREFIX + key, val);
+        } else {
+          localStorage.removeItem(LYRICS_STORAGE_PREFIX + key);
+        }
+      } catch (e) {}
+      filterSongs();
+      const panel = document.getElementById('lyrics-panel-' + key);
+      const btn = document.getElementById('lyrics-btn-' + key);
+      if (panel) panel.classList.add('open');
+      if (btn) {
+        btn.classList.add('open');
+        btn.textContent = '📖 歌詞を閉じる';
+      }
+    }
+
     function filterSongs() {
       const q = (document.getElementById('songSearchInput')?.value || '').trim().toLowerCase();
       const filtered = SONG_CATALOG.filter(s => {
@@ -1711,7 +1874,16 @@
               `<button type="button" class="btn ${p.cls}" onclick="loadSongPlayer('${s.key}', '${p.id}', '${s.title} ${p.label}')">${p.label}</button>`
             ).join('')
           : `<a class="btn amber" href="https://www.youtube.com/results?search_query=${encodeURIComponent(s.youtubeSearch || s.title)}" target="_blank" rel="noopener noreferrer">▶ YouTubeで音源を探す ↗</a>`;
-        const gUrl = 'https://www.google.com/search?q=' + encodeURIComponent(s.searchQuery);
+
+        const lyr = getSongLyrics(s.key);
+        const hasText = Boolean(lyr.text);
+        const bodyHtml = hasText
+          ? `<div class="song-lyrics-body">${escapeHtmlText(lyr.text)}</div>`
+          : `<div class="song-lyrics-notice">
+               <strong>※ 著作権保護期間内の楽曲のため、初期状態では歌詞全文を収録していません。</strong><br/>
+               下の「✏️ 歌詞を入力・保存」から手元のスカウト歌集の歌詞を貼り付けて保存すると、次からはこのタブを押すだけで全文が表示されます（この端末に保存されます）。
+             </div>`;
+
         return `
           <div class="song-card">
             <div class="song-head">
@@ -1722,8 +1894,22 @@
             <p style="margin:6px 0 0; font-size:0.86rem; color:#1e293b;">${s.desc}</p>
             <div class="song-controls">
               ${btns}
-              <button type="button" class="btn sub" onclick="closeSongPlayer('${s.key}')">■ 閉じる</button>
-              <a href="${gUrl}" target="_blank" rel="noopener noreferrer" style="font-size:0.78rem; font-weight:800; color:#047857;">📖 歌詞をGoogle検索 ↗</a>
+              <button type="button" class="btn lyrics-tab" id="lyrics-btn-${s.key}" onclick="toggleLyricsPanel('${s.key}')">📖 歌詞を表示</button>
+              <button type="button" class="btn sub" onclick="closeSongPlayer('${s.key}')">■ 動画を閉じる</button>
+            </div>
+            <div id="lyrics-panel-${s.key}" class="song-lyrics-panel">
+              ${bodyHtml}
+              <div class="song-lyrics-tools">
+                <span style="font-size:0.74rem; color:#64748b; font-weight:700;">${lyr.isCustom ? '✅ この端末に保存済みの歌詞を表示中' : (hasText ? '📜 収録済みの歌詞を表示中' : '📝 マイ歌詞を登録できます')}</span>
+                <button type="button" class="btn sub" style="padding:5px 10px; font-size:0.76rem;" onclick="toggleLyricsEditor('${s.key}')">✏️ 歌詞を入力・編集</button>
+              </div>
+              <div id="lyrics-editor-${s.key}" class="song-lyrics-editor">
+                <textarea id="lyrics-ta-${s.key}" class="song-lyrics-textarea" placeholder="ここに歌詞を貼り付けて「保存」を押すと、タブ内に全文表示されます…">${escapeHtmlText(lyr.text)}</textarea>
+                <div style="display:flex; gap:8px; margin-top:8px;">
+                  <button type="button" class="btn" style="padding:6px 12px; font-size:0.8rem;" onclick="saveCustomLyrics('${s.key}')">💾 保存して表示</button>
+                  <button type="button" class="btn sub" style="padding:6px 12px; font-size:0.8rem;" onclick="toggleLyricsEditor('${s.key}')">キャンセル</button>
+                </div>
+              </div>
             </div>
             <div id="player-${s.key}" style="margin-top:10px;"></div>
           </div>`;
