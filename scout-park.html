@@ -404,6 +404,31 @@
     }
     .knot-trivia-item strong { color: #1e3a8a; display: block; margin-bottom: 3px; font-size: 0.88rem; }
 
+  
+    /* アイソメトリックイラスト枠（豆知識・B-Pクイズ共通） */
+    .iso-illust-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fdfbf7;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .iso-illust-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .quiz-illust-wrap {
+      max-width: 380px;
+      margin: 0 auto 12px;
+    }
+
   </style>
 </head>
 <body>
@@ -434,60 +459,70 @@
         <h2 class="section-title">📚 PWD＆ボーイスカウト豆知識（10選） <span class="pill">親子で読める</span></h2>
         <div class="trivia-grid">
             <div class="trivia-item-card parent-appeal">
+              <div class="iso-illust-wrap"><img src="illust/iso-01.jpg.jpeg" alt="月面を歩く宇宙飛行士と着陸船のアイソメトリックイラスト" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
               <span class="trivia-badge">🌙 世界のトップリーダー輩出</span>
               <h3 class="trivia-title">月面を歩いた12人のうち、11人が元ボーイスカウト！</h3>
               <p class="trivia-text">人類で初めて月面に降り立ったアームストロング船長をはじめ、アポロ計画で月を歩いた宇宙飛行士12人のうち<strong>11人</strong>がボーイスカウト経験者です。日本でも宇宙飛行士の<strong>野口聡一さん</strong>、映画監督の<strong>スピルバーグ</strong>（きっかけは「写真」バッジ取得！）、<strong>ビル・ゲイツ</strong>など、世界で活躍するリーダーが多く育っています。</p>
             </div>
 
             <div class="trivia-item-card parent-appeal">
+              <div class="iso-illust-wrap"><img src="illust/iso-02.jpg.jpeg" alt="富士山と輝く富士スカウト章のアイソメトリックイラスト" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
               <span class="trivia-badge">🗻 一生の誇り・進路にも活きる</span>
               <h3 class="trivia-title">最高位「富士スカウト章」は総理大臣官邸・皇室へ表敬！</h3>
               <p class="trivia-text">ボーイスカウトを続けて最高位の<strong>「富士スカウト章」</strong>を取得すると、代表スカウトは<strong>内閣総理大臣官邸や皇室への表敬訪問</strong>に招かれます。計画力・奉仕精神・やり抜く力の証明として、大学の<strong>総合型選抜（旧AO入試）や就職活動</strong>でも高く評価される一生モノの経験になります。</p>
             </div>
 
             <div class="trivia-item-card parent-appeal">
+              <div class="iso-illust-wrap"><img src="illust/iso-03.jpg.jpeg" alt="キャンプ場で地図と木製カーを囲み協力するスカウトたちのアイソメトリックイラスト" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
               <span class="trivia-badge">🧠 AI時代に一番伸びる力</span>
               <h3 class="trivia-title">テストの点数では測れない「非認知能力」が育つ場所</h3>
               <p class="trivia-text">AIが進化するこれからの時代に最も重要と言われるのが、<strong>「自分で考える力」「失敗から立て直す力」「異年齢の仲間と協力する力（非認知能力）」</strong>です。パインウッドダービーのマシン作りや、ボーイ隊以降の「班活動（子どもたちだけでキャンプを計画・実行）」は、まさにその実践の場です。</p>
             </div>
 
             <div class="trivia-item-card parent-appeal">
+              <div class="iso-illust-wrap"><img src="illust/iso-04.jpg.jpeg" alt="ロープ・チーフ・ランタン・コンパスなど防災ギアのアイソメトリックイラスト" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
               <span class="trivia-badge">🛟 いざという時の命を守る力</span>
               <h3 class="trivia-title">電気もガスもない環境で生き抜く「最強の防災教育」</h3>
               <p class="trivia-text">ロープワーク、火おこし、応急手当、地図読み、限られた水での調理など、スカウト活動で楽しく身につける技術は、そのまま<strong>災害時のサバイバルスキル</strong>になります。首に巻くチーフも応急時には<strong>三角巾</strong>として活用でき、自分と家族を守れる頼もしさが育ちます。</p>
             </div>
 
             <div class="trivia-item-card parent-appeal">
+              <div class="iso-illust-wrap"><img src="illust/iso-05.jpg.jpeg" alt="地球儀と世界各国のテントが並ぶ世界ジャンボリーのアイソメトリックイラスト" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
               <span class="trivia-badge">🌐 地球規模のネットワーク</span>
               <h3 class="trivia-title">世界176の国と地域がつながる「世界最大級の国際青少年キャンプ」</h3>
               <p class="trivia-text">世界スカウト機構（WOSM）の公式資料によると、ボーイスカウトは<strong>世界176の国と地域</strong>に加盟連盟をもち、<strong>6,000万人以上の青少年とボランティア</strong>が活動する世界最大級の青少年教育運動です。4年に一度開かれる<strong>世界スカウトジャンボリー</strong>（次回・第26回は2027年夏にポーランド・グダニスク開催、テーマ「Bravely」）は、150を超える国と地域から数万人が集う<strong>世界最大級の国際青少年キャンプのひとつ</strong>として知られています。</p>
             </div>
 
             <div class="trivia-item-card">
+              <div class="iso-illust-wrap"><img src="illust/iso-06.jpg.jpeg" alt="木製パインウッドカーを削って工作する作業台のアイソメトリックイラスト" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
               <span class="trivia-badge">🏎️ パインウッドダービーの誕生</span>
               <h3 class="trivia-title">1953年、お父さんの愛情から生まれた！</h3>
               <p class="trivia-text">パインウッドダービーは<strong>1953年</strong>、アメリカ・カリフォルニア州のカブ隊長<strong>ドン・マーフィーさん</strong>が考案しました。当時10歳の息子さんが年齢制限で大型レースに出られず落ち込む姿を見て、「小さな子どもでも安全に、おうちの人と一緒に木から削って走らせられるレースを作ろう！」と思いついたのが始まりです。</p>
             </div>
 
             <div class="trivia-item-card">
+              <div class="iso-illust-wrap"><img src="illust/iso-07.jpg.jpeg" alt="坂道コースを駆け下りる木製パインウッドカーのアイソメトリックイラスト" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
               <span class="trivia-badge">⚡ 速さの科学</span>
               <h3 class="trivia-title">エンジンなし！重力と重心バランスの探究</h3>
               <p class="trivia-text">マシンにはモーターも電池も入っていません。動力はスタート台の坂を下る<strong>「重力（位置エネルギー）」</strong>だけ！規定の重さ（約141.7g＝5オンス以内）の中で、<strong>「重心をどこに置くと速く真っ直ぐ走るか？」</strong>を自分の手で試行錯誤することこそ、最高の理科・物理実験になります。</p>
             </div>
 
             <div class="trivia-item-card scout-hist">
+              <div class="iso-illust-wrap"><img src="illust/iso-08.jpg.jpeg" alt="海に浮かぶブラウンシー島のテントとキャンプファイヤーのアイソメトリックイラスト" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
               <span class="trivia-badge">🏕️ ボーイスカウトの原点</span>
               <h3 class="trivia-title">1907年、ブラウンシー島の実験キャンプ！</h3>
               <p class="trivia-text">ボーイスカウト運動は<strong>1907年</strong>、イギリスの<strong>ロバート・ベーデン・パウエル（B-P）卿</strong>によって始まりました。イギリス南部の小さな島<strong>「ブラウンシー島」</strong>に、育った環境の異なる20人の少年を集めて4つの班で実験キャンプを実施。自然の中で助け合い、自ら考え行動する楽しさが世界中へ広がりました。</p>
             </div>
 
             <div class="trivia-item-card scout-hist">
+              <div class="iso-illust-wrap"><img src="illust/iso-09.jpg.jpeg" alt="日本の伝統建築とスカウト旗のアイソメトリックイラスト" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
               <span class="trivia-badge">🇯🇵 日本のスカウトの歴史</span>
               <h3 class="trivia-title">1922年「少年団日本連盟」創立と初代総長・後藤新平</h3>
               <p class="trivia-text"><strong>1922年（大正11年）4月13日</strong>、全国の少年団がまとまって<strong>「少年団日本連盟（現在のボーイスカウト日本連盟）」</strong>が誕生しました。初代総長を務めたのは、東京市長や鉄道院総裁などを歴任し、日本の近代化を支えた政治家・医師の<strong>後藤新平（ごとう しんぺい）</strong>です。</p>
             </div>
 
             <div class="trivia-item-card scout-hist">
+              <div class="iso-illust-wrap"><img src="illust/iso-10.jpg.jpeg" alt="スカウトハット・コンパス・ロープ・握手のアイソメトリックイラスト" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
               <span class="trivia-badge">🤝 スカウトの精神と作法</span>
               <h3 class="trivia-title">「そなえよつねに」と「左手の握手」の深い意味</h3>
               <p class="trivia-text">モットー<strong>「そなえよつねに（Be Prepared）」</strong>は、いつでも人の役に立てるよう心と体を整えておくこと。また、スカウト同士が<strong>左手で握手</strong>するのは、心臓に近い手であり、かつて盾を持つ左手を差し出すことで「武器も盾も下ろして心を開く」という勇気と友情の証なのです。</p>
@@ -1076,8 +1111,12 @@
           }
           return `<button type="button" class="${cls}" ${isDone ? 'disabled' : ''} onclick="answerBpQuiz(${idx}, ${oi})">${opt}</button>`;
         }).join('');
+        const quizIllustMap = ['iso-01.jpg.jpeg','iso-02.jpg.jpeg','iso-03.jpg.jpeg','iso-04.jpg.jpeg','iso-06.jpg.jpeg','iso-07.jpg.jpeg','iso-05.jpg.jpeg','iso-08.jpg.jpeg','iso-09.jpg.jpeg','iso-10.jpg.jpeg'];
+        const qImg = quizIllustMap[idx] || '';
+        const qImgHtml = qImg ? `<div class="iso-illust-wrap quiz-illust-wrap"><img src="illust/${qImg}" alt="第${idx+1}問のイラスト" loading="lazy" onerror="this.parentElement.style.display='none'"></div>` : '';
         return `
           <div class="bp-quiz-card">
+            ${qImgHtml}
             <div class="bp-quiz-qhead">
               <span class="bp-quiz-qnum">第${idx + 1}問</span>
               <span class="bp-quiz-cat">${item.cat}</span>
