@@ -12461,6 +12461,47 @@ body:not(.projector-mode) #tab-history .history-ranks {
   color: #475569 !important;
   margin-top: 4px !important;
 }
+  
+/* 横タブ群：右下イラストをはっきり表示＆説明文を左半分1行に収める */
+.fv-hslide-card.has-mc-art::after {
+  opacity: 0.62 !important;
+  width: 78px !important;
+  height: 78px !important;
+}
+.fv-hslide-card.has-mc-art:hover::after,
+.fv-hslide-card.has-mc-art.is-current-tab::after {
+  opacity: 0.80 !important;
+}
+body:not(.projector-mode) #fvHeroSliderTrack > .fv-hslide-card .fv-hslide-desc {
+  max-width: 56% !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+/* レース履歴バナー見出し：スマホ1行以内に細く・小さく収める */
+body:not(.projector-mode) .podium-banner.banner-mode-history .podium-heading {
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  flex-wrap: nowrap !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  gap: 6px !important;
+}
+body:not(.projector-mode) .podium-banner.banner-mode-history .podium-heading > span:first-child {
+  font-size: 0.76rem !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+body:not(.projector-mode) .podium-banner.banner-mode-history .podium-heading-sub {
+  font-size: 0.62rem !important;
+  font-weight: 600 !important;
+  padding: 2px 6px !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
   </style>
   <script>
     window.__earlySwitchTab = function (tabName) {
@@ -12859,7 +12900,7 @@ body:not(.projector-mode) #tab-history .history-ranks {
                   <span class="fv-hslide-action">再生 ›</span>
                 </div>
                 <div class="fv-hslide-title">ルール解説動画</div>
-                <div class="fv-hslide-desc">レース分岐・刺客・デザイン賞・平均点を紹介</div>
+                <div class="fv-hslide-desc">60秒で解説</div>
               </a>
 
               <a class="fv-hslide-card has-mc-art is-entry" href="./entry.html">
@@ -12868,7 +12909,7 @@ body:not(.projector-mode) #tab-history .history-ranks {
                   <span class="fv-hslide-action">登録 ›</span>
                 </div>
                 <div class="fv-hslide-title">エントリー登録フォーム</div>
-                <div class="fv-hslide-desc">スマホ撮影＆自動圧縮でシート・Driveへ送信</div>
+                <div class="fv-hslide-desc">スマホで登録</div>
               </a>
 
               <button type="button" class="fv-hslide-card has-mc-art is-rule" onclick="openRuleModal(event)">
@@ -12877,7 +12918,7 @@ body:not(.projector-mode) #tab-history .history-ranks {
                   <span class="fv-hslide-action">開く ›</span>
                 </div>
                 <div class="fv-hslide-title">かんたんルール・当日進行</div>
-                <div class="fv-hslide-desc">文字と図解で落ち着いて確認したい方へ</div>
+                <div class="fv-hslide-desc">図解で確認</div>
               </button>
 
               <button type="button" class="fv-hslide-card has-mc-art is-test" id="prelaunchTestGuideBtn" data-prelaunch-only="true" onclick="openTestGuideModal(event)">
@@ -12886,7 +12927,7 @@ body:not(.projector-mode) #tab-history .history-ranks {
                   <span class="fv-hslide-action">体験 ›</span>
                 </div>
                 <div class="fv-hslide-title">仮想シュミレーション</div>
-                <div class="fv-hslide-desc">88台サンプル試走や写真登録の即反映をお試し</div>
+                <div class="fv-hslide-desc">試走をお試し</div>
               </button>
 
               <button type="button" class="fv-hslide-card has-mc-art is-ranking is-current-tab" data-fvtab="ranking" onclick="jumpToMainTab('ranking')">
@@ -12895,7 +12936,7 @@ body:not(.projector-mode) #tab-history .history-ranks {
                   <span class="fv-hslide-action">表示中</span>
                 </div>
                 <div class="fv-hslide-title">スカウト個人ランキング</div>
-                <div class="fv-hslide-desc">全4部門の総合スコア・順位一覧を表示</div>
+                <div class="fv-hslide-desc">順位一覧</div>
               </button>
 
               <button type="button" class="fv-hslide-card has-mc-art is-team" data-fvtab="team" onclick="jumpToMainTab('team')">
@@ -12904,7 +12945,7 @@ body:not(.projector-mode) #tab-history .history-ranks {
                   <span class="fv-hslide-action">見る ›</span>
                 </div>
                 <div class="fv-hslide-title">チーム戦ランキング</div>
-                <div class="fv-hslide-desc">全11チームの平均スコア・内訳を比較</div>
+                <div class="fv-hslide-desc">平均点比較</div>
               </button>
 
               <button type="button" class="fv-hslide-card has-mc-art is-design" data-fvtab="design" onclick="jumpToMainTab('design')">
@@ -12913,7 +12954,7 @@ body:not(.projector-mode) #tab-history .history-ranks {
                   <span class="fv-hslide-action">見る ›</span>
                 </div>
                 <div class="fv-hslide-title">デザイン賞（COOL・CUTE）</div>
-                <div class="fv-hslide-desc">ドット絵アニメで紹介！受賞発表は表彰式で</div>
+                <div class="fv-hslide-desc">表彰式で発表</div>
               </button>
 
               <button type="button" class="fv-hslide-card has-mc-art is-history" data-fvtab="history" onclick="jumpToMainTab('history')">
@@ -12922,7 +12963,7 @@ body:not(.projector-mode) #tab-history .history-ranks {
                   <span class="fv-hslide-action">見る ›</span>
                 </div>
                 <div class="fv-hslide-title">レース結果</div>
-                <div class="fv-hslide-desc">直前レース結果ドーン演出＆全試合履歴</div>
+                <div class="fv-hslide-desc">全試合履歴</div>
               </button>
 
               <button type="button" class="fv-hslide-card has-mc-art is-leader" data-fvtab="leader" onclick="jumpToMainTab('leader')">
@@ -12931,7 +12972,7 @@ body:not(.projector-mode) #tab-history .history-ranks {
                   <span class="fv-hslide-action">見る ›</span>
                 </div>
                 <div class="fv-hslide-title">指導者レース・推しボーナス</div>
-                <div class="fv-hslide-desc">個性派ピクセル指導者キャラ＆試合結果</div>
+                <div class="fv-hslide-desc">試合結果</div>
               </button>
 
               <button type="button" class="fv-hslide-card has-mc-art is-entries" data-fvtab="entries" onclick="jumpToMainTab('entries')">
@@ -12940,7 +12981,7 @@ body:not(.projector-mode) #tab-history .history-ranks {
                   <span class="fv-hslide-action">見る ›</span>
                 </div>
                 <div class="fv-hslide-title">エントリーマシン一覧</div>
-                <div class="fv-hslide-desc">スカウト＆指導者のマシン・詳細</div>
+                <div class="fv-hslide-desc">全マシン詳細</div>
               </button>
 
               <button type="button" class="fv-hslide-card has-mc-art is-announce" data-fvtab="announce" onclick="jumpToMainTab('announce')">
@@ -12948,8 +12989,8 @@ body:not(.projector-mode) #tab-history .history-ranks {
                   <span class="fv-hslide-tag">🎙️ 大会アナウンス</span>
                   <span class="fv-hslide-action">読む ›</span>
                 </div>
-                <div class="fv-hslide-title">大会長挨拶・保護者の皆さまへ</div>
-                <div class="fv-hslide-desc">開催にあたり＆スカウト活動のご案内</div>
+                <div class="fv-hslide-title">大会長・保護者へ</div>
+                <div class="fv-hslide-desc">ご案内</div>
               </button>
 
               <a class="fv-hslide-card has-mc-art is-trivia" href="./scout-park.html">
@@ -12958,7 +12999,7 @@ body:not(.projector-mode) #tab-history .history-ranks {
                   <span class="fv-hslide-action">開く ›</span>
                 </div>
                 <div class="fv-hslide-title">スカウト図鑑＆体験</div>
-                <div class="fv-hslide-desc">豆知識・クイズ・手旗・工作・礼式・歌集</div>
+                <div class="fv-hslide-desc">図鑑・歌集</div>
               </a>
             </div>
             <button type="button" class="fv-hslider-arrow next" id="fvSliderNextBtn" onclick="scrollFvSliderBy(1)" aria-label="右へスクロール">▶</button>
@@ -13011,7 +13052,7 @@ body:not(.projector-mode) #tab-history .history-ranks {
       <div class="proj-control-bar">
         <div class="proj-stage-pills" id="projStagePills">
           <button type="button" class="proj-stage-pill active" data-pview="next" onclick="setProjectorView('next', false)">🚦 次のレース案内</button>
-          <button type="button" class="proj-stage-pill is-result" data-pview="result" onclick="setProjectorView('result', true)">💥 最新結果ドーン！</button>
+          <button type="button" class="proj-stage-pill is-result" data-pview="result" onclick="setProjectorView('result', true)">💥 最新結果</button>
           <button type="button" class="proj-stage-pill is-cheer" data-pview="cheer" onclick="setProjectorView('cheer', false)">💌 応援ステージ</button>
         </div>
         <div class="proj-controls-right">
@@ -13221,9 +13262,7 @@ body:not(.projector-mode) #tab-history .history-ranks {
           <h2 class="card-title">🏎️ エントリー車一覧（スカウト＋指導者）</h2>
           <span class="pill-tag" id="entriesCountBadge">表示 88 台</span>
         </div>
-        <div class="hint" style="margin-top:0; margin-bottom:10px;">
-          名前タブをタップすると、各スカウト・指導者のマシン写真やプロフィール詳細を確認できます。
-        </div>
+
 
         <div class="mc-card-art-strip">
           <img src="illust/illust-entries.png" alt="エントリー一覧イラスト" class="mc-card-art-img" />
@@ -13285,7 +13324,7 @@ body:not(.projector-mode) #tab-history .history-ranks {
         <div class="parents-letter-box">
           <p><strong>スカウト保護者の皆さま、日頃より子どもたちの活動への温かいご理解とご協力をいただき、心よりありがとうございます。</strong></p>
           <p>本日のパインウッドダービーでも、お子さまが木のブロックから工夫を重ね、試行錯誤しながらマシンを仕上げる姿をご覧いただけたことと思います。ボーイスカウト活動が大切にしているのは、結果の速さだけでなく、<strong>「自分で考え、やってみて、仲間と助け合いながらやり抜く力」</strong>です。自然の中での体験や小さな挑戦の積み重ねが、子どもたちの自信や思いやり、困難に向き合うしなやかさを少しずつ育てていきます。</p>
-          <div class="parents-highlight-box"><div class="retro70s-announce-row"><img src="illust/retro70s-14.png" alt="スカウトキャンプ" class="retro70s-announce-img" onerror="this.style.display='none';" /><div style="flex:1 1 auto; min-width:0;">
+          <div class="parents-highlight-box"><div style="margin-bottom:8px; text-align:center;"><img src="illust/retro70s-14.png" alt="スカウトキャンプ" class="retro70s-announce-img" style="display:inline-block;" onerror="this.style.display='none';" /></div><div><div style="width:100%;">
             <div class="parents-highlight-title">🌱 保護者のみなさまが指導者として関わる魅力</div>
             <p style="margin-bottom:8px;">「自分に特別なアウトドア技術や知識があるわけではないので……」と不安に思われる方も少なくありません。けれど、子どもたちのそばで一緒に笑い、安全を見守り、「すごいね！」「どうしたらうまくいくかな？」と声をかけるその存在こそが、スカウトたちにとって何より心強い支えになります。</p>
             <p style="margin-bottom:0;">大人にとっても、普段の仕事や家事とはひと味違う自然の空気や、子どもたちのまっすぐな成長に触れる時間は、かけがえのないリフレッシュや学びになります。まずは見学やお手伝い、できる範囲からの一歩でも大歓迎です。ぜひ子どもたちと一緒に、ワクワクする冒険のフィールドへ加わってみませんか？</p>
@@ -19692,10 +19731,7 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
         <div class="fv-entries-stage">
           <div class="fv-entries-copy">
             <span class="fv-entries-kicker">🏁 2027 NARA PINEWOOD DERBY PADDOCK</span>
-            <h2 class="fv-entries-headline">個性あふれる全 ${totalCars} 台のマシンが大集合！</h2>
-            <p class="fv-entries-sub">
-              名前や写真アイコンをタップすると、マシンのこだわりメッセージ・写真・戦績プロフィールが見られます。
-            </p>
+
             <div class="fv-entries-chips">
               <button type="button" class="fv-entry-chip ${entriesSelectedDivision === "" ? "is-active" : ""}" onclick="selectEntriesDivision('')">✨ すべて <strong>${totalCars}台</strong></button>
               ${chipsHtml}
@@ -19711,7 +19747,7 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
     function renderHeroLatestRaceResult(headingEl, podium) {
       if (headingEl) {
         headingEl.innerHTML = `
-          <span>💥 最新結果ドーン！ ｜ LATEST RACE RESULT</span>
+          <span>💥 最新結果 ｜ LATEST RACE RESULT</span>
           <span class="podium-heading-sub">投影モード連動・直前レース速報</span>
         `;
       }
@@ -23447,7 +23483,7 @@ document.addEventListener("DOMContentLoaded", rebuildFvSliderDots);
     ranking:  { kicker: "SPEED RANKING", title: "スカウト個人ランキング",          sub: "全4部門のスピード＆総合スコア",     img: "illust/illust-ranking.png", accent: "#ff5e5b", accent2: "#00b4d8", bg: "#fff6f2" },
     team:     { kicker: "TEAM BATTLE",   title: "チーム戦ランキング",            sub: "全11チームの平均スコア・内訳",      img: "illust/illust-team.png",    accent: "#00a878", accent2: "#ffb703", bg: "#ecfdf5" },
     design:   { kicker: "DESIGN AWARD",  title: "デザイン賞（COOL・CUTE）",      sub: "昼休みにみんなで投票！表彰式で発表😊", img: "illust/illust-design.png", accent: "#ff2e88", accent2: "#00c2d1", bg: "#fdf2f8" },
-    history:  { kicker: "RACE HISTORY",  title: "レース履歴・最新結果ドーン！",  sub: "直前レース結果＆全試合履歴",        img: "illust/illust-history.png", accent: "#ff6b2b", accent2: "#00b4d8", bg: "#fff5eb" },
+    history:  { kicker: "RACE HISTORY",  title: "レース履歴・最新結果",  sub: "直前レース結果＆全試合履歴",        img: "illust/illust-history.png", accent: "#ff6b2b", accent2: "#00b4d8", bg: "#fff5eb" },
     leader:   { kicker: "LEADER RACE",   title: "指導者レース＆推しボーナス",    sub: "個性派指導者の激走＆試合結果",      img: "illust/illust-leader.png",  accent: "#0077b6", accent2: "#80ed99", bg: "#eef8ff" },
     entries:  { kicker: "CAR LINEUP",    title: "エントリーマシン一覧",            sub: "スカウト＆指導者のマシン",    img: "illust/illust-entries.png", accent: "#6c3ce9", accent2: "#ff5e5b", bg: "#f5f3ff" },
     announce: { kicker: "ANNOUNCEMENT",  title: "大会長挨拶・保護者の皆さまへ",  sub: "開催にあたり＆スカウト活動のご案内", img: "illust/illust-announce.png",accent: "#e85d04", accent2: "#00b4d8", bg: "#fff8ee" }

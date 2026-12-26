@@ -500,6 +500,27 @@
       border-top: 1px dashed #d1fae5;
     }
 
+  
+    /* 歌集見出し：スマホ1行以内に収まるよう小さく・細く調整 */
+    #pane-songs .section-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      flex-wrap: nowrap;
+      white-space: nowrap;
+      gap: 6px;
+    }
+    @media (max-width: 480px) {
+      #pane-songs .section-title {
+        font-size: 0.80rem;
+        font-weight: 600;
+      }
+      #pane-songs #songCountPill {
+        font-size: 0.64rem;
+        padding: 2px 7px;
+        flex-shrink: 0;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -512,7 +533,6 @@
     <header class="hero-card">
       <div class="hero-badge">⚜️ 2027 奈良パインウッドダービー × ボーイスカウト</div>
       <h1 class="hero-title">スカウト図鑑＆体験パーク</h1>
-      <p class="hero-sub">豆知識・B-Pクイズ・手旗信号（クイズ＆全50音対応表）・キムスゲーム・立ちかまど＆モンキーブリッジ詳細図鑑・礼式＆国旗儀礼・スカウト歌集フル音源</p>
     </header>
 
     <nav class="park-tabs" role="tablist" aria-label="コンテンツ切り替え">
@@ -999,7 +1019,6 @@
     <section class="pane" id="pane-songs">
       <div class="section-card">
         <h2 class="section-title">🎵 スカウト歌集＆キャンプファイヤー音源 <span class="pill blue" id="songCountPill">全30曲・検索対応</span></h2>
-        <p style="margin:0 0 10px; font-size:0.84rem; color:#475569;">式典・国旗儀礼・キャンプファイヤーですぐに使える定番30曲を収録！曲名や場面で瞬時に検索してフル音源を再生できます。</p>
 
         <div class="caution-box" style="margin-top:0; margin-bottom:12px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
           <span>🎼 <strong>ボーイスカウト日本連盟 公式「スカウトソング音源コーナー」</strong></span>
