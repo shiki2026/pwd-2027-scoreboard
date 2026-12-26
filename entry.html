@@ -53,6 +53,47 @@
       padding: 20px 18px;
       box-shadow: var(--shadow);
     }
+    .edit-box {
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+    }
+    .edit-box-title {
+      font-size: 0.86rem;
+      font-weight: 900;
+      color: #1e40af;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .edit-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 8px;
+    }
+    .edit-row input[type="text"] {
+      flex: 1 1 auto;
+      background: #ffffff;
+      border-color: #60a5fa;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+    }
+    .btn-clear-edit {
+      flex: 0 0 auto;
+      background: #ffffff;
+      color: #1e40af;
+      border: 1.5px solid #93c5fd;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -76,6 +117,18 @@
     textarea { min-height: 92px; resize: vertical; }
     .hint { font-size: 0.76rem; color: var(--text-muted); margin-top: 4px; }
     .photo-box { border: 2px dashed #6ee7b7; border-radius: 16px; background: #f0fdf4; padding: 14px; text-align: center; }
+    .photo-advice {
+      background: #fffbeb;
+      border: 1.5px solid #fcd34d;
+      color: #92400e;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-align: left;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
     .photo-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     @media (max-width: 480px) { .photo-btns { grid-template-columns: 1fr; } }
     .btn-photo {
@@ -95,12 +148,51 @@
       border-radius: 14px; background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
       color: #fff; font-size: 1.05rem; font-weight: 900; font-family: inherit; cursor: pointer;
     }
+    .submit-btn.is-update {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      border-bottom-color: #1e3a8a;
+    }
     .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .status-box { display: none; margin-top: 14px; padding: 12px 14px; border-radius: 12px; font-size: 0.88rem; font-weight: 800; white-space: pre-line; }
     .status-box.show { display: block; }
     .status-box.ok { background: #dcfce7; border: 1.5px solid #4ade80; color: #14532d; }
     .status-box.err { background: #fee2e2; border: 1.5px solid #fca5a5; color: #991b1b; }
     .status-box.loading { background: #eff6ff; border: 1.5px solid #93c5fd; color: #1e3a8a; }
+    .issued-card {
+      display: none;
+      margin-top: 14px;
+      padding: 16px 14px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #fffbeb 0%, #fef3c7 100%);
+      border: 2px solid #f59e0b;
+      text-align: center;
+    }
+    .issued-card.show { display: block; }
+    .issued-label { font-size: 0.82rem; font-weight: 900; color: #92400e; }
+    .issued-carno {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: #1e1b4b;
+      background: #ffffff;
+      border: 2px dashed #f59e0b;
+      border-radius: 12px;
+      padding: 8px 14px;
+      margin: 8px auto 10px;
+      display: inline-block;
+      letter-spacing: 0.04em;
+    }
+    .issued-note { font-size: 0.78rem; font-weight: 700; color: #78350f; line-height: 1.55; margin-bottom: 10px; }
+    .issued-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .btn-issued {
+      background: #ffffff;
+      color: #92400e;
+      border: 1.5px solid #f59e0b;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
     .hidden-file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
   </style>
 </head>
@@ -112,11 +204,23 @@
       </div>
       <div class="hero-badge">🏎 2027 奈良パインウッドダービー</div>
       <h1 class="hero-title">エントリー＆マシン写真登録</h1>
-      <p class="hero-sub">所属団・部門・組を選んで登録できます。送信時に写真は自動で軽量JPEGへ圧縮されます。</p>
+      <p class="hero-sub">所属団・部門・組を選んで登録できます。送信時に車番が発行されます。</p>
     </header>
 
     <main class="form-card">
       <form id="entryForm" novalidate>
+        <div class="edit-box">
+          <div class="edit-box-title">✏️ 登録内容の訂正・写真差し替え（車番をお持ちの方のみ）</div>
+          <div class="hint" style="margin-top:0; color:#1e3a8a;">
+            ※<strong>はじめて登録する方は空欄のまま</strong>下へ進んでください。<br />
+            ※発行された車番を入力して送信すると、新しい車番は発行されず、その車番の内容が上書き訂正されます（写真を未選択のまま送信すると元の写真を維持します）。
+          </div>
+          <div class="edit-row">
+            <input type="text" id="editCarNo" placeholder="訂正時のみ入力（例：ビーバー001）" />
+            <button type="button" class="btn-clear-edit" onclick="clearEditCarNo()">クリア</button>
+          </div>
+        </div>
+
         <div class="grid-3">
           <div class="field">
             <label class="field-label" for="dan">所属団 <span class="req-badge">必須</span></label>
@@ -157,17 +261,12 @@
           <textarea id="intro" placeholder="例：タイヤがよく回るようにがんばって作りました！"></textarea>
         </div>
 
-        <div class="field" id="divisionPreviewCard" style="background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:14px; padding:11px 13px;">
-          <div style="font-size:0.82rem; font-weight:900; color:#065f46; margin-bottom:4px;">🏷️ 部門連動の車番・写真ファイル名プレビュー</div>
-          <div style="font-size:0.8rem; color:#334155; line-height:1.55;">
-            車番候補：<strong id="carNoPreview">部門を選択してください</strong><br />
-            写真ファイル名候補：<code id="photoSlugPreview" style="background:#fff; padding:1px 6px; border-radius:6px; border:1px solid #cbd5e1;">beaver00X.jpg</code>
-          </div>
-        </div>
-
         <div class="field">
           <label class="field-label">マシン写真 <span class="opt-badge">推奨</span></label>
           <div class="photo-box">
+            <div class="photo-advice">
+              📱 <strong>撮影のコツ</strong>：スマホを<strong>横向き</strong>にして、マシン全体が真ん中に写るように撮ると、速報ボードできれいに表示されます！
+            </div>
             <div class="photo-btns">
               <button type="button" class="btn-photo camera" onclick="document.getElementById('cameraInput').click()">📷 カメラで撮影</button>
               <button type="button" class="btn-photo library" onclick="document.getElementById('libraryInput').click()">🖼️ アルバムから選択</button>
@@ -187,6 +286,19 @@
 
         <button type="submit" id="submitBtn" class="submit-btn">🏁 この内容でエントリーを送信する</button>
         <div id="statusBox" class="status-box" role="status" aria-live="polite"></div>
+
+        <div id="issuedCard" class="issued-card" aria-live="polite">
+          <div class="issued-label" id="issuedLabel">🎫 発行された車番（控え）</div>
+          <div class="issued-carno" id="issuedCarNoText">---</div>
+          <div class="issued-note">
+            あとから名前・コメント・写真を訂正したい場合は、フォーム上部の「訂正用車番」にこの番号を入力して再送信してください。<br />
+            ※スクリーンショットやメモで控えておくと安心です。
+          </div>
+          <div class="issued-actions">
+            <button type="button" class="btn-issued" onclick="copyIssuedCarNo()">📋 車番をコピー</button>
+            <button type="button" class="btn-issued" onclick="applyIssuedCarNoToEdit()">✏️ この車番で訂正入力する</button>
+          </div>
+        </div>
       </form>
     </main>
   </div>
@@ -194,7 +306,6 @@
   <script>
     const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwhDZfC5r4JDe__rIL6nWTu-IZG6wCbCP8U3hBf0bmWS5VFochmGgAcS9p8Mv3a6MhU/exec";
 
-    // 後日追加しやすいマスタ定義
     const MASTER_OPTIONS = {
       danList: ["磯城1団", "橿原5団", "橿原1団", "大和高田2団", "生駒2団", "奈良4団"],
       divisionList: ["ビーバー", "うさぎ", "しか", "くま", "指導者"],
@@ -213,11 +324,58 @@
     populateSelect("kumi", MASTER_OPTIONS.kumiList, "-- 組を選択（任意） --", false);
 
     let compressedPhotoDataUrl = "";
+    let lastIssuedCarNo = "";
 
     function setStatus(type, msg) {
       const box = document.getElementById("statusBox");
       box.className = "status-box show " + type;
       box.textContent = msg;
+    }
+
+    function updateSubmitModeUI() {
+      const editVal = document.getElementById("editCarNo").value.trim();
+      const btn = document.getElementById("submitBtn");
+      if (editVal) {
+        btn.textContent = `🔄 車番「${editVal}」の内容を上書き訂正する`;
+        btn.classList.add("is-update");
+      } else {
+        btn.textContent = "🏁 この内容でエントリーを送信する";
+        btn.classList.remove("is-update");
+      }
+    }
+
+    function clearEditCarNo() {
+      document.getElementById("editCarNo").value = "";
+      updateSubmitModeUI();
+    }
+
+    document.getElementById("editCarNo").addEventListener("input", updateSubmitModeUI);
+
+    function showIssuedCarNo(carNo, isUpdate) {
+      if (!carNo) return;
+      lastIssuedCarNo = carNo;
+      document.getElementById("issuedLabel").textContent = isUpdate
+        ? "🔄 上書き訂正が完了した車番"
+        : "🎫 発行された車番（控え）";
+      document.getElementById("issuedCarNoText").textContent = carNo;
+      document.getElementById("issuedCard").classList.add("show");
+    }
+
+    async function copyIssuedCarNo() {
+      if (!lastIssuedCarNo) return;
+      try {
+        await navigator.clipboard.writeText(lastIssuedCarNo);
+        setStatus("ok", `📋 車番「${lastIssuedCarNo}」をコピーしました。`);
+      } catch (_) {
+        setStatus("ok", `車番は「${lastIssuedCarNo}」です。スクリーンショット等で控えてください。`);
+      }
+    }
+
+    function applyIssuedCarNoToEdit() {
+      if (!lastIssuedCarNo) return;
+      document.getElementById("editCarNo").value = lastIssuedCarNo;
+      updateSubmitModeUI();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function clearSelectedPhoto() {
@@ -285,6 +443,8 @@
 
     document.getElementById("entryForm").addEventListener("submit", async (ev) => {
       ev.preventDefault();
+      const editCarNo = document.getElementById("editCarNo").value.trim();
+      const isUpdate = Boolean(editCarNo);
       const dan = document.getElementById("dan").value.trim();
       const division = document.getElementById("division").value.trim();
       const kumi = document.getElementById("kumi").value.trim();
@@ -292,18 +452,9 @@
       const machine = document.getElementById("machine").value.trim();
       const gender = document.getElementById("gender").value.trim();
       const intro = document.getElementById("intro").value.trim();
-      const DIV_META = {
-        "ビーバー": { code: "beaver", label: "ビーバー", carPrefix: "ビーバー" },
-        "うさぎ":   { code: "rabbit", label: "うさぎ",   carPrefix: "うさぎ" },
-        "しか":     { code: "deer",   label: "しか",     carPrefix: "しか" },
-        "くま":     { code: "bear",   label: "くま",     carPrefix: "くま" },
-        "指導者":   { code: "leader", label: "指導者",   carPrefix: "指導者" }
-      };
-      const divMeta = DIV_META[division] || { code: "entry", label: division, carPrefix: division };
+
       const kumiText = (kumi && kumi !== "無し") ? kumi : "";
       const team = [dan, division ? division + "隊" : "", kumiText].filter(Boolean).join(" ");
-      const carNoCandidate = division ? `${divMeta.carPrefix}00X` : "";
-      const photoFileCandidate = division ? `${divMeta.code}00X.jpg` : "";
 
       if (!dan || !division || !name || !machine) {
         setStatus("err", "「所属団」「部門」「スカウト名／指導者名」「マシン名」は必須項目です。");
@@ -312,13 +463,16 @@
 
       const btn = document.getElementById("submitBtn");
       btn.disabled = true;
-      setStatus("loading", "送信しています…");
+      setStatus("loading", isUpdate ? `車番「${editCarNo}」を上書き訂正しています…` : "送信しています…");
+      document.getElementById("issuedCard").classList.remove("show");
 
       try {
         const res = await fetch(GAS_WEBAPP_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({
+            mode: isUpdate ? "update" : "create",
+            carNo: editCarNo,
             dan,
             division,
             kumi: kumi || "無し",
@@ -327,8 +481,6 @@
             machine,
             gender,
             intro,
-            carNoCandidate,
-            photoFileCandidate,
             photoDataUrl: compressedPhotoDataUrl || ""
           })
         });
@@ -336,9 +488,19 @@
         let json = null;
         try { json = JSON.parse(text); } catch (_) {}
         if (res.ok && (!json || json.ok !== false)) {
-          setStatus("ok", `✅ 送信が完了しました！\n「${machine}（${name}）」を受け付けました。`);
+          const returnedCarNo = (json && (json.carNo || json.car_no)) || editCarNo || "";
+          setStatus(
+            "ok",
+            isUpdate
+              ? `✅ 上書き訂正が完了しました！\n車番「${returnedCarNo}」：${machine}（${name}）を更新しました。`
+              : `✅ エントリーを受け付けました！\n「${machine}（${name}）」を登録しました。`
+          );
+          if (returnedCarNo) {
+            showIssuedCarNo(returnedCarNo, isUpdate);
+          }
           document.getElementById("entryForm").reset();
           clearSelectedPhoto();
+          updateSubmitModeUI();
         } else {
           setStatus("err", "送信に失敗しました：" + (json && json.error ? json.error : "通信エラー"));
         }
@@ -348,31 +510,6 @@
         btn.disabled = false;
       }
     });
-
-    const DIV_PREVIEW_META = {
-      "ビーバー": { code: "beaver", prefix: "ビーバー" },
-      "うさぎ":   { code: "rabbit", prefix: "うさぎ" },
-      "しか":     { code: "deer",   prefix: "しか" },
-      "くま":     { code: "bear",   prefix: "くま" },
-      "指導者":   { code: "leader", prefix: "指導者" }
-    };
-    function updateDivisionPreview() {
-      const divVal = document.getElementById("division").value;
-      const carEl = document.getElementById("carNoPreview");
-      const slugEl = document.getElementById("photoSlugPreview");
-      if (!carEl || !slugEl) return;
-      if (!divVal) {
-        carEl.textContent = "部門を選択してください";
-        slugEl.textContent = "beaver00X.jpg";
-        return;
-      }
-      const m = DIV_PREVIEW_META[divVal] || { code: "entry", prefix: divVal };
-      carEl.textContent = `${m.prefix}001 〜（該当部門のみ）`;
-      slugEl.textContent = `${m.code}001.jpg（${m.code}系のみ）`;
-    }
-    document.getElementById("division").addEventListener("change", updateDivisionPreview);
-    updateDivisionPreview();
-
   </script>
 </body>
 </html>
