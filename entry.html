@@ -54,13 +54,64 @@
       box-shadow: var(--shadow);
     }
 
-    /* 訂正ボックス */
+    /* 訂正ボックス（チェックボックスで開閉） */
+    .new-entry-guide {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: #ecfdf5;
+      border: 1.5px solid #a7f3d0;
+      color: #065f46;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.83rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
     .edit-box {
+      background: #f8fafc;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 14px;
+      padding: 10px 13px;
+      margin-bottom: 18px;
+      transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .edit-box.is-open {
       background: linear-gradient(145deg, #eff6ff 0%, #f8fafc 100%);
-      border: 1.5px solid #93c5fd;
-      border-radius: 16px;
+      border: 1.5px solid #60a5fa;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.08);
       padding: 13px 14px;
-      margin-bottom: 20px;
+    }
+    .edit-toggle-label {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #334155;
+      user-select: none;
+    }
+    .edit-box.is-open .edit-toggle-label {
+      color: #1e40af;
+      font-weight: 900;
+    }
+    .edit-toggle-label input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      margin: 0;
+      accent-color: #2563eb;
+      flex: 0 0 19px;
+      cursor: pointer;
+    }
+    .edit-box-body {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #bfdbfe;
+    }
+    .edit-box.is-open .edit-box-body {
+      display: block;
     }
     .edit-box-title {
       font-size: 0.86rem;
@@ -522,18 +573,27 @@
 
     <main class="form-card">
       <form id="entryForm" novalidate>
-        <div class="edit-box">
-          <div class="edit-box-title">✏️ 登録内容の訂正・写真差し替え（車番をお持ちの方のみ）</div>
-          <div class="hint" style="margin-top:0; color:#1e3a8a;">
-            ※<strong>はじめて登録する方は未選択・空欄のまま</strong>下へ進んでください。<br />
-            ※部門イラストを選び、番号（全角・半角どちらでもOK）を入力して送信すると、その車番の内容が上書き訂正されます（写真を未選択のまま送信すると元の写真を維持します）。
+        <div class="new-entry-guide">
+          <span>👇</span>
+          <span><strong>はじめて登録する方</strong>は、そのまま下の「所属団」から入力してください。</span>
+        </div>
+
+        <div class="edit-box" id="editBox">
+          <label class="edit-toggle-label" for="editModeToggle">
+            <input type="checkbox" id="editModeToggle" />
+            <span>✏️ すでに登録済みで、内容を訂正・写真差し替えする（車番をお持ちの方）</span>
+          </label>
+          <div class="edit-box-body" id="editBoxBody">
+            <div class="hint" style="margin-top:0; color:#1e3a8a;">
+              発行された車番の<strong>部門イラスト</strong>を選び、<strong>数字番号</strong>（全角・半角どちらでもOK）を入力して送信すると、その車番の内容が上書き訂正されます（写真を未選択のまま送信すると元の写真を維持します）。
+            </div>
+            <div class="edit-div-tabs" id="editDivTabs" role="group" aria-label="訂正用 部門選択"></div>
+            <div class="edit-row">
+              <input type="text" id="editCarNum" inputmode="numeric" placeholder="数字番号を入力（例：2 や 002／全角もOK）" />
+              <button type="button" class="btn-clear-edit" onclick="clearEditCarNo()">クリア</button>
+            </div>
+            <div id="editPreviewPill" class="edit-preview-pill"></div>
           </div>
-          <div class="edit-div-tabs" id="editDivTabs" role="group" aria-label="訂正用 部門選択"></div>
-          <div class="edit-row">
-            <input type="text" id="editCarNum" inputmode="numeric" placeholder="数字番号を入力（例：2 や 002／全角もOK）" />
-            <button type="button" class="btn-clear-edit" onclick="clearEditCarNo()">クリア</button>
-          </div>
-          <div id="editPreviewPill" class="edit-preview-pill"></div>
         </div>
 
         <div class="field">
@@ -890,6 +950,19 @@
       }
     }
 
+    function setEditModeOpen(isOpen) {
+      const cb = document.getElementById("editModeToggle");
+      const box = document.getElementById("editBox");
+      cb.checked = Boolean(isOpen);
+      box.classList.toggle("is-open", Boolean(isOpen));
+      if (!isOpen) {
+        selectedEditDivision = "";
+        document.getElementById("editCarNum").value = "";
+        renderEditDivisionTabs();
+      }
+      updateSubmitModeUI();
+    }
+
     function clearEditCarNo() {
       selectedEditDivision = "";
       document.getElementById("editCarNum").value = "";
@@ -912,6 +985,9 @@
       renderGenderPicker();
     }
 
+    document.getElementById("editModeToggle").addEventListener("change", (ev) => {
+      setEditModeOpen(ev.target.checked);
+    });
     document.getElementById("editCarNum").addEventListener("input", updateSubmitModeUI);
     renderEditDivisionTabs();
     renderDanPicker();
@@ -943,6 +1019,7 @@
       if (!lastIssuedCarNo) return;
       const matched = DIVISION_ITEMS.find(d => lastIssuedCarNo.startsWith(d.name));
       const digits = toHalfWidthDigits(lastIssuedCarNo);
+      setEditModeOpen(true);
       selectedEditDivision = matched ? matched.name : "";
       document.getElementById("editCarNum").value = digits;
       renderEditDivisionTabs();
@@ -1015,9 +1092,10 @@
 
     document.getElementById("entryForm").addEventListener("submit", async (ev) => {
       ev.preventDefault();
+      const isEditChecked = document.getElementById("editModeToggle").checked;
       const rawNum = toHalfWidthDigits(document.getElementById("editCarNum").value);
-      if ((selectedEditDivision && !rawNum) || (!selectedEditDivision && rawNum)) {
-        setStatus("err", "訂正する場合は「部門イラスト」と「数字番号」の両方を入力してください。新規登録の場合は「クリア」を押してください。");
+      if (isEditChecked && (!selectedEditDivision || !rawNum)) {
+        setStatus("err", "訂正する場合は「部門イラスト」と「数字番号」の両方を入力してください。新規登録の場合は上のチェックを外してください。");
         return;
       }
 
@@ -1078,7 +1156,7 @@
           }
           document.getElementById("entryForm").reset();
           resetAllPickers();
-          clearEditCarNo();
+          setEditModeOpen(false);
           clearSelectedPhoto();
         } else {
           setStatus("err", "送信に失敗しました：" + (json && json.error ? json.error : "通信エラー"));
