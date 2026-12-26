@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>スカウト図鑑＆体験パーク | 2027奈良パインウッドダービー</title>
+  <meta name="theme-color" content="#065f46" />
+  <style>
+    :root {
+      --bg-grad: linear-gradient(160deg, #fffdf8 0%, #fef7e6 48%, #ecfdf5 100%);
+      --card-bg: #ffffff;
+      --text-main: #1b2a4a;
+      --text-muted: #5c6678;
+      --accent: #059669;
+      --accent-dark: #065f46;
+      --border: #e5dcc8;
+      --shadow: 0 10px 26px rgba(27, 42, 74, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 12px 12px 56px;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; }
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      color: #065f46;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 0.85rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid #a7f3d0;
+      box-shadow: 0 3px 10px rgba(6, 95, 70, 0.08);
+    }
+    .hero-card {
+      background: linear-gradient(135deg, #065f46 0%, #059669 54%, #0d9488 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 20px 20px 18px;
+      box-shadow: 0 14px 30px rgba(6, 95, 70, 0.24);
+      margin-bottom: 16px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: #fef08a;
+      color: #451a03;
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 3px 11px;
+      border-radius: 999px;
+      margin-bottom: 7px;
+    }
+    .hero-title { margin: 0; font-size: clamp(1.28rem, 4.6vw, 1.8rem); font-weight: 900; line-height: 1.28; }
+    .hero-sub { margin: 6px 0 0; font-size: 0.86rem; font-weight: 700; color: rgba(255,255,255,0.92); }
+
+    /* 6タブナビゲーション */
+    .park-tabs {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 780px) {
+      .park-tabs { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 440px) {
+      .park-tabs { grid-template-columns: repeat(2, 1fr); }
+    }
+    .park-tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 10px 6px;
+      border-radius: 14px;
+      border: 1.5px solid #cbd5e1;
+      border-bottom-width: 4px;
+      background: #ffffff;
+      color: #334155;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      text-align: center;
+      line-height: 1.2;
+    }
+    .park-tab-btn .ico { font-size: 1.25rem; line-height: 1; }
+    .park-tab-btn:hover { transform: translateY(-1px); border-color: #059669; }
+    .park-tab-btn.active {
+      background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+      color: #ffffff;
+      border-color: #065f46;
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.25);
+    }
+
+    .pane { display: none; }
+    .pane.active { display: block; }
+
+    .section-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .section-title {
+      margin: 0 0 10px;
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: #d1fae5;
+      color: #065f46;
+    }
+    .pill.amber { background: #fef3c7; color: #92400e; }
+    .pill.blue { background: #dbeafe; color: #1e40af; }
+    .pill.rose { background: #ffe4e6; color: #be123c; }
+
+    /* 豆知識・B-Pクイズ用（index.html互換クラス） */
+    .trivia-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (max-width: 720px) { .trivia-grid { grid-template-columns: 1fr; } }
+    .trivia-item-card {
+      background: linear-gradient(145deg, #ffffff 0%, #f0fdf4 100%);
+      border: 1.5px solid #a7f3d0;
+      border-left: 5px solid #059669;
+      border-radius: 14px;
+      padding: 13px 15px;
+    }
+    .trivia-item-card.scout-hist {
+      background: linear-gradient(145deg, #ffffff 0%, #eff6ff 100%);
+      border-color: #bfdbfe;
+      border-left-color: #2563eb;
+    }
+    .trivia-item-card.parent-appeal {
+      background: linear-gradient(145deg, #fffbeb 0%, #ffffff 55%, #fdf2f8 100%);
+      border-color: #fcd34d;
+      border-left-color: #d97706;
+    }
+    .trivia-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 900;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #d1fae5;
+      color: #065f46;
+      margin-bottom: 5px;
+    }
+    .trivia-item-card.scout-hist .trivia-badge { background: #dbeafe; color: #1e40af; }
+    .trivia-item-card.parent-appeal .trivia-badge { background: #fef3c7; color: #78350f; }
+    .trivia-title { font-size: 0.98rem; font-weight: 900; color: #1e1b4b; margin: 0 0 6px; }
+    .trivia-text { font-size: 0.88rem; line-height: 1.65; color: #334155; margin: 0; }
+
+    .bp-quiz-banner {
+      background: linear-gradient(135deg, #065f46 0%, #047857 55%, #0f766e 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 15px 18px;
+      margin-bottom: 14px;
+    }
+    .bp-quiz-scorebar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      background: #ecfdf5; border: 1.5px solid #6ee7b7; border-radius: 12px;
+      padding: 10px 14px; margin-bottom: 14px; font-weight: 900; color: #065f46; font-size: 0.9rem;
+    }
+    .bp-quiz-card {
+      background: #ffffff; border: 1.5px solid #d1fae5; border-radius: 16px;
+      padding: 15px 16px; margin-bottom: 12px;
+    }
+    .bp-quiz-qhead { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .bp-quiz-qnum { background: #059669; color: #ffffff; font-size: 0.78rem; font-weight: 900; padding: 3px 10px; border-radius: 999px; }
+    .bp-quiz-cat { font-size: 0.75rem; font-weight: 800; padding: 2px 9px; border-radius: 999px; background: #fef3c7; color: #92400e; }
+    .bp-quiz-question { font-size: 0.96rem; font-weight: 900; color: #1e1b4b; line-height: 1.6; margin-bottom: 10px; }
+    .bp-quiz-options { display: grid; grid-template-columns: 1fr; gap: 7px; }
+    .bp-opt-btn {
+      text-align: left; background: #f8fafc; color: #1e293b; border: 1.5px solid #cbd5e1;
+      border-bottom-width: 3px; border-radius: 11px; padding: 9px 13px; font-size: 0.9rem;
+      font-weight: 800; cursor: pointer; font-family: inherit;
+    }
+    .bp-opt-btn:hover:not(:disabled) { background: #ecfdf5; border-color: #10b981; }
+    .bp-opt-btn.is-correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+    .bp-opt-btn.is-wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+    .bp-quiz-explain {
+      display: none; margin-top: 10px; padding: 11px 13px; border-radius: 12px;
+      background: #fffbeb; border: 1.5px solid #fcd34d; font-size: 0.88rem; color: #451a03;
+    }
+    .bp-quiz-explain.show { display: block; }
+
+    /* 汎用ボタン */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 14px; border-radius: 11px; font-family: inherit; font-size: 0.86rem;
+      font-weight: 900; cursor: pointer; border: 1.5px solid #059669; border-bottom-width: 3px;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #ffffff;
+    }
+    .btn.sub {
+      background: #ffffff; color: #065f46; border-color: #6ee7b7;
+    }
+    .btn.amber {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); border-color: #b45309;
+    }
+    .btn.blue {
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); border-color: #1d4ed8;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    /* ゲームエリア */
+    .game-subtabs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+    .game-subtab {
+      padding: 7px 13px; border-radius: 999px; border: 1.5px solid #cbd5e1;
+      background: #f8fafc; color: #334155; font-weight: 900; font-size: 0.83rem; cursor: pointer; font-family: inherit;
+    }
+    .game-subtab.active { background: #1e1b4b; color: #fef08a; border-color: #1e1b4b; }
+    .game-box { display: none; }
+    .game-box.active { display: block; }
+
+    /* 手旗ステージ */
+    .sem-stage {
+      display: grid; grid-template-columns: 200px 1fr; gap: 16px; align-items: center;
+      background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 14px;
+    }
+    @media (max-width: 600px) { .sem-stage { grid-template-columns: 1fr; text-align: center; } }
+    .sem-svg-wrap {
+      width: 180px; height: 180px; margin: 0 auto; background: #ffffff;
+      border-radius: 14px; border: 1.5px solid #cbd5e1; display: flex; align-items: center; justify-content: center;
+    }
+    .sem-opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
+    .sem-opt-btn {
+      padding: 11px; border-radius: 12px; border: 1.5px solid #cbd5e1; border-bottom-width: 3px;
+      background: #ffffff; font-size: 1rem; font-weight: 900; color: #1e1b4b; cursor: pointer; font-family: inherit;
+    }
+    .sem-opt-btn:hover { background: #ecfdf5; border-color: #10b981; }
+    .sem-opt-btn.ok { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+    .sem-opt-btn.ng { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+
+    /* キムスゲーム */
+    .kim-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 9px;
+      margin: 12px 0;
+    }
+    .kim-card {
+      background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 10px 6px;
+      text-align: center; cursor: pointer; transition: all 0.14s ease;
+    }
+    .kim-card:hover { border-color: #059669; transform: translateY(-1px); }
+    .kim-card .emo { font-size: 2rem; line-height: 1.1; display: block; }
+    .kim-card .lbl { font-size: 0.74rem; font-weight: 800; color: #334155; margin-top: 4px; display: block; }
+    .kim-card.selected { background: #dcfce7; border-color: #16a34a; }
+    .kim-card.wrong { background: #fee2e2; border-color: #dc2626; }
+
+    /* 142gゲーム */
+    .scale-display {
+      background: #0f172a; color: #4ade80; border-radius: 16px; padding: 16px;
+      text-align: center; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      margin: 12px 0; border: 3px solid #334155;
+    }
+    .scale-display.over { color: #f87171; border-color: #ef4444; }
+    .scale-display.perfect { color: #fde047; border-color: #f59e0b; }
+    .scale-num { font-size: 2.3rem; font-weight: 900; letter-spacing: 0.04em; }
+    .weight-btns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+    @media (max-width: 520px) { .weight-btns { grid-template-columns: repeat(2, 1fr); } }
+
+    /* パイオニアリング＆礼式リファレンス */
+    .ref-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    @media (max-width: 740px) { .ref-grid { grid-template-columns: 1fr; } }
+    .ref-card {
+      background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 16px;
+      padding: 14px 15px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .ref-card h3 { margin: 0; font-size: 1rem; color: #065f46; display: flex; align-items: center; gap: 6px; }
+    .ref-svg-box {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 8px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .ref-list { margin: 0; padding-left: 18px; font-size: 0.85rem; color: #334155; }
+    .ref-list li { margin-bottom: 4px; }
+    .caution-box {
+      background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 12px;
+      padding: 9px 12px; font-size: 0.82rem; font-weight: 700; color: #92400e;
+    }
+    .rev-badge {
+      display: inline-block; background: #fee2e2; color: #991b1b; font-size: 0.7rem;
+      font-weight: 900; padding: 2px 8px; border-radius: 999px;
+    }
+
+    /* 礼式アコーディオン */
+    details.handbook-acc {
+      background: #ffffff; border: 1.5px solid #d1fae5; border-radius: 14px;
+      padding: 11px 14px; margin-bottom: 10px;
+    }
+    details.handbook-acc[open] { border-color: #059669; box-shadow: 0 4px 14px rgba(5, 150, 105, 0.08); }
+    details.handbook-acc summary {
+      font-weight: 900; font-size: 0.96rem; color: #065f46; cursor: pointer;
+      list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    details.handbook-acc summary::-webkit-details-marker { display: none; }
+    details.handbook-acc summary::after { content: "＋"; font-weight: 900; color: #059669; }
+    details.handbook-acc[open] summary::after { content: "－"; }
+    .acc-body { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #a7f3d0; font-size: 0.87rem; color: #1e293b; }
+
+    /* 歌集カード */
+    .song-card {
+      background: linear-gradient(155deg, #ffffff 0%, #f0fdf4 100%);
+      border: 1.5px solid #a7f3d0; border-radius: 16px; padding: 15px 16px; margin-bottom: 14px;
+    }
+    .song-head {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      margin-bottom: 8px;
+    }
+    .song-title { margin: 0; font-size: 1.06rem; font-weight: 900; color: #065f46; }
+    .song-lyrics {
+      background: #ffffff; border: 1px solid #d1fae5; border-radius: 12px;
+      padding: 11px 14px; font-size: 0.9rem; line-height: 1.75; white-space: pre-line; color: #1e293b;
+      margin-top: 8px;
+    }
+    .song-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+    .now-note { font-size: 0.8rem; font-weight: 800; color: #047857; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar">
+      <a class="back-link" href="./index.html">← 速報ボードへ戻る</a>
+      <span class="pill">指導者＆スカウト兼用ポケット図鑑</span>
+    </div>
+
+    <header class="hero-card">
+      <div class="hero-badge">⚜️ 2027 奈良パインウッドダービー × ボーイスカウト</div>
+      <h1 class="hero-title">スカウト図鑑＆体験パーク</h1>
+      <p class="hero-sub">豆知識・B-Pクイズ・手旗＆ミニゲーム・パイオニアリング工作・基本動作＆国旗儀礼（2026年5月改訂版準拠）・スカウト歌集をまとめました。</p>
+    </header>
+
+    <nav class="park-tabs" role="tablist" aria-label="コンテンツ切り替え">
+      <button type="button" class="park-tab-btn active" data-pane="trivia" onclick="switchParkTab('trivia')"><span class="ico">📚</span><span>豆知識</span></button>
+      <button type="button" class="park-tab-btn" data-pane="quiz" onclick="switchParkTab('quiz')"><span class="ico">🎩</span><span>B-Pクイズ</span></button>
+      <button type="button" class="park-tab-btn" data-pane="games" onclick="switchParkTab('games')"><span class="ico">🚩</span><span>手旗＆ゲーム</span></button>
+      <button type="button" class="park-tab-btn" data-pane="pioneering" onclick="switchParkTab('pioneering')"><span class="ico">🏕️</span><span>工作図鑑</span></button>
+      <button type="button" class="park-tab-btn" data-pane="courtesy" onclick="switchParkTab('courtesy')"><span class="ico">⚜️</span><span>礼式・国旗</span></button>
+      <button type="button" class="park-tab-btn" data-pane="songs" onclick="switchParkTab('songs')"><span class="ico">🎵</span><span>歌集＆音</span></button>
+    </nav>
+
+    <!-- ① 豆知識 -->
+    <section class="pane active" id="pane-trivia">
+      <div class="section-card">
+        <h2 class="section-title">📚 PWD＆ボーイスカウト豆知識（10選） <span class="pill">親子で読める</span></h2>
+        <div class="trivia-grid">
+            <div class="trivia-item-card parent-appeal">
+              <span class="trivia-badge">🌙 世界のトップリーダー輩出</span>
+              <h3 class="trivia-title">月面を歩いた12人のうち、11人が元ボーイスカウト！</h3>
+              <p class="trivia-text">人類で初めて月面に降り立ったアームストロング船長をはじめ、アポロ計画で月を歩いた宇宙飛行士12人のうち<strong>11人</strong>がボーイスカウト経験者です。日本でも宇宙飛行士の<strong>野口聡一さん</strong>、映画監督の<strong>スピルバーグ</strong>（きっかけは「写真」バッジ取得！）、<strong>ビル・ゲイツ</strong>など、世界で活躍するリーダーが多く育っています。</p>
+            </div>
+
+            <div class="trivia-item-card parent-appeal">
+              <span class="trivia-badge">🗻 一生の誇り・進路にも活きる</span>
+              <h3 class="trivia-title">最高位「富士スカウト章」は総理大臣官邸・皇室へ表敬！</h3>
+              <p class="trivia-text">ボーイスカウトを続けて最高位の<strong>「富士スカウト章」</strong>を取得すると、代表スカウトは<strong>内閣総理大臣官邸や皇室への表敬訪問</strong>に招かれます。計画力・奉仕精神・やり抜く力の証明として、大学の<strong>総合型選抜（旧AO入試）や就職活動</strong>でも高く評価される一生モノの経験になります。</p>
+            </div>
+
+            <div class="trivia-item-card parent-appeal">
+              <span class="trivia-badge">🧠 AI時代に一番伸びる力</span>
+              <h3 class="trivia-title">テストの点数では測れない「非認知能力」が育つ場所</h3>
+              <p class="trivia-text">AIが進化するこれからの時代に最も重要と言われるのが、<strong>「自分で考える力」「失敗から立て直す力」「異年齢の仲間と協力する力（非認知能力）」</strong>です。パインウッドダービーのマシン作りや、ボーイ隊以降の「班活動（子どもたちだけでキャンプを計画・実行）」は、まさにその実践の場です。</p>
+            </div>
+
+            <div class="trivia-item-card parent-appeal">
+              <span class="trivia-badge">🛟 いざという時の命を守る力</span>
+              <h3 class="trivia-title">電気もガスもない環境で生き抜く「最強の防災教育」</h3>
+              <p class="trivia-text">ロープワーク、火おこし、応急手当、地図読み、限られた水での調理など、スカウト活動で楽しく身につける技術は、そのまま<strong>災害時のサバイバルスキル</strong>になります。首に巻くチーフも応急時には<strong>三角巾</strong>として活用でき、自分と家族を守れる頼もしさが育ちます。</p>
+            </div>
+
+            <div class="trivia-item-card parent-appeal">
+              <span class="trivia-badge">🌐 地球規模のネットワーク</span>
+              <h3 class="trivia-title">世界176の国と地域がつながる「世界最大級の国際青少年キャンプ」</h3>
+              <p class="trivia-text">世界スカウト機構（WOSM）の公式資料によると、ボーイスカウトは<strong>世界176の国と地域</strong>に加盟連盟をもち、<strong>6,000万人以上の青少年とボランティア</strong>が活動する世界最大級の青少年教育運動です。4年に一度開かれる<strong>世界スカウトジャンボリー</strong>（次回・第26回は2027年夏にポーランド・グダニスク開催、テーマ「Bravely」）は、150を超える国と地域から数万人が集う<strong>世界最大級の国際青少年キャンプのひとつ</strong>として知られています。</p>
+            </div>
+
+            <div class="trivia-item-card">
+              <span class="trivia-badge">🏎️ パインウッドダービーの誕生</span>
+              <h3 class="trivia-title">1953年、お父さんの愛情から生まれた！</h3>
+              <p class="trivia-text">パインウッドダービーは<strong>1953年</strong>、アメリカ・カリフォルニア州のカブ隊長<strong>ドン・マーフィーさん</strong>が考案しました。当時10歳の息子さんが年齢制限で大型レースに出られず落ち込む姿を見て、「小さな子どもでも安全に、おうちの人と一緒に木から削って走らせられるレースを作ろう！」と思いついたのが始まりです。</p>
+            </div>
+
+            <div class="trivia-item-card">
+              <span class="trivia-badge">⚡ 速さの科学</span>
+              <h3 class="trivia-title">エンジンなし！重力と重心バランスの探究</h3>
+              <p class="trivia-text">マシンにはモーターも電池も入っていません。動力はスタート台の坂を下る<strong>「重力（位置エネルギー）」</strong>だけ！規定の重さ（約141.7g＝5オンス以内）の中で、<strong>「重心をどこに置くと速く真っ直ぐ走るか？」</strong>を自分の手で試行錯誤することこそ、最高の理科・物理実験になります。</p>
+            </div>
+
+            <div class="trivia-item-card scout-hist">
+              <span class="trivia-badge">🏕️ ボーイスカウトの原点</span>
+              <h3 class="trivia-title">1907年、ブラウンシー島の実験キャンプ！</h3>
+              <p class="trivia-text">ボーイスカウト運動は<strong>1907年</strong>、イギリスの<strong>ロバート・ベーデン・パウエル（B-P）卿</strong>によって始まりました。イギリス南部の小さな島<strong>「ブラウンシー島」</strong>に、育った環境の異なる20人の少年を集めて4つの班で実験キャンプを実施。自然の中で助け合い、自ら考え行動する楽しさが世界中へ広がりました。</p>
+            </div>
+
+            <div class="trivia-item-card scout-hist">
+              <span class="trivia-badge">🇯🇵 日本のスカウトの歴史</span>
+              <h3 class="trivia-title">1922年「少年団日本連盟」創立と初代総長・後藤新平</h3>
+              <p class="trivia-text"><strong>1922年（大正11年）4月13日</strong>、全国の少年団がまとまって<strong>「少年団日本連盟（現在のボーイスカウト日本連盟）」</strong>が誕生しました。初代総長を務めたのは、東京市長や鉄道院総裁などを歴任し、日本の近代化を支えた政治家・医師の<strong>後藤新平（ごとう しんぺい）</strong>です。</p>
+            </div>
+
+            <div class="trivia-item-card scout-hist">
+              <span class="trivia-badge">🤝 スカウトの精神と作法</span>
+              <h3 class="trivia-title">「そなえよつねに」と「左手の握手」の深い意味</h3>
+              <p class="trivia-text">モットー<strong>「そなえよつねに（Be Prepared）」</strong>は、いつでも人の役に立てるよう心と体を整えておくこと。また、スカウト同士が<strong>左手で握手</strong>するのは、心臓に近い手であり、かつて盾を持つ左手を差し出すことで「武器も盾も下ろして心を開く」という勇気と友情の証なのです。</p>
+            </div>
+          </div>
+      </div>
+    </section>
+
+    <!-- ② B-Pからの挑戦状 -->
+    <section class="pane" id="pane-quiz">
+      <div class="section-card">
+        <div class="bp-quiz-banner">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+            <strong style="font-size:1.08rem;">🎩 創始者B-P（ベーデン＝パウエル）からの挑戦状！</strong>
+            <span class="pill amber">全10問</span>
+          </div>
+          <p style="margin:6px 0 0; font-size:0.86rem; color:#ecfdf5;">「やあ、奈良のスカウト諸君！パインウッドダービーとスカウティングの秘密、いくつ答えられるかな？」</p>
+        </div>
+        <div class="bp-quiz-scorebar">
+          <span id="bpQuizProgressText">回答済み: 0 / 10問（正解: 0問）</span>
+          <button type="button" class="btn sub" onclick="resetBpQuiz()">🔄 やり直す</button>
+        </div>
+        <div id="bpQuizContainer"></div>
+      </div>
+    </section>
+
+    <!-- ③ 手旗＆スカウトミニゲーム -->
+    <section class="pane" id="pane-games">
+      <div class="section-card">
+        <h2 class="section-title">🚩 手旗信号＆スカウト・ミニゲーム <span class="pill amber">待ち時間に挑戦！</span></h2>
+        <div class="game-subtabs">
+          <button type="button" class="game-subtab active" data-game="sem" onclick="switchGameTab('sem')">🚩 手旗信号クイズ</button>
+          <button type="button" class="game-subtab" data-game="kim" onclick="switchGameTab('kim')">👀 キムスゲーム</button>
+          <button type="button" class="game-subtab" data-game="scale" onclick="switchGameTab('scale')">⚖️ 142g車検チャレンジ</button>
+        </div>
+
+        <!-- ゲーム1：手旗信号クイズ -->
+        <div class="game-box active" id="game-sem">
+          <div class="sem-stage">
+            <div class="sem-svg-wrap" id="semSvgWrap"></div>
+            <div>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+                <span class="pill rose" id="semScorePill">正解: 0 / 0</span>
+                <span class="pill blue" id="semHintPill">赤旗＝右手 ／ 白旗＝左手</span>
+              </div>
+              <div id="semPrompt" style="font-weight:900; font-size:0.98rem; color:#1e1b4b;">この手旗の姿勢（原画）はどれでしょう？</div>
+              <div class="sem-opts" id="semOpts"></div>
+              <div id="semFeedback" style="margin-top:10px; font-size:0.86rem; font-weight:800; min-height:24px;"></div>
+              <div style="margin-top:8px;">
+                <button type="button" class="btn" onclick="nextSemaphoreQ()">次の問題へ →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ゲーム2：キムスゲーム -->
+        <div class="game-box" id="game-kim">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+            <div id="kimStatus" style="font-weight:900; color:#065f46;">「スタート」を押すと、スカウト道具が8秒間表示されます！</div>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn" id="kimStartBtn" onclick="startKimGame(6)">かんたん（6個）</button>
+              <button type="button" class="btn amber" onclick="startKimGame(9)">チャレンジ（9個）</button>
+            </div>
+          </div>
+          <div id="kimBoard" class="kim-grid"></div>
+          <div id="kimFeedback" style="font-weight:900; font-size:0.92rem; margin-top:6px;"></div>
+        </div>
+
+        <!-- ゲーム3：142gピッタリ車検チャレンジ -->
+        <div class="game-box" id="game-scale">
+          <p style="margin:0 0 8px; font-size:0.86rem; color:#334155;">パインウッドダービーの公式車検ルールは<strong>「142g（5オンス）以内」</strong>！おもりを載せて<strong>140g〜142g</strong>のギリギリを狙おう（142gを超えたら即・車検オーバー！）。</p>
+          <div class="scale-display" id="scaleDisplay">
+            <div style="font-size:0.75rem; opacity:0.85;">OFFICIAL INSPECTION SCALE</div>
+            <div class="scale-num" id="scaleNum">0.0 g</div>
+            <div id="scaleMsg" style="font-size:0.84rem; margin-top:4px;">ベース車体（木のブロック）を載せました！</div>
+          </div>
+          <div class="weight-btns">
+            <button type="button" class="btn sub" onclick="addWeight(15)">🔩 重り＋15g</button>
+            <button type="button" class="btn sub" onclick="addWeight(7)">⚙️ 重り＋7g</button>
+            <button type="button" class="btn sub" onclick="addWeight(3)">🪙 重り＋3g</button>
+            <button type="button" class="btn sub" onclick="addWeight(1)">✨ パテ＋1g</button>
+          </div>
+          <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+            <button type="button" class="btn amber" id="scaleCheckBtn" onclick="finishScaleCheck()">🏁 これで車検に出す！</button>
+            <button type="button" class="btn sub" onclick="resetScaleGame()">🔄 やり直す</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ④ パイオニアリング工作図鑑 -->
+    <section class="pane" id="pane-pioneering">
+      <div class="section-card">
+        <h2 class="section-title">🏕️ スカウト工作・パイオニアリング図鑑 <span class="pill">指導者・スカウト参考書</span></h2>
+        <p style="margin:0 0 14px; font-size:0.86rem; color:#475569;">キャンプで役立つ定番工作の構造と、使う結び方・安全ポイントをまとめました。</p>
+
+        <div class="ref-grid">
+          <!-- 立ちかまど -->
+          <article class="ref-card">
+            <h3>🔥 立ちかまど（テーブル式かまど）</h3>
+            <div class="ref-svg-box">
+              <svg viewBox="0 0 240 120" width="220" height="110" aria-hidden="true">
+                <line x1="35" y1="108" x2="55" y2="30" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>
+                <line x1="75" y1="108" x2="55" y2="30" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>
+                <line x1="165" y1="108" x2="185" y2="30" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>
+                <line x1="205" y1="108" x2="185" y2="30" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>
+                <line x1="40" y1="62" x2="200" y2="62" stroke="#b45309" stroke-width="6" stroke-linecap="round"/>
+                <rect x="65" y="46" width="110" height="16" rx="3" fill="#94a3b8" stroke="#475569" stroke-width="2"/>
+                <path d="M110 44 Q115 24 122 36 Q128 20 132 44 Z" fill="#f97316"/>
+                <text x="120" y="116" text-anchor="middle" font-size="10" font-weight="bold" fill="#475569">Aフレーム×2 ＋ 水平桁 ＋ 土盛り/防火シート</text>
+              </svg>
+            </div>
+            <ul class="ref-list">
+              <li><strong>主な資材</strong>：竹・丸太（脚4本・横木2本・筋かい2本・すのこ用細竹）、荒縄/麻ロープ、防火用土または鉄板。</li>
+              <li><strong>使う結び方</strong>：<strong>はさみしばり</strong>（Aフレーム頂点）、<strong>角しばり</strong>（横木・脚の固定）、<strong>巻き結び</strong>（結び始め・終わり）。</li>
+              <li><strong>組み立て手順</strong>：①Aフレームを2組作る → ②横木でつなぎ筋かいを入れる → ③すのこを並べて厚めに土を盛る（または耐熱板＋レンガ）。</li>
+            </ul>
+            <div class="caution-box">⚠️ 安全チェック：腰の高さに合わせ、脚がグラつかないか体重をかけて確認。火床の下の竹が焦げないよう土を十分に厚く盛る。</div>
+          </article>
+
+          <!-- モンキーブリッジ -->
+          <article class="ref-card">
+            <h3>🌉 モンキーブリッジ</h3>
+            <div class="ref-svg-box">
+              <svg viewBox="0 0 240 120" width="220" height="110" aria-hidden="true">
+                <line x1="45" y1="105" x2="65" y2="25" stroke="#78350f" stroke-width="5" stroke-linecap="round"/>
+                <line x1="85" y1="105" x2="65" y2="25" stroke="#78350f" stroke-width="5" stroke-linecap="round"/>
+                <line x1="155" y1="105" x2="175" y2="25" stroke="#78350f" stroke-width="5" stroke-linecap="round"/>
+                <line x1="195" y1="105" x2="175" y2="25" stroke="#78350f" stroke-width="5" stroke-linecap="round"/>
+                <path d="M10 105 L65 40 Q120 62 175 40 L230 105" fill="none" stroke="#0284c7" stroke-width="3"/>
+                <path d="M65 72 Q120 88 175 72" fill="none" stroke="#d97706" stroke-width="4"/>
+                <line x1="95" y1="51" x2="95" y2="79" stroke="#64748b" stroke-width="1.8"/>
+                <line x1="120" y1="53" x2="120" y2="81" stroke="#64748b" stroke-width="1.8"/>
+                <line x1="145" y1="51" x2="145" y2="79" stroke="#64748b" stroke-width="1.8"/>
+                <text x="120" y="116" text-anchor="middle" font-size="10" font-weight="bold" fill="#475569">手すりロープ2本 ＋ 足場ロープ1本 ＋ 吊りロープ</text>
+              </svg>
+            </div>
+            <ul class="ref-list">
+              <li><strong>主な資材</strong>：丸太4本（Aフレーム2組）、太ロープ（足場用1本・手すり用2本）、細ロープ（吊り下げ・V字用）、杭（アンカー）。</li>
+              <li><strong>使う結び方</strong>：<strong>はさみしばり</strong>（Aフレーム）、<strong>巻き結び・自在結び</strong>（張り綱）、<strong>もやい結び</strong>（アンカー固定）。</li>
+              <li><strong>組み立て手順</strong>：①両岸にアンカー（杭）を深く打つ → ②足場ロープと手すりロープをAフレームに掛けて強く張る → ③手すりと足場をV字ロープで等間隔に結ぶ。</li>
+            </ul>
+            <div class="caution-box">⚠️ 安全チェック：渡る前に必ず指導者が全体重をかけてアンカーの抜け・ロープの緩みを点検。同時に渡るのは1人ずつ！</div>
+          </article>
+
+          <!-- 食器棚・キャンプテーブル -->
+          <article class="ref-card">
+            <h3>🍽️ 食器棚・キャンプテーブル</h3>
+            <div class="ref-svg-box">
+              <svg viewBox="0 0 240 120" width="220" height="110" aria-hidden="true">
+                <line x1="50" y1="106" x2="50" y2="26" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>
+                <line x1="190" y1="106" x2="190" y2="26" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>
+                <line x1="42" y1="42" x2="198" y2="42" stroke="#b45309" stroke-width="5" stroke-linecap="round"/>
+                <line x1="42" y1="76" x2="198" y2="76" stroke="#b45309" stroke-width="5" stroke-linecap="round"/>
+                <line x1="50" y1="102" x2="190" y2="42" stroke="#d97706" stroke-width="2.5" stroke-dasharray="4 3"/>
+                <text x="120" y="116" text-anchor="middle" font-size="10" font-weight="bold" fill="#475569">角しばり ＋ 筋かいしばり ＋ いす結び/すのこ編み</text>
+              </svg>
+            </div>
+            <ul class="ref-list">
+              <li><strong>主な資材</strong>：支柱4本、横木4〜6本、筋かい2本、天板用の細い竹。</li>
+              <li><strong>使う結び方</strong>：<strong>角しばり</strong>（直角の交差）、<strong>筋かいしばり</strong>（X字の補強）、<strong>巻き結び</strong>。</li>
+              <li><strong>コツ</strong>：横揺れを防ぐため、背面または側面に必ず斜めの「筋かい」を入れると一気に頑丈になります。</li>
+            </ul>
+          </article>
+
+          <!-- 三脚（トライポッド） -->
+          <article class="ref-card">
+            <h3>⛺ 三脚（トライポッド・ランタン掛け）</h3>
+            <div class="ref-svg-box">
+              <svg viewBox="0 0 240 120" width="220" height="110" aria-hidden="true">
+                <line x1="120" y1="22" x2="55" y2="106" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>
+                <line x1="120" y1="22" x2="185" y2="106" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>
+                <line x1="120" y1="22" x2="120" y2="108" stroke="#b45309" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="120" cy="30" r="6" fill="none" stroke="#059669" stroke-width="3"/>
+                <line x1="120" y1="36" x2="120" y2="66" stroke="#475569" stroke-width="2"/>
+                <rect x="110" y="66" width="20" height="16" rx="4" fill="#334155"/>
+                <text x="120" y="118" text-anchor="middle" font-size="10" font-weight="bold" fill="#475569">三脚しばり（8の字巻き→締め巻き→巻き結び）</text>
+              </svg>
+            </div>
+            <ul class="ref-list">
+              <li><strong>主な資材</strong>：同じ長さの竹・丸太3本、ロープ1本。</li>
+              <li><strong>使う結び方</strong>：<strong>三脚しばり</strong>（3本を並べて8の字に巻き、間を締めてから立てて開く）。</li>
+              <li><strong>用途</strong>：たき火の鍋吊り、ランタンスタンド、手洗い場（水タンク掛け）など万能に使えます。</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ⑤ 礼式・国旗儀礼（2026年5月改訂版準拠） -->
+    <section class="pane" id="pane-courtesy">
+      <div class="section-card">
+        <h2 class="section-title">⚜️ 基本動作・礼式・国旗儀礼リファレンス <span class="rev-badge">2026年5月改訂版 準拠</span></h2>
+        <p style="margin:0 0 12px; font-size:0.84rem; color:#475569;">公益財団法人ボーイスカウト日本連盟『基本動作・礼式の基準（2026年5月改訂版）』をもとに、指導者が現場でサッと確認できるよう要点をまとめました。</p>
+
+        <details class="handbook-acc" open>
+          <summary>1. 基本姿勢・敬礼・握手・スカウトサイン</summary>
+          <div class="acc-body">
+            <ul class="ref-list">
+              <li><strong>気をつけ</strong>：両かかとをつけ、つま先は<strong>約45°〜60°</strong>に自然に開く。両腕は体側にそって伸ばし、中指をズボンの縫い目にあてる。指揮者は手の合図が基本（右人差し指を胸の第2ボタン前約15cm）。</li>
+              <li><strong>休め</strong>：左足を肩幅に開き、手は後ろでベルトに添えて組む（手のひら後ろ、左手の親指と四指で右手を軽く握る）。私語・動きは不可。</li>
+              <li><strong>すわれ</strong>：右（左）足を一足分後ろに引いてしゃがみ、かかとの上に尻を乗せる。長時間の場合は「腰をおろして休め」（ひざを抱える）。</li>
+              <li><strong>敬礼（部門別）</strong>：
+                <ul>
+                  <li><strong>ビーバー</strong>：右手の人差し指と中指を<strong>つけたまま</strong>伸ばし、人差し指を右目の横につける（指の腹を少し見せる）。</li>
+                  <li><strong>カブ</strong>：右手の人差し指と中指を<strong>広げ</strong>、人差し指の先を帽子のひさしにつける。</li>
+                  <li><strong>ボーイ以上</strong>：右手で<strong>三指</strong>をつくり、人差し指と中指の間を右目右上と帽子ひさしの交点付近へ（無帽時は額に人差し指の先）。ひじは肩とほぼ同じ高さ。</li>
+                </ul>
+              </li>
+              <li><strong>立礼（共通・室内脱帽時）</strong>：気をつけの姿勢から上体を<strong>約30度</strong>前に傾ける。帽子は右手で前ひさしをつまみ、内側をももに向けて垂直に下げる。</li>
+              <li><strong>握手</strong>：ビーバー＝通常の右手 ／ カブ＝右手を伸ばし人差し指と中指を相手の<strong>右手首の内側</strong>につけ残り3指で握る ／ ボーイ以上＝<strong>左手</strong>の親指と人差し指の間・薬指と小指の間を開けて組み合わせる。</li>
+              <li><strong>スカウトサイン</strong>：ちかい・おきて（やくそく・さだめ）を唱えるときに使用。ボーイ以上は三指で腕を肩と水平に上げ、ひじを90度に曲げて垂直に立てる。</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="handbook-acc">
+          <summary>2. スカウトエール（祝声）＆ 集散法（集合・解散）</summary>
+          <div class="acc-body">
+            <ul class="ref-list">
+              <li><strong>ビーバーエール</strong>：着帽のまま右足半歩後ろ、右こぶしを肩後方から斜め上へ突き出し「おめでとう！ビーバー」→ 答礼「ありがとう！ビーバー」（送った側は拍手）。</li>
+              <li><strong>カブエール</strong>：着帽のまま「ウォー、ウォー、ウォー！」と3回突き出す → 答礼「ありがとう、ウォー！」（1回）。</li>
+              <li><strong>弥栄（いやさか・ボーイ以上）</strong>：着帽時は右手で帽子正面のつばを持ち頭上へ。「いやー」で右足・右手を後方へ引き、「さか」で頭上へ振り上げる（3回繰り返し、3回目を最大に）。受礼者は敬礼で受け、答礼も3回。</li>
+              <li><strong>集合の隊形（手の合図）</strong>：
+                <ul>
+                  <li><strong>U字形</strong>：頭上で両腕をU字に伸ばす（指導者側に口を開く）。</li>
+                  <li><strong>円形</strong>：頭上で両指先を合わせて円を作る。</li>
+                  <li><strong>縦隊</strong>：両手をまっすぐ前に伸ばす（前の者との距離は約1m）。</li>
+                  <li><strong>横隊</strong>：両腕をまっすぐ横に伸ばす（通常は右手を腰にあてる短間隔、開列横隊は片手間隔）。</li>
+                </ul>
+              </li>
+              <li><strong>ビーバーコール／カブコール／仲良しの輪</strong>：ビーバーは「集まれ」（集合とせず）。カブコールは「パック！パック！パック！」で時計回りに1組から並び、しゃがんで両手2指を地面につけ歌い、最後の「ウォー」で飛び上がる。</li>
+              <li><strong>解散（「わかれ」）</strong>：胸の前で指先を合わせた状態から斜め下へ振り下ろす。隊員は指揮者に敬礼して分かれる。</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="handbook-acc" open>
+          <summary>3. 国旗の掲揚法（野外・室内）<span class="rev-badge">2026年5月改訂あり</span></summary>
+          <div class="acc-body">
+            <div class="caution-box" style="margin-bottom:8px;">
+              📌 <strong>2026年5月改訂ポイント（18ページ）</strong>：「国旗掲揚」の指示で掲揚手2人は1歩前に出て、国旗授与者に向かって駆け足で進む際、<strong>授与者に向かって左側に正手、右側に副手</strong>が位置し、正手が国旗を受け取る。
+            </div>
+            <ul class="ref-list">
+              <li><strong>野外・ひろげて掲揚する手順</strong>：
+                <ol>
+                  <li>柱の前約1歩の<strong>A位置</strong>に並ぶ（柱に向かって<strong>左＝正手、右＝副手</strong>）。</li>
+                  <li>正手のみ1歩進み（<strong>B位置</strong>）、ロープを外してA位置で国旗を結ぶ。正手が「あげ綱」、副手が「とも綱」を持つ。</li>
+                  <li>正・副手は1歩下がり1歩横に開く（柱と正三角形＝<strong>C位置</strong>）。副手は国旗をひろげて抱える（肩に載せない）。正手は<strong>右手5本指をまっすぐ伸ばして</strong>挙げ、準備完了を知らせる（三指・こぶし不可）。</li>
+                  <li>「上げ」の号令で正手が滑らかに冠頭まで引き上げる。全員敬礼。冠頭についたら「直れ」で敬礼をやめる。</li>
+                  <li>A位置に戻り、正手があげ綱を綱止めに1回巻いてから2本合わせて<strong>8の字巻き</strong>で始末。</li>
+                  <li>A位置で2人そろって国旗に敬礼 → まわれ右 → 駆け足で隊列に戻る。</li>
+                  <li><strong>「君が代」</strong>を歌う場合は全員国旗に向かったまま待機し、掲揚手が戻ってから歌い出す（それ以外の歌は中央を向く）。</li>
+                </ol>
+              </li>
+              <li><strong>巻いたまま上げて上で開く（「ひらけ」式）</strong>：悪天候時・寄り綱時・短いポール時に使用。索端のヒモを上から差し込み重みで開かないようにし、「ひらけ」でとも綱を引いて開く。</li>
+              <li><strong>室内（三脚使用）</strong>：演壇に向かって<strong>左側</strong>に置く。外国旗と併掲し敬意を表す場合は外国旗を左（上位）、日本国旗を右。交差時は上位の国旗の旗布が左・旗竿が<strong>手前</strong>になるようにする。礼は全員起立脱帽し<strong>立礼</strong>。</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="handbook-acc">
+          <summary>4. 国旗の降納法・たたみ方・旗の持ち方</summary>
+          <div class="acc-body">
+            <ul class="ref-list">
+              <li><strong>野外・キャンプでの降納法</strong>：掲揚のほぼ逆順。A位置で敬礼 → B位置でロープ外し → C位置で正手が右手挙手。</li>
+              <li><strong>キャンプの号笛合図</strong>：<strong>短笛</strong>（作業を止め国旗に正対し気をつけ） → 一息おいて<strong>長笛＋「おろせ」</strong>（敬礼開始。副手は<strong>初めゆっくり、だんだん速く</strong>降ろす。笛は継ぎ足さない） → 日の丸の赤い部分の上端が正手の頭頂に達したら<strong>2回目の短笛</strong>（敬礼をやめ作業に戻る）。</li>
+              <li><strong>国旗のたたみ方</strong>：①裏を内側にして横に2つ折り → ②さらに2つ折り（4つ折り） → ③タレヒモ側を離し表を内側にして折る → ④すそからアコーディオン折り（上端の輪を中に、タレヒモを外に） → ⑤タレヒモで巻いて止める。<strong>地面につけない</strong>。</li>
+              <li><strong>旗の持ち方と敬礼の違い（重要！）</strong>：
+                <ul>
+                  <li><strong>国旗</strong>：右肩前で垂直に保持（石づきを受け袋へ）。<strong>いかなる場合でも敬礼は行わない</strong>（行進中も正面・垂直を維持）。</li>
+                  <li><strong>隊旗・県連旗</strong>：敬礼の号令で根本を左手で押さえ、右手を伸ばして<strong>前方へ傾ける</strong>。</li>
+                  <li><strong>班旗・組旗</strong>：敬礼の号令で右手の旗を<strong>左手に持ち替えて敬礼</strong>する（石づきの位置は右つま先前のまま）。</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ⑥ 歌集＆メロディ -->
+    <section class="pane" id="pane-songs">
+      <div class="section-card">
+        <h2 class="section-title">🎵 スカウト歌集＆メロディ試聴 <span class="pill blue">音が出ます</span></h2>
+        <p style="margin:0 0 12px; font-size:0.84rem; color:#475569;">セレモニーやキャンプファイヤーでよく歌われる定番曲の歌詞と、音程確認用のシンプルメロディ再生機能です。</p>
+
+        <div class="song-card">
+          <div class="song-head">
+            <h3 class="song-title">1. ボーイスカウト日本連盟歌「花は薫るよ」</h3>
+            <span class="pill">式典・開会/閉会セレモニー</span>
+          </div>
+          <div class="song-lyrics">花は薫るよ　光あふれて
+みどり萌え立つ　富士の裾野に
+集うわれらは　日本のスカウト
+ちかいとおきてを　胸に抱きて
+今日も進もう　明るく強く</div>
+          <div class="song-controls">
+            <button type="button" class="btn" onclick="playSong('renmei')">▶ メロディ試聴</button>
+            <button type="button" class="btn sub" onclick="stopSong()">■ 停止</button>
+            <span class="now-note" id="note-renmei"></span>
+          </div>
+        </div>
+
+        <div class="song-card">
+          <div class="song-head">
+            <h3 class="song-title">2. 光の路（ひかりのみち）</h3>
+            <span class="pill amber">営火・セレモニー愛唱歌</span>
+          </div>
+          <div class="song-lyrics">光の路を　たどりゆけば
+希望の朝が　われらを呼ぶ
+手と手をつなぎ　肩をくんで
+明日へ向かって　歩みゆこう
+栄えあれ　われらのスカウト</div>
+          <div class="song-controls">
+            <button type="button" class="btn" onclick="playSong('hikari')">▶ メロディ試聴</button>
+            <button type="button" class="btn sub" onclick="stopSong()">■ 停止</button>
+            <span class="now-note" id="note-hikari"></span>
+          </div>
+        </div>
+
+        <div class="song-card">
+          <div class="song-head">
+            <h3 class="song-title">3. 永遠のボーイスカウト（いつまでもボーイスカウト）</h3>
+            <span class="pill blue">入隊式・上進式・営火</span>
+          </div>
+          <div class="song-lyrics">ひとたびスカウトに　なりし者は
+いついつまでも　スカウトなり
+ちかいを守りて　日々善をなし
+世界の仲間と　手を結ばん
+永遠（とわ）に変わらぬ　スカウトの心</div>
+          <div class="song-controls">
+            <button type="button" class="btn" onclick="playSong('eien')">▶ メロディ試聴</button>
+            <button type="button" class="btn sub" onclick="stopSong()">■ 停止</button>
+            <span class="now-note" id="note-eien"></span>
+          </div>
+        </div>
+
+        <div class="song-card">
+          <div class="song-head">
+            <h3 class="song-title">4. カブスカウト「いつも元気」</h3>
+            <span class="pill rose">カブ隊・仲良しの輪</span>
+          </div>
+          <div class="song-lyrics">うさぎ　しか　くま　なかよしカブ隊
+きょうも元気に　さあ出かけよう
+やくそく守って　ちからを合わせ
+みんなで歌おう　「いつも・げ・ん・き！」</div>
+          <div class="song-controls">
+            <button type="button" class="btn" onclick="playSong('genki')">▶ メロディ試聴</button>
+            <button type="button" class="btn sub" onclick="stopSong()">■ 停止</button>
+            <span class="now-note" id="note-genki"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // ===== タブ切り替え =====
+    function switchParkTab(name) {
+      document.querySelectorAll('.park-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.pane === name));
+      document.querySelectorAll('.pane').forEach(p => p.classList.toggle('active', p.id === 'pane-' + name));
+      stopSong();
+      if (name === 'quiz') renderBpQuiz();
+      if (name === 'games' && !semCurrent) nextSemaphoreQ();
+    }
+
+    function switchGameTab(name) {
+      document.querySelectorAll('.game-subtab').forEach(b => b.classList.toggle('active', b.dataset.game === name));
+      document.querySelectorAll('.game-box').forEach(g => g.classList.toggle('active', g.id === 'game-' + name));
+    }
+
+    // ===== B-Pからの挑戦状（既存10問） =====
+    const BP_QUIZ_ITEMS = [
+      {
+        q: "人類で初めて月面を歩いた12人の宇宙飛行士のうち、ボーイスカウト経験者は何人いるでしょう？",
+        cat: "世界のリーダーとスカウト",
+        options: [
+          "3人",
+          "7人",
+          "11人"
+        ],
+        answer: 2,
+        explain: "B-Pより：「なんと12人中11人が元ボーイスカウトなんじゃ！日本の宇宙飛行士・野口聡一さんやビル・ゲイツもスカウト出身じゃよ。自然の中で培う挑戦心が世界へ羽ばたく力になるのじゃ！」"
+      },
+      {
+        q: "ボーイスカウトを続けて最高位の「富士スカウト章」を取得すると、代表スカウトがお祝いで訪問する場所はどこでしょう？",
+        cat: "スカウトの最高位",
+        options: [
+          "富士山の頂上",
+          "内閣総理大臣官邸・皇室（表敬訪問）",
+          "国会議事堂の屋上"
+        ],
+        answer: 1,
+        explain: "B-Pより：「正解は内閣総理大臣官邸や皇室への表敬訪問じゃ！計画力・奉仕精神・やり抜く力の証として、大学の総合型選抜や就職活動でも高く評価される一生の誇りになるぞ！」"
+      },
+      {
+        q: "世界的映画監督スティーブン・スピルバーグが、少年時代に映画制作を始めるきっかけになったボーイスカウトの活動はどれでしょう？",
+        cat: "有名人とスカウト",
+        options: [
+          "「写真」の技能章（メリットバッジ）取得のために8ミリ映画を撮った",
+          "キャンプファイヤーの司会を任された",
+          "パインウッドダービーの実況中継をした"
+        ],
+        answer: 0,
+        explain: "B-Pより：「スピルバーグ監督は12歳の時、ボーイスカウトの『写真』バッジを取るために初めて短い映画を撮影したのが原点なんじゃ！小さな挑戦が一生の夢につながる好例じゃな！」"
+      },
+      {
+        q: "ボーイスカウトが首に巻いている「チーフ（ネッカチーフ）」は、災害時やけがの時に何の代わりとして使えるでしょう？",
+        cat: "そなえよつねに・防災力",
+        options: [
+          "けがの手当に使う「三角巾」や止血帯",
+          "料理のなべつかみ専用",
+          "ただのおしゃれ用で実用性はない"
+        ],
+        answer: 0,
+        explain: "B-Pより：「チーフはいざという時に三角巾として腕を吊ったり傷を守ったりできる万能アイテムじゃ！ロープワークや火おこしとあわせて、自分と家族を守る防災力が自然と身につくのじゃよ！」"
+      },
+      {
+        q: "パインウッドダービーが1953年に生まれたきっかけを作ったのは誰でしょう？",
+        cat: "パインウッドダービーの歴史",
+        options: [
+          "年齢制限で大型レースに出られなかった息子を喜ばせたかったカブ隊長のドン・マーフィーさん",
+          "F1ドライバーが子どもの工作教室用に作ったキット",
+          "イギリス王室のパレード用おもちゃ"
+        ],
+        answer: 0,
+        explain: "B-Pより：「1953年、カリフォルニアのカブ隊長ドン・マーフィーさんが、息子さんのために木から削って走らせるレースを考えたのが始まりじゃ。おうちの人と一緒に工夫する心が大切なんじゃよ！」"
+      },
+      {
+        q: "パインウッドダービーのマシンは、何の力で坂を下りて走るでしょう？",
+        cat: "速さの科学",
+        options: [
+          "小さな乾電池とモーター",
+          "スタート台の坂を下る「重力（位置エネルギー）」",
+          "しっぽから出るジェット噴射"
+        ],
+        answer: 1,
+        explain: "B-Pより：「動力は『重力』だけじゃ！規定の重さ（約141.7g以内）で重心バランスや車軸の摩擦を工夫するのは、まさに生きた理科・物理の探究なんじゃよ！」"
+      },
+      {
+        q: "ボーイスカウト運動が始まった1907年、最初の実験キャンプが行われた場所はどこでしょう？",
+        cat: "ボーイスカウトの原点",
+        options: [
+          "イギリスの「ブラウンシー島」",
+          "アメリカの「グランドキャニオン」",
+          "日本の「富士山ふもと」"
+        ],
+        answer: 0,
+        explain: "B-Pより：「大正解じゃ！1907年、わしが20人の少年たちとイギリス南部の『ブラウンシー島』で開いた実験キャンプが、世界のボーイスカウト運動の出発点じゃよ！」"
+      },
+      {
+        q: "1922年（大正11年）に誕生した「少年団日本連盟（現・ボーイスカウト日本連盟）」の初代総長は誰でしょう？",
+        cat: "日本のスカウトの歴史",
+        options: [
+          "後藤新平（ごとう しんぺい）",
+          "坂本龍馬（さかもと りょうま）",
+          "徳川家康（とくがわ いえやす）"
+        ],
+        answer: 0,
+        explain: "B-Pより：「よく知っておるのう！医師であり東京市長や鉄道院総裁などを務めた後藤新平氏が初代総長となり、日本のスカウト運動の礎を築いたのじゃ！」"
+      },
+      {
+        q: "スカウト同士が出会ったとき、友情と勇気の証として交わす握手の作法はどちらの手でしょう？",
+        cat: "スカウトの作法",
+        options: [
+          "左手（心臓に近く、盾を下ろして心を開く証）",
+          "右手（どんな時も右手だけ）",
+          "両手でハイタッチ"
+        ],
+        answer: 0,
+        explain: "B-Pより：「左手の握手じゃ！かつて盾を持つ左手を差し出すことは『相手を信頼して心を開く』という勇気の証。世界中のスカウトに共通する誇りある挨拶なんじゃ！」"
+      },
+      {
+        q: "2027年夏にポーランド・グダニスクで開かれる第26回世界スカウトジャンボリーのテーマはどれでしょう？",
+        cat: "世界スカウトジャンボリー",
+        options: [
+          "Bravely（勇敢に）",
+          "Slowly（ゆっくりと）",
+          "Quietly（静かに）"
+        ],
+        answer: 0,
+        explain: "B-Pより：「第26回世界スカウトジャンボリーのテーマは『Bravely（勇敢に）』じゃ！世界スカウト機構（WOSM）には176の国と地域が加盟し、6,000万人以上の仲間が活動しておる。世界ジャンボリーは150を超える国と地域から数万人が集う、世界最大級の国際青少年キャンプのひとつなんじゃ！」"
+      }
+    ];
+
+    const bpQuizAnswers = {};
+    function answerBpQuiz(qIdx, optIdx) {
+      if (bpQuizAnswers[qIdx] !== undefined) return;
+      bpQuizAnswers[qIdx] = optIdx;
+      renderBpQuiz();
+    }
+    function resetBpQuiz() {
+      Object.keys(bpQuizAnswers).forEach(k => delete bpQuizAnswers[k]);
+      renderBpQuiz();
+    }
+    function renderBpQuiz() {
+      const container = document.getElementById('bpQuizContainer');
+      const progressEl = document.getElementById('bpQuizProgressText');
+      if (!container) return;
+      const answered = Object.keys(bpQuizAnswers).length;
+      let correct = 0;
+      BP_QUIZ_ITEMS.forEach((item, i) => { if (bpQuizAnswers[i] === item.ans) correct++; });
+      if (progressEl) progressEl.textContent = `回答済み: ${answered} / ${BP_QUIZ_ITEMS.length}問（正解: ${correct}問）`;
+      container.innerHTML = BP_QUIZ_ITEMS.map((item, idx) => {
+        const chosen = bpQuizAnswers[idx];
+        const isDone = chosen !== undefined;
+        const optsHtml = item.opts.map((opt, oi) => {
+          let cls = 'bp-opt-btn';
+          if (isDone) {
+            if (oi === item.ans) cls += ' is-correct';
+            else if (oi === chosen) cls += ' is-wrong';
+          }
+          return `<button type="button" class="${cls}" ${isDone ? 'disabled' : ''} onclick="answerBpQuiz(${idx}, ${oi})">${opt}</button>`;
+        }).join('');
+        return `
+          <div class="bp-quiz-card">
+            <div class="bp-quiz-qhead">
+              <span class="bp-quiz-qnum">第${idx + 1}問</span>
+              <span class="bp-quiz-cat">${item.cat}</span>
+            </div>
+            <div class="bp-quiz-question">${item.q}</div>
+            <div class="bp-quiz-options">${optsHtml}</div>
+            <div class="bp-quiz-explain ${isDone ? 'show' : ''}">
+              <strong>${chosen === item.ans ? '🎉 正解！' : '💡 惜しい！正解は「' + item.opts[item.ans] + '」'}</strong><br/>${item.exp}
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    // ===== 手旗信号クイズ（基本原画SVG） =====
+    // 角度: 0=上, 45=右上, 90=右, 135=右下, 180=下, 225=左下, 270=左, 315=左上（見る側から）
+    const SEM_ITEMS = [
+      { label: '第1原画（一・ノなど）', rDeg: 270, lDeg: 90,  note: '両手を水平に真っすぐ横に伸ばす基本姿勢！' },
+      { label: '第2原画（｜・シなど）', rDeg: 0,   lDeg: 180, note: '赤旗を真上、白旗を真下に伸ばす姿勢！' },
+      { label: '第3原画（／・ナなど）', rDeg: 225, lDeg: 45,  note: '赤旗を左下、白旗を右上に斜め一直線！' },
+      { label: '第5原画（＼・ハなど）', rDeg: 315, lDeg: 135, note: '赤旗を左上、白旗を右下に斜め一直線！' },
+      { label: '第6原画（T・ウなど）',  rDeg: 0,   lDeg: 90,  note: '赤旗を真上、白旗を右水平に！' },
+      { label: '第7原画（L・クなど）',  rDeg: 270, lDeg: 0,   note: '赤旗を左水平、白旗を真上に！' },
+      { label: '第9原画（V・ヤなど）',  rDeg: 315, lDeg: 45,  note: '両手を斜め上に開くV字の姿勢！' },
+      { label: '原姿（休止・区切り）',  rDeg: 180, lDeg: 180, note: '両旗を体の前で下ろした待機姿勢！' }
+    ];
+    let semCurrent = null, semTotal = 0, semCorrect = 0, semLocked = false;
+
+    function drawSemSvg(rDeg, lDeg) {
+      function arm(cx, cy, deg, color) {
+        const rad = (deg - 90) * Math.PI / 180;
+        const x2 = cx + Math.cos(rad) * 44;
+        const y2 = cy + Math.sin(rad) * 44;
+        const fx = cx + Math.cos(rad) * 64;
+        const fy = cy + Math.sin(rad) * 64;
+        const px = -Math.sin(rad) * 14;
+        const py = Math.cos(rad) * 14;
+        return `
+          <line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>
+          <line x1="${x2.toFixed(1)}" y1="${y2.toFixed(1)}" x2="${fx.toFixed(1)}" y2="${fy.toFixed(1)}" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+          <polygon points="${x2.toFixed(1)},${y2.toFixed(1)} ${fx.toFixed(1)},${fy.toFixed(1)} ${(fx+px).toFixed(1)},${(fy+py).toFixed(1)} ${(x2+px).toFixed(1)},${(y2+py).toFixed(1)}" fill="${color}" stroke="#334155" stroke-width="1.2"/>`;
+      }
+      return `<svg viewBox="0 0 180 180" width="170" height="170" aria-hidden="true">
+        <circle cx="90" cy="54" r="14" fill="#fed7aa" stroke="#1e293b" stroke-width="2"/>
+        <path d="M74 48 Q90 32 106 48 Z" fill="#047857"/>
+        <rect x="78" y="70" width="24" height="44" rx="6" fill="#059669"/>
+        <line x1="84" y1="114" x2="82" y2="154" stroke="#065f46" stroke-width="7" stroke-linecap="round"/>
+        <line x1="96" y1="114" x2="98" y2="154" stroke="#065f46" stroke-width="7" stroke-linecap="round"/>
+        ${arm(78, 76, rDeg, '#ef4444')}
+        ${arm(102, 76, lDeg, '#ffffff')}
+      </svg>`;
+    }
+
+    function nextSemaphoreQ() {
+      semLocked = false;
+      semCurrent = SEM_ITEMS[Math.floor(Math.random() * SEM_ITEMS.length)];
+      document.getElementById('semSvgWrap').innerHTML = drawSemSvg(semCurrent.rDeg, semCurrent.lDeg);
+      document.getElementById('semFeedback').textContent = '';
+      const others = SEM_ITEMS.filter(x => x.label !== semCurrent.label).sort(() => Math.random() - 0.5).slice(0, 3);
+      const choices = [semCurrent, ...others].sort(() => Math.random() - 0.5);
+      document.getElementById('semOpts').innerHTML = choices.map(c =>
+        `<button type="button" class="sem-opt-btn" onclick="answerSem(this, '${c.label}')">${c.label}</button>`
+      ).join('');
+    }
+
+    function answerSem(btn, chosen) {
+      if (semLocked) return;
+      semLocked = true;
+      semTotal++;
+      const ok = chosen === semCurrent.label;
+      if (ok) semCorrect++;
+      btn.classList.add(ok ? 'ok' : 'ng');
+      document.getElementById('semScorePill').textContent = `正解: ${semCorrect} / ${semTotal}`;
+      document.getElementById('semFeedback').innerHTML = ok
+        ? `🎉 正解！ ${semCurrent.note}`
+        : `💡 残念！正解は「<strong>${semCurrent.label}</strong>」。${semCurrent.note}`;
+    }
+
+    // ===== キムスゲーム =====
+    const KIM_POOL = [
+      { e: '🧭', n: 'コンパス' }, { e: '🪢', n: 'ロープ' }, { e: '🔦', n: '懐中電灯' },
+      { e: '⛺', n: 'テント' }, { e: '🔥', n: 'マッチ' }, { e: '🗺️', n: '地図' },
+      { e: '🎒', n: 'ザック' }, { e: '🏎️', n: 'PWDカー' }, { e: '🫖', n: 'はんごう' },
+      { e: '🩹', n: '救急セット' }, { e: '📯', n: '号笛' }, { e: '🧤', n: '軍手' }
+    ];
+    let kimTimer = null, kimMissing = null, kimPhase = 'idle';
+
+    function startKimGame(count) {
+      clearInterval(kimTimer);
+      const picked = [...KIM_POOL].sort(() => Math.random() - 0.5).slice(0, count);
+      kimMissing = picked[Math.floor(Math.random() * picked.length)];
+      kimPhase = 'memorize';
+      document.getElementById('kimFeedback').textContent = '';
+      const board = document.getElementById('kimBoard');
+      board.innerHTML = picked.map(it => `<div class="kim-card"><span class="emo">${it.e}</span><span class="lbl">${it.n}</span></div>`).join('');
+      let sec = 8;
+      document.getElementById('kimStatus').textContent = `👀 よーく覚えて！あと ${sec} 秒…`;
+      kimTimer = setInterval(() => {
+        sec--;
+        if (sec > 0) {
+          document.getElementById('kimStatus').textContent = `👀 よーく覚えて！あと ${sec} 秒…`;
+        } else {
+          clearInterval(kimTimer);
+          kimPhase = 'answer';
+          const remaining = picked.filter(it => it.n !== kimMissing.n);
+          const decoys = KIM_POOL.filter(it => !picked.some(p => p.n === it.n)).slice(0, 3);
+          const guessOpts = [kimMissing, ...decoys].sort(() => Math.random() - 0.5);
+          document.getElementById('kimStatus').textContent = '❓ 1つ消えました！消えた道具はどれでしょう？';
+          board.innerHTML =
+            remaining.map(it => `<div class="kim-card" style="opacity:0.65; cursor:default;"><span class="emo">${it.e}</span><span class="lbl">${it.n}</span></div>`).join('') +
+            `<div style="grid-column:1/-1; font-weight:900; color:#b45309; margin-top:6px;">👇 消えた1つをタップ！</div>` +
+            guessOpts.map(it => `<button type="button" class="kim-card" onclick="answerKim(this, '${it.n}')"><span class="emo">${it.e}</span><span class="lbl">${it.n}</span></button>`).join('');
+        }
+      }, 1000);
+    }
+
+    function answerKim(btn, name) {
+      if (kimPhase !== 'answer') return;
+      kimPhase = 'done';
+      if (name === kimMissing.n) {
+        btn.classList.add('selected');
+        document.getElementById('kimFeedback').textContent = `🎉 大正解！「${kimMissing.e} ${kimMissing.n}」が消えていました！観察力バツグン！`;
+      } else {
+        btn.classList.add('wrong');
+        document.getElementById('kimFeedback').textContent = `💡 惜しい！消えていたのは「${kimMissing.e} ${kimMissing.n}」でした。もう一回挑戦しよう！`;
+      }
+    }
+
+    // ===== 142gピッタリ車検チャレンジ =====
+    let scaleWeight = 0, scaleEnded = false;
+    function resetScaleGame() {
+      scaleWeight = Math.floor(85 + Math.random() * 25); // 85〜109gのランダム車体
+      scaleEnded = false;
+      updateScaleUI('ベース車体（木のブロック）を載せました！おもりを足そう！', '');
+    }
+    function updateScaleUI(msg, cls) {
+      const box = document.getElementById('scaleDisplay');
+      box.className = 'scale-display' + (cls ? ' ' + cls : '');
+      document.getElementById('scaleNum').textContent = scaleWeight.toFixed(1) + ' g';
+      document.getElementById('scaleMsg').textContent = msg;
+    }
+    function addWeight(g) {
+      if (scaleEnded) return;
+      // 少しだけ誤差（±0.5g）を入れてリアル感を出す
+      const delta = g + (Math.random() < 0.4 ? 0.5 : 0);
+      scaleWeight = Math.round((scaleWeight + delta) * 10) / 10;
+      if (scaleWeight > 142.0) {
+        scaleEnded = true;
+        updateScaleUI('💥 142.0gオーバー！車検失格…削り直しじゃ！', 'over');
+      } else {
+        updateScaleUI('まだいける？それとも車検に出す？', '');
+      }
+    }
+    function finishScaleCheck() {
+      if (scaleEnded) return;
+      scaleEnded = true;
+      if (scaleWeight >= 140.0 && scaleWeight <= 142.0) {
+        updateScaleUI('🏆 パーフェクト車検合格！最速セッティングじゃ！', 'perfect');
+      } else if (scaleWeight >= 135.0) {
+        updateScaleUI('✅ 車検合格！いい重さじゃ！（140〜142gならパーフェクト）', '');
+      } else {
+        updateScaleUI('✅ 車検合格！ちょっと軽めなのでもう少し重りを載せられるよ！', '');
+      }
+    }
+
+    // ===== Web Audio API スカウト歌集メロディプレイヤー =====
+    let audioCtx = null, songTimers = [];
+    const NOTE_FREQ = {
+      C4:261.63, D4:293.66, E4:329.63, F4:349.23, G4:392.00, A4:440.00, B4:493.88,
+      C5:523.25, D5:587.33, E5:659.25, F5:698.46, G5:783.99
+    };
+    const SONGS = {
+      renmei: [['C4',0.35],['E4',0.35],['G4',0.5],['G4',0.35],['A4',0.35],['G4',0.5],['E4',0.35],['F4',0.35],['G4',0.35],['A4',0.35],['G4',0.7]],
+      hikari: [['G4',0.4],['E4',0.4],['C4',0.4],['D4',0.4],['E4',0.6],['G4',0.4],['A4',0.4],['G4',0.4],['E4',0.4],['D4',0.7]],
+      eien:   [['C4',0.4],['C4',0.4],['G4',0.4],['G4',0.4],['A4',0.4],['A4',0.4],['G4',0.7],['F4',0.4],['F4',0.4],['E4',0.4],['E4',0.4],['D4',0.4],['C4',0.7]],
+      genki:  [['C4',0.25],['E4',0.25],['G4',0.25],['C5',0.4],['A4',0.25],['G4',0.25],['E4',0.25],['G4',0.4],['F4',0.25],['D4',0.25],['C4',0.6]]
+    };
+
+    function stopSong() {
+      songTimers.forEach(t => clearTimeout(t));
+      songTimers = [];
+      document.querySelectorAll('.now-note').forEach(el => el.textContent = '');
+    }
+
+    function playSong(key) {
+      stopSong();
+      const seq = SONGS[key];
+      if (!seq) return;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const statusEl = document.getElementById('note-' + key);
+      if (statusEl) statusEl.textContent = '♪ 再生中…';
+      let t = 0;
+      seq.forEach(([note, dur]) => {
+        const timer = setTimeout(() => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.value = NOTE_FREQ[note] || 440;
+          gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + dur);
+        }, t * 1000);
+        songTimers.push(timer);
+        t += dur + 0.06;
+      });
+      songTimers.push(setTimeout(() => {
+        if (statusEl) statusEl.textContent = '✓ 再生終了';
+      }, t * 1000 + 100));
+    }
+
+    // 初期化
+    renderBpQuiz();
+    nextSemaphoreQ();
+    resetScaleGame();
+  </script>
+</body>
+</html>
