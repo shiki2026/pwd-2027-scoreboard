@@ -26,11 +26,12 @@
       min-height: 100vh;
       padding: 12px 12px 56px;
     }
-    .wrap { max-width: 920px; margin: 0 auto; }
+    .wrap { max-width: 940px; margin: 0 auto; }
     .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 10px;
       margin-bottom: 12px;
     }
@@ -146,7 +147,7 @@
     .pill.blue { background: #dbeafe; color: #1e40af; }
     .pill.rose { background: #ffe4e6; color: #be123c; }
 
-    /* 豆知識・B-Pクイズ用（index.html互換クラス） */
+    /* 豆知識・B-Pクイズ */
     .trivia-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     @media (max-width: 720px) { .trivia-grid { grid-template-columns: 1fr; } }
     .trivia-item-card {
@@ -219,19 +220,14 @@
     /* 汎用ボタン */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 9px 14px; border-radius: 11px; font-family: inherit; font-size: 0.86rem;
+      padding: 9px 14px; border-radius: 11px; font-family: inherit; font-size: 0.85rem;
       font-weight: 900; cursor: pointer; border: 1.5px solid #059669; border-bottom-width: 3px;
       background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #ffffff;
+      text-decoration: none;
     }
-    .btn.sub {
-      background: #ffffff; color: #065f46; border-color: #6ee7b7;
-    }
-    .btn.amber {
-      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); border-color: #b45309;
-    }
-    .btn.blue {
-      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); border-color: #1d4ed8;
-    }
+    .btn.sub { background: #ffffff; color: #065f46; border-color: #6ee7b7; }
+    .btn.amber { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); border-color: #b45309; }
+    .btn.blue { background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); border-color: #1d4ed8; }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
     /* ゲームエリア */
@@ -244,7 +240,7 @@
     .game-box { display: none; }
     .game-box.active { display: block; }
 
-    /* 手旗ステージ */
+    /* 手旗ステージ＆対応表 */
     .sem-stage {
       display: grid; grid-template-columns: 200px 1fr; gap: 16px; align-items: center;
       background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 14px;
@@ -256,17 +252,54 @@
     }
     .sem-opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
     .sem-opt-btn {
-      padding: 11px; border-radius: 12px; border: 1.5px solid #cbd5e1; border-bottom-width: 3px;
-      background: #ffffff; font-size: 1rem; font-weight: 900; color: #1e1b4b; cursor: pointer; font-family: inherit;
+      padding: 10px; border-radius: 12px; border: 1.5px solid #cbd5e1; border-bottom-width: 3px;
+      background: #ffffff; font-size: 0.92rem; font-weight: 900; color: #1e1b4b; cursor: pointer; font-family: inherit;
     }
     .sem-opt-btn:hover { background: #ecfdf5; border-color: #10b981; }
     .sem-opt-btn.ok { background: #dcfce7; border-color: #16a34a; color: #14532d; }
     .sem-opt-btn.ng { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
 
+    .sem-ref-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; margin-top: 10px;
+    }
+    .sem-ref-card {
+      background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 8px 6px;
+      text-align: center;
+    }
+    .sem-ref-card .title { font-size: 0.76rem; font-weight: 900; color: #065f46; }
+    .sem-ref-card .sub { font-size: 0.68rem; color: #64748b; font-weight: 700; line-height: 1.3; }
+
+    .kana-table-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 10px;
+    }
+    @media (max-width: 520px) { .kana-table-grid { grid-template-columns: repeat(5, 1fr); gap: 4px; } }
+    .kana-cell {
+      background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 6px 4px;
+      text-align: center; cursor: pointer; font-family: inherit; transition: all 0.12s ease;
+    }
+    .kana-cell:hover { border-color: #059669; background: #ecfdf5; }
+    .kana-cell.active { background: #065f46; color: #ffffff; border-color: #065f46; }
+    .kana-cell .ch { display: block; font-size: 1rem; font-weight: 900; line-height: 1.2; }
+    .kana-cell .seq { display: block; font-size: 0.68rem; font-weight: 800; color: #64748b; margin-top: 2px; }
+    .kana-cell.active .seq { color: #fef08a; }
+    .kana-cell.empty { visibility: hidden; pointer-events: none; }
+
+    .kana-preview-bar {
+      display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+      background: #ecfdf5; border: 1.5px solid #6ee7b7; border-radius: 14px; padding: 10px 14px; margin-top: 10px;
+    }
+
+    .signal-table {
+      width: 100%; border-collapse: collapse; font-size: 0.84rem; margin-top: 8px;
+    }
+    .signal-table th, .signal-table td {
+      border: 1px solid #e2e8f0; padding: 7px 9px; text-align: left;
+    }
+    .signal-table th { background: #f1f5f9; color: #1e293b; font-weight: 900; }
+
     /* キムスゲーム */
     .kim-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 9px;
-      margin: 12px 0;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 9px; margin: 12px 0;
     }
     .kim-card {
       background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 10px 6px;
@@ -278,35 +311,27 @@
     .kim-card.selected { background: #dcfce7; border-color: #16a34a; }
     .kim-card.wrong { background: #fee2e2; border-color: #dc2626; }
 
-    /* 142gゲーム */
-    .scale-display {
-      background: #0f172a; color: #4ade80; border-radius: 16px; padding: 16px;
-      text-align: center; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      margin: 12px 0; border: 3px solid #334155;
+    /* パイオニアリング詳細カード */
+    .pio-card {
+      background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 18px;
+      padding: 16px 18px; margin-bottom: 16px;
     }
-    .scale-display.over { color: #f87171; border-color: #ef4444; }
-    .scale-display.perfect { color: #fde047; border-color: #f59e0b; }
-    .scale-num { font-size: 2.3rem; font-weight: 900; letter-spacing: 0.04em; }
-    .weight-btns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
-    @media (max-width: 520px) { .weight-btns { grid-template-columns: repeat(2, 1fr); } }
-
-    /* パイオニアリング＆礼式リファレンス */
-    .ref-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-    @media (max-width: 740px) { .ref-grid { grid-template-columns: 1fr; } }
-    .ref-card {
-      background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 16px;
-      padding: 14px 15px; display: flex; flex-direction: column; gap: 8px;
-    }
-    .ref-card h3 { margin: 0; font-size: 1rem; color: #065f46; display: flex; align-items: center; gap: 6px; }
+    .pio-card h3 { margin: 0 0 8px; font-size: 1.08rem; color: #065f46; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+    .pio-2col { display: grid; grid-template-columns: 260px 1fr; gap: 16px; align-items: start; }
+    @media (max-width: 720px) { .pio-2col { grid-template-columns: 1fr; } }
     .ref-svg-box {
-      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 8px;
-      display: flex; align-items: center; justify-content: center;
+      background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 10px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
     }
-    .ref-list { margin: 0; padding-left: 18px; font-size: 0.85rem; color: #334155; }
-    .ref-list li { margin-bottom: 4px; }
+    .ref-list { margin: 0; padding-left: 18px; font-size: 0.86rem; color: #334155; }
+    .ref-list li { margin-bottom: 5px; }
+    .step-box {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 13px; margin-top: 10px;
+    }
+    .step-box h4 { margin: 0 0 6px; font-size: 0.9rem; color: #1e1b4b; }
     .caution-box {
       background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 12px;
-      padding: 9px 12px; font-size: 0.82rem; font-weight: 700; color: #92400e;
+      padding: 10px 12px; font-size: 0.83rem; font-weight: 700; color: #92400e; margin-top: 10px;
     }
     .rev-badge {
       display: inline-block; background: #fee2e2; color: #991b1b; font-size: 0.7rem;
@@ -337,14 +362,48 @@
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
       margin-bottom: 8px;
     }
-    .song-title { margin: 0; font-size: 1.06rem; font-weight: 900; color: #065f46; }
+    .song-title { margin: 0; font-size: 1.04rem; font-weight: 900; color: #065f46; }
     .song-lyrics {
       background: #ffffff; border: 1px solid #d1fae5; border-radius: 12px;
       padding: 11px 14px; font-size: 0.9rem; line-height: 1.75; white-space: pre-line; color: #1e293b;
       margin-top: 8px;
     }
     .song-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
-    .now-note { font-size: 0.8rem; font-weight: 800; color: #047857; }
+  
+    /* 歌集検索＆フィルタバー */
+    .song-search-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px;
+      padding: 10px 12px; margin-bottom: 12px;
+    }
+    .song-search-input {
+      flex: 1 1 220px; padding: 9px 12px; border: 1.5px solid #a7f3d0; border-radius: 10px;
+      font-size: 0.9rem; font-family: inherit; background: #ffffff; color: #1e293b;
+    }
+    .song-filter-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .song-chip {
+      padding: 5px 12px; border-radius: 999px; border: 1.5px solid #cbd5e1;
+      background: #ffffff; color: #334155; font-size: 0.78rem; font-weight: 900;
+      cursor: pointer; font-family: inherit;
+    }
+    .song-chip.active { background: #065f46; color: #fef08a; border-color: #065f46; }
+    .mini-history-box {
+      background: linear-gradient(145deg, #f0fdf4 0%, #ffffff 70%);
+      border: 1.5px solid #86efac; border-left: 5px solid #059669;
+      border-radius: 14px; padding: 12px 14px; margin-top: 12px;
+      font-size: 0.85rem; color: #1e293b;
+    }
+    .mini-history-box h4 { margin: 0 0 6px; font-size: 0.94rem; color: #065f46; }
+    .knot-trivia-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px;
+    }
+    @media (max-width: 680px) { .knot-trivia-grid { grid-template-columns: 1fr; } }
+    .knot-trivia-item {
+      background: #ffffff; border: 1px solid #cbd5e1; border-left: 4px solid #2563eb;
+      border-radius: 12px; padding: 10px 12px; font-size: 0.83rem; color: #334155;
+    }
+    .knot-trivia-item strong { color: #1e3a8a; display: block; margin-bottom: 3px; font-size: 0.88rem; }
+
   </style>
 </head>
 <body>
@@ -357,14 +416,14 @@
     <header class="hero-card">
       <div class="hero-badge">⚜️ 2027 奈良パインウッドダービー × ボーイスカウト</div>
       <h1 class="hero-title">スカウト図鑑＆体験パーク</h1>
-      <p class="hero-sub">豆知識・B-Pクイズ・手旗＆ミニゲーム・パイオニアリング工作・基本動作＆国旗儀礼（2026年5月改訂版準拠）・スカウト歌集をまとめました。</p>
+      <p class="hero-sub">豆知識・B-Pクイズ・手旗信号（クイズ＆全50音対応表）・キムスゲーム・立ちかまど＆モンキーブリッジ詳細図鑑・礼式＆国旗儀礼・スカウト歌集フル音源</p>
     </header>
 
     <nav class="park-tabs" role="tablist" aria-label="コンテンツ切り替え">
       <button type="button" class="park-tab-btn active" data-pane="trivia" onclick="switchParkTab('trivia')"><span class="ico">📚</span><span>豆知識</span></button>
       <button type="button" class="park-tab-btn" data-pane="quiz" onclick="switchParkTab('quiz')"><span class="ico">🎩</span><span>B-Pクイズ</span></button>
       <button type="button" class="park-tab-btn" data-pane="games" onclick="switchParkTab('games')"><span class="ico">🚩</span><span>手旗＆ゲーム</span></button>
-      <button type="button" class="park-tab-btn" data-pane="pioneering" onclick="switchParkTab('pioneering')"><span class="ico">🏕️</span><span>工作図鑑</span></button>
+      <button type="button" class="park-tab-btn" data-pane="pioneering" onclick="switchParkTab('pioneering')"><span class="ico">🏕️</span><span>工作・ロープ</span></button>
       <button type="button" class="park-tab-btn" data-pane="courtesy" onclick="switchParkTab('courtesy')"><span class="ico">⚜️</span><span>礼式・国旗</span></button>
       <button type="button" class="park-tab-btn" data-pane="songs" onclick="switchParkTab('songs')"><span class="ico">🎵</span><span>歌集＆音</span></button>
     </nav>
@@ -458,33 +517,85 @@
     <!-- ③ 手旗＆スカウトミニゲーム -->
     <section class="pane" id="pane-games">
       <div class="section-card">
-        <h2 class="section-title">🚩 手旗信号＆スカウト・ミニゲーム <span class="pill amber">待ち時間に挑戦！</span></h2>
+        <h2 class="section-title">🚩 手旗信号（クイズ＆完全対応表）＆ キムスゲーム <span class="pill amber">遊んで覚える</span></h2>
         <div class="game-subtabs">
-          <button type="button" class="game-subtab active" data-game="sem" onclick="switchGameTab('sem')">🚩 手旗信号クイズ</button>
+          <button type="button" class="game-subtab active" data-game="sem" onclick="switchGameTab('sem')">🚩 手旗クイズ</button>
+          <button type="button" class="game-subtab" data-game="semref" onclick="switchGameTab('semref')">📖 手旗 完全対応表（50音・原画・合図）</button>
           <button type="button" class="game-subtab" data-game="kim" onclick="switchGameTab('kim')">👀 キムスゲーム</button>
-          <button type="button" class="game-subtab" data-game="scale" onclick="switchGameTab('scale')">⚖️ 142g車検チャレンジ</button>
         </div>
 
-        <!-- ゲーム1：手旗信号クイズ -->
+        <!-- サブ1：手旗信号クイズ -->
         <div class="game-box active" id="game-sem">
           <div class="sem-stage">
             <div class="sem-svg-wrap" id="semSvgWrap"></div>
             <div>
               <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
                 <span class="pill rose" id="semScorePill">正解: 0 / 0</span>
-                <span class="pill blue" id="semHintPill">赤旗＝右手 ／ 白旗＝左手</span>
+                <span class="pill blue">受信者から見た姿（赤＝送信者の右手／白＝左手）</span>
               </div>
               <div id="semPrompt" style="font-weight:900; font-size:0.98rem; color:#1e1b4b;">この手旗の姿勢（原画）はどれでしょう？</div>
               <div class="sem-opts" id="semOpts"></div>
               <div id="semFeedback" style="margin-top:10px; font-size:0.86rem; font-weight:800; min-height:24px;"></div>
-              <div style="margin-top:8px;">
+              <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
                 <button type="button" class="btn" onclick="nextSemaphoreQ()">次の問題へ →</button>
+                <button type="button" class="btn sub" onclick="switchGameTab('semref')">📖 対応表で確認する</button>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- ゲーム2：キムスゲーム -->
+        <!-- サブ2：手旗 完全対応表（参考書） -->
+        <div class="game-box" id="game-semref">
+          <p style="margin:0 0 8px; font-size:0.85rem; color:#475569;">和文手旗信号（日本船舶信号法・ボーイスカウト標準）の<strong>全原画（0〜14・逆2・原姿）</strong>、<strong>五十音（ア〜ン）</strong>、<strong>主な通信合図</strong>の完全対応表です。下の五十音ボタンをタップすると、その文字の振り方を順番に再生します！</p>
+
+          <h3 style="margin:12px 0 6px; font-size:0.98rem; color:#065f46;">① 五十音・濁点・数字 インタラクティブ対応表（文字をタップして再生）</h3>
+          <div class="kana-preview-bar" id="kanaPreviewBar">
+            <div class="sem-svg-wrap" style="width:132px; height:132px; margin:0;" id="kanaPreviewSvg"></div>
+            <div style="flex:1 1 220px;">
+              <div id="kanaPreviewTitle" style="font-size:1.1rem; font-weight:900; color:#065f46;">文字をタップすると手旗の原画を表示します</div>
+              <div id="kanaPreviewSteps" style="font-size:0.86rem; font-weight:800; color:#334155; margin-top:4px;">例：「ア」＝ 第9原画 → 第3原画</div>
+              <div style="margin-top:8px;">
+                <button type="button" class="btn sub" id="kanaReplayBtn" onclick="replayCurrentKana()" style="padding:5px 11px; font-size:0.78rem;">🔄 もう一度再生</button>
+              </div>
+            </div>
+          </div>
+          <div class="kana-table-grid" id="kanaTableGrid"></div>
+          <div style="margin-top:10px; font-size:0.82rem; color:#334155; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:8px 12px;">
+            <strong>記号・数字</strong>：濁点（゛）＝<strong>13</strong> ／ 半濁点（゜）＝<strong>14</strong> ／ 長音（ー）＝<strong>2</strong> ／ ヰ＝<strong>6→12</strong> ／ ヱ＝<strong>9→3→1</strong> ／ 数字0〜9＝<strong>第0〜第9原画</strong>（傍訓：1ヒ・2フ・3ミ・4ヨ・5イ・6ム・7ナ・8ヤ・9コ・0レ）
+          </div>
+
+          <h3 style="margin:18px 0 6px; font-size:0.98rem; color:#065f46;">② 基本原画一覧（受信者から見た正面図）</h3>
+          <div class="sem-ref-grid" id="semRefGrid"></div>
+
+          <h3 style="margin:18px 0 6px; font-size:0.98rem; color:#065f46;">③ 主な通信合図（形象）</h3>
+          <table class="signal-table">
+            <thead>
+              <tr><th style="width:26%;">合図名</th><th style="width:22%;">意味</th><th>動作の方法</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>原姿（基本姿勢）</strong></td><td>1文字の区切り・待機</td><td>赤白両旗を体の前に真っすぐ下ろす。</td></tr>
+              <tr><td><strong>起信信号</strong></td><td>通信があります</td><td>両旗を真上（12原画）から水平（1原画）まで上下に繰り返す。</td></tr>
+              <tr><td><strong>応信信号</strong></td><td>用意よし</td><td>赤旗・白旗を交互に上下させる。</td></tr>
+              <tr><td><strong>発動信号</strong></td><td>本文を送ります</td><td>本文開始前や語句の区切りで示す合図。</td></tr>
+              <tr><td><strong>消信信号</strong></td><td>訂正（取り消し）</td><td>赤旗のみ真上から水平まで上下を繰り返す。</td></tr>
+              <tr><td><strong>終信信号</strong></td><td>以上です（送信終了）</td><td>本文の終了を示す合図（原姿へ戻す）。</td></tr>
+              <tr><td><strong>解信信号</strong></td><td>了解（解読できた）</td><td>赤白両旗を平行にした状態で左右に振る。</td></tr>
+              <tr><td><strong>句点（。）</strong></td><td>文の区切り</td><td>第14原画を半濁点の約3倍の時間保持する。</td></tr>
+              <tr><td><strong>数字形象</strong></td><td>数字の開始・終了</td><td>第13原画を濁点の約3倍の時間保持して数字の前後につける。</td></tr>
+            </tbody>
+          </table>
+
+          <div class="mini-history-box" style="margin-top:16px;">
+            <h4>⚓ 手旗信号の歴史＆現代でも使われている理由（ミニ知識）</h4>
+            <ul class="ref-list">
+              <li><strong>誕生の歴史（1893年・明治26年）</strong>：日本の和文手旗信号は、明治26年頃に帝国海軍の釜屋忠道らが「カタカナの裏文字を両手で書いて見せる」アイデアから考案したのが始まりとされています。その後、陸軍や商船にも広まり、戦後は「日本船舶信号法」として受け継がれました。</li>
+              <li><strong>現在も海の仕事で使われている？</strong>：はい！現代でも<strong>海上自衛隊</strong>では入隊時に全員が訓練を受ける基本特技であり、<strong>海上保安庁</strong>や<strong>海洋少年団</strong>でも現役で使われています。</li>
+              <li><strong>ハイテク時代に手旗が残る理由</strong>：電波を一切使わないため「電源・バッテリー不要」「故障しない」「電波障害や悪天候の雑音に強い」「相手に電波を傍受されにくい」という大きな強みがあります。災害時や無線が使えない場面でも確実に意思を伝えられる、究極のサバイバル通信術なのです。</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- サブ3：キムスゲーム -->
         <div class="game-box" id="game-kim">
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
             <div id="kimStatus" style="font-weight:900; color:#065f46;">「スタート」を押すと、スカウト道具が8秒間表示されます！</div>
@@ -496,151 +607,243 @@
           <div id="kimBoard" class="kim-grid"></div>
           <div id="kimFeedback" style="font-weight:900; font-size:0.92rem; margin-top:6px;"></div>
         </div>
-
-        <!-- ゲーム3：142gピッタリ車検チャレンジ -->
-        <div class="game-box" id="game-scale">
-          <p style="margin:0 0 8px; font-size:0.86rem; color:#334155;">パインウッドダービーの公式車検ルールは<strong>「142g（5オンス）以内」</strong>！おもりを載せて<strong>140g〜142g</strong>のギリギリを狙おう（142gを超えたら即・車検オーバー！）。</p>
-          <div class="scale-display" id="scaleDisplay">
-            <div style="font-size:0.75rem; opacity:0.85;">OFFICIAL INSPECTION SCALE</div>
-            <div class="scale-num" id="scaleNum">0.0 g</div>
-            <div id="scaleMsg" style="font-size:0.84rem; margin-top:4px;">ベース車体（木のブロック）を載せました！</div>
-          </div>
-          <div class="weight-btns">
-            <button type="button" class="btn sub" onclick="addWeight(15)">🔩 重り＋15g</button>
-            <button type="button" class="btn sub" onclick="addWeight(7)">⚙️ 重り＋7g</button>
-            <button type="button" class="btn sub" onclick="addWeight(3)">🪙 重り＋3g</button>
-            <button type="button" class="btn sub" onclick="addWeight(1)">✨ パテ＋1g</button>
-          </div>
-          <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
-            <button type="button" class="btn amber" id="scaleCheckBtn" onclick="finishScaleCheck()">🏁 これで車検に出す！</button>
-            <button type="button" class="btn sub" onclick="resetScaleGame()">🔄 やり直す</button>
-          </div>
-        </div>
       </div>
     </section>
 
-    <!-- ④ パイオニアリング工作図鑑 -->
+    <!-- ④ パイオニアリング工作図鑑（立ちかまど＆モンキーブリッジ徹底解説） -->
     <section class="pane" id="pane-pioneering">
       <div class="section-card">
-        <h2 class="section-title">🏕️ スカウト工作・パイオニアリング図鑑 <span class="pill">指導者・スカウト参考書</span></h2>
-        <p style="margin:0 0 14px; font-size:0.86rem; color:#475569;">キャンプで役立つ定番工作の構造と、使う結び方・安全ポイントをまとめました。</p>
+        <h2 class="section-title">🏕️ スカウト工作＆履修ロープ結び参考書 <span class="pill">指導者・スカウト必携</span></h2>
+        <div class="game-subtabs" style="margin-bottom:14px;">
+          <button type="button" class="game-subtab active" data-pio="knotsref" onclick="switchPioTab('knotsref')">🪢 ボーイスカウト履修ロープ結び一覧（全19種）</button>
+          <button type="button" class="game-subtab" data-pio="builds" onclick="switchPioTab('builds')">🏕️ 立ちかまど＆モンキーブリッジ徹底図鑑</button>
+        </div>
 
-        <div class="ref-grid">
-          <!-- 立ちかまど -->
-          <article class="ref-card">
-            <h3>🔥 立ちかまど（テーブル式かまど）</h3>
+        <!-- サブ①：ボーイスカウト履修ロープ結び一覧参考書 -->
+        <div class="pio-subbox active" id="pio-sub-knotsref">
+          <div class="caution-box" style="margin-top:0; margin-bottom:12px; background:linear-gradient(135deg, #eff6ff 0%, #ffffff 100%); border-color:#93c5fd; color:#1e3a8a; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+            <div>
+              <strong>🪢 Knots 3D「ボーイスカウト結び」3Dアニメーション図鑑</strong><br/>
+              <span style="font-size:0.78rem; font-weight:700; color:#334155;">360度回転する3D手順で結び方を確認できる外部参考サイトです。</span>
+            </div>
+            <a class="btn blue" href="https://knots3d.com/ja/%E3%83%9C%E3%83%BC%E3%82%A4%E3%82%B9%E3%82%AB%E3%82%A6%E3%83%88%E7%B5%90%E3%81%B3" target="_blank" rel="noopener noreferrer" style="padding:6px 12px; font-size:0.8rem;">Knots 3D を開く ↗</a>
+          </div>
+
+          <div class="song-search-bar">
+            <input type="text" id="knotSearchInput" class="song-search-input" placeholder="🔍 結び名・用途で検索（例：もやい、テント、縛材、チーフ…）" oninput="filterKnots()" />
+            <button type="button" class="btn sub" onclick="document.getElementById('knotSearchInput').value=''; filterKnots();" style="padding:7px 12px; font-size:0.8rem;">クリア</button>
+          </div>
+
+          <div class="song-filter-chips" id="knotFilterChips">
+            <button type="button" class="song-chip active" data-kcat="all" onclick="setKnotCat('all')">すべて（19種）</button>
+            <button type="button" class="song-chip" data-kcat="basic" onclick="setKnotCat('basic')">🌱 カブ・初級（基本）</button>
+            <button type="button" class="song-chip" data-kcat="rank2" onclick="setKnotCat('rank2')">⛺ 2級（野営・救助）</button>
+            <button type="button" class="song-chip" data-kcat="lashing" onclick="setKnotCat('lashing')">🪵 1級（縛材法・工作）</button>
+            <button type="button" class="song-chip" data-kcat="craft" onclick="setKnotCat('craft')">⚜️ 手入れ・装飾・応用</button>
+          </div>
+
+          <div id="knotRefContainer" class="knot-trivia-grid"></div>
+        </div>
+
+        <!-- サブ②：立ちかまど＆モンキーブリッジ -->
+        <div class="pio-subbox" id="pio-sub-builds" style="display:none;">
+          <p style="margin:0 0 14px; font-size:0.85rem; color:#475569;">長期キャンプや大会展示で定番の2大工作を、構造・手順・安全点検・実演動画（結び方含む）付きで詳しくまとめました。</p>
+
+        <!-- 1. 立ちかまど -->
+        <article class="pio-card">
+          <h3>🔥 1. 立ちかまど（超頑丈・長期野営仕様） <span class="pill amber">三脚×2＋反射板</span></h3>
+          <div class="pio-2col">
             <div class="ref-svg-box">
-              <svg viewBox="0 0 240 120" width="220" height="110" aria-hidden="true">
-                <line x1="35" y1="108" x2="55" y2="30" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>
-                <line x1="75" y1="108" x2="55" y2="30" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>
-                <line x1="165" y1="108" x2="185" y2="30" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>
-                <line x1="205" y1="108" x2="185" y2="30" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>
-                <line x1="40" y1="62" x2="200" y2="62" stroke="#b45309" stroke-width="6" stroke-linecap="round"/>
-                <rect x="65" y="46" width="110" height="16" rx="3" fill="#94a3b8" stroke="#475569" stroke-width="2"/>
-                <path d="M110 44 Q115 24 122 36 Q128 20 132 44 Z" fill="#f97316"/>
-                <text x="120" y="116" text-anchor="middle" font-size="10" font-weight="bold" fill="#475569">Aフレーム×2 ＋ 水平桁 ＋ 土盛り/防火シート</text>
+              <svg viewBox="0 0 250 145" width="240" height="140" aria-hidden="true">
+                <!-- 左三脚（前2本垂直・後ろ1本斜め） -->
+                <line x1="38" y1="128" x2="54" y2="26" stroke="#78350f" stroke-width="5" stroke-linecap="round"/>
+                <line x1="70" y1="128" x2="54" y2="26" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>
+                <line x1="22" y1="128" x2="54" y2="26" stroke="#b45309" stroke-width="3.5" stroke-dasharray="4 2"/>
+                <!-- 右三脚 -->
+                <line x1="180" y1="128" x2="196" y2="26" stroke="#78350f" stroke-width="5" stroke-linecap="round"/>
+                <line x1="212" y1="128" x2="196" y2="26" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>
+                <line x1="228" y1="128" x2="196" y2="26" stroke="#b45309" stroke-width="3.5" stroke-dasharray="4 2"/>
+                <!-- 反射板（奥） -->
+                <rect x="64" y="28" width="122" height="32" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="1.8"/>
+                <text x="125" y="42" text-anchor="middle" font-size="9" font-weight="bold" fill="#334155">反射板（すのこ＋アルミ）</text>
+                <!-- 膝の高さの水平桁＆中央補強 -->
+                <line x1="38" y1="84" x2="212" y2="84" stroke="#b45309" stroke-width="6" stroke-linecap="round"/>
+                <line x1="54" y1="74" x2="196" y2="74" stroke="#d97706" stroke-width="4" stroke-linecap="round"/>
+                <!-- 曲げ竹の筋かい（アーチ） -->
+                <path d="M54 126 Q125 90 196 126" fill="none" stroke="#16a34a" stroke-width="3" stroke-dasharray="5 3"/>
+                <!-- 火床（土留め枠＋泥） -->
+                <rect x="64" y="64" width="122" height="18" rx="3" fill="#a8a29e" stroke="#57534e" stroke-width="2"/>
+                <path d="M112 63 Q118 45 125 56 Q131 41 136 63 Z" fill="#f97316"/>
+                <text x="125" y="140" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#475569">三脚×2＋中央補強桁＋土留め＋泥火床＋反射板</text>
               </svg>
             </div>
+            <div>
+              <ul class="ref-list">
+                <li><strong>ねらい</strong>：立ったまま楽に調理でき、5泊6日などの長期キャンプでもビクともしない頑丈な構造。</li>
+                <li><strong>主な資材</strong>：太竹・丸太（三脚用6本・水平桁3本・土留め囲い4本・筋かい用竹・反射板用2本）、細竹（すのこ用多数）、荒縄/麻ロープ、雑草（隙間埋め）、土＆水、アルミホイル。</li>
+                <li><strong>使う結び方</strong>：<strong>三脚しばり</strong>（またははさみしばり）、<strong>角しばり</strong>（水平桁・土留め）、<strong>すじかいしばり</strong>（曲げ竹の補強）、<strong>巻き結び</strong>（始めと終わり）。</li>
+              </ul>
+              <div class="step-box">
+                <h4>📋 組み立て手順（scoutube流・超頑丈メソッド）</h4>
+                <ol class="ref-list">
+                  <li><strong>片面が垂直な三脚を2組作る</strong>：通常の三角錐ではなく「手前2本が垂直・奥1本が斜め」になるよう立て、V字の頂点に必ず横木が乗る向きに揃えて左右の水平を確認。</li>
+                  <li><strong>鍋・飯ごうを並べて幅を決める</strong>：実際に使う鍋3つ分などの幅を測ってから、<strong>膝の高さ</strong>に前・後・<strong>中央（荷重支え）</strong>の計3本の水平桁を角しばりで固定（竹を当てて水平チェック）。</li>
+                  <li><strong>曲げ竹の筋かい（応用技）</strong>：竹を割ってしならせ、反発力を活かしてX字にすじかいしばりで固定すると驚異的な剛性が出る。</li>
+                  <li><strong>すのこ＋雑草＋土留め＋練り泥</strong>：細竹ですのこを敷き、隙間から土が落ちないよう雑草を敷く。周囲を太竹で囲み、乾いた土を盛ったあと<strong>水でセメント状に練った泥</strong>を塗り固める（火を焚くと焼き固まる）。</li>
+                  <li><strong>反射板の設置</strong>：奥側にすのこを立ててアルミホイルを貼ると、熱が跳ね返ってお湯が格段に速く沸く！</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+          <div class="caution-box">⚠️ 安全チェック：火床の泥は最低5〜8cm以上厚く盛り、下の竹が燃えないようにする。撤収時は完全に消火し、土と灰はキャンプ場のルールに従い原状回復する。</div>
+          <div class="song-controls">
+            <button type="button" class="btn amber" onclick="loadPioVideo('kamado', 'IQjpghJ6Ypk', 'たちかまどの超頑丈=最強な作り方（scoutube）')">▶ 立ちかまど実演動画を見る</button>
+            <button type="button" class="btn sub" onclick="closePioVideo('kamado')">■ 動画を閉じる</button>
+            <a href="https://www.youtube.com/watch?v=IQjpghJ6Ypk" target="_blank" rel="noopener noreferrer" style="font-size:0.8rem; font-weight:800; color:#047857;">YouTubeで開く ↗</a>
+          </div>
+          <div id="pio-video-kamado" style="margin-top:10px;"></div>
+          <div class="mini-history-box">
+            <h4>📖 立ちかまどの歴史・豆知識</h4>
             <ul class="ref-list">
-              <li><strong>主な資材</strong>：竹・丸太（脚4本・横木2本・筋かい2本・すのこ用細竹）、荒縄/麻ロープ、防火用土または鉄板。</li>
-              <li><strong>使う結び方</strong>：<strong>はさみしばり</strong>（Aフレーム頂点）、<strong>角しばり</strong>（横木・脚の固定）、<strong>巻き結び</strong>（結び始め・終わり）。</li>
-              <li><strong>組み立て手順</strong>：①Aフレームを2組作る → ②横木でつなぎ筋かいを入れる → ③すのこを並べて厚めに土を盛る（または耐熱板＋レンガ）。</li>
+              <li><strong>「地面を焼かない」環境保護の知恵</strong>：直火で地面を焼くと土の中の微生物や草の根がダメージを受けます。高い位置に泥の火床を作る立ちかまどは、自然を傷めない「Leave No Trace（来た時よりも美しく）」の実践でもあります。</li>
+              <li><strong>腰を痛めず衛生的</strong>：長期キャンプで毎日しゃがんで調理すると体力を消耗します。腰〜膝の高さで調理でき、砂埃も入りにくい立ちかまどは、日本のボーイスカウト野営文化が生んだ機能美の結晶です。</li>
             </ul>
-            <div class="caution-box">⚠️ 安全チェック：腰の高さに合わせ、脚がグラつかないか体重をかけて確認。火床の下の竹が焦げないよう土を十分に厚く盛る。</div>
-          </article>
+          </div>
+        </article>
 
-          <!-- モンキーブリッジ -->
-          <article class="ref-card">
-            <h3>🌉 モンキーブリッジ</h3>
+        <!-- 2. モンキーブリッジ -->
+        <article class="pio-card">
+          <h3>🌉 2. モンキーブリッジ（全長6m級・本格パイオニアリング） <span class="pill blue">Aフレーム×2＋アンカー</span></h3>
+          <div class="pio-2col">
             <div class="ref-svg-box">
-              <svg viewBox="0 0 240 120" width="220" height="110" aria-hidden="true">
-                <line x1="45" y1="105" x2="65" y2="25" stroke="#78350f" stroke-width="5" stroke-linecap="round"/>
-                <line x1="85" y1="105" x2="65" y2="25" stroke="#78350f" stroke-width="5" stroke-linecap="round"/>
-                <line x1="155" y1="105" x2="175" y2="25" stroke="#78350f" stroke-width="5" stroke-linecap="round"/>
-                <line x1="195" y1="105" x2="175" y2="25" stroke="#78350f" stroke-width="5" stroke-linecap="round"/>
-                <path d="M10 105 L65 40 Q120 62 175 40 L230 105" fill="none" stroke="#0284c7" stroke-width="3"/>
-                <path d="M65 72 Q120 88 175 72" fill="none" stroke="#d97706" stroke-width="4"/>
-                <line x1="95" y1="51" x2="95" y2="79" stroke="#64748b" stroke-width="1.8"/>
-                <line x1="120" y1="53" x2="120" y2="81" stroke="#64748b" stroke-width="1.8"/>
-                <line x1="145" y1="51" x2="145" y2="79" stroke="#64748b" stroke-width="1.8"/>
-                <text x="120" y="116" text-anchor="middle" font-size="10" font-weight="bold" fill="#475569">手すりロープ2本 ＋ 足場ロープ1本 ＋ 吊りロープ</text>
+              <svg viewBox="0 0 250 145" width="240" height="140" aria-hidden="true">
+                <!-- 両岸のアンカー杭 -->
+                <line x1="12" y1="122" x2="22" y2="104" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+                <line x1="238" y1="122" x2="228" y2="104" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+                <!-- 左Aフレーム -->
+                <line x1="50" y1="122" x2="68" y2="24" stroke="#78350f" stroke-width="5" stroke-linecap="round"/>
+                <line x1="86" y1="122" x2="68" y2="24" stroke="#78350f" stroke-width="5" stroke-linecap="round"/>
+                <line x1="52" y1="92" x2="84" y2="92" stroke="#b45309" stroke-width="4"/>
+                <!-- 右Aフレーム -->
+                <line x1="164" y1="122" x2="182" y2="24" stroke="#78350f" stroke-width="5" stroke-linecap="round"/>
+                <line x1="200" y1="122" x2="182" y2="24" stroke="#78350f" stroke-width="5" stroke-linecap="round"/>
+                <line x1="166" y1="92" x2="198" y2="92" stroke="#b45309" stroke-width="4"/>
+                <!-- 張り綱＆手すりロープ（2本） -->
+                <path d="M18 110 L68 38 Q125 60 182 38 L232 110" fill="none" stroke="#0284c7" stroke-width="3"/>
+                <!-- 足場ロープ（太1本） -->
+                <path d="M18 114 L68 78 Q125 96 182 78 L232 114" fill="none" stroke="#d97706" stroke-width="4.5"/>
+                <!-- V字吊りロープ -->
+                <line x1="92" y1="48" x2="92" y2="85" stroke="#64748b" stroke-width="2"/>
+                <line x1="114" y1="53" x2="114" y2="90" stroke="#64748b" stroke-width="2"/>
+                <line x1="136" y1="53" x2="136" y2="90" stroke="#64748b" stroke-width="2"/>
+                <line x1="158" y1="48" x2="158" y2="85" stroke="#64748b" stroke-width="2"/>
+                <text x="125" y="139" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#475569">アンカー杭＋Aフレーム＋手すり2本＋足場1本＋V字ロープ</text>
               </svg>
             </div>
-            <ul class="ref-list">
-              <li><strong>主な資材</strong>：丸太4本（Aフレーム2組）、太ロープ（足場用1本・手すり用2本）、細ロープ（吊り下げ・V字用）、杭（アンカー）。</li>
-              <li><strong>使う結び方</strong>：<strong>はさみしばり</strong>（Aフレーム）、<strong>巻き結び・自在結び</strong>（張り綱）、<strong>もやい結び</strong>（アンカー固定）。</li>
-              <li><strong>組み立て手順</strong>：①両岸にアンカー（杭）を深く打つ → ②足場ロープと手すりロープをAフレームに掛けて強く張る → ③手すりと足場をV字ロープで等間隔に結ぶ。</li>
-            </ul>
-            <div class="caution-box">⚠️ 安全チェック：渡る前に必ず指導者が全体重をかけてアンカーの抜け・ロープの緩みを点検。同時に渡るのは1人ずつ！</div>
-          </article>
-
-          <!-- 食器棚・キャンプテーブル -->
-          <article class="ref-card">
-            <h3>🍽️ 食器棚・キャンプテーブル</h3>
-            <div class="ref-svg-box">
-              <svg viewBox="0 0 240 120" width="220" height="110" aria-hidden="true">
-                <line x1="50" y1="106" x2="50" y2="26" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>
-                <line x1="190" y1="106" x2="190" y2="26" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>
-                <line x1="42" y1="42" x2="198" y2="42" stroke="#b45309" stroke-width="5" stroke-linecap="round"/>
-                <line x1="42" y1="76" x2="198" y2="76" stroke="#b45309" stroke-width="5" stroke-linecap="round"/>
-                <line x1="50" y1="102" x2="190" y2="42" stroke="#d97706" stroke-width="2.5" stroke-dasharray="4 3"/>
-                <text x="120" y="116" text-anchor="middle" font-size="10" font-weight="bold" fill="#475569">角しばり ＋ 筋かいしばり ＋ いす結び/すのこ編み</text>
-              </svg>
+            <div>
+              <ul class="ref-list">
+                <li><strong>標準サイズ目安</strong>：全長約5〜6m・横幅約1m・足場高さ50〜80cm（高すぎない安全な高さに設計）。</li>
+                <li><strong>主な資材</strong>：丸太4本（Aフレーム脚・長さ2.5〜3m）＋横木2本、親綱（足場用・径16〜20mm太ロープ1本）、手すりロープ（径12〜16mm×2本）、吊りロープ（V字用細ロープ多数）、杭（3-2-1アンカー用丸太杭・掛矢）。</li>
+                <li><strong>使う結び方</strong>：<strong>はさみしばり</strong>（Aフレーム頂点）、<strong>角しばり</strong>（Aフレーム横木）、<strong>巻き結び・自在結び・張り綱結び</strong>（テンション調整）、<strong>もやい結び・一重継ぎ</strong>（アンカー連結）。</li>
+              </ul>
+              <div class="step-box">
+                <h4>📋 組み立て6ステップ</h4>
+                <ol class="ref-list">
+                  <li><strong>Aフレームを2組作る</strong>：丸太2本の交点を<strong>はさみしばり</strong>、下段の横木を<strong>角しばり</strong>で固定（足場ロープが乗る位置になる）。</li>
+                  <li><strong>頑丈なアンカー（杭）を両岸に打つ</strong>：ロープが引く方向と逆斜めに杭を深く打ち込む（荷重が大きい場合は<strong>3-2-1アンカー</strong>を組む）。</li>
+                  <li><strong>足場ロープと手すりロープを張る</strong>：地面に寝かせた状態でロープを通し、Aフレームを起こしながら両岸のアンカーへ強く張り込む（トラッカーズヒッチや滑車を使うと強力に張れる）。</li>
+                  <li><strong>V字吊りロープを結ぶ</strong>：左右の手すりロープと足場ロープを約40〜50cm間隔でV字に結び、足場が左右に逃げないように固定する。</li>
+                  <li><strong>Aフレームの倒れ止め（張り綱）</strong>：Aフレームが内側へ倒れないよう、横方向・外側へ張り綱で固定する。</li>
+                  <li><strong>荷重テスト</strong>：必ず指導者（大人）が最初に渡り、アンカーの抜け・ロープの伸び・縛材の緩みを確認し、増し締めしてからスカウトに開放する。</li>
+                </ol>
+              </div>
             </div>
+          </div>
+          <div class="caution-box">⚠️ 安全チェック：①同時に橋に乗るのは<strong>1人ずつ</strong>　②下に石や危険物がないか確認し、指導者が必ず両脇で補助につく　③遊んでいるうちにロープが伸びるため、定期的に張り直し点検を行う。</div>
+          <div class="song-controls">
+            <button type="button" class="btn blue" onclick="loadPioVideo('bridge', 'N0gCm6ik-f4', 'パイオニアリング モンキーブリッジ制作（千代田第6団）')">▶ モンキーブリッジ制作動画を見る</button>
+            <button type="button" class="btn sub" onclick="closePioVideo('bridge')">■ 動画を閉じる</button>
+            <a href="https://www.youtube.com/watch?v=N0gCm6ik-f4" target="_blank" rel="noopener noreferrer" style="font-size:0.8rem; font-weight:800; color:#047857;">YouTubeで開く ↗</a>
+          </div>
+          <div id="pio-video-bridge" style="margin-top:10px;"></div>
+          <div class="mini-history-box">
+            <h4>📖 モンキーブリッジの歴史・豆知識</h4>
             <ul class="ref-list">
-              <li><strong>主な資材</strong>：支柱4本、横木4〜6本、筋かい2本、天板用の細い竹。</li>
-              <li><strong>使う結び方</strong>：<strong>角しばり</strong>（直角の交差）、<strong>筋かいしばり</strong>（X字の補強）、<strong>巻き結び</strong>。</li>
-              <li><strong>コツ</strong>：横揺れを防ぐため、背面または側面に必ず斜めの「筋かい」を入れると一気に頑丈になります。</li>
+              <li><strong>パイオニアリング（開拓技術）の象徴</strong>：「パイオニア（開拓者）」の名前の通り、未開の土地で川や谷を越えるための渡河技術がルーツです。釘やボルトを一切使わず「丸太とロープだけ」で人が渡れる橋を架けます。</li>
+              <li><strong>チームワークの総合テスト</strong>：アンカー打ち・Aフレーム作り・ロープの張り込みなど、全員が自分の役割を果たして初めて完成します。世界中のジャンボリーでも「スカウト技術の象徴」として会場のシンボルによく建てられます。</li>
             </ul>
-          </article>
+          </div>
+        </article>
 
-          <!-- 三脚（トライポッド） -->
-          <article class="ref-card">
-            <h3>⛺ 三脚（トライポッド・ランタン掛け）</h3>
-            <div class="ref-svg-box">
-              <svg viewBox="0 0 240 120" width="220" height="110" aria-hidden="true">
-                <line x1="120" y1="22" x2="55" y2="106" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>
-                <line x1="120" y1="22" x2="185" y2="106" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>
-                <line x1="120" y1="22" x2="120" y2="108" stroke="#b45309" stroke-width="5" stroke-linecap="round"/>
-                <circle cx="120" cy="30" r="6" fill="none" stroke="#059669" stroke-width="3"/>
-                <line x1="120" y1="36" x2="120" y2="66" stroke="#475569" stroke-width="2"/>
-                <rect x="110" y="66" width="20" height="16" rx="4" fill="#334155"/>
-                <text x="120" y="118" text-anchor="middle" font-size="10" font-weight="bold" fill="#475569">三脚しばり（8の字巻き→締め巻き→巻き結び）</text>
-              </svg>
+        <!-- 3. 結び方・縛材法 動画リファレンス -->
+        <article class="pio-card" style="background:linear-gradient(155deg, #ffffff 0%, #eff6ff 100%); border-color:#93c5fd;">
+          <h3>🪢 使う結び方・縛材法 動画リファレンス <span class="pill blue">動画で手順を確認</span></h3>
+          <p style="margin:0 0 10px; font-size:0.84rem; color:#334155;">立ちかまどやモンキーブリッジに必須の縛材法・基本結びを、実際のロープワーク動画で確認できます。</p>
+          <div class="song-controls">
+            <button type="button" class="btn blue" onclick="loadPioVideo('knots', 'dUevxgAw6AQ', '縛材法：角しばり・はさみしばり・すじかいしばり（Scout Handbook Online）')">▶ 角・はさみ・すじかいしばり</button>
+            <button type="button" class="btn" onclick="loadPioVideo('knots', 'fAtaCrNfWjU', '基本結び：巻き結び・ねじ結び・引きとけ・ちぢめ（Scout Handbook Online）')">▶ 巻き結び・基本ロープワーク</button>
+            <button type="button" class="btn sub" onclick="closePioVideo('knots')">■ 動画を閉じる</button>
+          </div>
+          <div id="pio-video-knots" style="margin-top:10px;"></div>
+          <div class="knot-trivia-grid">
+            <div class="knot-trivia-item">
+              <strong>🪢 巻き結び（クローブ・ヒッチ）</strong>
+              英語では船の係留柱に巻くことから「Clove Hitch」と呼ばれ、古代から船乗りが愛用してきた結び。縛材法（角しばり等）の「始めと終わり」は必ず巻き結びからスタートします。
             </div>
-            <ul class="ref-list">
-              <li><strong>主な資材</strong>：同じ長さの竹・丸太3本、ロープ1本。</li>
-              <li><strong>使う結び方</strong>：<strong>三脚しばり</strong>（3本を並べて8の字に巻き、間を締めてから立てて開く）。</li>
-              <li><strong>用途</strong>：たき火の鍋吊り、ランタンスタンド、手洗い場（水タンク掛け）など万能に使えます。</li>
-            </ul>
-          </article>
+            <div class="knot-trivia-item">
+              <strong>🪢 角しばり（スクエア・ラッシング）</strong>
+              2本の丸太を直角（90度）に組む基本の縛材法。最後に丸太と丸太の間をギュッと締め上げる「締め巻き（フラッピング）」を強く締めるほど、釘以上に頑丈になります。
+            </div>
+            <div class="knot-trivia-item">
+              <strong>🪢 はさみしばり（シアー・ラッシング）</strong>
+              2本の丸太を並べて巻き、ハサミのように開いて「Aフレーム（逆V字）」を作る結び。締め巻きを入れすぎると開かなくなるため、少し余裕を残して開くのがコツです。
+            </div>
+            <div class="knot-trivia-item">
+              <strong>🪢 すじかいしばり（ダイアゴナル・ラッシング）</strong>
+              離れた2本の丸太をX字に引き寄せて固定する結び。建物の耐震構造と同じ「三角形（トラス構造）」を作ることで、工作物の横揺れを劇的に防ぎます。
+            </div>
+            <div class="knot-trivia-item">
+              <strong>🪢 もやい結び（ボーライン・ノット）</strong>
+              「結び目の王様（King of Knots）」と呼ばれる名作。どんなに強く引っ張っても輪が締まらず、それでいて解きやすいのが特徴で、古代エジプトの太陽の船の遺物からも似た結びが見つかっています。
+            </div>
+            <div class="knot-trivia-item">
+              <strong>🪢 3-2-1アンカー（杭の打ち方）</strong>
+              モンキーブリッジの命綱！1本の杭では抜けてしまう強い張力を、手前3本→中2本→奥1本の杭へロープで分散させて受け止める、開拓時代から伝わる力学の知恵です。
+            </div>
+          </div>
+        </article>
         </div>
       </div>
     </section>
 
-    <!-- ⑤ 礼式・国旗儀礼（2026年5月改訂版準拠） -->
+    <!-- ⑤ 礼式・国旗儀礼（2026年5月改訂版 公式PDFリンク＋現場早見表） -->
     <section class="pane" id="pane-courtesy">
       <div class="section-card">
-        <h2 class="section-title">⚜️ 基本動作・礼式・国旗儀礼リファレンス <span class="rev-badge">2026年5月改訂版 準拠</span></h2>
-        <p style="margin:0 0 12px; font-size:0.84rem; color:#475569;">公益財団法人ボーイスカウト日本連盟『基本動作・礼式の基準（2026年5月改訂版）』をもとに、指導者が現場でサッと確認できるよう要点をまとめました。</p>
+        <h2 class="section-title">⚜️ 基本動作・礼式・国旗儀礼リファレンス <span class="rev-badge">2026年5月改訂版</span></h2>
+
+        <div class="caution-box" style="margin-top:0; margin-bottom:14px; background:linear-gradient(135deg, #ecfdf5 0%, #ffffff 100%); border-color:#34d399; color:#065f46; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+          <div>
+            <strong>📘 ボーイスカウト日本連盟 公式『基本動作・礼式の基準（2026年5月改訂版）』PDF</strong><br />
+            <span style="font-size:0.78rem; font-weight:700; color:#334155;">イラスト付きの公式冊子（全27ページ）を直接開いて確認できます。</span>
+          </div>
+          <a class="btn" href="https://www.scout.or.jp/wp-content/uploads/2026/07/Scout-courtesy-standard-revised-in-2026.pdf" target="_blank" rel="noopener noreferrer">📄 公式PDFを開く ↗</a>
+        </div>
 
         <details class="handbook-acc" open>
-          <summary>1. 基本姿勢・敬礼・握手・スカウトサイン</summary>
+          <summary>1. 基本姿勢・敬礼・握手・スカウトサイン（現場早見表）</summary>
           <div class="acc-body">
             <ul class="ref-list">
-              <li><strong>気をつけ</strong>：両かかとをつけ、つま先は<strong>約45°〜60°</strong>に自然に開く。両腕は体側にそって伸ばし、中指をズボンの縫い目にあてる。指揮者は手の合図が基本（右人差し指を胸の第2ボタン前約15cm）。</li>
-              <li><strong>休め</strong>：左足を肩幅に開き、手は後ろでベルトに添えて組む（手のひら後ろ、左手の親指と四指で右手を軽く握る）。私語・動きは不可。</li>
-              <li><strong>すわれ</strong>：右（左）足を一足分後ろに引いてしゃがみ、かかとの上に尻を乗せる。長時間の場合は「腰をおろして休め」（ひざを抱える）。</li>
+              <li><strong>気をつけ</strong>：両かかとをつけ、つま先は<strong>約45°〜60°</strong>に自然に開く。中指をズボンの縫い目にあてる。指揮者は手の合図が基本（右人差し指を胸の第2ボタン前約15cm）。</li>
+              <li><strong>休め</strong>：左足を肩幅に開き、手は後ろでベルトに添えて組む（手のひら後ろ、左手の親指と四指で右手を軽く握る）。</li>
               <li><strong>敬礼（部門別）</strong>：
                 <ul>
-                  <li><strong>ビーバー</strong>：右手の人差し指と中指を<strong>つけたまま</strong>伸ばし、人差し指を右目の横につける（指の腹を少し見せる）。</li>
+                  <li><strong>ビーバー</strong>：右手の人差し指と中指を<strong>つけたまま</strong>伸ばし、人差し指を右目の横につける。</li>
                   <li><strong>カブ</strong>：右手の人差し指と中指を<strong>広げ</strong>、人差し指の先を帽子のひさしにつける。</li>
-                  <li><strong>ボーイ以上</strong>：右手で<strong>三指</strong>をつくり、人差し指と中指の間を右目右上と帽子ひさしの交点付近へ（無帽時は額に人差し指の先）。ひじは肩とほぼ同じ高さ。</li>
+                  <li><strong>ボーイ以上</strong>：右手で<strong>三指</strong>をつくり、人差し指と中指の間を右目右上と帽子ひさしの交点付近へ（無帽時は額に人差し指の先）。</li>
                 </ul>
               </li>
               <li><strong>立礼（共通・室内脱帽時）</strong>：気をつけの姿勢から上体を<strong>約30度</strong>前に傾ける。帽子は右手で前ひさしをつまみ、内側をももに向けて垂直に下げる。</li>
-              <li><strong>握手</strong>：ビーバー＝通常の右手 ／ カブ＝右手を伸ばし人差し指と中指を相手の<strong>右手首の内側</strong>につけ残り3指で握る ／ ボーイ以上＝<strong>左手</strong>の親指と人差し指の間・薬指と小指の間を開けて組み合わせる。</li>
-              <li><strong>スカウトサイン</strong>：ちかい・おきて（やくそく・さだめ）を唱えるときに使用。ボーイ以上は三指で腕を肩と水平に上げ、ひじを90度に曲げて垂直に立てる。</li>
+              <li><strong>握手</strong>：ビーバー＝通常の右手 ／ カブ＝右手人差し指・中指を相手の<strong>右手首の内側</strong>につけ残り3指で握る ／ ボーイ以上＝<strong>左手</strong>で組み合わせる。</li>
             </ul>
           </div>
         </details>
@@ -649,19 +852,11 @@
           <summary>2. スカウトエール（祝声）＆ 集散法（集合・解散）</summary>
           <div class="acc-body">
             <ul class="ref-list">
-              <li><strong>ビーバーエール</strong>：着帽のまま右足半歩後ろ、右こぶしを肩後方から斜め上へ突き出し「おめでとう！ビーバー」→ 答礼「ありがとう！ビーバー」（送った側は拍手）。</li>
-              <li><strong>カブエール</strong>：着帽のまま「ウォー、ウォー、ウォー！」と3回突き出す → 答礼「ありがとう、ウォー！」（1回）。</li>
-              <li><strong>弥栄（いやさか・ボーイ以上）</strong>：着帽時は右手で帽子正面のつばを持ち頭上へ。「いやー」で右足・右手を後方へ引き、「さか」で頭上へ振り上げる（3回繰り返し、3回目を最大に）。受礼者は敬礼で受け、答礼も3回。</li>
-              <li><strong>集合の隊形（手の合図）</strong>：
-                <ul>
-                  <li><strong>U字形</strong>：頭上で両腕をU字に伸ばす（指導者側に口を開く）。</li>
-                  <li><strong>円形</strong>：頭上で両指先を合わせて円を作る。</li>
-                  <li><strong>縦隊</strong>：両手をまっすぐ前に伸ばす（前の者との距離は約1m）。</li>
-                  <li><strong>横隊</strong>：両腕をまっすぐ横に伸ばす（通常は右手を腰にあてる短間隔、開列横隊は片手間隔）。</li>
-                </ul>
-              </li>
-              <li><strong>ビーバーコール／カブコール／仲良しの輪</strong>：ビーバーは「集まれ」（集合とせず）。カブコールは「パック！パック！パック！」で時計回りに1組から並び、しゃがんで両手2指を地面につけ歌い、最後の「ウォー」で飛び上がる。</li>
-              <li><strong>解散（「わかれ」）</strong>：胸の前で指先を合わせた状態から斜め下へ振り下ろす。隊員は指揮者に敬礼して分かれる。</li>
+              <li><strong>ビーバーエール</strong>：「おめでとう！ビーバー」→ 答礼「ありがとう！ビーバー」（送った側は拍手）。</li>
+              <li><strong>カブエール</strong>：「ウォー、ウォー、ウォー！」（3回）→ 答礼「ありがとう、ウォー！」（1回）。</li>
+              <li><strong>弥栄（いやさか・ボーイ以上）</strong>：着帽時は右手で帽子正面のつばを持ち「いやー・さか！」を3回（3回目を最大に）。答礼も3回。</li>
+              <li><strong>集合の手の合図</strong>：U字形＝頭上で両腕U字 ／ 円形＝頭上で指先を合わせ円 ／ 縦隊＝両手まっすぐ前 ／ 横隊＝両腕まっすぐ横。</li>
+              <li><strong>解散（「わかれ」）</strong>：胸の前で指先を合わせた状態から斜め下へ振り下ろす。各自敬礼して分かれる。</li>
             </ul>
           </div>
         </details>
@@ -669,23 +864,14 @@
         <details class="handbook-acc" open>
           <summary>3. 国旗の掲揚法（野外・室内）<span class="rev-badge">2026年5月改訂あり</span></summary>
           <div class="acc-body">
-            <div class="caution-box" style="margin-bottom:8px;">
+            <div class="caution-box" style="margin-top:0; margin-bottom:8px;">
               📌 <strong>2026年5月改訂ポイント（18ページ）</strong>：「国旗掲揚」の指示で掲揚手2人は1歩前に出て、国旗授与者に向かって駆け足で進む際、<strong>授与者に向かって左側に正手、右側に副手</strong>が位置し、正手が国旗を受け取る。
             </div>
             <ul class="ref-list">
-              <li><strong>野外・ひろげて掲揚する手順</strong>：
-                <ol>
-                  <li>柱の前約1歩の<strong>A位置</strong>に並ぶ（柱に向かって<strong>左＝正手、右＝副手</strong>）。</li>
-                  <li>正手のみ1歩進み（<strong>B位置</strong>）、ロープを外してA位置で国旗を結ぶ。正手が「あげ綱」、副手が「とも綱」を持つ。</li>
-                  <li>正・副手は1歩下がり1歩横に開く（柱と正三角形＝<strong>C位置</strong>）。副手は国旗をひろげて抱える（肩に載せない）。正手は<strong>右手5本指をまっすぐ伸ばして</strong>挙げ、準備完了を知らせる（三指・こぶし不可）。</li>
-                  <li>「上げ」の号令で正手が滑らかに冠頭まで引き上げる。全員敬礼。冠頭についたら「直れ」で敬礼をやめる。</li>
-                  <li>A位置に戻り、正手があげ綱を綱止めに1回巻いてから2本合わせて<strong>8の字巻き</strong>で始末。</li>
-                  <li>A位置で2人そろって国旗に敬礼 → まわれ右 → 駆け足で隊列に戻る。</li>
-                  <li><strong>「君が代」</strong>を歌う場合は全員国旗に向かったまま待機し、掲揚手が戻ってから歌い出す（それ以外の歌は中央を向く）。</li>
-                </ol>
-              </li>
-              <li><strong>巻いたまま上げて上で開く（「ひらけ」式）</strong>：悪天候時・寄り綱時・短いポール時に使用。索端のヒモを上から差し込み重みで開かないようにし、「ひらけ」でとも綱を引いて開く。</li>
-              <li><strong>室内（三脚使用）</strong>：演壇に向かって<strong>左側</strong>に置く。外国旗と併掲し敬意を表す場合は外国旗を左（上位）、日本国旗を右。交差時は上位の国旗の旗布が左・旗竿が<strong>手前</strong>になるようにする。礼は全員起立脱帽し<strong>立礼</strong>。</li>
+              <li><strong>野外・ひろげて掲揚する手順</strong>：A位置（柱に向かって左＝正手、右＝副手）→ 正手のみB位置でロープ外し、A位置で国旗を結ぶ（正手＝あげ綱、副手＝とも綱）→ 正三角形のC位置へ → 副手は国旗をひろげて抱える（肩に載せない）→ 正手は<strong>右手5本指をまっすぐ伸ばして挙手</strong>（準備完了）→ 「上げ」で冠頭まで引き上げ全員敬礼 → A位置に戻り8の字巻き → 2人そろって敬礼 → まわれ右で隊列へ戻る。</li>
+              <li><strong>「君が代」</strong>を歌う場合は全員国旗に向かったまま待機し、掲揚手が戻ってから歌い出す（それ以外の歌は中央を向く）。</li>
+              <li><strong>巻いたまま上げて上で開く（「ひらけ」式）</strong>：悪天候時・寄り綱時・短いポール時に使用。</li>
+              <li><strong>室内（三脚使用）</strong>：演壇に向かって<strong>左側</strong>に置く。外国旗に敬意を表す併掲時は外国旗が左（上位）・日本国旗が右。交差時は上位の国旗の旗竿が<strong>手前</strong>。礼は全員起立脱帽し<strong>立礼</strong>。</li>
             </ul>
           </div>
         </details>
@@ -694,94 +880,39 @@
           <summary>4. 国旗の降納法・たたみ方・旗の持ち方</summary>
           <div class="acc-body">
             <ul class="ref-list">
-              <li><strong>野外・キャンプでの降納法</strong>：掲揚のほぼ逆順。A位置で敬礼 → B位置でロープ外し → C位置で正手が右手挙手。</li>
-              <li><strong>キャンプの号笛合図</strong>：<strong>短笛</strong>（作業を止め国旗に正対し気をつけ） → 一息おいて<strong>長笛＋「おろせ」</strong>（敬礼開始。副手は<strong>初めゆっくり、だんだん速く</strong>降ろす。笛は継ぎ足さない） → 日の丸の赤い部分の上端が正手の頭頂に達したら<strong>2回目の短笛</strong>（敬礼をやめ作業に戻る）。</li>
-              <li><strong>国旗のたたみ方</strong>：①裏を内側にして横に2つ折り → ②さらに2つ折り（4つ折り） → ③タレヒモ側を離し表を内側にして折る → ④すそからアコーディオン折り（上端の輪を中に、タレヒモを外に） → ⑤タレヒモで巻いて止める。<strong>地面につけない</strong>。</li>
-              <li><strong>旗の持ち方と敬礼の違い（重要！）</strong>：
-                <ul>
-                  <li><strong>国旗</strong>：右肩前で垂直に保持（石づきを受け袋へ）。<strong>いかなる場合でも敬礼は行わない</strong>（行進中も正面・垂直を維持）。</li>
-                  <li><strong>隊旗・県連旗</strong>：敬礼の号令で根本を左手で押さえ、右手を伸ばして<strong>前方へ傾ける</strong>。</li>
-                  <li><strong>班旗・組旗</strong>：敬礼の号令で右手の旗を<strong>左手に持ち替えて敬礼</strong>する（石づきの位置は右つま先前のまま）。</li>
-                </ul>
-              </li>
+              <li><strong>キャンプの降納号笛</strong>：<strong>短笛</strong>（作業を止め国旗に正対し気をつけ）→ <strong>長笛＋「おろせ」</strong>（敬礼開始。副手は初めゆっくり、だんだん速く降ろす。笛は継ぎ足さない）→ 日の丸の赤い部分の上端が正手の頭頂に達したら<strong>2回目の短笛</strong>（敬礼やめ作業へ戻る）。</li>
+              <li><strong>国旗のたたみ方</strong>：裏を内側に2つ折り → 4つ折り → 表を内側にして折り → すそからアコーディオン折り（上端の輪を中に、タレヒモを外に）→ タレヒモで巻いて止める。<strong>地面につけない</strong>。</li>
+              <li><strong>旗の敬礼の違い</strong>：<strong>国旗＝いかなる場合も敬礼しない</strong>（垂直保持） ／ <strong>隊旗・県連旗＝前方へ傾ける</strong> ／ <strong>班旗・組旗＝左手に持ち替えて敬礼</strong>。</li>
             </ul>
           </div>
         </details>
       </div>
     </section>
 
-    <!-- ⑥ 歌集＆メロディ -->
+    <!-- ⑥ 歌集＆フル音源 -->
     <section class="pane" id="pane-songs">
       <div class="section-card">
-        <h2 class="section-title">🎵 スカウト歌集＆メロディ試聴 <span class="pill blue">音が出ます</span></h2>
-        <p style="margin:0 0 12px; font-size:0.84rem; color:#475569;">セレモニーやキャンプファイヤーでよく歌われる定番曲の歌詞と、音程確認用のシンプルメロディ再生機能です。</p>
+        <h2 class="section-title">🎵 スカウト歌集＆キャンプファイヤー音源 <span class="pill blue" id="songCountPill">全29曲・検索対応</span></h2>
+        <p style="margin:0 0 10px; font-size:0.84rem; color:#475569;">式典・国旗儀礼・キャンプファイヤーですぐに使える定番29曲を収録！曲名や場面で瞬時に検索してフル音源を再生できます。</p>
 
-        <div class="song-card">
-          <div class="song-head">
-            <h3 class="song-title">1. ボーイスカウト日本連盟歌「花は薫るよ」</h3>
-            <span class="pill">式典・開会/閉会セレモニー</span>
-          </div>
-          <div class="song-lyrics">花は薫るよ　光あふれて
-みどり萌え立つ　富士の裾野に
-集うわれらは　日本のスカウト
-ちかいとおきてを　胸に抱きて
-今日も進もう　明るく強く</div>
-          <div class="song-controls">
-            <button type="button" class="btn" onclick="playSong('renmei')">▶ メロディ試聴</button>
-            <button type="button" class="btn sub" onclick="stopSong()">■ 停止</button>
-            <span class="now-note" id="note-renmei"></span>
-          </div>
+        <div class="caution-box" style="margin-top:0; margin-bottom:12px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <span>🎼 <strong>ボーイスカウト日本連盟 公式「スカウトソング音源コーナー」</strong></span>
+          <a class="btn blue" href="https://www.scout.or.jp/member/scoutsong_soundsource" target="_blank" rel="noopener noreferrer" style="padding:6px 12px; font-size:0.8rem;">公式音源ページを開く ↗</a>
         </div>
 
-        <div class="song-card">
-          <div class="song-head">
-            <h3 class="song-title">2. 光の路（ひかりのみち）</h3>
-            <span class="pill amber">営火・セレモニー愛唱歌</span>
-          </div>
-          <div class="song-lyrics">光の路を　たどりゆけば
-希望の朝が　われらを呼ぶ
-手と手をつなぎ　肩をくんで
-明日へ向かって　歩みゆこう
-栄えあれ　われらのスカウト</div>
-          <div class="song-controls">
-            <button type="button" class="btn" onclick="playSong('hikari')">▶ メロディ試聴</button>
-            <button type="button" class="btn sub" onclick="stopSong()">■ 停止</button>
-            <span class="now-note" id="note-hikari"></span>
-          </div>
+        <div class="song-search-bar">
+          <input type="text" id="songSearchInput" class="song-search-input" placeholder="🔍 曲名・キーワードで検索（例：マイケル、くま、燃えろ、君が代…）" oninput="filterSongs()" />
+          <button type="button" class="btn sub" onclick="document.getElementById('songSearchInput').value=''; filterSongs();" style="padding:7px 12px; font-size:0.8rem;">クリア</button>
         </div>
 
-        <div class="song-card">
-          <div class="song-head">
-            <h3 class="song-title">3. 永遠のボーイスカウト（いつまでもボーイスカウト）</h3>
-            <span class="pill blue">入隊式・上進式・営火</span>
-          </div>
-          <div class="song-lyrics">ひとたびスカウトに　なりし者は
-いついつまでも　スカウトなり
-ちかいを守りて　日々善をなし
-世界の仲間と　手を結ばん
-永遠（とわ）に変わらぬ　スカウトの心</div>
-          <div class="song-controls">
-            <button type="button" class="btn" onclick="playSong('eien')">▶ メロディ試聴</button>
-            <button type="button" class="btn sub" onclick="stopSong()">■ 停止</button>
-            <span class="now-note" id="note-eien"></span>
-          </div>
+        <div class="song-filter-chips" id="songFilterChips">
+          <button type="button" class="song-chip active" data-scat="all" onclick="setSongCat('all')">すべて（29曲）</button>
+          <button type="button" class="song-chip" data-scat="ceremony" onclick="setSongCat('ceremony')">🇯🇵 式典・国歌・連盟歌</button>
+          <button type="button" class="song-chip" data-scat="campfire" onclick="setSongCat('campfire')">🔥 キャンプファイヤー</button>
+          <button type="button" class="song-chip" data-scat="action" onclick="setSongCat('action')">💃 盛り上げ・アクション</button>
         </div>
 
-        <div class="song-card">
-          <div class="song-head">
-            <h3 class="song-title">4. カブスカウト「いつも元気」</h3>
-            <span class="pill rose">カブ隊・仲良しの輪</span>
-          </div>
-          <div class="song-lyrics">うさぎ　しか　くま　なかよしカブ隊
-きょうも元気に　さあ出かけよう
-やくそく守って　ちからを合わせ
-みんなで歌おう　「いつも・げ・ん・き！」</div>
-          <div class="song-controls">
-            <button type="button" class="btn" onclick="playSong('genki')">▶ メロディ試聴</button>
-            <button type="button" class="btn sub" onclick="stopSong()">■ 停止</button>
-            <span class="now-note" id="note-genki"></span>
-          </div>
-        </div>
+        <div id="songListContainer"></div>
       </div>
     </section>
   </div>
@@ -792,6 +923,7 @@
       document.querySelectorAll('.park-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.pane === name));
       document.querySelectorAll('.pane').forEach(p => p.classList.toggle('active', p.id === 'pane-' + name));
       stopSong();
+      stopAllPioVideos();
       if (name === 'quiz') renderBpQuiz();
       if (name === 'games' && !semCurrent) nextSemaphoreQ();
     }
@@ -801,7 +933,7 @@
       document.querySelectorAll('.game-box').forEach(g => g.classList.toggle('active', g.id === 'game-' + name));
     }
 
-    // ===== B-Pからの挑戦状（既存10問） =====
+    // ===== B-Pからの挑戦状（バグ修正済み：options / answer / explain を正しく参照） =====
     const BP_QUIZ_ITEMS = [
       {
         q: "人類で初めて月面を歩いた12人の宇宙飛行士のうち、ボーイスカウト経験者は何人いるでしょう？",
@@ -931,15 +1063,15 @@
       if (!container) return;
       const answered = Object.keys(bpQuizAnswers).length;
       let correct = 0;
-      BP_QUIZ_ITEMS.forEach((item, i) => { if (bpQuizAnswers[i] === item.ans) correct++; });
+      BP_QUIZ_ITEMS.forEach((item, i) => { if (bpQuizAnswers[i] === item.answer) correct++; });
       if (progressEl) progressEl.textContent = `回答済み: ${answered} / ${BP_QUIZ_ITEMS.length}問（正解: ${correct}問）`;
       container.innerHTML = BP_QUIZ_ITEMS.map((item, idx) => {
         const chosen = bpQuizAnswers[idx];
         const isDone = chosen !== undefined;
-        const optsHtml = item.opts.map((opt, oi) => {
+        const optsHtml = item.options.map((opt, oi) => {
           let cls = 'bp-opt-btn';
           if (isDone) {
-            if (oi === item.ans) cls += ' is-correct';
+            if (oi === item.answer) cls += ' is-correct';
             else if (oi === chosen) cls += ' is-wrong';
           }
           return `<button type="button" class="${cls}" ${isDone ? 'disabled' : ''} onclick="answerBpQuiz(${idx}, ${oi})">${opt}</button>`;
@@ -953,74 +1085,164 @@
             <div class="bp-quiz-question">${item.q}</div>
             <div class="bp-quiz-options">${optsHtml}</div>
             <div class="bp-quiz-explain ${isDone ? 'show' : ''}">
-              <strong>${chosen === item.ans ? '🎉 正解！' : '💡 惜しい！正解は「' + item.opts[item.ans] + '」'}</strong><br/>${item.exp}
+              <strong>${chosen === item.answer ? '🎉 正解！' : '💡 惜しい！正解は「' + item.options[item.answer] + '」'}</strong><br/>${item.explain}
             </div>
           </div>`;
       }).join('');
     }
 
-    // ===== 手旗信号クイズ（基本原画SVG） =====
-    // 角度: 0=上, 45=右上, 90=右, 135=右下, 180=下, 225=左下, 270=左, 315=左上（見る側から）
-    const SEM_ITEMS = [
-      { label: '第1原画（一・ノなど）', rDeg: 270, lDeg: 90,  note: '両手を水平に真っすぐ横に伸ばす基本姿勢！' },
-      { label: '第2原画（｜・シなど）', rDeg: 0,   lDeg: 180, note: '赤旗を真上、白旗を真下に伸ばす姿勢！' },
-      { label: '第3原画（／・ナなど）', rDeg: 225, lDeg: 45,  note: '赤旗を左下、白旗を右上に斜め一直線！' },
-      { label: '第5原画（＼・ハなど）', rDeg: 315, lDeg: 135, note: '赤旗を左上、白旗を右下に斜め一直線！' },
-      { label: '第6原画（T・ウなど）',  rDeg: 0,   lDeg: 90,  note: '赤旗を真上、白旗を右水平に！' },
-      { label: '第7原画（L・クなど）',  rDeg: 270, lDeg: 0,   note: '赤旗を左水平、白旗を真上に！' },
-      { label: '第9原画（V・ヤなど）',  rDeg: 315, lDeg: 45,  note: '両手を斜め上に開くV字の姿勢！' },
-      { label: '原姿（休止・区切り）',  rDeg: 180, lDeg: 180, note: '両旗を体の前で下ろした待機姿勢！' }
-    ];
-    let semCurrent = null, semTotal = 0, semCorrect = 0, semLocked = false;
+    // ===== 手旗信号 原画定義（日本船舶信号法・ボーイスカウト標準） =====
+    // 角度（受信者から見た正面図）: 0=上, 45=右上, 90=右, 135=右下, 180=下, 225=左下, 270=左, 315=左上
+    const SEM_STROKES = {
+      '原姿': { name: '原姿（基本姿勢）', shape: '区切り', rDeg: 180, lDeg: 180, note: '両旗を体の前に下ろす基本姿勢' },
+      '0':    { name: '第0原画', shape: '〇（0）', rDeg: 315, lDeg: 180, special: 'circle', note: '赤旗を時計回りに大きく回す' },
+      '1':    { name: '第1原画', shape: '一（1）', rDeg: 270, lDeg: 90,  note: '両手を水平に真っすぐ横に伸ばす' },
+      '2':    { name: '第2原画', shape: '｜（2）', rDeg: 0,   lDeg: 180, note: '赤旗を真上、白旗を真下に伸ばす' },
+      '逆2':  { name: '逆2原画', shape: '｜（エ・チ）', rDeg: 180, lDeg: 0, note: '赤旗を真下、白旗を真上に伸ばす' },
+      '3':    { name: '第3原画', shape: 'ノ（3）', rDeg: 225, lDeg: 45,  note: '赤旗を左下45°、白旗を右上45°' },
+      '4':    { name: '第4原画', shape: '＼（4）', rDeg: 315, lDeg: 135, note: '赤旗を左上45°、白旗を右下45°' },
+      '5':    { name: '第5原画', shape: '・（5）', rDeg: 20,  lDeg: 340, special: 'cross', note: '両旗を頭上で交差（クロス）させる' },
+      '6':    { name: '第6原画', shape: 'ニ（6）', rDeg: 270, lDeg: 270, special: 'parallel6', note: '赤を左水平、白を頭上から左水平へ平行に出す' },
+      '7':    { name: '第7原画', shape: 'L（7）',  rDeg: 0,   lDeg: 90,  note: '赤旗を真上、白旗を右水平に伸ばす' },
+      '8':    { name: '第8原画', shape: '┐（8）',  rDeg: 270, lDeg: 135, note: '赤旗を左水平、白旗を右下45°に出す' },
+      '9':    { name: '第9原画', shape: 'フ（9）', rDeg: 270, lDeg: 225, note: '赤旗を左水平、白旗をその約35〜45°下へ出す' },
+      '10':   { name: '第10原画', shape: 'ハ',     rDeg: 315, lDeg: 45,  note: '両旗を左右斜め上45°にV字に揚げる' },
+      '11':   { name: '第11原画', shape: 'ク',     rDeg: 45,  lDeg: 45,  special: 'swing11', note: '両旗を右上から左下へ斜めに連続して振る' },
+      '12':   { name: '第12原画', shape: 'リ',     rDeg: 0,   lDeg: 0,   note: '両旗を真上に平行に真っすぐ揚げる' },
+      '13':   { name: '第13原画', shape: '゛（濁点）', rDeg: 180, lDeg: 45, note: '白旗のみ右上45°に揚げる（赤は下）' },
+      '14':   { name: '第14原画', shape: '゜（半濁点）', rDeg: 315, lDeg: 180, note: '赤旗のみ左上45°に揚げる（白は下）' }
+    };
 
-    function drawSemSvg(rDeg, lDeg) {
-      function arm(cx, cy, deg, color) {
+    function drawSemStrokeSvg(key, size = 166) {
+      const st = SEM_STROKES[key] || SEM_STROKES['原姿'];
+      function arm(cx, cy, deg, color, len = 40) {
         const rad = (deg - 90) * Math.PI / 180;
-        const x2 = cx + Math.cos(rad) * 44;
-        const y2 = cy + Math.sin(rad) * 44;
-        const fx = cx + Math.cos(rad) * 64;
-        const fy = cy + Math.sin(rad) * 64;
-        const px = -Math.sin(rad) * 14;
-        const py = Math.cos(rad) * 14;
+        const x2 = cx + Math.cos(rad) * len;
+        const y2 = cy + Math.sin(rad) * len;
+        const fx = cx + Math.cos(rad) * (len + 20);
+        const fy = cy + Math.sin(rad) * (len + 20);
+        const px = -Math.sin(rad) * 13;
+        const py = Math.cos(rad) * 13;
         return `
           <line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>
           <line x1="${x2.toFixed(1)}" y1="${y2.toFixed(1)}" x2="${fx.toFixed(1)}" y2="${fy.toFixed(1)}" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
           <polygon points="${x2.toFixed(1)},${y2.toFixed(1)} ${fx.toFixed(1)},${fy.toFixed(1)} ${(fx+px).toFixed(1)},${(fy+py).toFixed(1)} ${(x2+px).toFixed(1)},${(y2+py).toFixed(1)}" fill="${color}" stroke="#334155" stroke-width="1.2"/>`;
       }
-      return `<svg viewBox="0 0 180 180" width="170" height="170" aria-hidden="true">
-        <circle cx="90" cy="54" r="14" fill="#fed7aa" stroke="#1e293b" stroke-width="2"/>
-        <path d="M74 48 Q90 32 106 48 Z" fill="#047857"/>
-        <rect x="78" y="70" width="24" height="44" rx="6" fill="#059669"/>
-        <line x1="84" y1="114" x2="82" y2="154" stroke="#065f46" stroke-width="7" stroke-linecap="round"/>
-        <line x1="96" y1="114" x2="98" y2="154" stroke="#065f46" stroke-width="7" stroke-linecap="round"/>
-        ${arm(78, 76, rDeg, '#ef4444')}
-        ${arm(102, 76, lDeg, '#ffffff')}
+      let armsHtml = '';
+      if (st.special === 'parallel6') {
+        armsHtml = arm(78, 80, 270, '#ef4444', 38) + arm(96, 56, 270, '#ffffff', 42);
+      } else if (st.special === 'cross') {
+        armsHtml = arm(78, 76, 22, '#ef4444', 40) + arm(102, 76, 338, '#ffffff', 40);
+      } else if (st.special === 'circle') {
+        armsHtml = `<circle cx="52" cy="74" r="24" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="4 3"/>` +
+          arm(78, 76, 315, '#ef4444', 36) + arm(102, 76, 180, '#ffffff', 38);
+      } else if (st.special === 'swing11') {
+        armsHtml = `<path d="M126 42 Q110 90 66 122" fill="none" stroke="#0284c7" stroke-width="2" stroke-dasharray="4 3"/>` +
+          arm(78, 76, 45, '#ef4444', 36) + arm(102, 76, 45, '#ffffff', 38);
+      } else {
+        armsHtml = arm(78, 76, st.rDeg, '#ef4444', 38) + arm(102, 76, st.lDeg, '#ffffff', 38);
+      }
+      return `<svg viewBox="0 0 180 180" width="${size}" height="${size}" aria-hidden="true">
+        <circle cx="90" cy="54" r="13" fill="#fed7aa" stroke="#1e293b" stroke-width="2"/>
+        <path d="M75 48 Q90 33 105 48 Z" fill="#047857"/>
+        <rect x="78" y="69" width="24" height="44" rx="6" fill="#059669"/>
+        <line x1="84" y1="113" x2="82" y2="152" stroke="#065f46" stroke-width="7" stroke-linecap="round"/>
+        <line x1="96" y1="113" x2="98" y2="152" stroke="#065f46" stroke-width="7" stroke-linecap="round"/>
+        ${armsHtml}
       </svg>`;
     }
 
+    // クイズ用
+    const SEM_QUIZ_KEYS = ['1','2','3','4','5','6','7','8','9','10','12','13','14','原姿'];
+    let semCurrent = null, semTotal = 0, semCorrect = 0, semLocked = false;
+
     function nextSemaphoreQ() {
       semLocked = false;
-      semCurrent = SEM_ITEMS[Math.floor(Math.random() * SEM_ITEMS.length)];
-      document.getElementById('semSvgWrap').innerHTML = drawSemSvg(semCurrent.rDeg, semCurrent.lDeg);
+      const key = SEM_QUIZ_KEYS[Math.floor(Math.random() * SEM_QUIZ_KEYS.length)];
+      semCurrent = { key, ...SEM_STROKES[key] };
+      document.getElementById('semSvgWrap').innerHTML = drawSemStrokeSvg(key, 170);
       document.getElementById('semFeedback').textContent = '';
-      const others = SEM_ITEMS.filter(x => x.label !== semCurrent.label).sort(() => Math.random() - 0.5).slice(0, 3);
-      const choices = [semCurrent, ...others].sort(() => Math.random() - 0.5);
-      document.getElementById('semOpts').innerHTML = choices.map(c =>
-        `<button type="button" class="sem-opt-btn" onclick="answerSem(this, '${c.label}')">${c.label}</button>`
-      ).join('');
+      const others = SEM_QUIZ_KEYS.filter(k => k !== key).sort(() => Math.random() - 0.5).slice(0, 3);
+      const choices = [key, ...others].sort(() => Math.random() - 0.5);
+      document.getElementById('semOpts').innerHTML = choices.map(k => {
+        const st = SEM_STROKES[k];
+        return `<button type="button" class="sem-opt-btn" onclick="answerSem(this, '${k}')">${st.name}（${st.shape}）</button>`;
+      }).join('');
     }
 
-    function answerSem(btn, chosen) {
+    function answerSem(btn, chosenKey) {
       if (semLocked) return;
       semLocked = true;
       semTotal++;
-      const ok = chosen === semCurrent.label;
+      const ok = chosenKey === semCurrent.key;
       if (ok) semCorrect++;
       btn.classList.add(ok ? 'ok' : 'ng');
       document.getElementById('semScorePill').textContent = `正解: ${semCorrect} / ${semTotal}`;
       document.getElementById('semFeedback').innerHTML = ok
         ? `🎉 正解！ ${semCurrent.note}`
-        : `💡 残念！正解は「<strong>${semCurrent.label}</strong>」。${semCurrent.note}`;
+        : `💡 残念！正解は「<strong>${semCurrent.name}（${semCurrent.shape}）</strong>」。${semCurrent.note}`;
+    }
+
+    // 五十音完全対応表（ア〜ン）
+    const KANA_TABLE = [
+      ['ア',['9','3']], ['イ',['3','2']], ['ウ',['6','9']], ['エ',['1','逆2','1']], ['オ',['1','2','3']],
+      ['カ',['8','3']], ['キ',['6','2']], ['ク',['11']], ['ケ',['7','3']], ['コ',['8','1']],
+      ['サ',['1','12']], ['シ',['5','7']], ['ス',['1','2','5']], ['セ',['9','7']], ['ソ',['5','3']],
+      ['タ',['11','5']], ['チ',['7','逆2']], ['ツ',['12','3']], ['テ',['6','3']], ['ト',['2','5']],
+      ['ナ',['1','3']], ['ニ',['6']], ['ヌ',['9','4']], ['ネ',['9','2','1']], ['ノ',['3']],
+      ['ハ',['10']], ['ヒ',['1','7']], ['フ',['9']], ['ヘ',['4']], ['ホ',['1','2','10']],
+      ['マ',['9','5']], ['ミ',['6','1']], ['ム',['7','5']], ['メ',['3','5']], ['モ',['6','7']],
+      ['ヤ',['8','4']], ['',null], ['ユ',['9','1']], ['',null], ['ヨ',['8','6']],
+      ['ラ',['5','9']], ['リ',['12']], ['ル',['3','7']], ['レ',['7']], ['ロ',['7','8']],
+      ['ワ',['2','9']], ['ヲ',['1','9']], ['ン',['5','1']], ['゛',['13']], ['゜',['14']]
+    ];
+    let kanaAnimTimers = [], currentKanaItem = null;
+
+    function renderSemRefTables() {
+      // 五十音グリッド
+      const grid = document.getElementById('kanaTableGrid');
+      grid.innerHTML = KANA_TABLE.map(([ch, seq], idx) => {
+        if (!ch) return `<div class="kana-cell empty"></div>`;
+        return `<button type="button" class="kana-cell" id="kana-btn-${idx}" onclick="playKanaSeq(${idx})"><span class="ch">${ch}</span><span class="seq">${seq.join('→')}</span></button>`;
+      }).join('');
+      document.getElementById('kanaPreviewSvg').innerHTML = drawSemStrokeSvg('原姿', 124);
+
+      // 基本原画17種グリッド
+      const refKeys = ['原姿','0','1','2','逆2','3','4','5','6','7','8','9','10','11','12','13','14'];
+      document.getElementById('semRefGrid').innerHTML = refKeys.map(k => {
+        const st = SEM_STROKES[k];
+        return `<div class="sem-ref-card">
+          ${drawSemStrokeSvg(k, 86)}
+          <div class="title">${st.name}</div>
+          <div class="sub">形：${st.shape}<br/>${st.note}</div>
+        </div>`;
+      }).join('');
+    }
+
+    function playKanaSeq(idx) {
+      kanaAnimTimers.forEach(t => clearTimeout(t));
+      kanaAnimTimers = [];
+      currentKanaItem = idx;
+      const [ch, seq] = KANA_TABLE[idx];
+      document.querySelectorAll('.kana-cell').forEach(c => c.classList.remove('active'));
+      const btn = document.getElementById('kana-btn-' + idx);
+      if (btn) btn.classList.add('active');
+      document.getElementById('kanaPreviewTitle').textContent = `「${ch}」の振り方（${seq.length}動作）`;
+      document.getElementById('kanaPreviewSteps').textContent = seq.map((k, i) => `(${i+1}) ${SEM_STROKES[k].name}`).join(' → ');
+
+      const svgEl = document.getElementById('kanaPreviewSvg');
+      seq.forEach((k, i) => {
+        kanaAnimTimers.push(setTimeout(() => {
+          svgEl.innerHTML = drawSemStrokeSvg(k, 124);
+        }, i * 950));
+      });
+      kanaAnimTimers.push(setTimeout(() => {
+        svgEl.innerHTML = drawSemStrokeSvg('原姿', 124);
+      }, seq.length * 950 + 300));
+    }
+
+    function replayCurrentKana() {
+      if (currentKanaItem !== null) playKanaSeq(currentKanaItem);
     }
 
     // ===== キムスゲーム =====
@@ -1073,97 +1295,541 @@
       }
     }
 
-    // ===== 142gピッタリ車検チャレンジ =====
-    let scaleWeight = 0, scaleEnded = false;
-    function resetScaleGame() {
-      scaleWeight = Math.floor(85 + Math.random() * 25); // 85〜109gのランダム車体
-      scaleEnded = false;
-      updateScaleUI('ベース車体（木のブロック）を載せました！おもりを足そう！', '');
+    // ===== 工作図鑑 YouTubeプレイヤー =====
+    const PIO_KEYS = ['kamado', 'bridge', 'knots'];
+    function stopAllPioVideos() {
+      PIO_KEYS.forEach(k => {
+        const el = document.getElementById('pio-video-' + k);
+        if (el) el.innerHTML = '';
+      });
     }
-    function updateScaleUI(msg, cls) {
-      const box = document.getElementById('scaleDisplay');
-      box.className = 'scale-display' + (cls ? ' ' + cls : '');
-      document.getElementById('scaleNum').textContent = scaleWeight.toFixed(1) + ' g';
-      document.getElementById('scaleMsg').textContent = msg;
+    function closePioVideo(key) {
+      const el = document.getElementById('pio-video-' + key);
+      if (el) el.innerHTML = '';
     }
-    function addWeight(g) {
-      if (scaleEnded) return;
-      // 少しだけ誤差（±0.5g）を入れてリアル感を出す
-      const delta = g + (Math.random() < 0.4 ? 0.5 : 0);
-      scaleWeight = Math.round((scaleWeight + delta) * 10) / 10;
-      if (scaleWeight > 142.0) {
-        scaleEnded = true;
-        updateScaleUI('💥 142.0gオーバー！車検失格…削り直しじゃ！', 'over');
-      } else {
-        updateScaleUI('まだいける？それとも車検に出す？', '');
-      }
-    }
-    function finishScaleCheck() {
-      if (scaleEnded) return;
-      scaleEnded = true;
-      if (scaleWeight >= 140.0 && scaleWeight <= 142.0) {
-        updateScaleUI('🏆 パーフェクト車検合格！最速セッティングじゃ！', 'perfect');
-      } else if (scaleWeight >= 135.0) {
-        updateScaleUI('✅ 車検合格！いい重さじゃ！（140〜142gならパーフェクト）', '');
-      } else {
-        updateScaleUI('✅ 車検合格！ちょっと軽めなのでもう少し重りを載せられるよ！', '');
-      }
+    function loadPioVideo(key, videoId, label) {
+      stopAllPioVideos();
+      const el = document.getElementById('pio-video-' + key);
+      if (!el) return;
+      el.innerHTML = `
+        <div style="font-size:0.78rem; font-weight:900; color:#047857; margin-bottom:6px;">▶ 再生中：${label}</div>
+        <div style="position:relative; width:100%; padding-top:56.25%; border-radius:12px; overflow:hidden; background:#0f172a; border:1.5px solid #cbd5e1;">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0"
+            title="${label}"
+            style="position:absolute; inset:0; width:100%; height:100%; border:0;"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>`;
     }
 
-    // ===== Web Audio API スカウト歌集メロディプレイヤー =====
-    let audioCtx = null, songTimers = [];
-    const NOTE_FREQ = {
-      C4:261.63, D4:293.66, E4:329.63, F4:349.23, G4:392.00, A4:440.00, B4:493.88,
-      C5:523.25, D5:587.33, E5:659.25, F5:698.46, G5:783.99
-    };
-    const SONGS = {
-      renmei: [['C4',0.35],['E4',0.35],['G4',0.5],['G4',0.35],['A4',0.35],['G4',0.5],['E4',0.35],['F4',0.35],['G4',0.35],['A4',0.35],['G4',0.7]],
-      hikari: [['G4',0.4],['E4',0.4],['C4',0.4],['D4',0.4],['E4',0.6],['G4',0.4],['A4',0.4],['G4',0.4],['E4',0.4],['D4',0.7]],
-      eien:   [['C4',0.4],['C4',0.4],['G4',0.4],['G4',0.4],['A4',0.4],['A4',0.4],['G4',0.7],['F4',0.4],['F4',0.4],['E4',0.4],['E4',0.4],['D4',0.4],['C4',0.7]],
-      genki:  [['C4',0.25],['E4',0.25],['G4',0.25],['C5',0.4],['A4',0.25],['G4',0.25],['E4',0.25],['G4',0.4],['F4',0.25],['D4',0.25],['C4',0.6]]
-    };
+    // ===== スカウト歌集（全16曲・検索＆カテゴリフィルタ・フル音源プレイヤー） =====
+    const SONG_CATALOG = [
+      {
+        key: 'kimigayo', cat: 'ceremony', catLabel: '🇯🇵 日本国歌',
+        title: '1. 君が代（日本国歌）',
+        meta: '国旗掲揚・式典（全員国旗に向かったまま、掲揚手が戻ってから斉唱）',
+        desc: '日本の国歌。式典や国旗掲揚の際に斉唱します。ピアノ伴奏・歌なし伴奏のフル音源です。',
+        players: [
+          { id: 'I1V0yYdCGPo', label: '▶ ピアノ伴奏フル（1:04）', cls: '' },
+          { id: 'mRSlYPFGGfg', label: '🎹 式典用・歌なし伴奏（1:22）', cls: 'amber' }
+        ],
+        searchQuery: '君が代 歌詞'
+      },
+      {
+        key: 'renmei', cat: 'ceremony', catLabel: '⚜️ 連盟歌',
+        title: '2. 花はかおるよ（ボーイスカウト日本連盟歌）',
+        meta: '作詞：葛原しげる ／ 作曲：山田耕筰（ビーバーP.6 / カブP.10 / ボーイP.12）',
+        desc: '1922年制作のボーイスカウト日本連盟歌。式典や開会・閉会セレモニーで荘厳に歌います。',
+        players: [
+          { id: '530CZFbgVUw', label: '▶ 歌入りフル（2:08）', cls: '' },
+          { id: 'TygodSeqPjg', label: '🎹 カラオケ伴奏（1:56）', cls: 'amber' }
+        ],
+        searchQuery: '花はかおるよ ボーイスカウト 歌詞'
+      },
+      {
+        key: 'hikari', cat: 'ceremony', catLabel: '🔥 営火・式典',
+        title: '3. 光の路（Path of Light）',
+        meta: '作詞：堀内敬三 ／ 作曲：Martin（ビーバーP.9 / カブP.15 / ボーイP.16）',
+        desc: '清らかな太陽の光のように、明るく正しい心で歩み続ける決意を歌うスカウト愛唱歌。',
+        players: [
+          { id: 'pglH-opf93Y', label: '▶ 指揮ありフル（1:29）', cls: '' },
+          { id: 'VrxvJP1hcHQ', label: '🎤 歌詞字幕付きフル（1:14）', cls: 'blue' }
+        ],
+        searchQuery: '光の路 ボーイスカウト 歌詞'
+      },
+      {
+        key: 'eien', cat: 'ceremony', catLabel: '⚜️ 式典・営火',
+        title: '4. 永遠のスカウト（Once a Scout, Always a Scout）',
+        meta: '作詞・作曲：中村知（ビーバーP.12 / カブP.22 / ボーイP.23）',
+        desc: '入隊式・上進式・キャンプファイヤーの終盤で歌われる、不滅のスカウト精神を讃える名曲。',
+        players: [
+          { id: 'jT95nN7dkw8', label: '▶ 歌入りフル（2:37）', cls: '' },
+          { id: '5cfEN_wNOBg', label: '🎵 別音源フル（2:04）', cls: 'blue' }
+        ],
+        searchQuery: '永遠のスカウト 歌詞'
+      },
+      {
+        key: 'sonae', cat: 'ceremony', catLabel: '⚜️ モットー',
+        title: '5. そなえよつねに（Be Prepared）',
+        meta: '作詞：堀内敬三 ／ 作曲：Felice de Giardini（ボーイP.17）',
+        desc: '三つのちかいとおきてを守り、いつでも人のために備えるスカウトのモットーを歌った曲。',
+        players: [
+          { id: 'RM3MQ_RSC4c', label: '▶ 歌入りフル（1:07）', cls: '' }
+        ],
+        searchQuery: 'そなえよつねに ボーイスカウト 歌詞'
+      },
+      {
+        key: 'moero', cat: 'campfire', catLabel: '🔥 営火・点火',
+        title: '6. 燃えろよ燃えろ',
+        meta: '作詞：串田孫一 ／ 作曲：フランス民謡',
+        desc: 'キャンプファイヤーの点火直後に全員で歌う大定番！炎を高く燃え上がらせる力強い歌です。',
+        players: [
+          { id: 'RH1ITuFR6PE', label: '▶ 歌入りフル（1:14）', cls: '' },
+          { id: 'hitT7nqIi78', label: '🎹 カラオケ字幕付き（1:25）', cls: 'amber' }
+        ],
+        searchQuery: '燃えろよ燃えろ 歌詞'
+      },
+      {
+        key: 'michael', cat: 'campfire', catLabel: '🔥 追っかけ歌',
+        title: '7. 漕げよマイケル（Michael, Row the Boat Ashore）',
+        meta: 'アメリカ民謡・黒人霊歌（リーダーの掛け声に「ハレルヤ！」で応える）',
+        desc: 'リーダーの「大きな声で」「男の子だけで」「蜂に刺された」などのアドリブに全員で「ハレルヤ！」と返す大人気ソング。',
+        players: [
+          { id: 'CexIHotWP8U', label: '▶ レク・追っかけ版（2:45）', cls: '' },
+          { id: 'rSbaC6IU6zM', label: '🎵 定番メロディフル（1:37）', cls: 'blue' }
+        ],
+        searchQuery: '漕げよマイケル 歌詞 キャンプ'
+      },
+      {
+        key: 'kuma', cat: 'campfire', catLabel: '🔥 追っかけ歌',
+        title: '8. 森のくまさん（The Other Day, I Met a Bear）',
+        meta: 'アメリカ民謡 ／ 訳詞：馬場祥弘（キャンプファイヤー追っかけ定番）',
+        desc: 'リーダーのフレーズをみんなで追いかけて歌う楽しい定番曲。ジェスチャーをつけるとさらに盛り上がります。',
+        players: [
+          { id: 'EHEn1neVt5I', label: '▶ キャンプソング版（2:06）', cls: '' },
+          { id: 'lUs7-7NRhZE', label: '💃 アレンジ版（2:41）', cls: 'amber' }
+        ],
+        searchQuery: '森のくまさん 歌詞'
+      },
+      {
+        key: 'camphoi', cat: 'campfire', catLabel: '🔥 盛り上げ',
+        title: '9. キャンプだホイ',
+        meta: '作詞・作曲：マイク眞木',
+        desc: 'ビーバー・カブから大人まで全員が笑顔になれるキャンプの王道ソング！手拍子や振り付けで序盤のアイスブレイクに最適。',
+        players: [
+          { id: 'g8r9Xok7k6g', label: '▶ 歌・振り付けフル（1:31）', cls: '' },
+          { id: '3kLoutgi8V4', label: '🎤 歌詞付きフル（2:09）', cls: 'blue' }
+        ],
+        searchQuery: 'キャンプだホイ 歌詞'
+      },
+      {
+        key: 'tooki', cat: 'campfire', catLabel: '🔥 営火・終盤',
+        title: '10. 遠き山に日は落ちて（家路）',
+        meta: '作詞：堀内敬三 ／ 作曲：ドヴォルザーク（交響曲第9番「新世界より」）',
+        desc: 'キャンプファイヤーの火が小さくなってきた終盤に、静かに肩を組んで歌う感動の定番曲。',
+        players: [
+          { id: 'RpyTlnbsdgM', label: '▶ 歌入りフル（2:18）', cls: '' },
+          { id: 'TgTu_SIxgA0', label: '🎤 合唱・歌詞付き（3:15）', cls: 'blue' }
+        ],
+        searchQuery: '遠き山に日は落ちて 歌詞'
+      },
+      {
+        key: 'kyounohi', cat: 'campfire', catLabel: '🔥 フィナーレ',
+        title: '11. 今日の日はさようなら',
+        meta: '作詞・作曲：金子詔一（日本の歌百選）',
+        desc: 'また会う日までの友情を誓う、キャンプファイヤーや解散式のフィナーレを飾る名曲。',
+        players: [
+          { id: 'r9HgIUVdBEo', label: '▶ 歌詞付きフル（2:51）', cls: '' },
+          { id: 's0Nt0O7kOQQ', label: '🎵 やさしい合唱版（2:36）', cls: 'blue' }
+        ],
+        searchQuery: '今日の日はさようなら 歌詞'
+      },
+      {
+        key: 'shiawase', cat: 'action', catLabel: '💃 アクション',
+        title: '12. 幸せなら手をたたこう',
+        meta: '訳詞：木村利人 ／ 作曲：アメリカ民謡',
+        desc: '手たたき・足ならし・肩たたきなど、体を使って全員で参加できる盛り上げアクションソング。',
+        players: [
+          { id: 'VQfaRoHHbpI', label: '▶ 歌詞付きフル（2:21）', cls: '' },
+          { id: 'lyO9bTJOJRo', label: '💃 振り付け付き（2:47）', cls: 'amber' }
+        ],
+        searchQuery: '幸せなら手をたたこう 歌詞'
+      },
+      {
+        key: 'yupoi', cat: 'action', catLabel: '💃 営火定番',
+        title: '13. ユポイ ヤイヤ エーヤ',
+        meta: 'イギリススカウト歌集より（カブP.107 / ボーイP.143）',
+        desc: '膝・肩・頭をリズムよく叩きながらテンポアップしていく、ボーイスカウト定番の営火ソング！',
+        players: [
+          { id: 'wGN0iSwfdeI', label: '▶ 歌入りフル（1:16）', cls: '' },
+          { id: 'N6xhbFro058', label: '🎵 別音源フル（1:10）', cls: 'blue' }
+        ],
+        searchQuery: 'ユポイ ヤイヤ エーヤ 歌詞'
+      },
+      {
+        key: 'malmal', cat: 'action', catLabel: '💃 営火定番',
+        title: '14. マルマルマル（Mal Mal Mal）',
+        meta: 'スリランカの歌 ／ 尾崎忠次採譜（ビーバーP.50 / カブP.102 / ボーイP.138）',
+        desc: 'どの部門の歌集にも載っている大人気リズムソング。奈良・北葛城第1団の振り付け動画も収録！',
+        players: [
+          { id: '0tJfy_BbWuU', label: '▶ 歌入りフル（1:27）', cls: '' },
+          { id: 'rZWqqFCbH2I', label: '💃 奈良・北葛城1団 振り付け（2:33）', cls: 'amber' }
+        ],
+        searchQuery: 'マルマルマル ボーイスカウト 歌詞'
+      },
+      {
+        key: 'kuikai', cat: 'action', catLabel: '💃 営火定番',
+        title: '15. クイカイマニマニ',
+        meta: '南米民謡（ビーバーP.47 / カブP.105 / ボーイP.133）',
+        desc: '日本連盟公式新音源にも収録されている、独特の響きと「ウムパ！」の掛け声が楽しい定番曲。',
+        players: [
+          { id: 'PtCOky6zum4', label: '▶ スカウト版フル（0:29）', cls: '' },
+          { id: 'HzAWsoISqqg', label: '🎵 伴奏付きフル（0:40）', cls: 'blue' }
+        ],
+        searchQuery: 'クイカイマニマニ 歌詞'
+      },
+      {
+        key: 'genki', cat: 'action', catLabel: '🐺 カブ隊定番',
+        title: '16. いつも元気（カブスカウト）',
+        meta: '作詞・作曲：古田誠一郎（カブ隊・つどいのうた）',
+        desc: 'カブ隊の「仲良しの輪」の掛け声テンポにも使われる、明るく元気なカブスカウト定番ソング。',
+        players: [
+          { id: 'u7NK_QThseM', label: '▶ 歌入りフル（0:37）', cls: '' }
+        ],
+        searchQuery: 'いつも元気 カブスカウト 歌詞'
+      },
+      {
+        key: 'tenohira', cat: 'campfire', catLabel: '🔥 みんなで大合唱',
+        title: '17. 手のひらを太陽に（僕らはみんな生きている）',
+        meta: '作詞：やなせたかし ／ 作曲：いずみたく（日本の歌百選）',
+        desc: '「ぼくらはみんな生きている♪」ビーバーから大人まで全員が知っていて、手拍子しながら笑顔で歌える名曲！',
+        players: [
+          { id: 'ylRK9sYYReQ', label: '▶ 歌詞付きフル（3:05）', cls: '' },
+          { id: '7vsl87kKdFM', label: '🎵 うたアニメ版（1:54）', cls: 'amber' }
+        ],
+        searchQuery: '手のひらを太陽に 歌詞'
+      },
+      {
+        key: 'harland', cat: 'action', catLabel: '🔥 超盛り上がり',
+        title: '18. ハーランド・ハーランド（CTID - Haaland (Ha Ha Ha)）',
+        meta: 'サッカー・ノルウェー代表ハーランド選手応援チャント（原曲：めざせモスクワ）',
+        desc: '子どもたちにも大人気の「Haaland, Haaland! Ha Ha Ha!」の大合唱ソング！リズムに合わせて全員で飛び跳ねて盛り上がれます。',
+        players: [
+          { id: '5IUOkKT5ys0', label: '▶ 公式・和訳リリック版（3:06）', cls: '' },
+          { id: 'cixr-7fMWwU', label: '🎵 原曲フル（3:06）', cls: 'amber' }
+        ],
+        searchQuery: 'CTID Haaland Ha Ha Ha 歌詞'
+      },
+      {
+        key: 'abraham', cat: 'action', catLabel: '💃 全身ダンス',
+        title: '19. アブラハムの子（アブラハムには7人の子）',
+        meta: 'アメリカ民謡（右手・左手・右足・左足・あたま・おしり・回って！）',
+        desc: '歌に合わせて動かす体のパーツがどんどん増えていく、子どもたちが大爆笑するキャンプファイヤー最強の盛り上げ曲！',
+        players: [
+          { id: '8VrDJDBATkw', label: '▶ 振り付けフル（3:31）', cls: '' },
+          { id: 'W6e1J48WMso', label: '🎵 あそびうた版（3:28）', cls: 'blue' }
+        ],
+        searchQuery: 'アブラハムの子 歌詞'
+      },
+      {
+        key: 'sanpo', cat: 'campfire', catLabel: '🔥 子ども大人気',
+        title: '20. さんぽ（となりのトトロ）',
+        meta: '作詞：中川李枝子 ／ 作曲：久石譲（スタジオジブリ）',
+        desc: '「あるこう あるこう わたしはげんき♪」ビーバー・カブ年代が全員歌えて、ハイキングや営火の入場にもぴったり！',
+        players: [
+          { id: 'bEeqbcT566M', label: '▶ 振り付け付きフル（2:45）', cls: '' },
+          { id: 'bTDrTsp83f8', label: '🎵 合唱版フル（2:49）', cls: 'blue' }
+        ],
+        searchQuery: 'さんぽ となりのトトロ 歌詞'
+      },
+      {
+        key: 'senro', cat: 'campfire', catLabel: '🔥 手拍子定番',
+        title: '21. 線路は続くよどこまでも',
+        meta: '訳詞：佐木敏 ／ 作曲：アメリカ民謡',
+        desc: '「ランラ・ランラ・ランラ♪」の手拍子や列車ごっこで、輪になって回りながら盛り上がれる定番キャンプソング！',
+        players: [
+          { id: 'Cr7jVR3ttpQ', label: '▶ 歌・振り付けフル（2:34）', cls: '' },
+          { id: 'cScgdWMpyXo', label: '🔥 キャンプファイヤー版（4:29）', cls: 'amber' }
+        ],
+        searchQuery: '線路は続くよどこまでも 歌詞'
+      },
+      {
+        key: 'yuuki100', cat: 'campfire', catLabel: '🔥 子ども大人気',
+        title: '22. 勇気100%（忍たま乱太郎）',
+        meta: '作詞：松井五郎 ／ 作曲：馬飼野康二',
+        desc: '小学生なら誰もが知っている元気100倍ソング！手拍子しながら全員で大合唱すると会場のボルテージが一気に上がります。',
+        players: [
+          { id: 'SYW-gkDe_-Q', label: '▶ 合唱フル（4:15）', cls: '' },
+          { id: 'J_TmzD6nWzY', label: '🎤 ひらがな歌詞付き（4:21）', cls: 'blue' }
+        ],
+        searchQuery: '勇気100% 歌詞'
+      },
+      {
+        key: 'yayayoyo', cat: 'action', catLabel: '💃 スカウト定番',
+        title: '23. ヤヤヨーヨーユピ（Yupi Ya Ya Yupi）',
+        meta: 'アメリカ民謡（ビーバーP.48 / カブP.90 / ボーイP.142）',
+        desc: '日本連盟公式新音源にも収録！簡単なアクションをつけて、ゆっくりからどんどんテンポアップすると大盛り上がりします。',
+        players: [
+          { id: 'qHVWAszteS8', label: '▶ 歌入りフル（0:56）', cls: '' },
+          { id: 'vo9KYDPb7n0', label: '💃 アクション練習版（1:50）', cls: 'amber' }
+        ],
+        searchQuery: 'ヤヤヨーヨーユピ ボーイスカウト 歌詞'
+      },
+      {
+        key: 'dschinghis', cat: 'action', catLabel: '🔥 営火ダンス定番',
+        title: '24. ジンギスカン（Dschinghis Khan）',
+        meta: '1979年・西ドイツ（キャンプファイヤーダンスの永遠の定番）',
+        desc: 'ハーランドの曲の原曲「めざせモスクワ」と同じグループの代表曲！燃え上がる炎の周りで輪になって踊るキャンプファイヤーの王道です。',
+        players: [
+          { id: 'pEpOms20MF8', label: '▶ 歌詞字幕付きフル（3:05）', cls: '' }
+        ],
+        searchQuery: 'ジンギスカン 歌詞 キャンプファイヤー'
+      },
+      {
+        key: 'mayim', cat: 'campfire', catLabel: '🔥 フォークダンス',
+        title: '25. マイム・マイム（Mayim Mayim）',
+        meta: 'イスラエル民謡（キャンプファイヤー・フォークダンスの王道）',
+        desc: '「マイム、マイム、マイム、マイム、マイム・ベッサッソン♪」手をつないで大きな輪になり、だんだんテンポを上げて踊る定番中の定番！',
+        players: [
+          { id: 'O3aKPAs65QI', label: '▶ 営火用音源フル（2:50）', cls: '' },
+          { id: 'trMj65wx_C4', label: '💃 踊り方お手本（6:36）', cls: 'blue' }
+        ],
+        searchQuery: 'マイムマイム 踊り方 キャンプファイヤー'
+      },
+      {
+        key: 'paprika', cat: 'campfire', catLabel: '🔥 子ども大人気',
+        title: '26. パプリカ（米津玄師／Foorin）',
+        meta: '作詞・作曲：米津玄師（NHKみんなのうた）',
+        desc: '小学生なら誰もが歌って踊れる大ヒット曲！サビの「パプリカ 花が咲いたら♪」で全員の手が揃うと一体感バツグンです。',
+        players: [
+          { id: 'ouF2MgnCavI', label: '▶ 振り付け付きフル（3:34）', cls: '' },
+          { id: 'A80Pt-CRcHA', label: '💃 反転ダンス練習用（3:18）', cls: 'amber' }
+        ],
+        searchQuery: 'パプリカ 歌詞'
+      },
+      {
+        key: 'niji', cat: 'campfire', catLabel: '🔥 営火・感動',
+        title: '27. にじ（庭のシャベルが一日ぬれて）',
+        meta: '作詞：新沢としひこ ／ 作曲：中川ひろたか',
+        desc: '「きっと明日はいい天気♪」雨の日のキャンプや、営火の終盤にみんなで手話や合唱で歌うと心が温まる名曲です。',
+        players: [
+          { id: 'oPcqsUsKlCE', label: '▶ 歌詞付きフル（3:45）', cls: '' },
+          { id: 'mE9v_O0IhWw', label: '🎵 児童合唱フル（2:43）', cls: 'blue' }
+        ],
+        searchQuery: 'にじ 新沢としひこ 歌詞'
+      },
+      {
+        key: 'vista', cat: 'action', catLabel: '💃 営火大定番',
+        title: '28. ビスタ（Vista / Flea）',
+        meta: 'キャンプファイヤー定番アクションソング（掛け声＋太ももを払うリズム動作）',
+        desc: '「フリー！フリーフロー！クムラッタ ビスター♪」リーダーの掛け声を追いかけて歌う、ボーイスカウト・ガールスカウトで大人気の盛り上げソング！',
+        players: [
+          { id: 'Y9TfIKag1Bs', label: '▶ スカウト版フル（0:56）', cls: '' },
+          { id: 'tLg_Ds736ao', label: '💃 動作お手本（0:48）', cls: 'amber' }
+        ],
+        searchQuery: 'ビスタ ボーイスカウト 歌詞'
+      },
+      {
+        key: 'tiro', cat: 'action', catLabel: '💃 スカウト定番',
+        title: '29. T.I.R.O.（ティロ）',
+        meta: 'アメリカ・レクリエーションソング（ボーイスカウト歌集収録）',
+        desc: 'キャンプファイヤーでテンポよく掛け合いながら歌う、ボーイスカウトならではの楽しいアクション・レクソング！',
+        players: [
+          { id: 'F5QKmjR2R5s', label: '▶ キャンプソング版フル（1:11）', cls: '' }
+        ],
+        searchQuery: 'T.I.R.O ボーイスカウト 歌詞'
+      }
+    ];
+
+    let currentSongCat = 'all';
+
+    function setSongCat(cat) {
+      currentSongCat = cat;
+      document.querySelectorAll('.song-chip').forEach(c => c.classList.toggle('active', c.dataset.scat === cat));
+      filterSongs();
+    }
+
+    function filterSongs() {
+      const q = (document.getElementById('songSearchInput')?.value || '').trim().toLowerCase();
+      const filtered = SONG_CATALOG.filter(s => {
+        if (currentSongCat !== 'all' && s.cat !== currentSongCat) return false;
+        if (!q) return true;
+        return (s.title + ' ' + s.meta + ' ' + s.desc + ' ' + s.catLabel).toLowerCase().includes(q);
+      });
+      const pill = document.getElementById('songCountPill');
+      if (pill) pill.textContent = `表示中: ${filtered.length} / ${SONG_CATALOG.length}曲`;
+      const container = document.getElementById('songListContainer');
+      if (!container) return;
+      if (filtered.length === 0) {
+        container.innerHTML = '<div style="padding:18px; text-align:center; color:#64748b; font-weight:800;">該当する曲が見つかりませんでした。別のキーワードでお試しください。</div>';
+        return;
+      }
+      container.innerHTML = filtered.map(s => {
+        const btns = s.players.length > 0
+          ? s.players.map(p =>
+              `<button type="button" class="btn ${p.cls}" onclick="loadSongPlayer('${s.key}', '${p.id}', '${s.title} ${p.label}')">${p.label}</button>`
+            ).join('')
+          : `<a class="btn amber" href="https://www.youtube.com/results?search_query=${encodeURIComponent(s.youtubeSearch || s.title)}" target="_blank" rel="noopener noreferrer">▶ YouTubeで音源を探す ↗</a>`;
+        const gUrl = 'https://www.google.com/search?q=' + encodeURIComponent(s.searchQuery);
+        return `
+          <div class="song-card">
+            <div class="song-head">
+              <h3 class="song-title">${s.title}</h3>
+              <span class="pill">${s.catLabel}</span>
+            </div>
+            <div style="font-size:0.78rem; color:#475569; font-weight:700;">${s.meta}</div>
+            <p style="margin:6px 0 0; font-size:0.86rem; color:#1e293b;">${s.desc}</p>
+            <div class="song-controls">
+              ${btns}
+              <button type="button" class="btn sub" onclick="closeSongPlayer('${s.key}')">■ 閉じる</button>
+              <a href="${gUrl}" target="_blank" rel="noopener noreferrer" style="font-size:0.78rem; font-weight:800; color:#047857;">📖 歌詞をGoogle検索 ↗</a>
+            </div>
+            <div id="player-${s.key}" style="margin-top:10px;"></div>
+          </div>`;
+      }).join('');
+    }
 
     function stopSong() {
-      songTimers.forEach(t => clearTimeout(t));
-      songTimers = [];
-      document.querySelectorAll('.now-note').forEach(el => el.textContent = '');
+      SONG_CATALOG.forEach(s => {
+        const el = document.getElementById('player-' + s.key);
+        if (el) el.innerHTML = '';
+      });
     }
 
-    function playSong(key) {
+    function closeSongPlayer(key) {
+      const el = document.getElementById('player-' + key);
+      if (el) el.innerHTML = '';
+    }
+
+    function loadSongPlayer(key, videoId, label) {
       stopSong();
-      const seq = SONGS[key];
-      if (!seq) return;
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!audioCtx) audioCtx = new AC();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      const statusEl = document.getElementById('note-' + key);
-      if (statusEl) statusEl.textContent = '♪ 再生中…';
-      let t = 0;
-      seq.forEach(([note, dur]) => {
-        const timer = setTimeout(() => {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.value = NOTE_FREQ[note] || 440;
-          gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start();
-          osc.stop(audioCtx.currentTime + dur);
-        }, t * 1000);
-        songTimers.push(timer);
-        t += dur + 0.06;
+      const el = document.getElementById('player-' + key);
+      if (!el) return;
+      el.innerHTML = `
+        <div style="font-size:0.78rem; font-weight:900; color:#047857; margin-bottom:6px;">♪ 再生中：${label}</div>
+        <div style="position:relative; width:100%; padding-top:56.25%; border-radius:12px; overflow:hidden; background:#0f172a; border:1.5px solid #a7f3d0;">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0"
+            title="${label}"
+            style="position:absolute; inset:0; width:100%; height:100%; border:0;"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>`;
+    }
+
+    
+    // ===== 工作・ロープ サブタブ＆ボーイスカウト履修ロープ結び一覧参考書 =====
+    function switchPioTab(name) {
+      document.querySelectorAll('[data-pio]').forEach(b => b.classList.toggle('active', b.dataset.pio === name));
+      const kBox = document.getElementById('pio-sub-knotsref');
+      const bBox = document.getElementById('pio-sub-builds');
+      if (kBox) kBox.style.display = (name === 'knotsref') ? 'block' : 'none';
+      if (bBox) bBox.style.display = (name === 'builds') ? 'block' : 'none';
+      stopAllPioVideos();
+    }
+
+    const KNOT_CATALOG = [
+      { name: '本結び（Square / Reef Knot）', cat: 'basic', badge: 'カブ・初級',
+        use: '三角巾（包帯）の固定、荷物や包みの結束。',
+        tip: '「右が上、左が上」で左右対称に結ぶ。2本のロープをつなぐ用途には不向き（引っ張ると外れやすい）。' },
+      { name: 'ひと結び・8の字結び（Overhand / Figure 8）', cat: 'basic', badge: 'カブ・初級',
+        use: 'ロープの端末の抜け止め（ストッパーノット）。',
+        tip: '8の字結びはひと結びより強く締まっても解きやすく、クライミングや救助でも多用される。' },
+      { name: '一重継ぎ（Sheet Bend）', cat: 'basic', badge: '初級・2級',
+        use: '太さの異なる2本のロープ（または同じ太さ）を確実に結合する。',
+        tip: '太いロープで輪を作り、細いロープをくぐらせる。両端末が同じ側に出るのが正解。' },
+      { name: 'ふた結び（Two Half Hitches）', cat: 'basic', badge: '初級・2級',
+        use: 'ポール・リング・木などの固定物にロープを直角に固定する。',
+        tip: 'テントの張り綱を杭に留める基本結び。輪が締まってズレにくい。' },
+      { name: '自在結び（Taut-Line Hitch）', cat: 'basic', badge: '初級・2級',
+        use: 'テントの張り綱などの張力（テンション）をスライドさせて調整する。',
+        tip: '結び目を前後にずらすだけでロープの張りを自由に調整できる野営の必須技術。' },
+      { name: 'もやい結び（Bowline）', cat: 'rank2', badge: '2級・必須',
+        use: 'ロープの端に、どんなに引いても締まらない安全な固定ループを作る（救助・係留）。',
+        tip: '「結び目の王様」。人の体に掛けても締まらず、使用後は背中の輪を折るだけで簡単に解ける。' },
+      { name: '引き解けもやい結び（Slipped Bowline）', cat: 'rank2', badge: '2級・応用',
+        use: '作業端を引くだけで一瞬で解ける固定ループ。',
+        tip: 'もやい結びの最後の通しを「折り返し（バイト）」にして仕上げる。' },
+      { name: '巻き結び（Clove Hitch）', cat: 'rank2', badge: '2級・縛材基礎',
+        use: 'ポールや支柱にロープを固定する。角しばり等の「始めと終わり」に使用。',
+        tip: '素早く結べて調整しやすい。端にアクセスせずに結ぶ「クローブ・ヒッチ・オン・ア・バイト」も便利。' },
+      { name: 'ねじ結び（Timber Hitch）', cat: 'rank2', badge: '2級・縛材基礎',
+        use: '丸太や木材の運搬、すじかいしばりの結び始め。',
+        tip: '丸太に回したロープの端末を3回以上ねじり込む。引くほど摩擦で強く締まる。' },
+      { name: '引き解け結び（Highwayman's / Slip Hitch）', cat: 'rank2', badge: '2級',
+        use: '一時的にロープを固定し、端末を引いて素早く解きたいとき。',
+        tip: '荷重がかかる側と解く側の端末を間違えないよう確認する。' },
+      { name: 'ちぢめ結び／詰め結び（Sheepshank）', cat: 'rank2', badge: '2級',
+        use: 'ロープを切らずに短くする、または傷んだ部分を保護してバイパスする。',
+        tip: 'ロープをZ字に折り、両端に半結びをかけて固定する。張力がかかっている状態で安定する。' },
+      { name: '角しばり（Square Lashing）', cat: 'lashing', badge: '1級・縛材法',
+        use: '2本のポール・丸太を直角（90度）に確実に固定する（立ちかまど・テーブル等）。',
+        tip: '巻き結びで始め、3〜4回巻いたあと丸太の間に「締め巻き（フラッピング）」を2回強く入れ、巻き結びで終える。' },
+      { name: 'はさみしばり（Shear Lashing）', cat: 'lashing', badge: '1級・縛材法',
+        use: '2本の丸太を縛って開き、Aフレーム（橋脚・吊り上げ用支柱）を作る。',
+        tip: '2本を並べて巻き、締め巻きは開ける余裕を残して軽く入れ、開いてから固定する。' },
+      { name: 'すじかいしばり（Diagonal Lashing）', cat: 'lashing', badge: '1級・縛材法',
+        use: '離れた2本の丸太をX字（斜め）に引き寄せて固定する（工作物の横揺れ防止）。',
+        tip: 'ねじ結びで始め、両方の対角方向に各3〜4回巻き、締め巻きを入れて巻き結びで終える。' },
+      { name: '三脚しばり（Tripod Lashing）', cat: 'lashing', badge: '1級・縛材法',
+        use: '3本の丸太で三脚構造を作る（立ちかまど・ランタン掛け・鍋吊り）。',
+        tip: '3本を並べて8の字に巻き、間を締め巻きしてから中央の1本を反対へ回して立てる。' },
+      { name: '巻きしばり（Round Lashing）', cat: 'lashing', badge: '1級・縛材法',
+        use: '2本の短い丸太をつないで1本の長いポール（旗竿など）を作る。',
+        tip: '重ねた部分の上下2か所をきつく巻きしばり、間に木くさびを打ち込むとさらに強固になる。' },
+      { name: '索端止め（Whipping）', cat: 'craft', badge: 'ロープ手入れ',
+        use: 'ロープの切り口がほつれないように細い紐で巻いて仕上げる。',
+        tip: 'ロープを大切に扱うスカウトの基本マナー。ほつれ止めには「返し結び（バックスプライス）」もある。' },
+      { name: 'タークス・ヘッド（Turk's Head）', cat: 'craft', badge: '装飾・伝統',
+        use: '革紐やパラコードで編む「チーフリング（ウォッグル）」や杖の装飾。',
+        tip: 'ボーイスカウトの制服を彩る伝統的な編み結び。自分で編んだチーフリングは一生の宝物になる。' },
+      { name: '叶結び（Friendship Knot）', cat: 'craft', badge: '装飾・友情',
+        use: 'チーフの端や記念品に結ぶ、友情と願いが叶う象徴の装飾結び。',
+        tip: '表が「口」、裏が「十」の形になり、合わせて「叶」の字になることから名付けられた。' }
+    ];
+
+    let currentKnotCat = 'all';
+    function setKnotCat(cat) {
+      currentKnotCat = cat;
+      document.querySelectorAll('#knotFilterChips .song-chip').forEach(c => c.classList.toggle('active', c.dataset.kcat === cat));
+      filterKnots();
+    }
+    function filterKnots() {
+      const q = (document.getElementById('knotSearchInput')?.value || '').trim().toLowerCase();
+      const list = KNOT_CATALOG.filter(k => {
+        if (currentKnotCat !== 'all' && k.cat !== currentKnotCat) return false;
+        if (!q) return true;
+        return (k.name + ' ' + k.badge + ' ' + k.use + ' ' + k.tip).toLowerCase().includes(q);
       });
-      songTimers.push(setTimeout(() => {
-        if (statusEl) statusEl.textContent = '✓ 再生終了';
-      }, t * 1000 + 100));
+      const el = document.getElementById('knotRefContainer');
+      if (!el) return;
+      if (!list.length) {
+        el.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:14px; color:#64748b; font-weight:800;">該当する結びが見つかりませんでした。</div>';
+        return;
+      }
+      el.innerHTML = list.map(k => {
+        const searchUrl = 'https://www.google.com/search?q=' + encodeURIComponent('Knots 3D ' + k.name.split('（')[0]);
+        return `<div class="knot-trivia-item">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-bottom:4px;">
+            <strong style="margin:0;">${k.name}</strong>
+            <span class="pill blue" style="font-size:0.68rem;">${k.badge}</span>
+          </div>
+          <div style="margin-bottom:4px;"><strong>用途：</strong>${k.use}</div>
+          <div style="color:#475569; margin-bottom:6px;"><strong>コツ：</strong>${k.tip}</div>
+          <a href="${searchUrl}" target="_blank" rel="noopener noreferrer" style="font-size:0.75rem; font-weight:800; color:#2563eb;">🔍 結び方図解を検索 ↗</a>
+        </div>`;
+      }).join('');
     }
 
     // 初期化
     renderBpQuiz();
     nextSemaphoreQ();
-    resetScaleGame();
+    renderSemRefTables();
+    filterSongs();
+    filterKnots();
   </script>
 </body>
 </html>
