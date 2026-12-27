@@ -2382,6 +2382,162 @@
       }
     }
 
+  
+    /* === Slide 11: 6-Row Layout (例①〜例⑥) & COOL賞 Teal Styling === */
+    .s11-tbl-body {
+      gap: 4px;
+    }
+    .s11-trow {
+      padding: 3px 10px;
+    }
+    .s11-trow.is-teal {
+      background: #effaf7;
+      border-color: #9fd6cc;
+    }
+    .s11-c-car .s11-car {
+      width: 60px;
+      height: 60px;
+    }
+    .s11-cell {
+      padding: 4px 6px;
+      min-height: 44px;
+    }
+    .s11-cell.c-cool {
+      background: #e6f5f2;
+      border-color: #9fd6cc;
+    }
+    .s11-cell.c-cool .s11-pt,
+    .s11-cell.c-cool .s11-pt-sm {
+      color: #116156;
+    }
+    .s11-subline.is-cool {
+      background: #cdeee7;
+    }
+    .s11-tag.is-cool {
+      background: #1b8a7a;
+    }
+
+    @media (max-width: 720px) {
+      .slide.slide-stack-ex {
+        padding: 7px 5px 5px;
+        gap: 3px;
+        overflow-y: hidden;
+      }
+      .slide-stack-ex .s11-board {
+        padding: 4px 4px;
+      }
+      .s11-tbl-head {
+        grid-template-columns: 56px 40px 1fr 1.18fr 50px;
+        gap: 3px;
+        padding: 2px 3px 3px;
+        margin-bottom: 3px;
+        font-size: 0.6rem;
+      }
+      .s11-tbl-body {
+        gap: 3px;
+      }
+      .s11-trow {
+        grid-template-columns: 56px 40px 1fr 1.18fr 50px;
+        gap: 3px;
+        padding: 2px 3px;
+        border-left-width: 4px;
+        border-radius: 7px;
+      }
+      .s11-c-car .s11-car {
+        width: 52px;
+        height: 48px;
+        border-radius: 6px;
+      }
+      .s11-badge {
+        font-size: 0.52rem;
+        padding: 1px 4px;
+      }
+      .s11-cell {
+        padding: 2px 2px;
+        min-height: 38px;
+        border-radius: 5px;
+      }
+      .s11-lg { font-size: 0.5rem; letter-spacing: -0.02em; }
+      .s11-rk { font-size: 0.56rem; }
+      .s11-pt { font-size: 0.74rem; }
+      .s11-cell.is-split { padding: 2px 2px; gap: 1.5px; }
+      .s11-subline { padding: 1px 2px; gap: 2px; }
+      .s11-pt-sm { font-size: 0.64rem; }
+      .s11-c-tot .s11-sum { font-size: 1.02rem; }
+      .s11-c-tot .s11-sum small { font-size: 0.58rem; }
+      .s11-tag { font-size: 0.48rem; padding: 1px 3px; }
+    }
+
+  
+    /* === Slide 12: 5-Line Bonus Summary & Clean No-Midword-Wrap === */
+    .s12-bonus-card {
+      justify-content: center;
+      gap: 10px;
+    }
+    .s12-bonus-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 9px 11px;
+      font-size: 12.5px;
+      line-height: 1.4;
+    }
+    .s12-bl-head {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: var(--bh-red);
+      padding-bottom: 4px;
+      border-bottom: 1.5px dashed var(--bh-sand);
+    }
+    .s12-bl-row {
+      color: var(--bh-ink);
+      font-weight: 600;
+    }
+    .s12-bl-foot {
+      margin-top: 2px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: #fdecec;
+      border: 1px solid #f4b6b0;
+      color: #8f1a10;
+      font-weight: 900;
+      font-size: 13px;
+    }
+    .s12-bl-foot strong {
+      color: #b82214;
+      font-size: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .slide.slide-leader {
+        padding: 10px 8px 8px;
+        gap: 7px;
+      }
+      .slide-leader .s12-bonus-card {
+        gap: 8px;
+      }
+      .slide-leader .s12-bonus-lines {
+        padding: 8px 9px;
+        gap: 4px;
+        font-size: clamp(10.5px, 2.95vw, 12.5px);
+        line-height: 1.38;
+      }
+      .slide-leader .s12-bl-head {
+        font-size: clamp(12px, 3.3vw, 13.5px);
+        padding-bottom: 3px;
+      }
+      .slide-leader .s12-bl-foot {
+        font-size: clamp(11.5px, 3.2vw, 13px);
+        padding: 4px 7px;
+      }
+      .slide-leader .s12-bl-foot strong {
+        font-size: clamp(12.5px, 3.5vw, 14px);
+      }
+      .slide-leader .stair {
+        height: 104px;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -2750,12 +2906,12 @@
                 <div class="s9-frac-den" style="font-size:15px;">当日出走人数（チーム人数）</div>
                 <div class="s9-frac-ans" style="font-size:15px; margin-top:8px;">＝ 1人平均点で公平に順位決定！</div>
               </div>
-              <div class="note-box jp" style="margin-top:4px;">※指導者スコア換算（÷5等）は現在検討中です。次ページで具体的な積み上げ5例を紹介します！</div>
+              <div class="note-box jp" style="margin-top:4px;">※指導者スコア換算（÷5等）は現在検討中です。次ページで具体的な積み上げ6例を紹介します！</div>
             </div>
           </div>
         </section>
 
-        <!-- 11: 合計ポイントの積み上げ（例）5パターン表＋5台のマシン＆スカウト -->
+        <!-- 11: 合計ポイントの積み上げ（例）6パターン表＋6台のマシン＆スカウト -->
         <section class="slide slide-stack-ex" data-duration="8">
           <div class="s-head">
             <div class="s-head-left">
@@ -2897,6 +3053,31 @@
                   <span class="s11-sum" style="color:#c4295e;">9<small>pt</small></span>
                 </div>
               </div>
+
+              <!-- 例6 -->
+              <div class="s11-trow is-teal" style="--rc:#1b8a7a;">
+                <div class="s11-c-car">
+                  <img src="illust/bh-36.jpeg" alt="例6のマシンとスカウト" class="s11-car" data-fallbacks="illust/bh-36.jpg.jpeg,illust/bh-36.jpg,illust/bh-36.png" onerror="fallbackImg(this)" />
+                  <span class="s11-badge" style="background:#1b8a7a;">例⑥</span>
+                </div>
+                <div class="s11-cell c-r1">
+                  <span class="s11-rk">2位</span>
+                  <strong class="s11-pt">3pt</strong>
+                </div>
+                <div class="s11-cell c-ch">
+                  <span class="s11-lg">チャンピオン戦</span>
+                  <span class="s11-rk">1位</span>
+                  <strong class="s11-pt">+6pt</strong>
+                </div>
+                <div class="s11-cell c-cool is-split">
+                  <div class="s11-subline"><span class="s11-rk">決勝3位</span><strong class="s11-pt-sm">+4</strong></div>
+                  <div class="s11-subline is-cool"><span class="s11-rk">COOL賞</span><strong class="s11-pt-sm">+5</strong></div>
+                </div>
+                <div class="s11-c-tot">
+                  <span class="s11-tag is-cool">COOLで逆転!</span>
+                  <span class="s11-sum" style="color:#116156;">18<small>pt</small></span>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -2917,20 +3098,20 @@
                 <div class="art-row-body">
                   <span class="tag-pill tag-teal">上限 2チームまで</span>
                   <div class="c-title" style="margin-top:5px;">推し指導者を指名！</div>
-                  <div class="c-text jp">3チーム以上被ったら代表者じゃんけん</div>
+                  <div class="c-text jp"><span class="k">3チーム以上被ったら</span><wbr><span class="k">代表者じゃんけん</span></div>
                 </div>
               </div>
               <div class="b-item jp" style="--bc:var(--bh-teal); margin-top:4px;">
-                <strong>昼休みの作戦会議（12:50締切）</strong><br>展示スペースの指導者車を見て1台指名します。
+                <strong>昼休みの作戦会議（12:50締切）</strong><br><span class="k">展示スペースの</span><wbr><span class="k">指導者車を見て</span><wbr><span class="k">1台指名します。</span>
               </div>
             </div>
-            <div class="card t-red stack">
-              <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <span class="tag-pill tag-blue">16台以下：最大+10pt</span>
-                <span class="tag-pill tag-red">17台以上：最大+15pt</span>
-              </div>
-              <div class="b-item jp s12-bonus-summary" style="--bc:var(--bh-red);">
-                <strong>🎯 累積ボーナス：</strong>第1R 1位突破で<strong>+5点</strong>、準決勝・決勝も順位で各<strong>+5/3/2/1点</strong>（全勝で最大<strong>+15点</strong>）
+            <div class="card t-red stack s12-bonus-card">
+              <div class="b-item jp s12-bonus-summary s12-bonus-lines" style="--bc:var(--bh-red);">
+                <div class="s12-bl-head">🎯 <span class="k">推し指導者</span><wbr><span class="k">勝ち上がりと</span><wbr><span class="k">ポイントゲット</span></div>
+                <div class="s12-bl-row"><span class="k">第１レース：</span><wbr><span class="k">１位勝ち抜けで</span><wbr><strong class="k">+5ポイント</strong></div>
+                <div class="s12-bl-row"><span class="k">準決勝：</span><wbr><span class="k">順位に応じてポイント</span> <wbr><strong class="k">+5, +3, +2, +1ポイント</strong></div>
+                <div class="s12-bl-row"><span class="k">決勝：</span><wbr><span class="k">順位に応じてポイント</span><wbr><strong class="k">+5, +3, +2, +1ポイント</strong></div>
+                <div class="s12-bl-foot">🏆 <span class="k">推し指導者が優勝で</span><wbr><strong class="k">+15ポイント！</strong></div>
               </div>
               <div class="stair">
                 <div class="st-col"><div class="st-val">+5</div><div class="st-bar" style="height:36%;">1位突破</div><div class="st-lbl">第1R</div></div>
@@ -2938,7 +3119,7 @@
                 <div class="st-col c3"><div class="st-val">+5/3/2/1</div><div class="st-bar" style="height:76%;">決勝順位</div><div class="st-lbl">決勝戦</div></div>
                 <div class="st-col max"><div class="st-val">+15</div><div class="st-bar" style="height:96%;">全勝</div><div class="st-lbl">最大pt</div></div>
               </div>
-              <div class="note-box jp">⚠️ <strong>換算検討中：</strong>獲得スコア÷5等の補正案を検討中です。</div>
+              <div class="note-box jp">⚠️ <strong>換算検討中：</strong><span class="k">獲得スコア÷5等の</span><wbr><span class="k">補正案を検討中です。</span></div>
             </div>
           </div>
         </section>
