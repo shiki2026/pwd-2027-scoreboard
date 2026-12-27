@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2027奈良PWD｜14枚完全ガイド（Bauhaus Edition）</title>
+  <title>2027奈良PWD｜15枚完全ガイド（Bauhaus Edition）</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,600&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
@@ -40,7 +40,8 @@
     body[data-slide="10"] { --p-accent: #f2b705; --p-accent-2: #d93829; }
     body[data-slide="11"] { --p-accent: #1b8a7a; --p-accent-2: #d93829; }
     body[data-slide="12"] { --p-accent: #1e5aa8; --p-accent-2: #f2b705; }
-    body[data-slide="13"] { --p-accent: #d93829; --p-accent-2: #e0487b; }
+    body[data-slide="13"] { --p-accent: #1e5aa8; --p-accent-2: #1b8a7a; }
+    body[data-slide="14"] { --p-accent: #d93829; --p-accent-2: #e0487b; }
 
     * { box-sizing: border-box; }
     html, body {
@@ -3259,6 +3260,539 @@
       }
     }
 
+  
+    /* =====================================================================
+       v5 Final Polish: Slide 1 (TOC 3D Icons), Slide 12 (Plan A),
+       Slide 13 (Plan A), Slide 14 (Plan B), Footer (速報/戻る/停止/再生)
+       ===================================================================== */
+
+    /* --- Footer Tabs (速報ボードへ / 戻る / 停止 / 再生) --- */
+    .ctrl-btn.ctrl-pause.is-active,
+    .ctrl-btn.ctrl-play.is-active {
+      background: var(--bh-ink);
+      color: #ffffff;
+    }
+
+    /* --- Slide 01: TOC 3D Mini Illustrations (14 items, clean balanced grid) --- */
+    .toc-grid.toc-grid-14 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    .toc-btn.toc-btn-3d {
+      padding: 6px 8px;
+      gap: 8px;
+      align-items: center;
+    }
+    .toc-thumb {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      background: #ffffff;
+      border-radius: 7px;
+      flex-shrink: 0;
+      display: block;
+    }
+    .toc-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .toc-btn-3d .toc-n {
+      font-size: 10.5px;
+      padding: 1px 6px;
+      line-height: 1.2;
+    }
+    .toc-btn-3d .toc-l {
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    /* --- Slide 12 (Plan A): Bonus Table + Summary Box --- */
+    .s12a-bot-card {
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 14px;
+    }
+    .s12a-bhdr {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--bh-red);
+      line-height: 1.25;
+    }
+    .s12a-btbl {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 5px;
+    }
+    .s12a-btbl th {
+      font-size: 11.5px;
+      font-weight: 900;
+      color: var(--bh-muted);
+      text-align: center;
+      padding: 2px 4px;
+    }
+    .s12a-btbl th:first-child {
+      text-align: left;
+      padding-left: 10px;
+    }
+    .s12a-btbl td {
+      text-align: center;
+      padding: 7px 4px;
+      font-family: var(--font-num);
+      font-weight: 900;
+      font-size: 17px;
+      color: var(--bh-ink);
+      border-top: 1px solid #dfd7c7;
+      border-bottom: 1px solid #dfd7c7;
+    }
+    .s12a-btbl td:first-child {
+      font-family: var(--font-main);
+      text-align: left;
+      font-size: 13px;
+      font-weight: 900;
+      padding-left: 10px;
+      border-left: 4px solid var(--rc, var(--bh-ink));
+      border-radius: 7px 0 0 7px;
+    }
+    .s12a-btbl td:last-child {
+      border-right: 1px solid #dfd7c7;
+      border-radius: 0 7px 7px 0;
+    }
+    .s12a-btbl tr.s12a-r1 td { background: linear-gradient(180deg, #eef6fe, #dcebfa); }
+    .s12a-btbl tr.s12a-r2 td { background: linear-gradient(180deg, #edf8f5, #d5efe8); }
+    .s12a-btbl tr.s12a-r3 td { background: linear-gradient(180deg, #fff8df, #fceab0); }
+    .s12a-sub {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--bh-ink-2);
+      margin-top: 1px;
+    }
+    .s12a-hi { color: var(--bh-red) !important; }
+    .s12a-dim {
+      color: #b5ae9f !important;
+      font-size: 13px !important;
+      font-weight: 700 !important;
+    }
+    .s12a-sum-box {
+      background: linear-gradient(135deg, #fff4f2, #fde3df);
+      border: 2px solid var(--bh-red);
+      border-radius: 10px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+    .s12a-sum-eq {
+      font-family: var(--font-num);
+      font-size: 11.5px;
+      font-weight: 900;
+      color: #8f1a10;
+      margin-bottom: 2px;
+    }
+    .s12a-sum-big {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--bh-ink);
+    }
+    .s12a-sum-big strong {
+      font-size: 19px;
+      color: var(--bh-red);
+    }
+    .s12a-rule-mini {
+      background: var(--bh-bg);
+      border: 1px solid var(--bh-sand);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      color: var(--bh-ink-2);
+      line-height: 1.4;
+    }
+
+    /* --- Slide 13 (Plan A): Schedule + New Staff Icon Banner + 2x3 Role Tiles --- */
+    .s13a-sched-card,
+    .s13a-role-card {
+      gap: 8px;
+      justify-content: center;
+    }
+    .s13a-sched-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .s13a-role-img,
+    .s13a-sched-img {
+      width: 78px;
+      height: 78px;
+    }
+    .s13a-tiles {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    .s13a-tile {
+      background: var(--bh-bg);
+      border: 1.5px solid var(--bh-sand);
+      border-left: 4px solid var(--tc, var(--bh-ink));
+      border-radius: 9px;
+      padding: 8px 9px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 3px;
+      min-width: 0;
+    }
+    .s13a-tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .s13a-tname {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--bh-ink);
+      line-height: 1.2;
+    }
+    .s13a-tsub {
+      font-size: 11px;
+      color: var(--bh-ink-2);
+      line-height: 1.25;
+    }
+
+    /* --- Slide 14 (Plan B): 4-Step Launch Procedure Timeline --- */
+    .s14b-timeline {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+      align-items: stretch;
+      gap: 8px;
+    }
+    .s14b-card {
+      border-top: 5px solid var(--sc, var(--bh-blue));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px 12px;
+      gap: 10px;
+      min-height: 0;
+    }
+    .s14b-img {
+      width: 100%;
+      max-width: 165px;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+    }
+    .s14b-body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+    }
+    .s14b-badge {
+      display: inline-block;
+      background: var(--sc, var(--bh-blue));
+      color: #ffffff;
+      font-family: var(--font-num);
+      font-size: 11px;
+      font-weight: 900;
+      padding: 2px 9px;
+      border-radius: 4px;
+      letter-spacing: 0.05em;
+    }
+    .s14b-arr {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--bh-muted);
+      transform: rotate(-90deg);
+    }
+
+    @media (max-width: 720px) {
+      /* === Footer on Mobile: 4 crisp buttons === */
+      .control-bar {
+        padding: 5px 5px;
+        justify-content: center;
+      }
+      .ctrl-main-tabs {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+      }
+      .ctrl-main-tabs .ctrl-btn {
+        font-size: 0.76rem;
+        padding: 6px 8px;
+        flex: 0 1 auto;
+        justify-content: center;
+      }
+
+      /* === Slide 01 (TOC Plan ①): 2x7 balanced 3D mini icons, zero scroll, no awkward wrap === */
+      .slide.slide-toc {
+        padding: 8px 6px 6px;
+        gap: 5px;
+        overflow-y: hidden;
+      }
+      .slide-toc .toc-hero-bar {
+        padding: 5px 8px;
+        gap: 9px;
+      }
+      .slide-toc .toc-hero-bar .bh-art-sm {
+        width: 84px;
+        height: 84px;
+      }
+      .slide-toc .toc-hero-bar .c-title {
+        font-size: 0.86rem !important;
+      }
+      .slide-toc .toc-hero-bar .c-text {
+        font-size: 0.7rem !important;
+      }
+      .slide-toc .toc-grid.toc-grid-14 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: repeat(7, 1fr);
+        gap: 4px;
+      }
+      .slide-toc .toc-btn.toc-btn-3d {
+        padding: 3px 5px;
+        gap: 5px;
+        border-radius: 8px;
+        border-left-width: 4px;
+        height: 100%;
+      }
+      .slide-toc .toc-btn.toc-btn-3d:last-child {
+        grid-column: auto;
+        justify-content: flex-start;
+      }
+      .slide-toc .toc-thumb {
+        width: 36px;
+        height: 36px;
+        border-radius: 6px;
+      }
+      .slide-toc .toc-btn-3d .toc-n {
+        font-size: 0.56rem;
+        padding: 0.5px 4px;
+      }
+      .slide-toc .toc-btn-3d .toc-l {
+        font-size: 0.7rem;
+        line-height: 1.15;
+        white-space: nowrap;
+        letter-spacing: -0.02em;
+      }
+
+      /* === Slide 12 (Plan A) on Mobile: Zero scroll, preserve bh-13.jpeg 98px === */
+      .slide.slide-leader {
+        padding: 9px 7px 7px;
+        gap: 6px;
+        overflow-y: hidden;
+      }
+      .s12a-grid {
+        flex: 1 1 auto;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+      .s12a-top-card {
+        flex: 0 0 auto;
+        padding: 8px 9px;
+        gap: 5px;
+      }
+      .s12a-hero-img {
+        width: 98px !important;
+        height: 98px !important;
+      }
+      .s12a-top-card .b-item {
+        font-size: 0.74rem;
+        padding: 5px 8px;
+        margin-top: 0 !important;
+      }
+      .s12a-bot-card {
+        flex: 1 1 auto;
+        min-height: 0;
+        padding: 8px 9px;
+        gap: 6px;
+        justify-content: space-between;
+      }
+      .s12a-bhdr {
+        font-size: 0.86rem;
+      }
+      .s12a-btbl {
+        border-spacing: 0 4px;
+      }
+      .s12a-btbl th {
+        font-size: 0.66rem;
+        padding: 1px 2px;
+      }
+      .s12a-btbl td {
+        padding: 6px 2px;
+        font-size: 0.96rem;
+      }
+      .s12a-btbl td:first-child {
+        font-size: 0.76rem;
+        padding-left: 8px;
+      }
+      .s12a-sub {
+        font-size: 0.56rem;
+      }
+      .s12a-sum-box {
+        padding: 7px 8px;
+      }
+      .s12a-sum-eq {
+        font-size: 0.68rem;
+      }
+      .s12a-sum-big {
+        font-size: 0.9rem;
+      }
+      .s12a-sum-big strong {
+        font-size: 1.15rem;
+      }
+      .s12a-rule-mini {
+        font-size: 0.7rem;
+        padding: 5px 8px;
+        line-height: 1.35;
+      }
+      .s12a-bot-card .note-box {
+        font-size: 0.7rem;
+        padding: 5px 8px;
+      }
+
+      /* === Slide 13 (Plan A) on Mobile: Zero scroll, crisp 2x3 role tiles === */
+      .slide.slide-day {
+        padding: 9px 7px 7px;
+        gap: 6px;
+        overflow-y: hidden;
+      }
+      .s13a-grid {
+        flex: 1 1 auto;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+      .s13a-sched-card {
+        flex: 0 0 auto;
+        padding: 7px 9px;
+        gap: 5px;
+      }
+      .s13a-sched-img {
+        width: 66px !important;
+        height: 66px !important;
+      }
+      .s13a-sched-list {
+        gap: 4px;
+      }
+      .s13a-sched-list .b-item {
+        font-size: 0.72rem;
+        padding: 4px 7px;
+        line-height: 1.3;
+      }
+      .s13a-role-card {
+        flex: 1 1 auto;
+        min-height: 0;
+        padding: 7px 9px;
+        gap: 6px;
+      }
+      .s13a-role-img {
+        width: 72px !important;
+        height: 72px !important;
+      }
+      .s13a-tiles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: repeat(3, 1fr);
+        gap: 5px;
+      }
+      .s13a-tile {
+        padding: 5px 7px;
+        gap: 2px;
+      }
+      .s13a-tname {
+        font-size: 0.76rem;
+      }
+      .s13a-tile .role-num {
+        font-size: 0.64rem;
+        padding: 1px 5px;
+      }
+      .s13a-tsub {
+        font-size: 0.62rem;
+      }
+
+      /* === Slide 14 (Plan B: Vertical 4-Row Timeline) on Mobile: Zero scroll === */
+      .slide.slide-steps {
+        padding: 9px 7px 7px;
+        gap: 5px;
+        overflow-y: hidden;
+      }
+      .s14b-timeline {
+        flex: 1 1 auto;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .s14b-card {
+        flex: 1 1 0;
+        min-height: 0;
+        border-top: 1.5px solid var(--bh-sand);
+        border-left: 5px solid var(--sc, var(--bh-blue));
+        flex-direction: row;
+        align-items: center;
+        text-align: left;
+        padding: 6px 10px;
+        gap: 10px;
+      }
+      .s14b-img {
+        width: auto;
+        height: 100%;
+        max-height: 112px;
+        max-width: 112px;
+        flex-shrink: 0;
+      }
+      .s14b-body {
+        align-items: flex-start;
+        gap: 2px;
+        flex: 1 1 auto;
+      }
+      .s14b-badge {
+        font-size: 0.62rem;
+        padding: 1px 7px;
+      }
+      .s14b-body .c-title {
+        font-size: 0.94rem;
+        margin-top: 1px;
+      }
+      .s14b-body .c-text {
+        font-size: 0.74rem;
+        line-height: 1.35;
+        margin-top: 1px;
+      }
+      .s14b-arr {
+        flex: 0 0 auto;
+        font-size: 0.68rem;
+        line-height: 1;
+        transform: none;
+        padding: 1px 0;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -3276,14 +3810,14 @@
 
       <div class="slides-viewport" id="viewport">
 
-        <!-- 01: 目次 (illust/bh-01.png) -->
+        <!-- 01: 目次 (案①：各ページの3Dミニイラスト入り・全14項目) -->
         <section class="slide slide-toc" data-duration="5">
           <div class="s-head">
             <div class="s-head-left">
               <span class="s-badge">INDEX ｜ 目次</span>
               <h2 class="s-title jp">2027奈良PWD <em>完全ガイド 目次</em></h2>
             </div>
-            <span class="s-counter">01 / 14</span>
+            <span class="s-counter">01 / 15</span>
           </div>
           <div class="toc-hero-bar">
             <img src="illust/bh-01.jpeg" alt="2027奈良パインウッドダービー" class="bh-art bh-art-sm" data-fallbacks="illust/bh-01.jpg.jpeg,illust/bh-01.jpg,illust/bh-01.png" onerror="fallbackImg(this)" />
@@ -3292,20 +3826,21 @@
               <div class="c-text jp" style="font-size:13px;">見たい項目をタップで即ジャンプ（画面タップで一時停止／左右スワイプで移動）</div>
             </div>
           </div>
-          <div class="toc-grid">
-            <button type="button" class="toc-btn" style="--tc:#d93829;" onclick="goToSlide(1)"><span class="toc-n">01</span><span class="toc-l jp">目標＆4ルール</span></button>
-            <button type="button" class="toc-btn" style="--tc:#1e5aa8;" onclick="goToSlide(2)"><span class="toc-n">02</span><span class="toc-l jp">車検規定</span></button>
-            <button type="button" class="toc-btn" style="--tc:#d93829;" onclick="goToSlide(3)"><span class="toc-n">03</span><span class="toc-l jp">第1レース 2ルート</span></button>
-            <button type="button" class="toc-btn" style="--tc:#d93829;" onclick="goToSlide(4)"><span class="toc-n">04</span><span class="toc-l jp">チャンピオン戦</span></button>
-            <button type="button" class="toc-btn" style="--tc:#1e5aa8;" onclick="goToSlide(5)"><span class="toc-n">05</span><span class="toc-l jp">チャレンジ戦</span></button>
-            <button type="button" class="toc-btn" style="--tc:#f2b705;" onclick="goToSlide(6)"><span class="toc-n">06</span><span class="toc-l jp">総合優勝戦</span></button>
-            <button type="button" class="toc-btn" style="--tc:#161e2e;" onclick="goToSlide(7)"><span class="toc-n">07</span><span class="toc-l jp">刺客マシン</span></button>
-            <button type="button" class="toc-btn" style="--tc:#e0487b;" onclick="goToSlide(8)"><span class="toc-n">08</span><span class="toc-l jp">デザイン賞</span></button>
-            <button type="button" class="toc-btn" style="--tc:#1b8a7a;" onclick="goToSlide(9)"><span class="toc-n">09</span><span class="toc-l jp">チーム平均点</span></button>
-            <button type="button" class="toc-btn" style="--tc:#f2b705;" onclick="goToSlide(10)"><span class="toc-n">10</span><span class="toc-l jp">合計pt積み上げ例</span></button>
-            <button type="button" class="toc-btn" style="--tc:#1b8a7a;" onclick="goToSlide(11)"><span class="toc-n">11</span><span class="toc-l jp">指導者＆推し</span></button>
-            <button type="button" class="toc-btn" style="--tc:#1e5aa8;" onclick="goToSlide(12)"><span class="toc-n">12</span><span class="toc-l jp">当日進行・役割</span></button>
-            <button type="button" class="toc-btn" style="--tc:#d93829;" onclick="goToSlide(13)"><span class="toc-n">13</span><span class="toc-l jp">速報＆体験</span></button>
+          <div class="toc-grid toc-grid-14">
+            <button type="button" class="toc-btn toc-btn-3d" style="--tc:#d93829;" onclick="goToSlide(1)"><img src="illust/bh-02.jpeg" alt="目標＆4ルール" class="toc-thumb" data-fallbacks="illust/bh-02.jpg.jpeg,illust/bh-02.jpg,illust/bh-02.png" onerror="fallbackImg(this)" /><span class="toc-meta"><span class="toc-n">01</span><span class="toc-l jp">目標＆4ルール</span></span></button>
+            <button type="button" class="toc-btn toc-btn-3d" style="--tc:#1e5aa8;" onclick="goToSlide(2)"><img src="illust/bh-04.jpeg" alt="車検規定" class="toc-thumb" data-fallbacks="illust/bh-04.jpg.jpeg,illust/bh-04.jpg,illust/bh-04.png" onerror="fallbackImg(this)" /><span class="toc-meta"><span class="toc-n">02</span><span class="toc-l jp">車検規定</span></span></button>
+            <button type="button" class="toc-btn toc-btn-3d" style="--tc:#d93829;" onclick="goToSlide(3)"><img src="illust/bh-05.jpeg" alt="第1レース 2ルート" class="toc-thumb" data-fallbacks="illust/bh-05.jpg.jpeg,illust/bh-05.jpg,illust/bh-05.png" onerror="fallbackImg(this)" /><span class="toc-meta"><span class="toc-n">03</span><span class="toc-l jp">第1レース 2ルート</span></span></button>
+            <button type="button" class="toc-btn toc-btn-3d" style="--tc:#d93829;" onclick="goToSlide(4)"><img src="illust/bh-39.jpeg" alt="チャンピオン戦" class="toc-thumb" data-fallbacks="illust/bh-39.jpg.jpeg,illust/bh-39.jpg,illust/bh-39.png" onerror="fallbackImg(this)" /><span class="toc-meta"><span class="toc-n">04</span><span class="toc-l jp">チャンピオン戦</span></span></button>
+            <button type="button" class="toc-btn toc-btn-3d" style="--tc:#1e5aa8;" onclick="goToSlide(5)"><img src="illust/bh-40.jpeg" alt="チャレンジ戦" class="toc-thumb" data-fallbacks="illust/bh-40.jpg.jpeg,illust/bh-40.jpg,illust/bh-40.png" onerror="fallbackImg(this)" /><span class="toc-meta"><span class="toc-n">05</span><span class="toc-l jp">チャレンジ戦</span></span></button>
+            <button type="button" class="toc-btn toc-btn-3d" style="--tc:#f2b705;" onclick="goToSlide(6)"><img src="illust/bh-08.jpeg" alt="総合優勝戦" class="toc-thumb" data-fallbacks="illust/bh-08.jpg.jpeg,illust/bh-08.jpg,illust/bh-08.png" onerror="fallbackImg(this)" /><span class="toc-meta"><span class="toc-n">06</span><span class="toc-l jp">総合優勝戦</span></span></button>
+            <button type="button" class="toc-btn toc-btn-3d" style="--tc:#161e2e;" onclick="goToSlide(7)"><img src="illust/bh-09.jpeg" alt="刺客マシン" class="toc-thumb" data-fallbacks="illust/bh-09.jpg.jpeg,illust/bh-09.jpg,illust/bh-09.png" onerror="fallbackImg(this)" /><span class="toc-meta"><span class="toc-n">07</span><span class="toc-l jp">刺客マシン</span></span></button>
+            <button type="button" class="toc-btn toc-btn-3d" style="--tc:#e0487b;" onclick="goToSlide(8)"><img src="illust/bh-10.jpeg" alt="デザイン賞" class="toc-thumb" data-fallbacks="illust/bh-10.jpg.jpeg,illust/bh-10.jpg,illust/bh-10.png" onerror="fallbackImg(this)" /><span class="toc-meta"><span class="toc-n">08</span><span class="toc-l jp">デザイン賞</span></span></button>
+            <button type="button" class="toc-btn toc-btn-3d" style="--tc:#1b8a7a;" onclick="goToSlide(9)"><img src="illust/bh-19.jpeg" alt="チーム平均点" class="toc-thumb" data-fallbacks="illust/bh-19.jpg.jpeg,illust/bh-19.jpg,illust/bh-19.png" onerror="fallbackImg(this)" /><span class="toc-meta"><span class="toc-n">09</span><span class="toc-l jp">チーム平均点</span></span></button>
+            <button type="button" class="toc-btn toc-btn-3d" style="--tc:#f2b705;" onclick="goToSlide(10)"><img src="illust/bh-33.jpeg" alt="合計pt積み上げ例" class="toc-thumb" data-fallbacks="illust/bh-33.jpg.jpeg,illust/bh-33.jpg,illust/bh-33.png" onerror="fallbackImg(this)" /><span class="toc-meta"><span class="toc-n">10</span><span class="toc-l jp">合計pt積み上げ例</span></span></button>
+            <button type="button" class="toc-btn toc-btn-3d" style="--tc:#1b8a7a;" onclick="goToSlide(11)"><img src="illust/bh-13.jpeg" alt="指導者＆推し" class="toc-thumb" data-fallbacks="illust/bh-13.jpg.jpeg,illust/bh-13.jpg,illust/bh-13.png" onerror="fallbackImg(this)" /><span class="toc-meta"><span class="toc-n">11</span><span class="toc-l jp">指導者＆推し</span></span></button>
+            <button type="button" class="toc-btn toc-btn-3d" style="--tc:#1e5aa8;" onclick="goToSlide(12)"><img src="illust/bh-14.jpeg" alt="当日進行・役割" class="toc-thumb" data-fallbacks="illust/bh-14.jpg.jpeg,illust/bh-14.jpg,illust/bh-14.png" onerror="fallbackImg(this)" /><span class="toc-meta"><span class="toc-n">12</span><span class="toc-l jp">当日進行・役割</span></span></button>
+            <button type="button" class="toc-btn toc-btn-3d" style="--tc:#1e5aa8;" onclick="goToSlide(13)"><img src="illust/bh-44.jpeg" alt="出走4手順" class="toc-thumb" data-fallbacks="illust/bh-44.jpg.jpeg,illust/bh-44.jpg,illust/bh-44.png" onerror="fallbackImg(this)" /><span class="toc-meta"><span class="toc-n">13</span><span class="toc-l jp">出走4手順</span></span></button>
+            <button type="button" class="toc-btn toc-btn-3d" style="--tc:#d93829;" onclick="goToSlide(14)"><img src="illust/bh-15.jpeg" alt="速報＆体験" class="toc-thumb" data-fallbacks="illust/bh-15.jpg.jpeg,illust/bh-15.jpg,illust/bh-15.png" onerror="fallbackImg(this)" /><span class="toc-meta"><span class="toc-n">14</span><span class="toc-l jp">速報＆体験</span></span></button>
           </div>
         </section>
 
@@ -3316,7 +3851,7 @@
               <span class="s-badge">STEP 0 ｜ 目標</span>
               <h2 class="s-title jp">大会の目標＆<em>4つの基本ルール</em></h2>
             </div>
-            <span class="s-counter">02 / 14</span>
+            <span class="s-counter">02 / 15</span>
           </div>
           <div class="s2b-stack">
             <div class="s2b-sec-bar">▼ 大会の2大ゴール</div>
@@ -3367,7 +3902,7 @@
               <span class="s-badge">STEP 1 ｜ 車検</span>
               <h2 class="s-title jp">マシンの<em>サイズ・重量</em>規定</h2>
             </div>
-            <span class="s-counter">03 / 14</span>
+            <span class="s-counter">03 / 15</span>
           </div>
           <div class="s3b-wrap">
             <div class="card t-blue s3b-hero-ban">
@@ -3430,7 +3965,7 @@
               <span class="s-badge">STEP 2 ｜ 第1レース</span>
               <h2 class="s-title jp">第1レース <em>2ルート分岐</em></h2>
             </div>
-            <span class="s-counter">04 / 14</span>
+            <span class="s-counter">04 / 15</span>
           </div>
           <div class="slide04-stack">
             <div class="card t-red slide04-art-card">
@@ -3463,7 +3998,7 @@
               <span class="s-badge">STEP 3-A ｜ 本戦</span>
               <h2 class="s-title jp"><em>チャンピオン戦</em></h2>
             </div>
-            <span class="s-counter">05 / 14</span>
+            <span class="s-counter">05 / 15</span>
           </div>
           <div class="s5-solo-wrap">
             <div class="card t-red s5-solo-card">
@@ -3492,7 +4027,7 @@
               <span class="s-badge">STEP 3-B ｜ 本戦</span>
               <h2 class="s-title jp"><em>チャレンジ戦</em></h2>
             </div>
-            <span class="s-counter">06 / 14</span>
+            <span class="s-counter">06 / 15</span>
           </div>
           <div class="s5-solo-wrap">
             <div class="card t-blue s5-solo-card">
@@ -3521,7 +4056,7 @@
               <span class="s-badge">STEP 4 ｜ 頂上決戦</span>
               <h2 class="s-title jp"><em>総合チャンピオン</em>決定戦</h2>
             </div>
-            <span class="s-counter">07 / 14</span>
+            <span class="s-counter">07 / 15</span>
           </div>
           <div class="split-art">
             <div class="card t-yellow" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; text-align:center;">
@@ -3550,7 +4085,7 @@
               <span class="s-badge">STEP 5 ｜ 刺客</span>
               <h2 class="s-title jp">4台公平化 <em>刺客マシン</em></h2>
             </div>
-            <span class="s-counter">08 / 14</span>
+            <span class="s-counter">08 / 15</span>
           </div>
           <div class="stack" style="gap:12px;">
             <div class="card t-red" style="display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center; padding:12px;">
@@ -3573,7 +4108,7 @@
               <span class="s-badge">STEP 6 ｜ デザイン賞</span>
               <h2 class="s-title jp"><em>COOL賞</em> ＆ <em>CUTE賞</em></h2>
             </div>
-            <span class="s-counter">09 / 14</span>
+            <span class="s-counter">09 / 15</span>
           </div>
           <div class="grid-2">
             <div class="stack">
@@ -3621,7 +4156,7 @@
               <span class="s-badge">STEP 7-A ｜ チーム戦</span>
               <h2 class="s-title jp">毎レース加算と<em>「1人平均点」</em></h2>
             </div>
-            <span class="s-counter">10 / 14</span>
+            <span class="s-counter">10 / 15</span>
           </div>
           <div class="s10-clean-grid">
             <div class="card t-blue s10-table-card">
@@ -3659,7 +4194,7 @@
               <span class="s-badge">STEP 7-B ｜ 得点例</span>
               <h2 class="s-title jp"><em>合計ポイントの積み上げ（例）</em></h2>
             </div>
-            <span class="s-counter">11 / 14</span>
+            <span class="s-counter">11 / 15</span>
           </div>
           <div class="s11a-wrap">
             <!-- 上段（PCは左）：6台のマシン＆スカウト 2行×3列ギャラリー -->
@@ -3789,19 +4324,19 @@
           </div>
         </section>
 
-        <!-- 10: 指導者レース＆推しボーナス (illust/bh-13.png) -->
-        <section class="slide slide-leader" data-duration="5">
+        <!-- 12: 指導者レース＆推しボーナス (案A：配点表＋優勝サマリー型) -->
+        <section class="slide slide-leader" data-duration="6">
           <div class="s-head">
             <div class="s-head-left">
               <span class="s-badge">STEP 8 ｜ 指導者戦</span>
               <h2 class="s-title jp">指導者レース＆<em>推しボーナス</em></h2>
             </div>
-            <span class="s-counter">12 / 14</span>
+            <span class="s-counter">12 / 15</span>
           </div>
-          <div class="grid-2">
-            <div class="card t-teal stack" style="justify-content:center;">
+          <div class="grid-2 s12a-grid">
+            <div class="card t-teal stack s12a-top-card" style="justify-content:center;">
               <div class="art-row">
-                <img src="illust/bh-13.jpeg" alt="指導者レース" class="bh-art bh-art-md" data-fallbacks="illust/bh-13.jpg.jpeg,illust/bh-13.jpg,illust/bh-13.png" onerror="fallbackImg(this)" />
+                <img src="illust/bh-13.jpeg" alt="指導者レース" class="bh-art bh-art-md s12a-hero-img" data-fallbacks="illust/bh-13.jpg.jpeg,illust/bh-13.jpg,illust/bh-13.png" onerror="fallbackImg(this)" />
                 <div class="art-row-body">
                   <span class="tag-pill tag-teal">上限 2チームまで</span>
                   <div class="c-title" style="margin-top:5px;">推し指導者を指名！</div>
@@ -3812,59 +4347,161 @@
                 <strong>昼休みの作戦会議（12:50締切）</strong><br><span class="k">展示スペースの</span><wbr><span class="k">指導者車を見て</span><wbr><span class="k">1台指名します。</span>
               </div>
             </div>
-            <div class="card t-red stack s12-bonus-card">
-              <div class="b-item jp s12-bonus-summary s12-bonus-lines" style="--bc:var(--bh-red);">
-                <div class="s12-bl-head">🎯 <span class="k">’推し🥰’</span><wbr><span class="k">勝ち上がりと</span><wbr><span class="k">ポイントゲット</span></div>
-                <div class="s12-bl-row"><span class="k">第１レース：</span><wbr><span class="k">１位勝ち抜けで</span><wbr><strong class="k">+5ポイント</strong></div>
-                <div class="s12-bl-row"><span class="k">準決勝：</span><wbr><span class="k">順位に応じ</span> <wbr><strong class="k">+5, +3, +2, +1ポイント</strong></div>
-                <div class="s12-bl-row"><span class="k">決勝：</span><wbr><span class="k">順位に応じ</span> <wbr><strong class="k">+5, +3, +2, +1ポイント</strong></div>
-                <div class="s12-bl-foot">🏆 <span class="k">つまり，’推し🥰’が</span><wbr><span class="k">優勝すれば</span><wbr><strong class="k">+15ポイント！</strong></div>
+            <div class="card t-red stack s12a-bot-card">
+              <div class="s12a-bhdr">🎯 ’推し🥰’ 勝ち上がりボーナス配点表</div>
+              <table class="s12a-btbl">
+                <thead>
+                  <tr>
+                    <th style="width:36%;">ステージ</th>
+                    <th>1位</th>
+                    <th>2位</th>
+                    <th>3位</th>
+                    <th>4位</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="s12a-r1">
+                    <td style="--rc:#1e5aa8;">第1レース<span class="s12a-sub">1位のみ突破</span></td>
+                    <td class="s12a-hi">+5</td>
+                    <td class="s12a-dim">—</td>
+                    <td class="s12a-dim">—</td>
+                    <td class="s12a-dim">—</td>
+                  </tr>
+                  <tr class="s12a-r2">
+                    <td style="--rc:#1b8a7a;">準決勝<span class="s12a-sub">順位で加点</span></td>
+                    <td class="s12a-hi">+5</td>
+                    <td>+3</td>
+                    <td>+2</td>
+                    <td>+1</td>
+                  </tr>
+                  <tr class="s12a-r3">
+                    <td style="--rc:#f2b705;">決勝戦<span class="s12a-sub">順位で加点</span></td>
+                    <td class="s12a-hi">+5</td>
+                    <td>+3</td>
+                    <td>+2</td>
+                    <td>+1</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="s12a-sum-box">
+                <div class="s12a-sum-eq">第1R (+5) ＋ 準決勝 (+5) ＋ 決勝 (+5)</div>
+                <div class="s12a-sum-big jp">🏆 ’推し🥰’が優勝すれば <strong>最大＋15pt！</strong></div>
               </div>
-              <div class="stair">
-                <div class="st-col"><div class="st-val">+5</div><div class="st-bar" style="height:36%;">1位突破</div><div class="st-lbl">第1R</div></div>
-                <div class="st-col c2"><div class="st-val">+5/3/2/1</div><div class="st-bar" style="height:56%;">順位加点</div><div class="st-lbl">準決勝</div></div>
-                <div class="st-col c3"><div class="st-val">+5/3/2/1</div><div class="st-bar" style="height:76%;">決勝順位</div><div class="st-lbl">決勝戦</div></div>
-                <div class="st-col max"><div class="st-val">+15</div><div class="st-bar" style="height:96%;">全勝</div><div class="st-lbl">最大pt</div></div>
+              <div class="s12a-rule-mini jp">
+                <strong>毎ラウンド累積加算！</strong> 第1レースを1位突破すれば、準決勝で負けても順位点（+3〜+1pt）がチームに入ります。
               </div>
               <div class="note-box jp">⚠️ <strong>換算検討中：</strong><span class="k">獲得スコア÷5等の</span><wbr><span class="k">補正案を検討中です。</span></div>
             </div>
           </div>
         </section>
 
-        <!-- 11: 当日の流れ・役割分担 (illust/bh-14.png) -->
-        <section class="slide" data-duration="5">
+        <!-- 13: 当日の流れ＆役割分担 (案A：新イラスト帯＋2×3均等タイル) -->
+        <section class="slide slide-day" data-duration="5">
           <div class="s-head">
             <div class="s-head-left">
               <span class="s-badge">STEP 9 ｜ 当日進行</span>
-              <h2 class="s-title jp">当日の流れ・<em>役割分担</em>＆出走手順</h2>
+              <h2 class="s-title jp">当日の流れ＆<em>役割分担</em></h2>
             </div>
-            <span class="s-counter">13 / 14</span>
+            <span class="s-counter">13 / 15</span>
           </div>
-          <div class="grid-2">
-            <div class="card t-blue stack" style="gap:6px;">
-              <div class="art-row" style="margin-bottom:2px;">
-                <img src="illust/bh-14.jpeg" alt="当日のタイムスケジュール" class="bh-art bh-art-sm" data-fallbacks="illust/bh-14.jpg.jpeg,illust/bh-14.jpg,illust/bh-14.png" onerror="fallbackImg(this)" />
+          <div class="grid-2 s13a-grid">
+            <div class="card t-blue stack s13a-sched-card">
+              <div class="art-row s13a-sched-hd">
+                <img src="illust/bh-14.jpeg" alt="当日のタイムスケジュール" class="bh-art bh-art-sm s13a-sched-img" data-fallbacks="illust/bh-14.jpg.jpeg,illust/bh-14.jpg,illust/bh-14.png" onerror="fallbackImg(this)" />
                 <div class="art-row-body">
                   <div class="c-title">当日のタイムスケジュール</div>
-                  <div class="c-text jp" style="font-size:12.5px;">09:00設営開始 〜 14:30解散予定</div>
+                  <div class="c-text jp" style="font-size:12px;">09:00設営開始 〜 14:30解散予定</div>
                 </div>
               </div>
-              <div class="b-item jp" style="--bc:var(--bh-blue);"><strong>09:00〜10:00</strong> 設営 → 9:30車検抽選 → 10:00開会</div>
-              <div class="b-item jp" style="--bc:var(--bh-red);"><strong>10:15〜12:00</strong> 第1レース → 11:15本戦（動画判定）</div>
-              <div class="b-item jp" style="--bc:var(--bh-yellow);"><strong>12:00〜12:50</strong> 昼休憩・デザイン投票・推し決定</div>
-              <div class="b-item jp" style="--bc:var(--bh-teal);"><strong>12:50〜14:30</strong> 指導者戦 → 最速王 → 表彰 → 解散</div>
-            </div>
-            <div class="card t-yellow stack" style="gap:8px; justify-content:center;">
-              <div class="c-title">当日の役割分担</div>
-              <div class="roles-grid">
-                <div class="role-chip"><span>🎙️ MC・アナウンス</span><span class="role-num">1名</span></div>
-                <div class="role-chip"><span>📋 進行・待機誘導</span><span class="role-num">2名</span></div>
-                <div class="role-chip"><span>📱 ゴール動画判定</span><span class="role-num">2名</span></div>
-                <div class="role-chip"><span>⭐ 順位シール配布</span><span class="role-num">1名</span></div>
-                <div class="role-chip"><span>🔍 車検＆投票管理</span><span class="role-num">複数名</span></div>
-                <div class="role-chip"><span>💻 速報ボード入力</span><span class="role-num">随時</span></div>
+              <div class="s13a-sched-list">
+                <div class="b-item jp" style="--bc:var(--bh-blue);"><strong>09:00〜10:00</strong> 設営 → 9:30車検抽選 → 10:00開会</div>
+                <div class="b-item jp" style="--bc:var(--bh-red);"><strong>10:15〜12:00</strong> 第1レース → 11:15本戦（動画判定）</div>
+                <div class="b-item jp" style="--bc:var(--bh-yellow);"><strong>12:00〜12:50</strong> 昼休憩・デザイン投票・推し決定</div>
+                <div class="b-item jp" style="--bc:var(--bh-teal);"><strong>12:50〜14:30</strong> 指導者戦 → 最速王 → 表彰 → 解散</div>
               </div>
-              <div class="b-item jp" style="--bc:var(--bh-ink); font-size:12.5px;"><strong>出走4手順：</strong>①直前計量 → ②30秒アピール → ③セルフ発走 → ④動画判定</div>
+            </div>
+            <div class="card t-yellow stack s13a-role-card">
+              <div class="art-row s13a-role-hd">
+                <img src="illust/bh-41.jpeg" alt="当日の役割分担" class="bh-art bh-art-sm s13a-role-img" data-fallbacks="illust/bh-41.jpg.jpeg,illust/bh-41.jpg,illust/bh-41.png" onerror="fallbackImg(this)" />
+                <div class="art-row-body">
+                  <div class="c-title">当日の役割分担</div>
+                  <div class="c-text jp" style="font-size:12px;">大人も主役！6つの担当でスムーズに運営します</div>
+                </div>
+              </div>
+              <div class="s13a-tiles">
+                <div class="s13a-tile" style="--tc:var(--bh-red);">
+                  <div class="s13a-tile-top"><span class="s13a-tname">MC・アナウンス</span><span class="role-num">1名</span></div>
+                  <div class="s13a-tsub">実況・開会進行</div>
+                </div>
+                <div class="s13a-tile" style="--tc:var(--bh-blue);">
+                  <div class="s13a-tile-top"><span class="s13a-tname">進行・待機誘導</span><span class="role-num">2名</span></div>
+                  <div class="s13a-tsub">出走順の声かけ</div>
+                </div>
+                <div class="s13a-tile" style="--tc:var(--bh-teal);">
+                  <div class="s13a-tile-top"><span class="s13a-tname">ゴール動画判定</span><span class="role-num">2名</span></div>
+                  <div class="s13a-tsub">スマホで着順確認</div>
+                </div>
+                <div class="s13a-tile" style="--tc:var(--bh-yellow);">
+                  <div class="s13a-tile-top"><span class="s13a-tname">順位シール配布</span><span class="role-num">1名</span></div>
+                  <div class="s13a-tsub">ボード貼付サポート</div>
+                </div>
+                <div class="s13a-tile" style="--tc:var(--bh-rose);">
+                  <div class="s13a-tile-top"><span class="s13a-tname">車検＆投票管理</span><span class="role-num">複数名</span></div>
+                  <div class="s13a-tsub">計測・デザイン集計</div>
+                </div>
+                <div class="s13a-tile" style="--tc:var(--bh-ink);">
+                  <div class="s13a-tile-top"><span class="s13a-tname">速報ボード入力</span><span class="role-num">随時</span></div>
+                  <div class="s13a-tsub">順位をスマホ反映</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 14: 4ステップで進む出走手順 (案B：縦4段タイムライン＋新規イラスト4枚) -->
+        <section class="slide slide-steps" data-duration="6">
+          <div class="s-head">
+            <div class="s-head-left">
+              <span class="s-badge">STEP 10 ｜ 出走手順</span>
+              <h2 class="s-title jp"><em>4ステップ</em>で進む出走手順</h2>
+            </div>
+            <span class="s-counter">14 / 15</span>
+          </div>
+          <div class="s14b-timeline">
+            <div class="card s14b-card" style="--sc:var(--bh-blue);">
+              <img src="illust/bh-42.jpeg" alt="STEP 1 直前計量・待機" class="bh-art s14b-img" data-fallbacks="illust/bh-42.jpg.jpeg,illust/bh-42.jpg,illust/bh-42.png" onerror="fallbackImg(this)" />
+              <div class="s14b-body">
+                <span class="s14b-badge">STEP 1</span>
+                <div class="c-title jp">直前計量・待機</div>
+                <div class="c-text jp">計量置き台で待機し、自分のマシンの出走順を待ちます。</div>
+              </div>
+            </div>
+            <div class="s14b-arr" aria-hidden="true">▼</div>
+            <div class="card s14b-card" style="--sc:#d99b00;">
+              <img src="illust/bh-43.jpeg" alt="STEP 2 30秒アピール" class="bh-art s14b-img" data-fallbacks="illust/bh-43.jpg.jpeg,illust/bh-43.jpg,illust/bh-43.png" onerror="fallbackImg(this)" />
+              <div class="s14b-body">
+                <span class="s14b-badge">STEP 2</span>
+                <div class="c-title jp">30秒アピール</div>
+                <div class="c-text jp">30秒でマシンのこだわりや見どころをアピールします。</div>
+              </div>
+            </div>
+            <div class="s14b-arr" aria-hidden="true">▼</div>
+            <div class="card s14b-card" style="--sc:var(--bh-teal);">
+              <img src="illust/bh-44.jpeg" alt="STEP 3 セルフ発走" class="bh-art s14b-img" data-fallbacks="illust/bh-44.jpg.jpeg,illust/bh-44.jpg,illust/bh-44.png" onerror="fallbackImg(this)" />
+              <div class="s14b-body">
+                <span class="s14b-badge">STEP 3</span>
+                <div class="c-title jp">セルフ発走</div>
+                <div class="c-text jp">セルフカットでスタートの合図に合わせて発走します。</div>
+              </div>
+            </div>
+            <div class="s14b-arr" aria-hidden="true">▼</div>
+            <div class="card s14b-card" style="--sc:var(--bh-red);">
+              <img src="illust/bh-45.jpeg" alt="STEP 4 ゴール動画判定" class="bh-art s14b-img" data-fallbacks="illust/bh-45.jpg.jpeg,illust/bh-45.jpg,illust/bh-45.png" onerror="fallbackImg(this)" />
+              <div class="s14b-body">
+                <span class="s14b-badge">STEP 4</span>
+                <div class="c-title jp">ゴール動画判定</div>
+                <div class="c-text jp">コース脇からスマホで走行動画を撮影し、着順を判定します。</div>
+              </div>
             </div>
           </div>
         </section>
@@ -3876,7 +4513,7 @@
               <span class="s-badge">LIVE BOARD</span>
               <h2 class="s-title jp"><em>大会速報ボード</em>を体験しよう！</h2>
             </div>
-            <span class="s-counter">14 / 14</span>
+            <span class="s-counter">15 / 15</span>
           </div>
           <div class="stack" style="justify-content:space-between;">
             <div class="grid-3">
@@ -3902,12 +4539,13 @@
       </div>
     </div>
     <div class="control-bar">
-      <div class="ctrl-group">
+      <div class="ctrl-group ctrl-main-tabs">
         <a class="ctrl-btn is-back" href="./">🏁 速報ボードへ</a>
-        <button type="button" class="ctrl-btn" onclick="restartDeck()">↺ 最初へ</button>
+        <button type="button" class="ctrl-btn nav-tab" onclick="prevSlide()">◀ 戻る</button>
+        <button type="button" class="ctrl-btn ctrl-pause" id="btnPause" onclick="pauseDeck()">⏸ 停止</button>
+        <button type="button" class="ctrl-btn ctrl-play is-active" id="btnPlay" onclick="playDeck()">▶ 再生</button>
       </div>
       <div class="ctrl-group desktop-nav">
-        <button type="button" class="ctrl-btn nav-tab" onclick="prevSlide()">◀ 戻る</button>
         <button type="button" class="ctrl-btn nav-tab" onclick="nextSlide()">進む ▶</button>
       </div>
     </div>
@@ -3955,15 +4593,43 @@
     }
     function nextSlide() { goToSlide(idx + 1); }
     function prevSlide() { goToSlide(idx - 1); }
-    function restartDeck() { goToSlide(0); playing = true; lastT = performance.now(); loop(lastT); }
-    function togglePlay() {
-      playing = !playing;
-      tapIco.textContent = playing ? "▶" : "⏸";
-      tapLbl.textContent = playing ? "再生" : "一時停止";
+    const btnPause = document.getElementById("btnPause");
+    const btnPlay = document.getElementById("btnPlay");
+    function syncPlayButtons() {
+      if (btnPause) btnPause.classList.toggle("is-active", !playing);
+      if (btnPlay) btnPlay.classList.toggle("is-active", playing);
+    }
+    function showTapBadge(isPlaying) {
+      tapIco.textContent = isPlaying ? "▶" : "⏸";
+      tapLbl.textContent = isPlaying ? "再生" : "一時停止";
       tapBadge.classList.add("show");
       clearTimeout(badgeTimer);
       badgeTimer = setTimeout(() => tapBadge.classList.remove("show"), 650);
-      if (playing) { lastT = performance.now(); loop(lastT); }
+    }
+    function pauseDeck() {
+      if (!playing) return;
+      playing = false;
+      if (raf) { cancelAnimationFrame(raf); raf = null; }
+      syncPlayButtons();
+      showTapBadge(false);
+    }
+    function playDeck() {
+      if (idx === total - 1 && elapsed >= durs[idx]) {
+        goToSlide(0);
+      }
+      if (!playing) {
+        playing = true;
+        lastT = performance.now();
+        syncPlayButtons();
+        showTapBadge(true);
+        raf = requestAnimationFrame(loop);
+      } else {
+        syncPlayButtons();
+      }
+    }
+    function togglePlay() {
+      if (playing) pauseDeck();
+      else playDeck();
     }
     function loop(now) {
       if (!playing) return;
@@ -3972,7 +4638,7 @@
       updateProgress();
       if (elapsed >= durs[idx]) {
         if (idx < total - 1) goToSlide(idx + 1);
-        else { playing = false; fill.style.width = "100%"; return; }
+        else { playing = false; fill.style.width = "100%"; syncPlayButtons(); return; }
       }
       raf = requestAnimationFrame(loop);
     }
@@ -4010,6 +4676,7 @@
     })();
 
     goToSlide(0);
+    syncPlayButtons();
     raf = requestAnimationFrame(loop);
   </script>
 </body>
