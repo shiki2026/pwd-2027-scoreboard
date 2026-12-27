@@ -772,8 +772,8 @@
     .s5-art-wrap .bh-art-card-wide,
     .s9-art-wrap,
     .s9-art-wrap .bh-art-card-wide {
-      background: #ffffff !important;
-      border-color: #ece6da;
+      background: #f2efe9 !important;
+      border-color: #dfd7c7;
       box-shadow: 0 4px 14px rgba(22, 30, 46, 0.05);
     }
     .card {
@@ -1386,6 +1386,15 @@
       if (e.target.closest("a,button")) return;
       if (window.matchMedia("(pointer: fine)").matches) togglePlay();
     });
+
+    // 全スライドの画像を裏側で先読みしてスマホでの表示遅延を防ぐ
+    (function preloadAllSlideImages() {
+      document.querySelectorAll("img[src^='illust/']").forEach(img => {
+        const pre = new Image();
+        pre.src = img.getAttribute("src");
+      });
+    })();
+
     goToSlide(0);
     raf = requestAnimationFrame(loop);
   </script>
