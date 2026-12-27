@@ -765,19 +765,105 @@
     }
 
   
-    /* Light & Shadow Minimalism artwork blend overrides (pure white base) */
+    /* Light & Shadow Minimalism: Pure Solid White (#FFFFFF) + Large Mobile Showcase */
+    .card {
+      background: #ffffff;
+    }
     .bh-art,
     .bh-art-wide,
     .s5-art-wrap,
     .s5-art-wrap .bh-art-card-wide,
     .s9-art-wrap,
     .s9-art-wrap .bh-art-card-wide {
-      background: #f2efe9 !important;
-      border-color: #dfd7c7;
-      box-shadow: 0 4px 14px rgba(22, 30, 46, 0.05);
+      background: #ffffff !important;
+      border-color: transparent !important;
+      box-shadow: none !important;
     }
-    .card {
-      background: #ffffff;
+    .s5-art-wrap .bh-art-card-wide {
+      aspect-ratio: auto !important;
+      width: 100%;
+      height: auto;
+      max-height: 295px;
+      object-fit: contain;
+    }
+    .s9-art-wrap .bh-art-card-wide {
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      height: auto;
+      max-height: 210px;
+      object-fit: contain;
+    }
+    /* Desktop icon sizing: crisp and generous */
+    .bh-art-card-top {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 6px;
+    }
+
+    /* Mobile Optimization: Dramatically larger, clearer illustrations */
+    @media (max-width: 720px) {
+      .slide { padding: 12px 8px 12px; gap: 8px; }
+      .card { padding: 10px 9px; }
+
+      /* Square icons much larger on mobile */
+      .bh-art-sm { width: 92px; height: 92px; }
+      .bh-art-md { width: 108px; height: 108px; }
+      .bh-art-lg, .bh-art-xl { width: 176px; height: 176px; margin: 0 auto; }
+
+      /* Slide 2 (4 rules 2x2): big 124px illustrations instead of tiny 52px */
+      .grid-4 { gap: 8px; }
+      .grid-4 .card { padding: 10px 6px 10px; }
+      .grid-4 .bh-art-card-top {
+        width: 124px;
+        height: 124px;
+        margin: 0 auto 6px;
+      }
+
+      /* Slide 3 & Slide 12 (3-card stack): side-by-side 104px icon + text for zero wasted space */
+      .grid-3 .card.card-center {
+        display: grid;
+        grid-template-columns: 104px minmax(0, 1fr);
+        grid-template-rows: auto auto;
+        column-gap: 12px;
+        row-gap: 3px;
+        align-items: center;
+        text-align: left;
+        padding: 10px 10px;
+      }
+      .grid-3 .card.card-center .bh-art-card-top {
+        grid-column: 1;
+        grid-row: 1 / 3;
+        width: 104px;
+        height: 104px;
+        margin: 0;
+      }
+      .grid-3 .card.card-center .c-title {
+        grid-column: 2;
+        grid-row: 1;
+        align-self: end;
+      }
+      .grid-3 .card.card-center .c-text {
+        grid-column: 2;
+        grid-row: 2;
+        align-self: start;
+        margin-top: 0;
+      }
+
+      /* Slide 4, 5, 7, 9: Full-width edge-to-edge diagrams on mobile */
+      .slide04-art-card { padding: 4px 2px 8px; }
+      .s5-card { padding: 10px 6px; gap: 8px; }
+      .s5-art-wrap { border: none !important; border-radius: 6px; }
+      .s5-art-wrap .bh-art-card-wide {
+        width: 100%;
+        height: auto;
+        max-height: none;
+      }
+      .s9-right-card { padding: 8px 6px; }
+      .s9-art-wrap .bh-art-card-wide {
+        width: 100%;
+        height: auto;
+        max-height: none;
+      }
     }
 
   </style>
