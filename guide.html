@@ -2538,6 +2538,727 @@
       }
     }
 
+  
+    /* =====================================================================
+       Slide 11 Proposal A: 2x3 Large Machine Gallery + 7-Column Matrix Table
+       ===================================================================== */
+    .s11a-wrap {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 0.96fr 1.04fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+    .s11a-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      min-height: 0;
+    }
+    .s11a-gcard {
+      background: #ffffff;
+      border: 1.5px solid var(--bh-sand);
+      border-top: 4px solid var(--c, var(--bh-ink));
+      border-radius: 10px;
+      padding: 6px 6px 5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 0;
+      overflow: hidden;
+      box-shadow: 2px 2px 0 rgba(22, 30, 46, 0.04);
+    }
+    .s11a-gtop {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .s11a-gnum {
+      background: var(--c, var(--bh-ink));
+      color: #ffffff;
+      font-family: var(--font-num);
+      font-size: 11px;
+      font-weight: 900;
+      padding: 1px 6px;
+      border-radius: 4px;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+    .s11a-gpt {
+      font-family: var(--font-num);
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--c, var(--bh-ink));
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+    .s11a-gimg-wrap {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #ffffff;
+      margin: 2px 0;
+    }
+    .s11a-gimg-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      background: #ffffff;
+    }
+    .s11a-gtag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 900;
+      color: var(--bh-ink-2);
+      background: var(--bh-bg);
+      border-radius: 4px;
+      padding: 2px 7px;
+      line-height: 1.25;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .s11a-gtag.is-hi {
+      background: var(--c, var(--bh-ink));
+      color: #ffffff;
+    }
+
+    .s11a-tcard {
+      padding: 10px 10px 8px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .s11a-legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--bh-ink-2);
+      margin-bottom: 6px;
+      flex-shrink: 0;
+    }
+    .s11a-leg-title {
+      font-weight: 900;
+      color: var(--bh-ink);
+    }
+    .s11a-leg-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .s11a-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      vertical-align: -1px;
+      margin-right: 3px;
+    }
+    .s11a-tbl-wrap {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .s11a-tbl {
+      width: 100%;
+      height: 100%;
+      border-collapse: separate;
+      border-spacing: 3px 5px;
+      table-layout: fixed;
+    }
+    .s11a-tbl th {
+      font-size: 11.5px;
+      font-weight: 900;
+      color: var(--bh-muted);
+      text-align: center;
+      padding: 2px 2px 5px;
+      border-bottom: 1.5px solid var(--bh-sand);
+      white-space: nowrap;
+    }
+    .s11a-tbl td {
+      text-align: center;
+      vertical-align: middle;
+      border-radius: 6px;
+      line-height: 1.15;
+      padding: 4px 2px;
+    }
+    .s11a-tbl td.s11a-ex {
+      color: #ffffff;
+      font-family: var(--font-num);
+      font-size: 13px;
+      font-weight: 900;
+    }
+    .s11a-tbl td.c-r1 { background: #f2f4f8; color: var(--bh-ink); }
+    .s11a-tbl td.c-ch { background: #fdecec; color: #b82214; }
+    .s11a-tbl td.c-cl { background: #e8f1fc; color: #164d94; }
+    .s11a-tbl td.c-gd { background: #fef3c7; color: #9a6700; box-shadow: inset 0 0 0 1.5px #f2b705; }
+    .s11a-tbl td.c-cu { background: #fcebf1; color: #b82257; }
+    .s11a-tbl td.c-co { background: #e6f5f2; color: #116156; }
+    .s11a-tbl td.c-em { color: #ccc5b8; font-weight: 700; font-size: 13px; }
+    .s11a-tbl td.c-sum {
+      font-family: var(--font-num);
+      font-size: 19px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .s11a-tbl td.c-sum small {
+      font-size: 11px;
+      margin-left: 1px;
+    }
+    .s11a-tbl .rk {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      opacity: 0.9;
+      white-space: nowrap;
+    }
+    .s11a-tbl .pt {
+      display: block;
+      font-family: var(--font-num);
+      font-size: 14.5px;
+      font-weight: 900;
+      margin-top: 1px;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 720px) {
+      .slide.slide-stack-ex {
+        padding: 8px 6px 6px;
+        gap: 5px;
+        overflow-y: hidden;
+      }
+      .slide-stack-ex .s-head {
+        padding-bottom: 4px;
+      }
+      .s11a-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        flex: 1 1 auto;
+        min-height: 0;
+      }
+      /* Top 2x3 gallery: ~52% of slide body height so illustrations are maximally large */
+      .s11a-gallery {
+        flex: 1.08 1 0;
+        min-height: 0;
+        gap: 5px;
+      }
+      .s11a-gcard {
+        border-top-width: 3.5px;
+        border-radius: 9px;
+        padding: 3px 3px 3px;
+      }
+      .s11a-gnum {
+        font-size: 0.6rem;
+        padding: 1px 5px;
+      }
+      .s11a-gpt {
+        font-size: 0.74rem;
+      }
+      .s11a-gimg-wrap {
+        margin: 0;
+      }
+      .s11a-gtag {
+        font-size: 0.56rem;
+        padding: 1px 5px;
+      }
+      /* Bottom 7-column matrix table: ~48% of slide body height, crisp and 1-screen fit */
+      .s11a-tcard {
+        flex: 1.0 1 0;
+        min-height: 0;
+        padding: 5px 4px 4px;
+        border-top-width: 3.5px;
+        border-radius: 10px;
+      }
+      .s11a-legend {
+        font-size: 0.56rem;
+        margin-bottom: 3px;
+        padding: 0 2px;
+      }
+      .s11a-leg-dots {
+        gap: 5px;
+      }
+      .s11a-dot {
+        width: 7px;
+        height: 7px;
+        margin-right: 2px;
+      }
+      .s11a-tbl {
+        border-spacing: 2px 3px;
+      }
+      .s11a-tbl th {
+        font-size: 0.6rem;
+        padding: 1px 0 3px;
+      }
+      .s11a-tbl td {
+        padding: 2px 1px;
+        border-radius: 5px;
+      }
+      .s11a-tbl td.s11a-ex {
+        font-size: 0.66rem;
+      }
+      .s11a-tbl .rk {
+        font-size: 0.52rem;
+        letter-spacing: -0.02em;
+      }
+      .s11a-tbl .pt {
+        font-size: 0.74rem;
+        margin-top: 0;
+      }
+      .s11a-tbl td.c-em {
+        font-size: 0.68rem;
+      }
+      .s11a-tbl td.c-sum {
+        font-size: 0.88rem;
+      }
+      .s11a-tbl td.c-sum small {
+        font-size: 0.56rem;
+      }
+    }
+
+  
+    /* =====================================================================
+       v4 Polish: Slide 02 Plan B, Slide 03 Plan B, Slide 05/06 Emblems, Slide 10 Gradients
+       ===================================================================== */
+
+    /* --- Slide 02 (Plan B: Top 2 GOALs + Bottom 4 Rules) --- */
+    .s2b-stack {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .s2b-sec-bar {
+      font-size: 11.5px;
+      font-weight: 900;
+      color: var(--bh-muted);
+      letter-spacing: 0.04em;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+    .s2b-goals-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      flex: 0.92 1 0;
+      min-height: 0;
+    }
+    .s2b-goal-card {
+      background: #fffef9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px 10px;
+      gap: 3px;
+      min-height: 0;
+    }
+    .s2b-goal-img {
+      width: auto;
+      height: 100%;
+      max-height: 98px;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    .s2b-rules-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      flex: 1.15 1 0;
+      min-height: 0;
+    }
+    .s2b-rule-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10px 8px;
+      gap: 4px;
+      min-height: 0;
+    }
+    .s2b-rule-img {
+      width: auto;
+      height: 100%;
+      max-height: 120px;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    .s2b-goal-card .c-text,
+    .s2b-rule-card .c-text {
+      margin-top: 1px;
+      line-height: 1.32;
+      word-break: normal;
+      overflow-wrap: anywhere;
+      line-break: auto;
+    }
+
+    /* --- Slide 03 (Plan B: Slim Hero Banner + Mid 2 Size/Weight + Bot 3 Rules) --- */
+    .s3b-wrap {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .s3b-hero-ban {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 8px 14px;
+    }
+    .s3b-hero-img {
+      width: 92px;
+      height: 92px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .s3b-hero-body {
+      min-width: 0;
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .s3b-mid-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      flex: 1.15 1 0;
+      min-height: 0;
+    }
+    .s3b-spec-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px 12px;
+      gap: 4px;
+      min-height: 0;
+    }
+    .s3b-spec-img {
+      width: auto;
+      height: 100%;
+      max-height: 112px;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    .s3b-spec-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+    .s3b-spec-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8f5ee;
+      border-radius: 5px;
+      padding: 3px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--bh-muted);
+    }
+    .s3b-spec-row strong {
+      font-family: var(--font-num);
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--bh-blue);
+    }
+    .s3b-weight-val {
+      font-family: var(--font-num);
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--bh-red);
+      line-height: 1.1;
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+    .s3b-weight-val small {
+      font-size: 14px;
+      margin-left: 2px;
+    }
+    .s3b-weight-note {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--bh-muted);
+      flex-shrink: 0;
+    }
+    .s3b-bot-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      flex: 0.75 1 0;
+      min-height: 0;
+    }
+    .s3b-rule-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 11px;
+      min-height: 0;
+    }
+    .s3b-rule-img {
+      width: 66px;
+      height: 66px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .s3b-rule-body {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .s3b-rule-body .c-title {
+      font-size: 15px;
+      line-height: 1.2;
+    }
+    .s3b-rule-body .c-text {
+      font-size: 12.5px;
+      margin-top: 2px;
+      line-height: 1.32;
+    }
+
+    /* --- Slide 05 & 06: Crown & Shield Emblem Header --- */
+    .s5-head.s5-head-emblem {
+      justify-content: flex-start;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: nowrap;
+    }
+    .s5-emblem {
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+      flex-shrink: 0;
+      background: #ffffff;
+      border: none !important;
+    }
+    .s5-head-emblem .s5-title-group {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+    }
+    .s5-head-emblem .c-title {
+      font-size: 19px;
+      line-height: 1.2;
+    }
+
+    /* --- Slide 10: Larger Point Font + Subtle Pastel Row Gradients --- */
+    .slide-team .pt-table td:not(:first-child) {
+      font-size: 18px;
+      font-weight: 900;
+    }
+    .slide-team .pt-table tr.pt-row-r1 td {
+      background: linear-gradient(180deg, #f3f5f8 0%, #e4e9f0 100%);
+      border-color: #d0d7e2;
+    }
+    .slide-team .pt-table tr.pt-row-chal td {
+      background: linear-gradient(180deg, #eef6fe 0%, #d8ebfc 100%);
+      border-color: #b0d1f0;
+    }
+    .slide-team .pt-table tr.pt-row-champ td {
+      background: linear-gradient(180deg, #fff0f3 0%, #fcdbe2 100%);
+      border-color: #f4bcc6;
+    }
+    .slide-team .pt-table tr.pt-row-grand td {
+      background: linear-gradient(180deg, #fff9e0 0%, #fcebb0 100%);
+      border-color: #f0d068;
+    }
+
+    @media (max-width: 720px) {
+      /* === Slide 02 Plan B on Mobile (Zero vertical scrolling) === */
+      .slide.slide-goals {
+        padding: 9px 7px 7px;
+        gap: 5px;
+        overflow-y: hidden;
+      }
+      .s2b-stack {
+        gap: 4px;
+      }
+      .s2b-sec-bar {
+        font-size: 0.64rem;
+      }
+      .s2b-goals-grid {
+        gap: 6px;
+        flex: 0.86 1 0;
+      }
+      .s2b-goal-card {
+        padding: 5px 5px 4px;
+        gap: 2px;
+      }
+      .s2b-goal-card .tag-pill {
+        font-size: 0.6rem;
+        padding: 1px 6px;
+      }
+      .s2b-goal-img {
+        max-height: 86px;
+      }
+      .s2b-goal-card .c-title {
+        font-size: 0.84rem;
+        line-height: 1.15;
+      }
+      .s2b-goal-card .c-text {
+        font-size: 0.66rem;
+        line-height: 1.24;
+      }
+      .s2b-rules-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: 1fr 1fr;
+        gap: 6px;
+        flex: 1.95 1 0;
+      }
+      .s2b-rule-card {
+        padding: 5px 5px 5px;
+        gap: 2px;
+      }
+      .s2b-rule-img {
+        max-height: 108px;
+      }
+      .s2b-rule-card .c-title {
+        font-size: 0.86rem;
+        line-height: 1.15;
+      }
+      .s2b-rule-card .c-text {
+        font-size: 0.68rem;
+        line-height: 1.25;
+      }
+
+      /* === Slide 03 Plan B on Mobile (Zero vertical scrolling) === */
+      .slide.slide-03 {
+        padding: 9px 7px 7px;
+        gap: 5px;
+        overflow-y: hidden;
+      }
+      .s3b-wrap {
+        gap: 5px;
+      }
+      .s3b-hero-ban {
+        padding: 5px 9px;
+        gap: 10px;
+      }
+      .s3b-hero-img {
+        width: 78px;
+        height: 78px;
+      }
+      .s3b-hero-body {
+        gap: 2px;
+      }
+      .s3b-hero-body .tag-pill {
+        font-size: 0.6rem;
+        padding: 1px 6px;
+      }
+      .s3b-hero-body .c-title {
+        font-size: 0.88rem;
+      }
+      .s3b-hero-body .c-text {
+        font-size: 0.68rem;
+        line-height: 1.25;
+        margin-top: 0;
+      }
+      .s3b-mid-grid {
+        gap: 6px;
+        flex: 1.15 1 0;
+      }
+      .s3b-spec-card {
+        padding: 5px 6px;
+        gap: 3px;
+      }
+      .s3b-spec-card .tag-pill {
+        font-size: 0.6rem;
+        padding: 1px 6px;
+      }
+      .s3b-spec-img {
+        max-height: 98px;
+      }
+      .s3b-spec-list {
+        gap: 2px;
+      }
+      .s3b-spec-row {
+        padding: 2px 5px;
+        font-size: 0.66rem;
+      }
+      .s3b-spec-row strong {
+        font-size: 0.72rem;
+      }
+      .s3b-weight-val {
+        font-size: 1.55rem;
+        margin-top: 4px;
+      }
+      .s3b-weight-val small {
+        font-size: 0.74rem;
+      }
+      .s3b-weight-note {
+        font-size: 0.64rem;
+      }
+      .s3b-bot-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(3, 1fr);
+        gap: 5px;
+        flex: 1.25 1 0;
+      }
+      .s3b-rule-card {
+        padding: 4px 9px;
+        gap: 9px;
+      }
+      .s3b-rule-img {
+        width: 58px;
+        height: 58px;
+      }
+      .s3b-rule-body .c-title {
+        font-size: 0.84rem;
+      }
+      .s3b-rule-body .c-text {
+        font-size: 0.7rem;
+        line-height: 1.25;
+      }
+
+      /* === Slide 05 & 06: Emblem sizing on mobile === */
+      .s5-emblem {
+        width: 50px;
+        height: 50px;
+      }
+      .s5-head-emblem .c-title {
+        font-size: 1.05rem;
+      }
+      .s5-head-emblem .s5-sub {
+        font-size: 0.72rem;
+      }
+
+      /* === Slide 10: Larger point font on mobile === */
+      .slide-team .pt-table td:not(:first-child) {
+        font-size: 1.08rem;
+        font-weight: 900;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -2588,7 +3309,7 @@
           </div>
         </section>
 
-        <!-- 02: 目標＆4ルール (illust/bh-02.png, bh-03.png) -->
+        <!-- 02: 目標＆4ルール (案B：上段GOAL2列＋下段大型2×2) -->
         <section class="slide slide-goals" data-duration="6">
           <div class="s-head">
             <div class="s-head-left">
@@ -2597,39 +3318,49 @@
             </div>
             <span class="s-counter">02 / 14</span>
           </div>
-          <div class="stack">
-            <div class="grid-2" style="flex:0 0 auto;">
-              <div class="card t-yellow">
-                <div class="art-row">
-                  <img src="illust/bh-02.jpeg" alt="全員が主役" class="bh-art bh-art-md" data-fallbacks="illust/bh-02.jpg.jpeg,illust/bh-02.jpg,illust/bh-02.png" onerror="fallbackImg(this)" />
-                  <div class="art-row-body">
-                    <span class="tag-pill tag-yellow">GOAL 01</span>
-                    <div class="c-title jp" style="margin-top:5px;">全員が主役！</div>
-                    <div class="c-text jp">チーム戦・デザイン賞で最後まで参戦</div>
-                  </div>
-                </div>
+          <div class="s2b-stack">
+            <div class="s2b-sec-bar">▼ 大会の2大ゴール</div>
+            <div class="s2b-goals-grid">
+              <div class="card t-yellow s2b-goal-card">
+                <span class="tag-pill tag-yellow">GOAL 01</span>
+                <img src="illust/bh-02.jpeg" alt="全員が主役" class="bh-art s2b-goal-img" data-fallbacks="illust/bh-02.jpg.jpeg,illust/bh-02.jpg,illust/bh-02.png" onerror="fallbackImg(this)" />
+                <div class="c-title jp">全員が主役！</div>
+                <div class="c-text jp">チーム戦・デザイン賞で<br>最後まで参戦</div>
               </div>
-              <div class="card t-teal">
-                <div class="art-row">
-                  <img src="illust/bh-03.jpeg" alt="大人も主役" class="bh-art bh-art-md" data-fallbacks="illust/bh-03.jpg.jpeg,illust/bh-03.jpg,illust/bh-03.png" onerror="fallbackImg(this)" />
-                  <div class="art-row-body">
-                    <span class="tag-pill tag-teal">GOAL 02</span>
-                    <div class="c-title jp" style="margin-top:5px;">大人も主役！</div>
-                    <div class="c-text jp">スムーズな運営と応援で一体感</div>
-                  </div>
-                </div>
+              <div class="card t-teal s2b-goal-card">
+                <span class="tag-pill tag-teal">GOAL 02</span>
+                <img src="illust/bh-03.jpeg" alt="大人も主役" class="bh-art s2b-goal-img" data-fallbacks="illust/bh-03.jpg.jpeg,illust/bh-03.jpg,illust/bh-03.png" onerror="fallbackImg(this)" />
+                <div class="c-title jp">大人も主役！</div>
+                <div class="c-text jp">スムーズな運営と<br>応援で一体感</div>
               </div>
             </div>
-            <div class="grid-4" style="flex:1 1 auto;">
-              <div class="card t-red card-center"><img src="illust/bh-16.jpeg" alt="4台一斉" class="bh-art bh-art-card-top" data-fallbacks="illust/bh-16.jpg.jpeg,illust/bh-16.jpg,illust/bh-16.png" onerror="fallbackImg(this)" /><div class="c-title">4台一斉</div><div class="c-text jp">上位はチャンピオン戦<br>下位はチャレンジ戦</div></div>
-              <div class="card t-blue card-center"><img src="illust/bh-17.jpeg" alt="直前計量" class="bh-art bh-art-card-top" data-fallbacks="illust/bh-17.jpg.jpeg,illust/bh-17.jpg,illust/bh-17.png" onerror="fallbackImg(this)" /><div class="c-title">直前計量</div><div class="c-text jp">セルフ発走と<br>直前計量で公平に</div></div>
-              <div class="card t-rose card-center"><img src="illust/bh-18.jpeg" alt="2デザイン賞" class="bh-art bh-art-card-top" data-fallbacks="illust/bh-18.jpg.jpeg,illust/bh-18.jpg,illust/bh-18.png" onerror="fallbackImg(this)" /><div class="c-title">2デザイン賞</div><div class="c-text jp">COOL賞・CUTE賞を<br>投票で決定</div></div>
-              <div class="card t-teal card-center"><img src="illust/bh-19.jpeg" alt="団体戦" class="bh-art bh-art-card-top" data-fallbacks="illust/bh-19.jpg.jpeg,illust/bh-19.jpg,illust/bh-19.png" onerror="fallbackImg(this)" /><div class="c-title">団体戦</div><div class="c-text jp">個人・賞・推しを<br>1人平均点評価</div></div>
+            <div class="s2b-sec-bar">▼ 4つの基本ルール</div>
+            <div class="s2b-rules-grid">
+              <div class="card t-red s2b-rule-card">
+                <img src="illust/bh-16.jpeg" alt="4台一斉" class="bh-art s2b-rule-img" data-fallbacks="illust/bh-16.jpg.jpeg,illust/bh-16.jpg,illust/bh-16.png" onerror="fallbackImg(this)" />
+                <div class="c-title">4台一斉</div>
+                <div class="c-text jp">上位はチャンピオン戦<br>下位はチャレンジ戦</div>
+              </div>
+              <div class="card t-blue s2b-rule-card">
+                <img src="illust/bh-17.jpeg" alt="直前計量" class="bh-art s2b-rule-img" data-fallbacks="illust/bh-17.jpg.jpeg,illust/bh-17.jpg,illust/bh-17.png" onerror="fallbackImg(this)" />
+                <div class="c-title">直前計量</div>
+                <div class="c-text jp">セルフ発走と<br>直前計量で公平に</div>
+              </div>
+              <div class="card t-rose s2b-rule-card">
+                <img src="illust/bh-18.jpeg" alt="2デザイン賞" class="bh-art s2b-rule-img" data-fallbacks="illust/bh-18.jpg.jpeg,illust/bh-18.jpg,illust/bh-18.png" onerror="fallbackImg(this)" />
+                <div class="c-title">2デザイン賞</div>
+                <div class="c-text jp">COOL賞・CUTE賞を<br>投票で決定</div>
+              </div>
+              <div class="card t-teal s2b-rule-card">
+                <img src="illust/bh-19.jpeg" alt="団体戦" class="bh-art s2b-rule-img" data-fallbacks="illust/bh-19.jpg.jpeg,illust/bh-19.jpg,illust/bh-19.png" onerror="fallbackImg(this)" />
+                <div class="c-title">団体戦</div>
+                <div class="c-text jp">個人・賞・推しを<br>1人平均点評価</div>
+              </div>
             </div>
           </div>
         </section>
 
-        <!-- 03: 車検規定 (illust/bh-04.png) -->
+        <!-- 03: 車検規定 (案B：スリム車検帯＋中段2(寸法/重量)＋下段3) -->
         <section class="slide slide-03" data-duration="5">
           <div class="s-head">
             <div class="s-head-left">
@@ -2638,22 +3369,55 @@
             </div>
             <span class="s-counter">03 / 14</span>
           </div>
-          <div class="split-art s3-split">
-            <div class="card t-blue s3-hero-card">
-              <img src="illust/bh-04.jpeg" alt="車検規定" class="bh-art bh-art-lg s3-hero-img" data-fallbacks="illust/bh-04.jpg.jpeg,illust/bh-04.jpg,illust/bh-04.png" onerror="fallbackImg(this)" />
-              <span class="tag-pill tag-yellow">MAX 142.0g</span>
-            </div>
-            <div class="stack s3-stack">
-              <div class="grid-4 s3-specs-grid" style="flex:0 0 auto;">
-                <div class="card t-blue"><div class="c-text" style="margin:0;">全長</div><div class="c-num" style="color:var(--bh-blue);">178<span class="s3-unit">mm以下</span></div></div>
-                <div class="card t-blue"><div class="c-text" style="margin:0;">全幅</div><div class="c-num" style="color:var(--bh-blue);">70<span class="s3-unit">mm以下</span></div></div>
-                <div class="card t-teal"><div class="c-text" style="margin:0;">全高</div><div class="c-num s3-no-limit" style="color:var(--bh-teal);">規定なし</div></div>
-                <div class="card t-yellow"><div class="c-text" style="margin:0;">重量</div><div class="c-num" style="color:var(--bh-red);">142<span class="s3-unit">g以下</span></div></div>
+          <div class="s3b-wrap">
+            <div class="card t-blue s3b-hero-ban">
+              <img src="illust/bh-04.jpeg" alt="車検規定" class="bh-art s3b-hero-img" data-fallbacks="illust/bh-04.jpg.jpeg,illust/bh-04.jpg,illust/bh-04.png" onerror="fallbackImg(this)" />
+              <div class="s3b-hero-body">
+                <span class="tag-pill tag-yellow">公式車検ボックス計測</span>
+                <div class="c-title jp">車検クリアで出走OK！</div>
+                <div class="c-text jp">当日9:30〜 規定サイズ＆重量を確認して抽選へ進みます</div>
               </div>
-              <div class="grid-3" style="flex:1 1 auto;">
-                <div class="card t-red card-center"><img src="illust/bh-20.jpeg" alt="禁止事項" class="bh-art bh-art-card-top" data-fallbacks="illust/bh-20.jpg.jpeg,illust/bh-20.jpg,illust/bh-20.png" onerror="fallbackImg(this)" /><div class="c-title" style="color:var(--bh-red);">禁止事項</div><div class="c-text jp">潤滑油・シリコンスプレーは使用禁止</div></div>
-                <div class="card t-teal card-center"><img src="illust/bh-21.jpeg" alt="使用OK" class="bh-art bh-art-card-top" data-fallbacks="illust/bh-21.jpg.jpeg,illust/bh-21.jpg,illust/bh-21.png" onerror="fallbackImg(this)" /><div class="c-title" style="color:var(--bh-teal);">使用OK</div><div class="c-text jp">黒鉛（グラファイトパウダー）のみOK</div></div>
-                <div class="card t-blue card-center"><img src="illust/bh-22.jpeg" alt="直前計量" class="bh-art bh-art-card-top" data-fallbacks="illust/bh-22.jpg.jpeg,illust/bh-22.jpg,illust/bh-22.png" onerror="fallbackImg(this)" /><div class="c-title" style="color:var(--bh-blue);">直前計量</div><div class="c-text jp">出走前にも計量し全員公平に発走</div></div>
+            </div>
+
+            <div class="s3b-mid-grid">
+              <div class="card t-blue s3b-spec-card">
+                <span class="tag-pill tag-blue">サイズ規定</span>
+                <img src="illust/bh-37.jpeg" alt="全長・全幅・全高のサイズ規定" class="bh-art s3b-spec-img" data-fallbacks="illust/bh-37.jpg.jpeg,illust/bh-37.jpg,illust/bh-37.png" onerror="fallbackImg(this)" />
+                <div class="s3b-spec-list">
+                  <div class="s3b-spec-row"><span>全長</span><strong>178mm以下</strong></div>
+                  <div class="s3b-spec-row"><span>全幅</span><strong>70mm以下</strong></div>
+                  <div class="s3b-spec-row"><span>全高</span><strong style="color:var(--bh-teal);">規定なし</strong></div>
+                </div>
+              </div>
+              <div class="card t-yellow s3b-spec-card">
+                <span class="tag-pill tag-yellow">重量規定</span>
+                <img src="illust/bh-38.jpeg" alt="重量142.0g以下の規定" class="bh-art s3b-spec-img" data-fallbacks="illust/bh-38.jpg.jpeg,illust/bh-38.jpg,illust/bh-38.png" onerror="fallbackImg(this)" />
+                <div class="s3b-weight-val">142.0<small>g以下</small></div>
+                <div class="s3b-weight-note jp">重り調整は車検前に！</div>
+              </div>
+            </div>
+
+            <div class="s3b-bot-grid">
+              <div class="card t-red s3b-rule-card">
+                <img src="illust/bh-20.jpeg" alt="禁止事項" class="bh-art s3b-rule-img" data-fallbacks="illust/bh-20.jpg.jpeg,illust/bh-20.jpg,illust/bh-20.png" onerror="fallbackImg(this)" />
+                <div class="s3b-rule-body">
+                  <div class="c-title" style="color:var(--bh-red);">禁止事項</div>
+                  <div class="c-text jp">潤滑油・シリコンスプレーは使用禁止</div>
+                </div>
+              </div>
+              <div class="card t-teal s3b-rule-card">
+                <img src="illust/bh-21.jpeg" alt="使用OK" class="bh-art s3b-rule-img" data-fallbacks="illust/bh-21.jpg.jpeg,illust/bh-21.jpg,illust/bh-21.png" onerror="fallbackImg(this)" />
+                <div class="s3b-rule-body">
+                  <div class="c-title" style="color:var(--bh-teal);">使用OK</div>
+                  <div class="c-text jp">黒鉛（グラファイトパウダー）のみOK</div>
+                </div>
+              </div>
+              <div class="card t-blue s3b-rule-card">
+                <img src="illust/bh-22.jpeg" alt="直前計量" class="bh-art s3b-rule-img" data-fallbacks="illust/bh-22.jpg.jpeg,illust/bh-22.jpg,illust/bh-22.png" onerror="fallbackImg(this)" />
+                <div class="s3b-rule-body">
+                  <div class="c-title" style="color:var(--bh-blue);">直前計量</div>
+                  <div class="c-text jp">出走前にも計量し全員公平に発走</div>
+                </div>
               </div>
             </div>
           </div>
@@ -2703,26 +3467,15 @@
           </div>
           <div class="s5-solo-wrap">
             <div class="card t-red s5-solo-card">
-              <div class="s5-head">
+              <div class="s5-head s5-head-emblem">
+                <img src="illust/bh-39.jpeg" alt="チャンピオン戦 王冠" class="bh-art s5-emblem" data-fallbacks="illust/bh-39.jpg.jpeg,illust/bh-39.jpg,illust/bh-39.png" onerror="fallbackImg(this)" />
                 <div class="s5-title-group">
-                  <div class="c-title" style="color:var(--bh-red);">👑 チャンピオン戦</div>
+                  <div class="c-title" style="color:var(--bh-red);">チャンピオン戦</div>
                   <span class="s5-sub">第1R 1・2位（各部門 8〜16台）</span>
                 </div>
-                <span class="tag-pill tag-red">各回 6 / 5 / 4 / 3 pt</span>
               </div>
               <div class="s5-art-wrap s5-solo-art">
                 <img src="illust/bh-06.jpeg" alt="チャンピオン戦：3〜4台ブロック分け1回戦から各組1位が決勝へ進出" class="bh-art bh-art-card-wide" data-fallbacks="illust/bh-06.jpg.jpeg,illust/bh-06.jpg,illust/bh-06.png" onerror="fallbackImg(this)" />
-              </div>
-              <div class="s5-steps-pair">
-                <div class="s5-step" style="--sc:var(--bh-red);">
-                  <span class="s5-step-top">① 1回戦（3〜4台×組）</span>
-                  <span class="s5-step-pt">順位で +6〜3 pt</span>
-                </div>
-                <span class="s5-arrow">▶</span>
-                <div class="s5-step" style="--sc:var(--bh-yellow);">
-                  <span class="s5-step-top">② 決勝（各組1位）</span>
-                  <span class="s5-step-pt" style="color:#9a6b00;">さらに +6〜3 pt</span>
-                </div>
               </div>
               <div class="s5-special-goal jp">
                 <span class="s5-special-badge">SPECIAL STAGE</span>
@@ -2743,26 +3496,15 @@
           </div>
           <div class="s5-solo-wrap">
             <div class="card t-blue s5-solo-card">
-              <div class="s5-head">
+              <div class="s5-head s5-head-emblem">
+                <img src="illust/bh-40.jpeg" alt="チャレンジ戦 盾" class="bh-art s5-emblem" data-fallbacks="illust/bh-40.jpg.jpeg,illust/bh-40.jpg,illust/bh-40.png" onerror="fallbackImg(this)" />
                 <div class="s5-title-group">
-                  <div class="c-title" style="color:var(--bh-blue);">🛡️ チャレンジ戦</div>
+                  <div class="c-title" style="color:var(--bh-blue);">チャレンジ戦</div>
                   <span class="s5-sub">第1R 3・4位（各部門 8〜16台）</span>
                 </div>
-                <span class="tag-pill tag-blue">各回 4 / 3 / 2 / 1 pt</span>
               </div>
               <div class="s5-art-wrap s5-solo-art">
                 <img src="illust/bh-07.jpeg" alt="チャレンジ戦：3〜4台ブロック分け1回戦から各組1位が決勝へ進出し逆転加点" class="bh-art bh-art-card-wide" data-fallbacks="illust/bh-07.jpg.jpeg,illust/bh-07.jpg,illust/bh-07.png" onerror="fallbackImg(this)" />
-              </div>
-              <div class="s5-steps-pair">
-                <div class="s5-step" style="--sc:var(--bh-blue);">
-                  <span class="s5-step-top">① 1回戦（3〜4台×組）</span>
-                  <span class="s5-step-pt">順位で +4〜1 pt</span>
-                </div>
-                <span class="s5-arrow">▶</span>
-                <div class="s5-step" style="--sc:var(--bh-teal);">
-                  <span class="s5-step-top">② 決勝（各組1位）</span>
-                  <span class="s5-step-pt">さらに +4〜1 pt</span>
-                </div>
               </div>
               <div class="s5-chal-goal jp">
                 <div class="s5-chal-main">🔥 優勝で逆転高得点！毎レース加算で下剋上</div>
@@ -2788,8 +3530,7 @@
             </div>
             <div class="stack" style="justify-content:center;">
               <div class="card t-yellow">
-                <span class="tag-pill tag-yellow">獲得pt：6 / 5 / 4 / 3 pt</span>
-                <div class="c-title jp" style="margin-top:6px;">4部門の優勝者4名が一発勝負！</div>
+                <div class="c-title jp">4部門の優勝者4名が一発勝負！</div>
                 <div class="c-text jp">ビーバー・うさぎ・しか・くまの各部門チャンピオンが1レースで対決し、2027年大会の「最速王」を決定します。</div>
               </div>
               <div class="grid-4" style="flex:0 0 auto;">
@@ -2891,10 +3632,10 @@
               <table class="pt-table">
                 <thead><tr><th>区分（各レースで獲得）</th><th>1位</th><th>2位</th><th>3位</th><th>4位</th></tr></thead>
                 <tbody>
-                  <tr><td style="--rc:#161e2e;">第1レース<span class="pt-sub">全車</span></td><td>4</td><td>3</td><td>2</td><td>1</td></tr>
-                  <tr><td style="--rc:#1e5aa8;">チャレンジ戦<span class="pt-sub">1回戦・決勝 各回</span></td><td>4</td><td>3</td><td>2</td><td>1</td></tr>
-                  <tr><td style="--rc:#d93829;">チャンピオン戦<span class="pt-sub">1回戦・決勝 各回</span></td><td>6</td><td>5</td><td>4</td><td>3</td></tr>
-                  <tr><td style="--rc:#f2b705;">総合チャンピオン戦<span class="pt-sub">各部門1位</span></td><td>6</td><td>5</td><td>4</td><td>3</td></tr>
+                  <tr class="pt-row-r1"><td style="--rc:#161e2e;">第1レース<span class="pt-sub">全車</span></td><td>4</td><td>3</td><td>2</td><td>1</td></tr>
+                  <tr class="pt-row-chal"><td style="--rc:#1e5aa8;">チャレンジ戦<span class="pt-sub">1回戦・決勝 各回</span></td><td>4</td><td>3</td><td>2</td><td>1</td></tr>
+                  <tr class="pt-row-champ"><td style="--rc:#d93829;">チャンピオン戦<span class="pt-sub">1回戦・決勝 各回</span></td><td>6</td><td>5</td><td>4</td><td>3</td></tr>
+                  <tr class="pt-row-grand"><td style="--rc:#f2b705;">総合チャンピオン戦<span class="pt-sub">各部門1位</span></td><td>6</td><td>5</td><td>4</td><td>3</td></tr>
                 </tbody>
               </table>
             </div>
@@ -2911,7 +3652,7 @@
           </div>
         </section>
 
-        <!-- 11: 合計ポイントの積み上げ（例）6パターン表＋6台のマシン＆スカウト -->
+        <!-- 11: 合計ポイントの積み上げ（例）案A：2行3列イラスト＋完全7列スコア表 -->
         <section class="slide slide-stack-ex" data-duration="8">
           <div class="s-head">
             <div class="s-head-left">
@@ -2920,163 +3661,129 @@
             </div>
             <span class="s-counter">11 / 14</span>
           </div>
-          <div class="card t-yellow s11-board">
-            <div class="s11-tbl-head">
-              <div>マシン＆例</div>
-              <div>第1レース</div>
-              <div>1回戦</div>
-              <div>決勝 ／ 賞</div>
-              <div>合計</div>
+          <div class="s11a-wrap">
+            <!-- 上段（PCは左）：6台のマシン＆スカウト 2行×3列ギャラリー -->
+            <div class="s11a-gallery">
+              <div class="s11a-gcard" style="--c:#e86a24;">
+                <div class="s11a-gtop"><span class="s11a-gnum">例①</span><span class="s11a-gpt">7pt</span></div>
+                <div class="s11a-gimg-wrap"><img src="illust/bh-31.jpeg" alt="例1のマシンとスカウト" data-fallbacks="illust/bh-31.jpg.jpeg,illust/bh-31.jpg,illust/bh-31.png" onerror="fallbackImg(this)" /></div>
+                <span class="s11a-gtag">1回戦3位</span>
+              </div>
+              <div class="s11a-gcard" style="--c:#d93829;">
+                <div class="s11a-gtop"><span class="s11a-gnum">例②</span><span class="s11a-gpt">15pt</span></div>
+                <div class="s11a-gimg-wrap"><img src="illust/bh-32.jpeg" alt="例2のマシンとスカウト" data-fallbacks="illust/bh-32.jpg.jpeg,illust/bh-32.jpg,illust/bh-32.png" onerror="fallbackImg(this)" /></div>
+                <span class="s11a-gtag">決勝2位</span>
+              </div>
+              <div class="s11a-gcard" style="--c:#d99b00;">
+                <div class="s11a-gtop"><span class="s11a-gnum">例③</span><span class="s11a-gpt">22pt</span></div>
+                <div class="s11a-gimg-wrap"><img src="illust/bh-33.jpeg" alt="例3のマシンとスカウト" data-fallbacks="illust/bh-33.jpg.jpeg,illust/bh-33.jpg,illust/bh-33.png" onerror="fallbackImg(this)" /></div>
+                <span class="s11a-gtag is-hi">最速王</span>
+              </div>
+              <div class="s11a-gcard" style="--c:#1e5aa8;">
+                <div class="s11a-gtop"><span class="s11a-gnum">例④</span><span class="s11a-gpt">9pt</span></div>
+                <div class="s11a-gimg-wrap"><img src="illust/bh-34.jpeg" alt="例4のマシンとスカウト" data-fallbacks="illust/bh-34.jpg.jpeg,illust/bh-34.jpg,illust/bh-34.png" onerror="fallbackImg(this)" /></div>
+                <span class="s11a-gtag is-hi">下剋上!</span>
+              </div>
+              <div class="s11a-gcard" style="--c:#e0487b;">
+                <div class="s11a-gtop"><span class="s11a-gnum">例⑤</span><span class="s11a-gpt">9pt</span></div>
+                <div class="s11a-gimg-wrap"><img src="illust/bh-35.jpeg" alt="例5のマシンとスカウト" data-fallbacks="illust/bh-35.jpg.jpeg,illust/bh-35.jpg,illust/bh-35.png" onerror="fallbackImg(this)" /></div>
+                <span class="s11a-gtag is-hi">CUTE賞</span>
+              </div>
+              <div class="s11a-gcard" style="--c:#1b8a7a;">
+                <div class="s11a-gtop"><span class="s11a-gnum">例⑥</span><span class="s11a-gpt">18pt</span></div>
+                <div class="s11a-gimg-wrap"><img src="illust/bh-36.jpeg" alt="例6のマシンとスカウト" data-fallbacks="illust/bh-36.jpg.jpeg,illust/bh-36.jpg,illust/bh-36.png" onerror="fallbackImg(this)" /></div>
+                <span class="s11a-gtag is-hi">COOL賞</span>
+              </div>
             </div>
-            <div class="s11-tbl-body">
-              <!-- 例1 -->
-              <div class="s11-trow" style="--rc:#e86a24;">
-                <div class="s11-c-car">
-                  <img src="illust/bh-31.jpeg" alt="例1のマシンとスカウト" class="s11-car" data-fallbacks="illust/bh-31.jpg.jpeg,illust/bh-31.jpg,illust/bh-31.png" onerror="fallbackImg(this)" />
-                  <span class="s11-badge" style="background:#e86a24;">例①</span>
-                </div>
-                <div class="s11-cell c-r1">
-                  <span class="s11-rk">2位</span>
-                  <strong class="s11-pt">3pt</strong>
-                </div>
-                <div class="s11-cell c-ch">
-                  <span class="s11-lg">チャンピオン戦</span>
-                  <span class="s11-rk">3位</span>
-                  <strong class="s11-pt">+4pt</strong>
-                </div>
-                <div class="s11-cell is-empty">
-                  <span class="s11-dash">—</span>
-                </div>
-                <div class="s11-c-tot">
-                  <span class="s11-sum" style="color:#d93829;">7<small>pt</small></span>
-                </div>
-              </div>
 
-              <!-- 例2 -->
-              <div class="s11-trow" style="--rc:#d93829;">
-                <div class="s11-c-car">
-                  <img src="illust/bh-32.jpeg" alt="例2のマシンとスカウト" class="s11-car" data-fallbacks="illust/bh-32.jpg.jpeg,illust/bh-32.jpg,illust/bh-32.png" onerror="fallbackImg(this)" />
-                  <span class="s11-badge" style="background:#d93829;">例②</span>
-                </div>
-                <div class="s11-cell c-r1">
-                  <span class="s11-rk">1位</span>
-                  <strong class="s11-pt">4pt</strong>
-                </div>
-                <div class="s11-cell c-ch">
-                  <span class="s11-lg">チャンピオン戦</span>
-                  <span class="s11-rk">1位</span>
-                  <strong class="s11-pt">+6pt</strong>
-                </div>
-                <div class="s11-cell c-ch">
-                  <span class="s11-lg">チャンピオン戦</span>
-                  <span class="s11-rk">決勝 2位</span>
-                  <strong class="s11-pt">+5pt</strong>
-                </div>
-                <div class="s11-c-tot">
-                  <span class="s11-sum" style="color:#d93829;">15<small>pt</small></span>
-                </div>
+            <!-- 下段（PCは右）：1ステージ1列の完全7列スコア表 -->
+            <div class="card t-yellow s11a-tcard">
+              <div class="s11a-legend">
+                <span class="s11a-leg-title">各ステージの獲得ポイント内訳</span>
+                <span class="s11a-leg-dots">
+                  <span><i class="s11a-dot" style="background:#f4b6b0;"></i>チャンピオン戦</span>
+                  <span><i class="s11a-dot" style="background:#a8c4e8;"></i>チャレンジ戦</span>
+                </span>
               </div>
-
-              <!-- 例3 -->
-              <div class="s11-trow is-gold" style="--rc:#d99b00;">
-                <div class="s11-c-car">
-                  <img src="illust/bh-33.jpeg" alt="例3のマシンとスカウト" class="s11-car" data-fallbacks="illust/bh-33.jpg.jpeg,illust/bh-33.jpg,illust/bh-33.png" onerror="fallbackImg(this)" />
-                  <span class="s11-badge" style="background:#d99b00;">例③</span>
-                </div>
-                <div class="s11-cell c-r1">
-                  <span class="s11-rk">1位</span>
-                  <strong class="s11-pt">4pt</strong>
-                </div>
-                <div class="s11-cell c-ch">
-                  <span class="s11-lg">チャンピオン戦</span>
-                  <span class="s11-rk">1位</span>
-                  <strong class="s11-pt">+6pt</strong>
-                </div>
-                <div class="s11-cell c-gd is-split">
-                  <div class="s11-subline"><span class="s11-rk">決勝1位</span><strong class="s11-pt-sm">+6</strong></div>
-                  <div class="s11-subline is-top"><span class="s11-rk">総合1位</span><strong class="s11-pt-sm">+6</strong></div>
-                </div>
-                <div class="s11-c-tot">
-                  <span class="s11-tag is-king">最速王</span>
-                  <span class="s11-sum" style="color:#b87700;">22<small>pt</small></span>
-                </div>
-              </div>
-
-              <!-- 例4 -->
-              <div class="s11-trow is-blue" style="--rc:#1e5aa8;">
-                <div class="s11-c-car">
-                  <img src="illust/bh-34.jpeg" alt="例4のマシンとスカウト" class="s11-car" data-fallbacks="illust/bh-34.jpg.jpeg,illust/bh-34.jpg,illust/bh-34.png" onerror="fallbackImg(this)" />
-                  <span class="s11-badge" style="background:#1e5aa8;">例④</span>
-                </div>
-                <div class="s11-cell c-r1">
-                  <span class="s11-rk">4位</span>
-                  <strong class="s11-pt">1pt</strong>
-                </div>
-                <div class="s11-cell c-cl">
-                  <span class="s11-lg">チャレンジ戦</span>
-                  <span class="s11-rk">1位</span>
-                  <strong class="s11-pt">+4pt</strong>
-                </div>
-                <div class="s11-cell c-cl">
-                  <span class="s11-lg">チャレンジ戦</span>
-                  <span class="s11-rk">決勝 1位</span>
-                  <strong class="s11-pt">+4pt</strong>
-                </div>
-                <div class="s11-c-tot">
-                  <span class="s11-tag is-up">下剋上!</span>
-                  <span class="s11-sum" style="color:#1e5aa8;">9<small>pt</small></span>
-                </div>
-              </div>
-
-              <!-- 例5 -->
-              <div class="s11-trow is-rose" style="--rc:#e0487b;">
-                <div class="s11-c-car">
-                  <img src="illust/bh-35.jpeg" alt="例5のマシンとスカウト" class="s11-car" data-fallbacks="illust/bh-35.jpg.jpeg,illust/bh-35.jpg,illust/bh-35.png" onerror="fallbackImg(this)" />
-                  <span class="s11-badge" style="background:#e0487b;">例⑤</span>
-                </div>
-                <div class="s11-cell c-r1">
-                  <span class="s11-rk">4位</span>
-                  <strong class="s11-pt">1pt</strong>
-                </div>
-                <div class="s11-cell c-cl">
-                  <span class="s11-lg">チャレンジ戦</span>
-                  <span class="s11-rk">2位</span>
-                  <strong class="s11-pt">+3pt</strong>
-                </div>
-                <div class="s11-cell c-cu">
-                  <span class="s11-lg">CUTE賞</span>
-                  <span class="s11-rk">獲得</span>
-                  <strong class="s11-pt">+5pt</strong>
-                </div>
-                <div class="s11-c-tot">
-                  <span class="s11-tag is-cute">賞で逆転!</span>
-                  <span class="s11-sum" style="color:#c4295e;">9<small>pt</small></span>
-                </div>
-              </div>
-
-              <!-- 例6 -->
-              <div class="s11-trow is-teal" style="--rc:#1b8a7a;">
-                <div class="s11-c-car">
-                  <img src="illust/bh-36.jpeg" alt="例6のマシンとスカウト" class="s11-car" data-fallbacks="illust/bh-36.jpg.jpeg,illust/bh-36.jpg,illust/bh-36.png" onerror="fallbackImg(this)" />
-                  <span class="s11-badge" style="background:#1b8a7a;">例⑥</span>
-                </div>
-                <div class="s11-cell c-r1">
-                  <span class="s11-rk">2位</span>
-                  <strong class="s11-pt">3pt</strong>
-                </div>
-                <div class="s11-cell c-ch">
-                  <span class="s11-lg">チャンピオン戦</span>
-                  <span class="s11-rk">1位</span>
-                  <strong class="s11-pt">+6pt</strong>
-                </div>
-                <div class="s11-cell c-cool is-split">
-                  <div class="s11-subline"><span class="s11-rk">決勝3位</span><strong class="s11-pt-sm">+4</strong></div>
-                  <div class="s11-subline is-cool"><span class="s11-rk">COOL賞</span><strong class="s11-pt-sm">+5</strong></div>
-                </div>
-                <div class="s11-c-tot">
-                  <span class="s11-tag is-cool">COOLで逆転!</span>
-                  <span class="s11-sum" style="color:#116156;">18<small>pt</small></span>
-                </div>
+              <div class="s11a-tbl-wrap">
+                <table class="s11a-tbl">
+                  <colgroup>
+                    <col style="width:9%" />
+                    <col style="width:13%" />
+                    <col style="width:14%" />
+                    <col style="width:14%" />
+                    <col style="width:14%" />
+                    <col style="width:20%" />
+                    <col style="width:16%" />
+                  </colgroup>
+                  <thead>
+                    <tr>
+                      <th>例</th>
+                      <th>第1R</th>
+                      <th>1回戦</th>
+                      <th>決勝</th>
+                      <th>総合戦</th>
+                      <th>デザイン賞</th>
+                      <th>合計</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="s11a-ex" style="background:#e86a24;">①</td>
+                      <td class="c-r1"><span class="rk">2位</span><span class="pt">3</span></td>
+                      <td class="c-ch"><span class="rk">3位</span><span class="pt">+4</span></td>
+                      <td class="c-em">—</td>
+                      <td class="c-em">—</td>
+                      <td class="c-em">—</td>
+                      <td class="c-sum" style="color:#e86a24;">7<small>pt</small></td>
+                    </tr>
+                    <tr>
+                      <td class="s11a-ex" style="background:#d93829;">②</td>
+                      <td class="c-r1"><span class="rk">1位</span><span class="pt">4</span></td>
+                      <td class="c-ch"><span class="rk">1位</span><span class="pt">+6</span></td>
+                      <td class="c-ch"><span class="rk">2位</span><span class="pt">+5</span></td>
+                      <td class="c-em">—</td>
+                      <td class="c-em">—</td>
+                      <td class="c-sum" style="color:#d93829;">15<small>pt</small></td>
+                    </tr>
+                    <tr class="r-gold">
+                      <td class="s11a-ex" style="background:#d99b00;">③</td>
+                      <td class="c-r1"><span class="rk">1位</span><span class="pt">4</span></td>
+                      <td class="c-ch"><span class="rk">1位</span><span class="pt">+6</span></td>
+                      <td class="c-ch"><span class="rk">1位</span><span class="pt">+6</span></td>
+                      <td class="c-gd"><span class="rk">優勝</span><span class="pt">+6</span></td>
+                      <td class="c-em">—</td>
+                      <td class="c-sum" style="color:#b87700;">22<small>pt</small></td>
+                    </tr>
+                    <tr class="r-blue">
+                      <td class="s11a-ex" style="background:#1e5aa8;">④</td>
+                      <td class="c-r1"><span class="rk">4位</span><span class="pt">1</span></td>
+                      <td class="c-cl"><span class="rk">1位</span><span class="pt">+4</span></td>
+                      <td class="c-cl"><span class="rk">1位</span><span class="pt">+4</span></td>
+                      <td class="c-em">—</td>
+                      <td class="c-em">—</td>
+                      <td class="c-sum" style="color:#1e5aa8;">9<small>pt</small></td>
+                    </tr>
+                    <tr class="r-rose">
+                      <td class="s11a-ex" style="background:#e0487b;">⑤</td>
+                      <td class="c-r1"><span class="rk">4位</span><span class="pt">1</span></td>
+                      <td class="c-cl"><span class="rk">2位</span><span class="pt">+3</span></td>
+                      <td class="c-em">—</td>
+                      <td class="c-em">—</td>
+                      <td class="c-cu"><span class="rk">CUTE賞</span><span class="pt">+5</span></td>
+                      <td class="c-sum" style="color:#c4295e;">9<small>pt</small></td>
+                    </tr>
+                    <tr class="r-teal">
+                      <td class="s11a-ex" style="background:#1b8a7a;">⑥</td>
+                      <td class="c-r1"><span class="rk">2位</span><span class="pt">3</span></td>
+                      <td class="c-ch"><span class="rk">1位</span><span class="pt">+6</span></td>
+                      <td class="c-ch"><span class="rk">3位</span><span class="pt">+4</span></td>
+                      <td class="c-em">—</td>
+                      <td class="c-co"><span class="rk">COOL賞</span><span class="pt">+5</span></td>
+                      <td class="c-sum" style="color:#116156;">18<small>pt</small></td>
+                    </tr>
+                  </tbody>
+                </table>
               </div>
             </div>
           </div>
@@ -3107,11 +3814,11 @@
             </div>
             <div class="card t-red stack s12-bonus-card">
               <div class="b-item jp s12-bonus-summary s12-bonus-lines" style="--bc:var(--bh-red);">
-                <div class="s12-bl-head">🎯 <span class="k">推し指導者</span><wbr><span class="k">勝ち上がりと</span><wbr><span class="k">ポイントゲット</span></div>
+                <div class="s12-bl-head">🎯 <span class="k">’推し🥰’</span><wbr><span class="k">勝ち上がりと</span><wbr><span class="k">ポイントゲット</span></div>
                 <div class="s12-bl-row"><span class="k">第１レース：</span><wbr><span class="k">１位勝ち抜けで</span><wbr><strong class="k">+5ポイント</strong></div>
-                <div class="s12-bl-row"><span class="k">準決勝：</span><wbr><span class="k">順位に応じてポイント</span> <wbr><strong class="k">+5, +3, +2, +1ポイント</strong></div>
-                <div class="s12-bl-row"><span class="k">決勝：</span><wbr><span class="k">順位に応じてポイント</span><wbr><strong class="k">+5, +3, +2, +1ポイント</strong></div>
-                <div class="s12-bl-foot">🏆 <span class="k">推し指導者が優勝で</span><wbr><strong class="k">+15ポイント！</strong></div>
+                <div class="s12-bl-row"><span class="k">準決勝：</span><wbr><span class="k">順位に応じ</span> <wbr><strong class="k">+5, +3, +2, +1ポイント</strong></div>
+                <div class="s12-bl-row"><span class="k">決勝：</span><wbr><span class="k">順位に応じ</span> <wbr><strong class="k">+5, +3, +2, +1ポイント</strong></div>
+                <div class="s12-bl-foot">🏆 <span class="k">つまり，’推し🥰’が</span><wbr><span class="k">優勝すれば</span><wbr><strong class="k">+15ポイント！</strong></div>
               </div>
               <div class="stair">
                 <div class="st-col"><div class="st-val">+5</div><div class="st-bar" style="height:36%;">1位突破</div><div class="st-lbl">第1R</div></div>
