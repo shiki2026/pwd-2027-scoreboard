@@ -177,15 +177,18 @@
       justify-content: center;
     }
     .edit-div-tab-icon {
-      width: 28px;
-      height: 28px;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .edit-div-tab-icon svg {
+    .edit-div-tab-icon img {
       width: 100%;
       height: 100%;
+      object-fit: cover;
       display: block;
     }
     .edit-row {
@@ -332,89 +335,94 @@
       white-space: nowrap;
     }
 
-    /* ===== オシャレなビジュアル選択タブ（部門：イラストカード） ===== */
+    /* ===== オシャレなビジュアル選択タブ（部門：ローポリ立体イラスト＋直下色合わせラベル） ===== */
     .div-picker-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
+      gap: 10px;
     }
     @media (max-width: 520px) {
-      .div-picker-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .div-picker-grid { grid-template-columns: repeat(3, 1fr); gap: 10px 9px; }
     }
     .div-tile {
       position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
       gap: 6px;
-      padding: 11px 6px 9px;
-      border-radius: 16px;
-      background: linear-gradient(180deg, #ffffff 0%, #fafaf9 100%);
-      border: 1.5px solid #e2e8f0;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+      padding: 0;
+      border: none;
+      background: transparent;
       cursor: pointer;
       font-family: inherit;
-      color: var(--text-main);
-      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+      color: var(--div-text, var(--text-main));
+      transition: transform 0.16s ease;
     }
     .div-tile:hover {
       transform: translateY(-2px);
-      border-color: var(--div-accent, #059669);
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.09);
     }
     .div-tile:active {
-      transform: scale(0.98);
+      transform: scale(0.97);
     }
-    .div-tile.active {
-      background: linear-gradient(160deg, var(--div-tint, #ecfdf5) 0%, #ffffff 74%);
-      border: 2px solid var(--div-accent, #059669);
-      box-shadow: 0 0 0 3px var(--div-ring, rgba(5, 150, 105, 0.18)), 0 8px 18px rgba(15, 23, 42, 0.10);
+    .div-illust-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 18px;
+      background: var(--div-tint, #f8fafc);
+      border: 2px solid rgba(148, 163, 184, 0.28);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07);
+      overflow: hidden;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+    }
+    .div-tile:hover .div-illust-box {
+      border-color: var(--div-accent, #059669);
+      box-shadow: 0 7px 18px rgba(15, 23, 42, 0.12);
+    }
+    .div-tile.active .div-illust-box {
+      border: 2.5px solid var(--div-accent, #059669);
+      box-shadow: 0 0 0 3.5px var(--div-ring, rgba(5, 150, 105, 0.24)), 0 9px 20px rgba(15, 23, 42, 0.14);
       transform: translateY(-1px);
     }
-    .div-tile.active::after {
+    .div-tile.active .div-illust-box::after {
       content: "✓";
       position: absolute;
       top: 6px;
       right: 6px;
-      width: 18px;
-      height: 18px;
+      width: 22px;
+      height: 22px;
       border-radius: 999px;
       background: var(--div-accent, #059669);
       color: #ffffff;
-      font-size: 0.68rem;
+      font-size: 0.76rem;
       font-weight: 900;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.2);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.28);
+      z-index: 2;
     }
-    .div-illust-circle {
-      width: 52px;
-      height: 52px;
-      border-radius: 999px;
-      background: var(--div-tint, #f8fafc);
-      border: 1.5px solid rgba(148, 163, 184, 0.25);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 6px;
-      transition: transform 0.16s ease, border-color 0.16s ease;
-    }
-    .div-tile.active .div-illust-circle {
-      border-color: var(--div-accent, #059669);
-      transform: scale(1.06);
-    }
-    .div-illust-circle svg {
+    .div-illust-img {
       width: 100%;
       height: 100%;
+      object-fit: cover;
       display: block;
     }
     .div-tile-name {
-      font-size: 0.84rem;
-      font-weight: 800;
-      color: var(--text-main);
-      line-height: 1.2;
+      font-size: 0.88rem;
+      font-weight: 900;
+      color: var(--div-text, var(--text-main));
+      line-height: 1.25;
+      letter-spacing: 0.02em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .div-tile.active .div-tile-name {
+      background: var(--div-accent, #059669);
+      color: #ffffff;
+      box-shadow: 0 3px 8px var(--div-ring, rgba(5, 150, 105, 0.24));
     }
 
     /* 組・性別用のすっきりピル型選択タブ */
@@ -695,101 +703,43 @@
     const DIVISION_ITEMS = [
       {
         name: "ビーバー",
-        accent: "#0ea5e9",
+        img: "./illust/div-beaver.jpeg",
+        accent: "#0284c7",
+        text: "#0369a1",
         tint: "#e0f2fe",
-        ring: "rgba(14,165,233,0.22)",
-        svg: `<svg viewBox="0 0 64 64" aria-hidden="true">
-          <circle cx="17" cy="20" r="7" fill="#92400e"/>
-          <circle cx="47" cy="20" r="7" fill="#92400e"/>
-          <circle cx="17" cy="20" r="3.5" fill="#fed7aa"/>
-          <circle cx="47" cy="20" r="3.5" fill="#fed7aa"/>
-          <ellipse cx="32" cy="35" rx="20" ry="18" fill="#b45309"/>
-          <ellipse cx="32" cy="40" rx="12" ry="9" fill="#fef3c7"/>
-          <circle cx="24" cy="31" r="3" fill="#1e293b"/>
-          <circle cx="40" cy="31" r="3" fill="#1e293b"/>
-          <circle cx="25" cy="30" r="1" fill="#ffffff"/>
-          <circle cx="41" cy="30" r="1" fill="#ffffff"/>
-          <ellipse cx="32" cy="36" rx="4.5" ry="3.2" fill="#451a03"/>
-          <rect x="27.5" y="40" width="4" height="6" rx="1.2" fill="#ffffff" stroke="#d97706" stroke-width="1"/>
-          <rect x="32.5" y="40" width="4" height="6" rx="1.2" fill="#ffffff" stroke="#d97706" stroke-width="1"/>
-        </svg>`
+        ring: "rgba(2,132,199,0.24)"
       },
       {
         name: "うさぎ",
+        img: "./illust/div-usagi.jpeg",
         accent: "#ec4899",
+        text: "#be185d",
         tint: "#fce7f3",
-        ring: "rgba(236,72,153,0.22)",
-        svg: `<svg viewBox="0 0 64 64" aria-hidden="true">
-          <ellipse cx="23" cy="17" rx="5.5" ry="14" transform="rotate(-8 23 17)" fill="#ffffff" stroke="#f472b6" stroke-width="2"/>
-          <ellipse cx="41" cy="17" rx="5.5" ry="14" transform="rotate(8 41 17)" fill="#ffffff" stroke="#f472b6" stroke-width="2"/>
-          <ellipse cx="23" cy="18" rx="2.6" ry="9" transform="rotate(-8 23 18)" fill="#fbcfe8"/>
-          <ellipse cx="41" cy="18" rx="2.6" ry="9" transform="rotate(8 41 18)" fill="#fbcfe8"/>
-          <circle cx="32" cy="39" r="17" fill="#ffffff" stroke="#f472b6" stroke-width="2"/>
-          <circle cx="25" cy="36" r="2.8" fill="#1e293b"/>
-          <circle cx="39" cy="36" r="2.8" fill="#1e293b"/>
-          <circle cx="25.8" cy="35" r="0.9" fill="#ffffff"/>
-          <circle cx="39.8" cy="35" r="0.9" fill="#ffffff"/>
-          <ellipse cx="20" cy="41" rx="3.2" ry="2" fill="#fbcfe8"/>
-          <ellipse cx="44" cy="41" rx="3.2" ry="2" fill="#fbcfe8"/>
-          <polygon points="32,42 29,39 35,39" fill="#ec4899"/>
-          <path d="M29 44 Q32 47 35 44" fill="none" stroke="#be185d" stroke-width="1.8" stroke-linecap="round"/>
-        </svg>`
+        ring: "rgba(236,72,153,0.24)"
       },
       {
         name: "しか",
+        img: "./illust/div-shika.jpeg",
         accent: "#f59e0b",
+        text: "#b45309",
         tint: "#fef3c7",
-        ring: "rgba(245,158,11,0.24)",
-        svg: `<svg viewBox="0 0 64 64" aria-hidden="true">
-          <path d="M22 20 L18 8 M18 13 L13 11 M20 15 L23 10" stroke="#92400e" stroke-width="2.8" stroke-linecap="round"/>
-          <path d="M42 20 L46 8 M46 13 L51 11 M44 15 L41 10" stroke="#92400e" stroke-width="2.8" stroke-linecap="round"/>
-          <ellipse cx="15" cy="26" rx="6" ry="3.5" transform="rotate(-20 15 26)" fill="#d97706"/>
-          <ellipse cx="49" cy="26" rx="6" ry="3.5" transform="rotate(20 49 26)" fill="#d97706"/>
-          <ellipse cx="32" cy="38" rx="17" ry="16" fill="#d97706"/>
-          <circle cx="25" cy="28" r="2" fill="#fef3c7"/>
-          <circle cx="32" cy="26" r="2.2" fill="#fef3c7"/>
-          <circle cx="39" cy="28" r="2" fill="#fef3c7"/>
-          <ellipse cx="32" cy="44" rx="9" ry="7" fill="#fef3c7"/>
-          <circle cx="24.5" cy="35" r="2.8" fill="#1e293b"/>
-          <circle cx="39.5" cy="35" r="2.8" fill="#1e293b"/>
-          <ellipse cx="32" cy="41.5" rx="4" ry="2.8" fill="#451a03"/>
-        </svg>`
+        ring: "rgba(245,158,11,0.26)"
       },
       {
         name: "くま",
+        img: "./illust/div-kuma.jpeg",
         accent: "#8b5cf6",
+        text: "#6d28d9",
         tint: "#ede9fe",
-        ring: "rgba(139,92,246,0.22)",
-        svg: `<svg viewBox="0 0 64 64" aria-hidden="true">
-          <circle cx="17" cy="19" r="7.5" fill="#78350f"/>
-          <circle cx="47" cy="19" r="7.5" fill="#78350f"/>
-          <circle cx="17" cy="19" r="3.8" fill="#d6a574"/>
-          <circle cx="47" cy="19" r="3.8" fill="#d6a574"/>
-          <circle cx="32" cy="37" r="19" fill="#78350f"/>
-          <ellipse cx="32" cy="42" rx="10.5" ry="8" fill="#fde68a"/>
-          <circle cx="24" cy="33" r="2.9" fill="#0f172a"/>
-          <circle cx="40" cy="33" r="2.9" fill="#0f172a"/>
-          <circle cx="24.8" cy="32" r="0.9" fill="#ffffff"/>
-          <circle cx="40.8" cy="32" r="0.9" fill="#ffffff"/>
-          <ellipse cx="32" cy="39" rx="4.5" ry="3.2" fill="#1e293b"/>
-          <path d="M28.5 44 Q32 47 35.5 44" fill="none" stroke="#451a03" stroke-width="1.8" stroke-linecap="round"/>
-        </svg>`
+        ring: "rgba(139,92,246,0.24)"
       },
       {
         name: "指導者",
+        img: "./illust/div-leader.jpeg",
         accent: "#10b981",
+        text: "#047857",
         tint: "#d1fae5",
-        ring: "rgba(16,185,129,0.22)",
-        svg: `<svg viewBox="0 0 64 64" aria-hidden="true">
-          <path d="M12 31 C12 18 21 12 32 12 C43 12 52 18 52 31 Z" fill="#047857"/>
-          <rect x="10" y="29" width="44" height="5" rx="2.5" fill="#064e3b"/>
-          <path d="M46 29 L58 32 L55 36 L44 34 Z" fill="#065f46"/>
-          <circle cx="32" cy="21" r="4" fill="#fde047"/>
-          <circle cx="32" cy="42" r="13" fill="#fed7aa"/>
-          <circle cx="27" cy="41" r="2.2" fill="#1e293b"/>
-          <circle cx="37" cy="41" r="2.2" fill="#1e293b"/>
-          <path d="M27 47 Q32 51 37 47" fill="none" stroke="#9a3412" stroke-width="2" stroke-linecap="round"/>
-        </svg>`
+        ring: "rgba(16,185,129,0.24)"
       }
     ];
 
@@ -845,9 +795,11 @@
         const activeCls = selectedDivision === item.name ? " active" : "";
         return `
           <button type="button" class="div-tile${activeCls}"
-            style="--div-accent:${item.accent}; --div-tint:${item.tint}; --div-ring:${item.ring};"
+            style="--div-accent:${item.accent}; --div-text:${item.text}; --div-tint:${item.tint}; --div-ring:${item.ring};"
             onclick="selectDivision('${item.name}')">
-            <span class="div-illust-circle">${item.svg}</span>
+            <span class="div-illust-box">
+              <img class="div-illust-img" src="${item.img}" alt="${item.name}" loading="lazy" />
+            </span>
             <span class="div-tile-name">${item.name}</span>
           </button>
         `;
@@ -894,8 +846,10 @@
         const activeCls = selectedEditDivision === item.name ? " active" : "";
         return `
           <button type="button" class="edit-div-tab${activeCls}" onclick="toggleEditDivision('${item.name}')">
-            <span class="edit-div-tab-icon">${item.svg}</span>
-            <span>${item.name}</span>
+            <span class="edit-div-tab-icon">
+              <img src="${item.img}" alt="${item.name}" loading="lazy" />
+            </span>
+            <span style="color:${item.text};">${item.name}</span>
           </button>
         `;
       }).join("");
