@@ -10390,8 +10390,24 @@ body:not(.projector-mode) .fv-hslide-card {
 }
 
 /* 横スライド：ルールブック＆豆知識カードにも透かしイラストを追加 */
-.fv-hslide-card.is-rule   { --mc-card-art: url("illust/retro70s-03.png"); }
-.fv-hslide-card.is-trivia { --mc-card-art: url("illust/retro70s-04.png"); }
+.fv-hslide-card.is-entry  { --mc-card-art: url("illust/illust-entry.jpeg"); }
+.fv-hslide-card.is-rule   { --mc-card-art: url("illust/illust-rule.jpeg"); }
+.fv-hslide-card.is-trivia { --mc-card-art: url("illust/illust-park.jpeg"); }
+.fv-hslide-card.is-entry::after,
+.fv-hslide-card.is-rule::after,
+.fv-hslide-card.is-trivia::after {
+  mix-blend-mode: multiply;
+  opacity: 0.44;
+  width: 72px;
+  height: 72px;
+  right: 2px;
+  bottom: 0px;
+}
+.fv-hslide-card.is-entry:hover::after,
+.fv-hslide-card.is-rule:hover::after,
+.fv-hslide-card.is-trivia:hover::after {
+  opacity: 0.58;
+}
 
 /* 応援バナー右側アクセント */
 .retro70s-cheer-art {
@@ -12502,6 +12518,38 @@ body:not(.projector-mode) .podium-banner.banner-mode-history .podium-heading-sub
   flex-shrink: 0 !important;
 }
 
+  
+/* ルールブックモーダル：ヘッダー横のアイキャッチ配置 */
+.rulebook-hero-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.rulebook-hero-eyecatch {
+  width: 78px;
+  height: 78px;
+  flex: 0 0 78px;
+  object-fit: contain;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 5px;
+  border: 2px solid rgba(254, 240, 138, 0.85);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.28);
+  display: block;
+}
+@media (max-width: 640px) {
+  .rulebook-hero-brand { gap: 10px; }
+  .rulebook-hero-eyecatch {
+    width: 60px;
+    height: 60px;
+    flex: 0 0 60px;
+    border-radius: 13px;
+    padding: 4px;
+  }
+}
+
   </style>
   <script>
     window.__earlySwitchTab = function (tabName) {
@@ -14314,10 +14362,13 @@ body:not(.projector-mode) .podium-banner.banner-mode-history .podium-heading-sub
     <div class="modal-box rulebook-modal-box" role="dialog" aria-modal="true" aria-labelledby="rulebookModalTitle">
       <div class="rulebook-hero">
         <div class="rulebook-hero-top">
-          <div>
-            <span class="rulebook-kicker">OFFICIAL GUIDEBOOK ・ 大会ガイド</span>
-            <h3 class="rulebook-title" id="rulebookModalTitle">📖 かんたんルールブック・レース形式＆当日の流れ</h3>
-            <p class="rulebook-subtitle">下の4つのタブから、見たい項目の詳細モーダルを開けます</p>
+          <div class="rulebook-hero-brand">
+            <img src="illust/illust-rule.jpeg" alt="かんたんルールブック" class="rulebook-hero-eyecatch" />
+            <div>
+              <span class="rulebook-kicker">OFFICIAL GUIDEBOOK ・ 大会ガイド</span>
+              <h3 class="rulebook-title" id="rulebookModalTitle">📖 かんたんルールブック・レース形式＆当日の流れ</h3>
+              <p class="rulebook-subtitle">下の4つのタブから、見たい項目の詳細モーダルを開けます</p>
+            </div>
           </div>
           <button type="button" class="rulebook-close-btn" onclick="closeRuleModal()" aria-label="閉じる">✕</button>
         </div>

@@ -521,6 +521,40 @@
       }
     }
 
+  
+    /* ヘッダー横のアイキャッチ配置 */
+    .hero-card.hero-card-flex {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .hero-eyecatch-img {
+      width: 82px;
+      height: 82px;
+      flex: 0 0 82px;
+      object-fit: contain;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 5px;
+      border: 2px solid rgba(254, 240, 138, 0.85);
+      box-shadow: 0 8px 20px rgba(6, 78, 59, 0.28);
+      display: block;
+    }
+    .hero-copy-col {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    @media (max-width: 560px) {
+      .hero-card.hero-card-flex { gap: 12px; padding: 15px 14px; }
+      .hero-eyecatch-img {
+        width: 66px;
+        height: 66px;
+        flex: 0 0 66px;
+        border-radius: 14px;
+        padding: 4px;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -530,9 +564,12 @@
       <span class="pill">指導者＆スカウト兼用ポケット図鑑</span>
     </div>
 
-    <header class="hero-card">
-      <div class="hero-badge">⚜️ 2027 奈良パインウッドダービー × ボーイスカウト</div>
-      <h1 class="hero-title">スカウト図鑑＆体験パーク</h1>
+    <header class="hero-card hero-card-flex">
+      <img src="illust/illust-park.jpeg" alt="スカウト図鑑＆体験パーク" class="hero-eyecatch-img" />
+      <div class="hero-copy-col">
+        <div class="hero-badge">⚜️ 2027 奈良パインウッドダービー × ボーイスカウト</div>
+        <h1 class="hero-title">スカウト図鑑＆体験パーク</h1>
+      </div>
     </header>
 
     <nav class="park-tabs" role="tablist" aria-label="コンテンツ切り替え">
