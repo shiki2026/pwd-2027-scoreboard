@@ -9890,7 +9890,16 @@ body.theme-tab-announce:not(.projector-mode) { --mc-accent: #e85d04; --mc-accent
 /* 上部横スライド：全メインタブ＋解説動画＋仮想テストにイラスト透かしを割り当て */
 .fv-hslide-card[data-fvtab="history"] { --mc-card-art: url("illust/illust-history.png"); }
 .fv-hslide-card[data-fvtab="entries"] { --mc-card-art: url("illust/illust-entries.png"); }
-.fv-hslide-card.is-video              { --mc-card-art: url("illust/illust-video.png"); }
+.fv-hslide-card.is-video              { --mc-card-art: url("illust/illust-video.jpeg"); }
+.fv-hslide-card.is-video::after,
+.fv-hslide-card.is-video:hover::after {
+  opacity: 1;
+  mix-blend-mode: multiply;
+  width: 72px;
+  height: 72px;
+  right: 2px;
+  bottom: 0px;
+}
 .fv-hslide-card.is-test               { --mc-card-art: url("illust/illust-test.png"); }
 
 .fv-hslide-card.is-video {
