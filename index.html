@@ -12996,6 +12996,61 @@ body:not(.projector-mode) .podium-banner.banner-mode-history .podium-heading-sub
 }
 </style>
 
+
+<style id="pwd-team-design-wide-style">
+/* チーム戦ランキング＆デザイン賞タブ：横幅拡張イラスト（透かしなし・multiply馴染み） */
+.fv-hslide-card.is-team,
+.fv-hslide-card.is-design {
+  position: relative;
+  overflow: hidden;
+}
+.fv-hslide-card.is-team .fv-hslide-top,
+.fv-hslide-card.is-team .fv-hslide-title,
+.fv-hslide-card.is-team .fv-hslide-desc,
+.fv-hslide-card.is-design .fv-hslide-top,
+.fv-hslide-card.is-design .fv-hslide-title,
+.fv-hslide-card.is-design .fv-hslide-desc {
+  position: relative;
+  z-index: 2;
+}
+.fv-hslide-card.is-team .fv-hslide-desc,
+.fv-hslide-card.is-design .fv-hslide-desc {
+  padding-right: 112px;
+}
+.fv-hslide-card.is-team::after,
+.fv-hslide-card.is-team:hover::after {
+  content: "" !important;
+  background-image: url("illust/illust-team-tab.jpeg") !important;
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+  background-position: right bottom !important;
+  opacity: 1 !important;
+  mix-blend-mode: multiply !important;
+  width: 190px !important;
+  height: 142px !important;
+  right: -4px !important;
+  bottom: -4px !important;
+  z-index: 1 !important;
+  pointer-events: none;
+}
+.fv-hslide-card.is-design::after,
+.fv-hslide-card.is-design:hover::after {
+  content: "" !important;
+  background-image: url("illust/illust-design-tab.jpeg") !important;
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+  background-position: right bottom !important;
+  opacity: 1 !important;
+  mix-blend-mode: multiply !important;
+  width: 190px !important;
+  height: 142px !important;
+  right: -4px !important;
+  bottom: -4px !important;
+  z-index: 1 !important;
+  pointer-events: none;
+}
+</style>
+
 </head>
 <body>
   <!-- タブ切替時：約1.8秒ふわっと浮かぶイラスト・アイキャッチ -->
