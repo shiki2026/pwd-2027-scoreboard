@@ -12888,6 +12888,114 @@ body:not(.projector-mode) .podium-banner.banner-mode-history .podium-heading-sub
 
     document.addEventListener("DOMContentLoaded", syncProjectorTabLabels);
   </script>
+
+<style id="pwd-video-pattern3-style">
+/* パターン3：立体アイソメトリック飛び出し型（ルール解説動画タブ） */
+.fv-hslide-card.is-video {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid #f59e0b !important;
+  background: linear-gradient(135deg, #fffbeb 0%, #ffffff 55%, #fef2f2 100%) !important;
+  box-shadow: 0 6px 16px rgba(245, 158, 11, 0.18) !important;
+}
+.fv-hslide-card.is-video .fv-hslide-top,
+.fv-hslide-card.is-video .fv-hslide-title,
+.fv-hslide-card.is-video .fv-hslide-desc {
+  position: relative;
+  z-index: 2;
+}
+.fv-hslide-card.is-video .fv-hslide-title {
+  padding-right: 92px;
+  font-weight: 900;
+  color: #1e1b4b;
+}
+.fv-hslide-card.is-video .fv-hslide-desc {
+  padding-right: 96px;
+  font-weight: 700;
+  color: #b45309;
+}
+.fv-video-check-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ef4444 0%, #e11d48 100%);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  box-shadow: 0 2px 6px rgba(225, 29, 72, 0.35), 0 0 0 2px #fef08a;
+  transform: rotate(-3deg);
+  white-space: nowrap;
+}
+.fv-hslide-card.is-video .fv-hslide-action {
+  background: #e11d48;
+  color: #ffffff !important;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+}
+.fv-hslide-card.is-video::after,
+.fv-hslide-card.is-video:hover::after {
+  content: "" !important;
+  background-image: url("illust/illust-video.jpeg") !important;
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+  background-position: right bottom !important;
+  opacity: 1 !important;
+  mix-blend-mode: multiply !important;
+  width: 112px !important;
+  height: 112px !important;
+  right: -4px !important;
+  bottom: -6px !important;
+  z-index: 1 !important;
+  pointer-events: none;
+}
+</style>
+
+<style id="pwd-ranking-plan1-style">
+/* 案1：右下〜右半分 ダイナミック斜め拡張型（個人ランキングタブ） */
+.fv-hslide-card.is-ranking {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #fff1f2 0%, #ffffff 55%, #fff7ed 100%) !important;
+}
+.fv-hslide-card.is-ranking .fv-hslide-top,
+.fv-hslide-card.is-ranking .fv-hslide-title,
+.fv-hslide-card.is-ranking .fv-hslide-desc {
+  position: relative;
+  z-index: 2;
+}
+.fv-hslide-card.is-ranking .fv-hslide-title {
+  padding-right: 92px;
+  font-weight: 900;
+}
+.fv-hslide-card.is-ranking .fv-hslide-desc {
+  padding-right: 112px;
+}
+.fv-hslide-card.is-ranking::after,
+.fv-hslide-card.is-ranking:hover::after {
+  content: "" !important;
+  background-image: url("illust/illust-ranking-tab.jpeg") !important;
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+  background-position: right bottom !important;
+  opacity: 1 !important;
+  mix-blend-mode: multiply !important;
+  width: 175px !important;
+  height: 132px !important;
+  right: -4px !important;
+  bottom: -4px !important;
+  z-index: 1 !important;
+  pointer-events: none;
+}
+.fv-hslide-card.is-ranking.is-current-tab::after {
+  transform: scale(1.03) !important;
+}
+</style>
+
 </head>
 <body>
   <!-- タブ切替時：約1.8秒ふわっと浮かぶイラスト・アイキャッチ -->
@@ -12954,11 +13062,11 @@ body:not(.projector-mode) .podium-banner.banner-mode-history .podium-heading-sub
             <div class="fv-hslider-track" id="fvHeroSliderTrack" onscroll="syncFvSliderDots()">
               <a class="fv-hslide-card has-mc-art is-video" href="guide.html">
                 <div class="fv-hslide-top">
-                  <span class="fv-hslide-tag">🎬 60秒アニメ解説</span>
+                  <span class="fv-video-check-badge">要CHECK!</span>
                   <span class="fv-hslide-action">再生 ›</span>
                 </div>
                 <div class="fv-hslide-title">ルール解説動画</div>
-                <div class="fv-hslide-desc">60秒で解説</div>
+                <div class="fv-hslide-desc">🎬 60秒でまるわかり！</div>
               </a>
 
               <a class="fv-hslide-card has-mc-art is-entry" href="./entry.html">
@@ -12993,7 +13101,7 @@ body:not(.projector-mode) .podium-banner.banner-mode-history .podium-heading-sub
                   <span class="fv-hslide-tag">🏆 個人スコア</span>
                   <span class="fv-hslide-action">表示中</span>
                 </div>
-                <div class="fv-hslide-title">スカウト個人ランキング</div>
+                <div class="fv-hslide-title">個人ランキング</div>
                 <div class="fv-hslide-desc">順位一覧</div>
               </button>
 
