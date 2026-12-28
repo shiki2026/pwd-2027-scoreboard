@@ -12487,15 +12487,16 @@ body:not(.projector-mode) #tab-history .history-ranks {
   margin-top: 4px !important;
 }
   
-/* 横タブ群：右下イラストをはっきり表示＆説明文を左半分1行に収める */
+/* 横タブ群：右下イラストを透かしなし（不透明度100%）でくっきり表示＆説明文を左半分1行に収める */
 .fv-hslide-card.has-mc-art::after {
-  opacity: 0.62 !important;
+  opacity: 1 !important;
+  mix-blend-mode: multiply;
   width: 78px !important;
   height: 78px !important;
 }
 .fv-hslide-card.has-mc-art:hover::after,
 .fv-hslide-card.has-mc-art.is-current-tab::after {
-  opacity: 0.80 !important;
+  opacity: 1 !important;
 }
 body:not(.projector-mode) #fvHeroSliderTrack > .fv-hslide-card .fv-hslide-desc {
   max-width: 56% !important;
